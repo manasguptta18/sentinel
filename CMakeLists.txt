@@ -23,3 +23,14 @@ if(BUILD_TESTING)
                 -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_cli.cmake")
     endforeach()
 endif()
+
+# Optional packet capture support
+option(SENTINEL_ENABLE_PCAP "Enable libpcap support" OFF)
+
+if(SENTINEL_ENABLE_PCAP)
+    find_package(PkgConfig REQUIRED)
+    pkg_check_modules(PCAP REQUIRED IMPORTED_TARGET libpcap)
+
+    target_link_libraries(sentinel PRIVATE PkgConfig::PCAP)
+    target_compile_definitions(sentinel PRIVATE SENTINEL_HAS_PCAP=1)
+endif()
