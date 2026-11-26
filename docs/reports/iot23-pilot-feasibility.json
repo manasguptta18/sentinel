@@ -1,0 +1,15 @@
+{
+  "class_group_support": {
+    "0": 2,
+    "1": 1
+  },
+  "dataset_sha256": "a6589ff053362197933607d59beb7a3be0e245c909f5f8f4b159390fd224b204",
+  "origin": "public-real",
+  "reasons": [
+    "class 0 occurs in only 2 independent groups; three are required",
+    "class 1 occurs in only 1 independent groups; three are required"
+  ],
+  "schema": "sentinel.ml-feasibility.v1",
+  "split_sha256": "7b6721ea4ae9c36bee9a297dc692be06534a2a9178126ac27c562a91b321ef86",
+  "status": "blocked"
+}

@@ -34,7 +34,7 @@ Each CSV row carries schema, window start, canonical endpoints, observation doma
 
 Keep the diagnostics with the CSV. Apply coverage corrections to already exported windows and check the final summary and process exit code before using the output. First and last observed windows are conservatively incomplete. Actual rejection or loss marks subsequent rows incomplete. Intentional profile exclusions leave supported-flow completeness intact. Upstream capture loss is reported as unknown. See [the offline architecture](docs/ARCHITECTURE.md) for correction scope and stream semantics.
 
-The adapter also accepts a synchronous optional PacketObserver callback for successfully decoded packets in original record order. It preserves timestamps, original endpoint orientation, observation domain and source sequence before aggregation admission. This supports a future packet-level label join while keeping label policy outside the offline core.
+The adapter also accepts a synchronous optional PacketObserver callback for successfully decoded packets in original record order. It preserves timestamps, original endpoint orientation, observation domain and source sequence before aggregation admission. Phase 3 exports this evidence with --packet-events for packet-level label joins while keeping label policy outside the offline core.
 
 The default build keeps the reader disabled and provides an actionable error when offline processing is requested. Enable AddressSanitizer and UndefinedBehaviorSanitizer on GCC/Clang with `-DSENTINEL_ENABLE_SANITIZERS=ON -DCMAKE_BUILD_TYPE=Debug`. Tests generate small benign PCAPs in temporary directories and cover enabled and disabled reader paths.
 
@@ -76,3 +76,34 @@ done
 ```
 
 Diagnostic schema sentinel.offline-diagnostics.v2 requires exit status 0, read_complete=true and output_complete=true for a successful export. Complete flags and incomplete_rows describe row state at emission. Apply subsequent coverage corrections before accepting any row for training or evaluation. Rejected and excluded reason counts are separate.
+
+## Dataset construction and early ML checkpoint
+
+The Phase 3 tools build labelled windows from paired raw PCAP and original IoT-23 Zeek logs. C++ supplies all feature values and packet window assignments. Python handles label intervals, provenance, coverage quarantine and independent group planning. The [pilot quality report](docs/DATASET_QUALITY.md) records actual results and the current blocked real-data ML evaluation.
+
+The acquisition lock selects four complete scenarios and caps source downloads at 32 MiB. Existing verified artifacts are reused. A per-session processing deadline defaults to 120 seconds. Generated data remains under ignored data/artifacts directories.
+
+From the repository root, with libpcap development files, Python 3 and the optional pinned feasibility dependencies available:
+
+```sh
+set -eu
+cmake -S . -B build-pcap -DCMAKE_BUILD_TYPE=Release -DSENTINEL_ENABLE_PCAP=ON
+cmake --build build-pcap --parallel 2
+ctest --test-dir build-pcap --output-on-failure
+timeout 180 python3 tools/dataset/acquire.py --lock datasets/iot23-pilot.lock.json --output data/iot23-pilot
+timeout 600 python3 tools/dataset/build.py --manifest data/iot23-pilot/manifest.json --engine ./build-pcap/sentinel --output artifacts/iot23-pilot --session-timeout 120
+timeout 60 python3 tools/dataset/split.py --dataset artifacts/iot23-pilot/dataset.csv --output artifacts/iot23-pilot/splits.json
+timeout 900 python3 tools/dataset/train.py --dataset artifacts/iot23-pilot/dataset.csv --splits artifacts/iot23-pilot/splits.json --output artifacts/iot23-pilot/feasibility.json
+```
+
+Build, split and experiment outputs require new paths to preserve frozen generations. The generated acquisition manifest resolves paths from its acquisition directory. The copied dataset manifest preserves that metadata, with source paths still relative to the acquisition root. All source bytes are protected by SHA-256 checks.
+
+Install optional training dependencies with a local virtual environment and `python -m pip install -r tools/dataset/requirements.txt`. The real-data readiness check runs before importing ML dependencies or fitting estimators. The current pilot returns an explicit blocked result with no classification metrics.
+
+Dataset output includes labelled CSV, the acquisition manifest snapshot, quality JSON, original C++ feature/packet/coverage sidecars, and a disk-backed audit.sqlite file. SQLite retains source labels, detailed labels, UIDs, row hashes, match outcomes and window evidence. IPs, ports, IDs and label evidence stay outside the estimator feature whitelist.
+
+Python label joins use exact decimal-to-nanosecond conversion and session-scoped canonical tuples. Unknown durations, overlaps, conflicts, missing labels, nonzero Zeek missed_bytes and incomplete coverage are quarantined. Splits use transitive device/capture/digest components, with no random row split. Frozen dataset, manifest and split digests are checked before fitting. Standardization for Logistic Regression fits only training data.
+
+When the real-data gate opens, fixed baselines report per-class and macro precision/recall, macro-F1, average-precision PR-AUC, confusion matrices, class support and false-positive rates on validation and test. Eco uses protocol, packet count, IP bytes and minor-direction fraction. Precision uses all ten features. No test-set parameter tuning or advanced optimization is performed.
+
+CI adds a dedicated dataset job with pinned ML dependencies. Ordinary core jobs can skip the optional estimator smoke test when those packages are absent. All synthetic tests validate software contracts only. Phase 4 networking remains gated by the independent real-data checkpoint.

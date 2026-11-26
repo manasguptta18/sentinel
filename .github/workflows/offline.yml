@@ -2,7 +2,7 @@ name: Offline core acceptance
 
 on:
   push:
-    branches: [phase-2/packet-capture]
+    branches: [phase-2/packet-capture, phase-3/dataset-pipeline]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -53,4 +53,29 @@ jobs:
       - name: Build
         run: cmake --build build --parallel 2
       - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+  dataset:
+    name: Dataset and feasibility contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: 1
+      OPENBLAS_NUM_THREADS: 1
+    steps:
+      - name: Check out the proposed commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install tools and pinned feasibility dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes cmake g++ pkg-config libpcap-dev python3-venv
+          python3 -m venv .venv
+          .venv/bin/python -m pip install -r tools/dataset/requirements.txt
+      - name: Configure and build
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSENTINEL_ENABLE_PCAP=ON -DPython3_EXECUTABLE="$PWD/.venv/bin/python"
+          cmake --build build --parallel 2
+      - name: Validate synthetic contracts
         run: ctest --test-dir build --output-on-failure

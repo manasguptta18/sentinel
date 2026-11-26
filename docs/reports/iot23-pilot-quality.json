@@ -1,0 +1,815 @@
+{
+  "accepted_classes": {
+    "0": 11180,
+    "1": 6198
+  },
+  "dataset_sha256": "a6589ff053362197933607d59beb7a3be0e245c909f5f8f4b159390fd224b204",
+  "engine_sha256": "c75e9dab8d90565aae4640c36ff9381fc4828420e7f90f6592696b3444e22b8f",
+  "feature_names": [
+    "protocol",
+    "packets",
+    "ip_bytes",
+    "min_ip_bytes",
+    "max_ip_bytes",
+    "mean_ip_bytes",
+    "span_ms",
+    "mean_gap_ms",
+    "minor_direction_fraction",
+    "is_bidirectional"
+  ],
+  "label_mapping": {
+    "Benign": 0,
+    "Malicious": 1,
+    "benign": 0
+  },
+  "manifest_sha256": "4e2a0cb59050520c2446f00933780b484c3c98701dddf45e81eed3407affbd0b",
+  "origin": "public-real",
+  "schema": "sentinel.dataset-quality.v1",
+  "sessions": {
+    "CTU-Honeypot-Capture-4-1": {
+      "accepted_classes": {
+        "0": 4885
+      },
+      "ambiguity_causes": {
+        "missing_duration": 1
+      },
+      "audited_windows": {
+        "0": 30,
+        "1": 0
+      },
+      "capture_group": "CTU-Honeypot-Capture-4-1",
+      "capture_sha256": "3fb775c0391b6ad313a3f7845e634a277b07c3f6377346c2486ba63e1c22e90c",
+      "clock_offset_ns": 0,
+      "config": {
+        "capture_profile": "classic-pcap.ethernet.ip-length.v2",
+        "config_id": "sentinel.offline.v2/w1000000000/l100000000/f4096/r4096",
+        "diagnostics_schema": "sentinel.offline-diagnostics.v2",
+        "feature_schema": "sentinel.flow-window.v1",
+        "flow_slots": 4096,
+        "lateness_ns": 100000000,
+        "packet_schema": "sentinel.packet.v1",
+        "reorder_slots": 4096,
+        "type": "config",
+        "window_ns": 1000000000
+      },
+      "device_group": "philips-hue",
+      "exact_start_anchors": [
+        {
+          "label": 0,
+          "sequence": 0,
+          "source_line": 10,
+          "timestamp_ns": 1540469197400159000,
+          "uid": "CnaDAG3n5r8eiG4su2"
+        },
+        {
+          "label": 0,
+          "sequence": 6,
+          "source_line": 459,
+          "timestamp_ns": 1540469198477548000,
+          "uid": "CkHQfG3B034MyvP3W"
+        },
+        {
+          "label": 0,
+          "sequence": 29,
+          "source_line": 9,
+          "timestamp_ns": 1540469302538640000,
+          "uid": "CGm6jB4dXK71ZDWUDh"
+        },
+        {
+          "label": 0,
+          "sequence": 55,
+          "source_line": 11,
+          "timestamp_ns": 1540469385734089000,
+          "uid": "CUrxU238nt0m6yTgKf"
+        },
+        {
+          "label": 0,
+          "sequence": 21623,
+          "source_line": 458,
+          "timestamp_ns": 1540547904130404000,
+          "uid": "Caxyou4MZpRXfDBG8h"
+        },
+        {
+          "label": 0,
+          "sequence": 21451,
+          "source_line": 456,
+          "timestamp_ns": 1540547242647507000,
+          "uid": "CaITg437HfJAXTXZ44"
+        },
+        {
+          "label": 0,
+          "sequence": 21449,
+          "source_line": 457,
+          "timestamp_ns": 1540547242580300000,
+          "uid": "ChD10Y1fVGrFvMpD6g"
+        },
+        {
+          "label": 0,
+          "sequence": 21371,
+          "source_line": 455,
+          "timestamp_ns": 1540546960912617000,
+          "uid": "CDjRbg4l3sbCPrEpmh"
+        }
+      ],
+      "label_rows": {
+        "missing_duration": 1,
+        "outside_profile": 0,
+        "rows": 452,
+        "source_incomplete": 7
+      },
+      "labels_sha256": "aebe40ea0e03b120265a5c7bc140dd9b0d3fe2fce65559e84776b7dd5360e71e",
+      "packet_match_rate": 0.985993735594823,
+      "packets": {
+        "ambiguous": 1,
+        "matched": 16684,
+        "source_incomplete": 94,
+        "unmatched": 142
+      },
+      "source_class_distribution": [
+        {
+          "connections": 452,
+          "detail": "-",
+          "label": "benign"
+        }
+      ],
+      "source_counters": {
+        "aggregated": 16921,
+        "capture_degraded": false,
+        "capture_truncated": 0,
+        "corrections": 0,
+        "decoded": 16921,
+        "excluded": {
+          "unsupported_ethertype": 4743,
+          "unsupported_transport": 0
+        },
+        "flow_dropped": 0,
+        "incomplete_rows": 1,
+        "late": 0,
+        "output_complete": true,
+        "overflow": 0,
+        "peak_flows": 10,
+        "peak_reorder": 22,
+        "read_complete": true,
+        "records": 21664,
+        "rejected": {
+          "fragmented": 0,
+          "invalid_timestamp": 0,
+          "malformed_length": 0,
+          "truncated_header": 0,
+          "unsupported_link": 0,
+          "unsupported_protocol": 0
+        },
+        "reorder_dropped": 0,
+        "rows": 5028,
+        "source_event_loss": null,
+        "source_packet_loss": null,
+        "type": "summary"
+      },
+      "source_exclusion_rate": 0.21893463810930577,
+      "tolerance_ns": 0,
+      "window_quarantine_rate": 0.028440731901352434,
+      "windows": {
+        "accepted": 4885,
+        "ambiguous": 1,
+        "incomplete": 1,
+        "source_incomplete": 1,
+        "unmatched": 140
+      }
+    },
+    "CTU-IoT-Malware-Capture-20-1": {
+      "accepted_classes": {
+        "0": 2144,
+        "1": 15
+      },
+      "ambiguity_causes": {
+        "missing_duration": 103,
+        "overlapping_or_unbounded_intervals": 1998
+      },
+      "audited_windows": {
+        "0": 30,
+        "1": 15
+      },
+      "capture_group": "CTU-IoT-Malware-Capture-20-1",
+      "capture_sha256": "4d0a00c33a4bf11228158baddd47c38f702731ea8d75ef1201061fc8bbd878b9",
+      "clock_offset_ns": 0,
+      "config": {
+        "capture_profile": "classic-pcap.ethernet.ip-length.v2",
+        "config_id": "sentinel.offline.v2/w1000000000/l100000000/f4096/r4096",
+        "diagnostics_schema": "sentinel.offline-diagnostics.v2",
+        "feature_schema": "sentinel.flow-window.v1",
+        "flow_slots": 4096,
+        "lateness_ns": 100000000,
+        "packet_schema": "sentinel.packet.v1",
+        "reorder_slots": 4096,
+        "type": "config",
+        "window_ns": 1000000000
+      },
+      "device_group": "iot23-rpi-conservative",
+      "exact_start_anchors": [
+        {
+          "label": 0,
+          "sequence": 0,
+          "source_line": 9,
+          "timestamp_ns": 1538478769600293000,
+          "uid": "CSQG794riQ4XnzTxP2"
+        },
+        {
+          "label": 0,
+          "sequence": 2,
+          "source_line": 10,
+          "timestamp_ns": 1538478779610847000,
+          "uid": "COTbdG2BhtGBlmf6r"
+        },
+        {
+          "label": 0,
+          "sequence": 6,
+          "source_line": 12,
+          "timestamp_ns": 1538478779620088000,
+          "uid": "CeTMJi2TydRSaVdsG4"
+        },
+        {
+          "label": 0,
+          "sequence": 10,
+          "source_line": 11,
+          "timestamp_ns": 1538478789630642000,
+          "uid": "CP48WJ2HOnLuGtr5kb"
+        },
+        {
+          "label": 0,
+          "sequence": 47266,
+          "source_line": 3097,
+          "timestamp_ns": 1538560001578323000,
+          "uid": "CZJl2S25WLeOxavMS1"
+        },
+        {
+          "label": 0,
+          "sequence": 47264,
+          "source_line": 3095,
+          "timestamp_ns": 1538560001561583000,
+          "uid": "CcEh5s2xcD61cNV3Bb"
+        },
+        {
+          "label": 0,
+          "sequence": 47254,
+          "source_line": 3096,
+          "timestamp_ns": 1538559991550287000,
+          "uid": "C5RSk8vixRM8WJWLb"
+        },
+        {
+          "label": 0,
+          "sequence": 47218,
+          "source_line": 3086,
+          "timestamp_ns": 1538559934575015000,
+          "uid": "C4jo2O1rNHBMCqJl78"
+        },
+        {
+          "label": 1,
+          "sequence": 150,
+          "source_line": 62,
+          "timestamp_ns": 1538479103951732000,
+          "uid": "CNgUZj2l83jIcPrLi2"
+        },
+        {
+          "label": 1,
+          "sequence": 212,
+          "source_line": 96,
+          "timestamp_ns": 1538479226570537000,
+          "uid": "CF49552MEZIPhghQJ3"
+        },
+        {
+          "label": 1,
+          "sequence": 241,
+          "source_line": 109,
+          "timestamp_ns": 1538479266616858000,
+          "uid": "CtHxXv46wV7Bx8Fsx1"
+        },
+        {
+          "label": 1,
+          "sequence": 24778,
+          "source_line": 1836,
+          "timestamp_ns": 1538520732205573000,
+          "uid": "CAeI0M2CvsuJgdMglf"
+        },
+        {
+          "label": 1,
+          "sequence": 24803,
+          "source_line": 1844,
+          "timestamp_ns": 1538520771606545000,
+          "uid": "CJ4kZO1ywwJo2JI9hj"
+        },
+        {
+          "label": 1,
+          "sequence": 24778,
+          "source_line": 1836,
+          "timestamp_ns": 1538520732205573000,
+          "uid": "CAeI0M2CvsuJgdMglf"
+        },
+        {
+          "label": 1,
+          "sequence": 241,
+          "source_line": 109,
+          "timestamp_ns": 1538479266616858000,
+          "uid": "CtHxXv46wV7Bx8Fsx1"
+        },
+        {
+          "label": 1,
+          "sequence": 212,
+          "source_line": 96,
+          "timestamp_ns": 1538479226570537000,
+          "uid": "CF49552MEZIPhghQJ3"
+        }
+      ],
+      "label_rows": {
+        "missing_duration": 885,
+        "outside_profile": 0,
+        "rows": 3209,
+        "source_incomplete": 3
+      },
+      "labels_sha256": "ef48ad72f65efd13d517223e61e4d877ba53a082ddb8159324b18d3f310d0711",
+      "packet_match_rate": 0.09515373601572548,
+      "packets": {
+        "ambiguous": 2101,
+        "matched": 3921,
+        "source_incomplete": 35184,
+        "unmatched": 1
+      },
+      "source_class_distribution": [
+        {
+          "connections": 3193,
+          "detail": "-",
+          "label": "Benign"
+        },
+        {
+          "connections": 16,
+          "detail": "C&C-Torii",
+          "label": "Malicious"
+        }
+      ],
+      "source_counters": {
+        "aggregated": 41207,
+        "capture_degraded": false,
+        "capture_truncated": 0,
+        "corrections": 0,
+        "decoded": 41207,
+        "excluded": {
+          "unsupported_ethertype": 8949,
+          "unsupported_transport": 0
+        },
+        "flow_dropped": 0,
+        "incomplete_rows": 2,
+        "late": 0,
+        "output_complete": true,
+        "overflow": 0,
+        "peak_flows": 6,
+        "peak_reorder": 7,
+        "read_complete": true,
+        "records": 50156,
+        "rejected": {
+          "fragmented": 0,
+          "invalid_timestamp": 0,
+          "malformed_length": 0,
+          "truncated_header": 0,
+          "unsupported_link": 0,
+          "unsupported_protocol": 0
+        },
+        "reorder_dropped": 0,
+        "rows": 20946,
+        "source_event_loss": null,
+        "source_packet_loss": null,
+        "type": "summary"
+      },
+      "source_exclusion_rate": 0.17842331924395885,
+      "tolerance_ns": 0,
+      "window_quarantine_rate": 0.8969254272892199,
+      "windows": {
+        "accepted": 2159,
+        "ambiguous": 1496,
+        "incomplete": 2,
+        "source_incomplete": 17288,
+        "unmatched": 1
+      }
+    },
+    "CTU-IoT-Malware-Capture-21-1": {
+      "accepted_classes": {
+        "0": 2602,
+        "1": 15
+      },
+      "ambiguity_causes": {
+        "missing_duration": 187,
+        "overlapping_or_unbounded_intervals": 1672
+      },
+      "audited_windows": {
+        "0": 30,
+        "1": 15
+      },
+      "capture_group": "CTU-IoT-Malware-Capture-21-1",
+      "capture_sha256": "40b6928cedcda03fe5ded8a9994ec007a6d784028f37cbc00bbe3a26a7893023",
+      "clock_offset_ns": 0,
+      "config": {
+        "capture_profile": "classic-pcap.ethernet.ip-length.v2",
+        "config_id": "sentinel.offline.v2/w1000000000/l100000000/f4096/r4096",
+        "diagnostics_schema": "sentinel.offline-diagnostics.v2",
+        "feature_schema": "sentinel.flow-window.v1",
+        "flow_slots": 4096,
+        "lateness_ns": 100000000,
+        "packet_schema": "sentinel.packet.v1",
+        "reorder_slots": 4096,
+        "type": "config",
+        "window_ns": 1000000000
+      },
+      "device_group": "iot23-rpi-conservative",
+      "exact_start_anchors": [
+        {
+          "label": 0,
+          "sequence": 3,
+          "source_line": 10,
+          "timestamp_ns": 1538572958715995000,
+          "uid": "Cbetl72NeXczaqQ8Lj"
+        },
+        {
+          "label": 0,
+          "sequence": 7,
+          "source_line": 11,
+          "timestamp_ns": 1538572982666603000,
+          "uid": "CUmQWl2ZA2hrbNtohe"
+        },
+        {
+          "label": 0,
+          "sequence": 9,
+          "source_line": 12,
+          "timestamp_ns": 1538572992677145000,
+          "uid": "C9oEZWtG35wx1Mqq5"
+        },
+        {
+          "label": 0,
+          "sequence": 13,
+          "source_line": 13,
+          "timestamp_ns": 1538572992679377000,
+          "uid": "CbhqpU1oZZyrP7PE6i"
+        },
+        {
+          "label": 0,
+          "sequence": 38493,
+          "source_line": 3153,
+          "timestamp_ns": 1538636961804270000,
+          "uid": "CC8Xzg4i0maw9mW3T3"
+        },
+        {
+          "label": 0,
+          "sequence": 38478,
+          "source_line": 3150,
+          "timestamp_ns": 1538636936777546000,
+          "uid": "CKhOkvkinGDxEWNt8"
+        },
+        {
+          "label": 0,
+          "sequence": 38460,
+          "source_line": 3144,
+          "timestamp_ns": 1538636896746373000,
+          "uid": "CJ6j171cKtmrZT2JKg"
+        },
+        {
+          "label": 0,
+          "sequence": 38442,
+          "source_line": 3138,
+          "timestamp_ns": 1538636856713975000,
+          "uid": "CuQ0QW1Z81S6EnGFZ9"
+        },
+        {
+          "label": 1,
+          "sequence": 84,
+          "source_line": 29,
+          "timestamp_ns": 1538573133455854000,
+          "uid": "CaFD7t4x11rNjJyXpe"
+        },
+        {
+          "label": 1,
+          "sequence": 21345,
+          "source_line": 2044,
+          "timestamp_ns": 1538607127958390000,
+          "uid": "CPQreG2wGyBw1Fdqa2"
+        },
+        {
+          "label": 1,
+          "sequence": 21365,
+          "source_line": 2055,
+          "timestamp_ns": 1538607194251541000,
+          "uid": "C5eeVN1ibcDUKaR0na"
+        },
+        {
+          "label": 1,
+          "sequence": 21376,
+          "source_line": 2059,
+          "timestamp_ns": 1538607236790758000,
+          "uid": "CzVVJTZ4ssdqivqr1"
+        },
+        {
+          "label": 1,
+          "sequence": 21385,
+          "source_line": 2064,
+          "timestamp_ns": 1538607276826906000,
+          "uid": "Cqx3Nn1myl6TuT2YP6"
+        },
+        {
+          "label": 1,
+          "sequence": 21376,
+          "source_line": 2059,
+          "timestamp_ns": 1538607236790758000,
+          "uid": "CzVVJTZ4ssdqivqr1"
+        },
+        {
+          "label": 1,
+          "sequence": 21365,
+          "source_line": 2055,
+          "timestamp_ns": 1538607194251541000,
+          "uid": "C5eeVN1ibcDUKaR0na"
+        },
+        {
+          "label": 1,
+          "sequence": 21345,
+          "source_line": 2044,
+          "timestamp_ns": 1538607127958390000,
+          "uid": "CPQreG2wGyBw1Fdqa2"
+        }
+      ],
+      "label_rows": {
+        "missing_duration": 1161,
+        "outside_profile": 1,
+        "rows": 3286,
+        "source_incomplete": 3
+      },
+      "labels_sha256": "b63db259aead078f50fc150aa97ace4d1f69576e1245334962759d978ce437eb",
+      "packet_match_rate": 0.09860458320142221,
+      "packets": {
+        "ambiguous": 1859,
+        "matched": 4049,
+        "source_incomplete": 35154,
+        "unmatched": 1
+      },
+      "source_class_distribution": [
+        {
+          "connections": 3271,
+          "detail": "-",
+          "label": "Benign"
+        },
+        {
+          "connections": 14,
+          "detail": "C&C-Torii",
+          "label": "Malicious"
+        }
+      ],
+      "source_counters": {
+        "aggregated": 41063,
+        "capture_degraded": false,
+        "capture_truncated": 0,
+        "corrections": 0,
+        "decoded": 41063,
+        "excluded": {
+          "unsupported_ethertype": 9146,
+          "unsupported_transport": 68
+        },
+        "flow_dropped": 0,
+        "incomplete_rows": 2,
+        "late": 0,
+        "output_complete": true,
+        "overflow": 0,
+        "peak_flows": 6,
+        "peak_reorder": 9,
+        "read_complete": true,
+        "records": 50277,
+        "rejected": {
+          "fragmented": 0,
+          "invalid_timestamp": 0,
+          "malformed_length": 0,
+          "truncated_header": 0,
+          "unsupported_link": 0,
+          "unsupported_protocol": 0
+        },
+        "reorder_dropped": 0,
+        "rows": 21394,
+        "source_event_loss": null,
+        "source_packet_loss": null,
+        "type": "summary"
+      },
+      "source_exclusion_rate": 0.18326471348728046,
+      "tolerance_ns": 0,
+      "window_quarantine_rate": 0.8776759839207254,
+      "windows": {
+        "accepted": 2617,
+        "ambiguous": 1512,
+        "incomplete": 2,
+        "source_incomplete": 17262,
+        "unmatched": 1
+      }
+    },
+    "CTU-IoT-Malware-Capture-8-1": {
+      "accepted_classes": {
+        "0": 1549,
+        "1": 6168
+      },
+      "ambiguity_causes": {
+        "missing_duration": 2063,
+        "overlapping_or_unbounded_intervals": 5346
+      },
+      "audited_windows": {
+        "0": 30,
+        "1": 30
+      },
+      "capture_group": "CTU-IoT-Malware-Capture-8-1",
+      "capture_sha256": "80dcc2602519479ddcde889fa902fee19a76696630811452f8df38888af894f2",
+      "clock_offset_ns": 0,
+      "config": {
+        "capture_profile": "classic-pcap.ethernet.ip-length.v2",
+        "config_id": "sentinel.offline.v2/w1000000000/l100000000/f4096/r4096",
+        "diagnostics_schema": "sentinel.offline-diagnostics.v2",
+        "feature_schema": "sentinel.flow-window.v1",
+        "flow_slots": 4096,
+        "lateness_ns": 100000000,
+        "packet_schema": "sentinel.packet.v1",
+        "reorder_slots": 4096,
+        "type": "config",
+        "window_ns": 1000000000
+      },
+      "device_group": "iot23-rpi-conservative",
+      "exact_start_anchors": [
+        {
+          "label": 0,
+          "sequence": 0,
+          "source_line": 9,
+          "timestamp_ns": 1533042911474174000,
+          "uid": "C5JLGOoxIw2dBZt47"
+        },
+        {
+          "label": 0,
+          "sequence": 7,
+          "source_line": 10,
+          "timestamp_ns": 1533042921474234000,
+          "uid": "Cf3cHf4jZr9nvD808i"
+        },
+        {
+          "label": 0,
+          "sequence": 9,
+          "source_line": 11,
+          "timestamp_ns": 1533042944474388000,
+          "uid": "CJgmSt3bSY6XwE9fzc"
+        },
+        {
+          "label": 0,
+          "sequence": 11,
+          "source_line": 12,
+          "timestamp_ns": 1533042976474182000,
+          "uid": "Cav32m4csR3OZYhShj"
+        },
+        {
+          "label": 0,
+          "sequence": 23602,
+          "source_line": 10410,
+          "timestamp_ns": 1533129249474988000,
+          "uid": "CypjCo4WicqE74GkUl"
+        },
+        {
+          "label": 0,
+          "sequence": 23579,
+          "source_line": 10400,
+          "timestamp_ns": 1533129183475062000,
+          "uid": "Cupn5d2CMke0XHAbkk"
+        },
+        {
+          "label": 0,
+          "sequence": 23563,
+          "source_line": 10391,
+          "timestamp_ns": 1533129116475209000,
+          "uid": "Clud5B3rs3EwcTeLr4"
+        },
+        {
+          "label": 0,
+          "sequence": 23546,
+          "source_line": 10383,
+          "timestamp_ns": 1533129050475011000,
+          "uid": "C4KZPm1aTlqhEuZ7P9"
+        },
+        {
+          "label": 1,
+          "sequence": 487,
+          "source_line": 122,
+          "timestamp_ns": 1533047044299948000,
+          "uid": "C3eDKm2wnG96wuJNmc"
+        },
+        {
+          "label": 1,
+          "sequence": 497,
+          "source_line": 126,
+          "timestamp_ns": 1533047079330235000,
+          "uid": "C1h2sz4zHt9FQBN6Pf"
+        },
+        {
+          "label": 1,
+          "sequence": 509,
+          "source_line": 131,
+          "timestamp_ns": 1533047124352107000,
+          "uid": "CenO6f4wfmZCVVLli9"
+        },
+        {
+          "label": 1,
+          "sequence": 517,
+          "source_line": 135,
+          "timestamp_ns": 1533047159382639000,
+          "uid": "CttpfC4gKIQdIUqagh"
+        },
+        {
+          "label": 1,
+          "sequence": 23617,
+          "source_line": 10408,
+          "timestamp_ns": 1533129299565752000,
+          "uid": "C76idj4jtLwpz9S3L7"
+        },
+        {
+          "label": 1,
+          "sequence": 23609,
+          "source_line": 10402,
+          "timestamp_ns": 1533129264535167000,
+          "uid": "CIFKGC3LRiMszJI5A3"
+        },
+        {
+          "label": 1,
+          "sequence": 23595,
+          "source_line": 10396,
+          "timestamp_ns": 1533129219504303000,
+          "uid": "CcWoG23zsADRZ76oGf"
+        },
+        {
+          "label": 1,
+          "sequence": 23581,
+          "source_line": 10392,
+          "timestamp_ns": 1533129184473733000,
+          "uid": "C6ElFJ2UlFs6AwRK6"
+        }
+      ],
+      "label_rows": {
+        "missing_duration": 6185,
+        "outside_profile": 0,
+        "rows": 10403,
+        "source_incomplete": 0
+      },
+      "labels_sha256": "4877ca8f0f01902fbd18d28b7d06cb3d0be082355b7f2c8862c9deef1782eb8a",
+      "packet_match_rate": 0.5557354440247047,
+      "packets": {
+        "ambiguous": 7409,
+        "matched": 9268
+      },
+      "source_class_distribution": [
+        {
+          "connections": 2181,
+          "detail": "-",
+          "label": "Benign"
+        },
+        {
+          "connections": 8222,
+          "detail": "C&C",
+          "label": "Malicious"
+        }
+      ],
+      "source_counters": {
+        "aggregated": 16677,
+        "capture_degraded": false,
+        "capture_truncated": 0,
+        "corrections": 0,
+        "decoded": 16677,
+        "excluded": {
+          "unsupported_ethertype": 6946,
+          "unsupported_transport": 0
+        },
+        "flow_dropped": 0,
+        "incomplete_rows": 2,
+        "late": 0,
+        "output_complete": true,
+        "overflow": 0,
+        "peak_flows": 3,
+        "peak_reorder": 4,
+        "read_complete": true,
+        "records": 23623,
+        "rejected": {
+          "fragmented": 0,
+          "invalid_timestamp": 0,
+          "malformed_length": 0,
+          "truncated_header": 0,
+          "unsupported_link": 0,
+          "unsupported_protocol": 0
+        },
+        "reorder_dropped": 0,
+        "rows": 14515,
+        "source_event_loss": null,
+        "source_packet_loss": null,
+        "type": "summary"
+      },
+      "source_exclusion_rate": 0.2940354739025526,
+      "tolerance_ns": 0,
+      "window_quarantine_rate": 0.4683430933517051,
+      "windows": {
+        "accepted": 7717,
+        "ambiguous": 6796,
+        "incomplete": 2
+      }
+    }
+  }
+}

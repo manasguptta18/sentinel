@@ -1,6 +1,10 @@
 #include "offline/engine.hpp"
 
 #include <charconv>
+#include <cstdio>
+#include <memory>
+#include <sstream>
+#include <stdexcept>
 #include <exception>
 #include <iostream>
 #include <span>
@@ -25,6 +29,7 @@ int run(std::span<char*> arguments) {
 
     if (arguments.size() >= 2 && option == "--offline") {
         sentinel::offline::Limits limits;
+        const char* packet_events_path = nullptr;
         for (std::size_t i = 2; i < arguments.size(); i += 2) {
             if (i + 1 == arguments.size()) {
                 std::cerr << "Missing offline option value\n";
@@ -32,6 +37,14 @@ int run(std::span<char*> arguments) {
             }
             const std::string_view name = arguments[i];
             const std::string_view text = arguments[i + 1];
+            if (name == "--packet-events") {
+                if (packet_events_path) {
+                    std::cerr << "Duplicate packet events option\n";
+                    return 2;
+                }
+                packet_events_path = arguments[i + 1];
+                continue;
+            }
             std::size_t value = 0;
             const auto parsed = std::from_chars(text.data(), text.data() + text.size(), value);
             if (parsed.ec != std::errc{} || parsed.ptr != text.data() + text.size() ||
@@ -47,7 +60,36 @@ int run(std::span<char*> arguments) {
             }
         }
         try {
-            sentinel::offline::process_file(arguments[1], limits, std::cout, std::cerr);
+            const auto close_file = [](std::FILE* file) { std::fclose(file); };
+            std::unique_ptr<std::FILE, decltype(close_file)> events(nullptr, close_file);
+            sentinel::offline::PacketObserver observer;
+            if (packet_events_path) {
+                events.reset(std::fopen(packet_events_path, "wx"));
+                if (!events) throw std::runtime_error("packet events path must be new and writable");
+                const std::string_view header = "source_sequence,timestamp_ns,window_start_ns,domain,ip_version,protocol,"
+                    "source,source_port,destination,destination_port,ip_bytes\n";
+                if (std::fwrite(header.data(), 1, header.size(), events.get()) != header.size())
+                    throw std::runtime_error("packet event header write failed");
+                observer = [&](const sentinel::capture::NormalizedPacket& packet) {
+                    std::ostringstream row;
+                    row.imbue(std::locale::classic());
+                    row << packet.source_sequence << ',' << packet.timestamp_ns << ','
+                        << sentinel::offline::window_start(packet.timestamp_ns) << ',' << packet.observation_domain << ','
+                        << static_cast<unsigned>(packet.ip_version) << ',' << static_cast<unsigned>(packet.protocol) << ',';
+                    sentinel::capture::write_address(row, packet.source);
+                    row << ',' << packet.source.port << ',';
+                    sentinel::capture::write_address(row, packet.destination);
+                    row << ',' << packet.destination.port << ',' << packet.ip_bytes << '\n';
+                    const auto text = row.str();
+                    if (std::fwrite(text.data(), 1, text.size(), events.get()) != text.size())
+                        throw std::runtime_error("packet event write failed");
+                };
+            }
+            sentinel::offline::process_file(arguments[1], limits, std::cout, std::cerr, observer);
+            if (events && std::fflush(events.get()) != 0)
+                throw std::runtime_error("packet event flush failed");
+            if (events && std::fclose(events.release()) != 0)
+                throw std::runtime_error("packet event close failed");
             return 0;
         } catch (const std::exception& error) {
             std::cerr << "SENTINEL: " << error.what() << '\n';

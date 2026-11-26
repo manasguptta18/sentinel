@@ -3,6 +3,7 @@
 #include <array>
 #include <compare>
 #include <cstdint>
+#include <iosfwd>
 #include <string_view>
 
 namespace sentinel::capture {
@@ -18,6 +19,8 @@ struct Endpoint {
     std::uint16_t port{};
     auto operator<=>(const Endpoint&) const = default;
 };
+
+void write_address(std::ostream& out, const Endpoint& endpoint);
 
 struct NormalizedPacket {
     std::int64_t timestamp_ns{};

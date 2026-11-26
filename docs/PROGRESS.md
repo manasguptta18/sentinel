@@ -99,3 +99,30 @@ A pinned-checkout, read-only GitHub Actions workflow defines the same four confi
 ### Remaining limits
 
 Input remains seekable Ethernet classic PCAP 2.4 with bounded snaplen, two VLAN tags and eight supported IPv6 extensions. Checksums, fragment reassembly, payload semantics and TCP stream reconstruction remain outside the profile. Capture/session identity and reliable attack-label joins are Phase 3 responsibilities. Incomplete-row counts describe emission-time flags, and consumers must apply all later corrections. The header peek/restore has bounded space and unmeasured throughput overhead. Actual target-device RSS and performance benchmarks remain pending.
+
+
+## 2026-11-26 · Phase 2 merged and Phase 3 construction checkpoint
+
+PR #1 was verified at 342993a387ed6aff871ba0b7b2b7688bb420579a with successful CI, then merged into main as a3d650d27066da2bb3dfc4cd3e1cafe9602be995. The resulting tree is 901e0e2943d63b00b8be0d01066a6380583b2dd7, matching the audited source. The remote phase-3/dataset-pipeline branch was created from that merge. Local Phase 3 development uses a separate worktree preserving the existing local lineage. Plugin publication uses the remote merge as parent and verifies identical tree contents. No existing history was rewritten.
+
+### Resume inspection and resolved execution blocker
+
+The current worktree, cached datasets and existing outputs were inspected before resuming. No acquisition, build or processing job remained running. The earlier failed command reported LZMAError: Memory usage limit exceeded. The decoder budget is now 128 MiB, sufficient for the source XZ dictionary, while the expanded-file limit remains 64 MiB and aggregate download cap remains 32 MiB. Existing verified source files were reused. No successful pilot download was repeated during resume.
+
+### Implemented and measured
+
+The C++ observer now has an exclusive-create packet-events CSV adapter with checked output failures. Its window helper is shared with the engine. Python imports original labelled Zeek intervals, matches session-scoped canonical tuples with exact integer nanosecond times, applies all C++ coverage corrections, quarantines uncertain windows and retains disk-backed packet/source evidence. Feature formulas remain exclusively in C++. Acquisition verifies pinned source checksums, PCAP format and canonical release metadata. Reproducible grouping and four baseline estimators with Eco/Precision whitelists are implemented.
+
+Four complete paired IoT-23 scenarios require 12,945,882 unique source bytes. C++ emitted 61,883 candidate windows. Strict source-completeness and alignment checks accept 17,378 windows, comprising 11,180 benign and 6,198 malicious, and quarantine 44,505. In particular, nonzero Zeek missed_bytes excludes most long Torii connections. The earlier relaxed output remains preserved but is ineligible. The final labelled CSV SHA-256 is a6589ff053362197933607d59beb7a3be0e245c909f5f8f4b159390fd224b204. Reprocessing the cached captures produced the same dataset bytes. A deterministic evidence audit rechecked 180 accepted windows. Exact alignment anchors, rates and source categories are in DATASET_QUALITY.md and docs/reports.
+
+### Verified tests
+
+GCC 14.2.0, libpcap 1.10.5 and workspace-local CMake 3.31.6 compiled all four configurations. Release with libpcap OFF and ON, plus Debug ASan+UBSan with libpcap OFF and ON, each passed 10/10 CTest cases. The final enabled Python suite passed 17 tests, including packet/source alignment, exact arithmetic, source gaps, profile rejection, grouping leakage, deterministic exports, safe acquisition reuse and synthetic estimator/metric contracts. Disabled reader builds skip reader-dependent dataset cases. All original CLI, core and offline acceptance regressions remain passing. No sanitizer diagnostics were observed. CI adds a fifth pinned-dependency dataset contract job without network capture downloads.
+
+### Remaining scientific and provenance limits
+
+The pilot supplies only two independent benign components and one malicious component under the conservative device/capture/digest grouping policy. Three per class are needed for independent train/validation/test partitions. Real-data evaluation is therefore blocked, no estimators were fitted to this pilot, and no detection metrics are claimed. The baseline code is exercised only as a software contract with synthetic data. The exact blocked split and experiment reports are committed.
+
+The canonical release declares CC-BY-4.0, while mirror scenario notes retain an older authorization notice. Archive member equivalence could not be independently established without the large archive. These limitations are disclosed and raw data is not redistributed. Unknown upstream capture loss, capture-profile limitations and target-device performance measurements remain unresolved. Phase 4 has not started. The next task is to resolve source permission/provenance ambiguity and acquire sufficient independently identified, usable real groups before opening the scientific feasibility gate.
+
+The original /workspace/sentinel repository, commit 7631e1b, existing Phase 2 worktree and sentinel.bundle remain preserved. Raw captures and generated datasets remain outside Git.

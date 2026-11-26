@@ -1,0 +1,29 @@
+{
+  "class_group_support": {
+    "0": 2,
+    "1": 1
+  },
+  "components": {
+    "CTU-Honeypot-Capture-4-1": "CTU-Honeypot-Capture-4-1",
+    "CTU-IoT-Malware-Capture-20-1": "CTU-IoT-Malware-Capture-20-1",
+    "CTU-IoT-Malware-Capture-21-1": "CTU-IoT-Malware-Capture-20-1",
+    "CTU-IoT-Malware-Capture-8-1": "CTU-IoT-Malware-Capture-20-1"
+  },
+  "dataset_sha256": "a6589ff053362197933607d59beb7a3be0e245c909f5f8f4b159390fd224b204",
+  "group_class_counts": {
+    "CTU-Honeypot-Capture-4-1": {
+      "0": 4885
+    },
+    "CTU-IoT-Malware-Capture-20-1": {
+      "0": 6295,
+      "1": 6198
+    }
+  },
+  "minimum_class_windows": 20,
+  "reasons": [
+    "class 0 occurs in only 2 independent groups; three are required",
+    "class 1 occurs in only 1 independent groups; three are required"
+  ],
+  "schema": "sentinel.grouped-split.v1",
+  "status": "blocked"
+}

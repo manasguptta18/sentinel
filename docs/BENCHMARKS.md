@@ -14,3 +14,7 @@ Record Git commit, compiler and build flags, kernel and distribution, CPU archit
 4. Measure process CPU seconds per elapsed second, peak RSS and cgroup usage, per-stage processing time, flow and queue peaks, and network pass-through delivery and latency against the disabled baseline in the same isolated setup. Sweep offered load and repeat after returning to baseline.
 5. On frozen session-held-out data publish per-class and macro precision, recall and F1, PR-AUC where defined, benign false alerts per monitored hour, escalation rate, quality coverage and class support. Record exclusions and confusion matrices. Distinguish training-validation decisions from final held-out evaluation.
 6. Summarize median and range across repeated runs, include individual observations, and identify any deviations from [acceptance targets](IMPLEMENTATION_PLAN.md). Benchmark target devices independently of this workspace.
+
+## Phase 3 feasibility status
+
+Dataset construction and grouping were exercised on real IoT-23 captures. The pilot lacks independent grouped class support for three-way evaluation. Scientific classification metrics are blocked and are recorded as such in the feasibility report. Synthetic estimator smoke tests validate code paths and metric structure only. Runtime/RSS and target-device benchmarks remain pending.

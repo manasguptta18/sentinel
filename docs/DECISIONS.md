@@ -29,3 +29,13 @@ The following Phase 1 choices are provisional until validated against captures a
 - Encode literal VLAN stacks into the existing observation-domain field. This isolates equal tuples across VLANs while preserving the canonical five-tuple representation and feature dimensions.
 - Expose a synchronous packet observer before aggregation admission. Keep capture identity external and preserve raw sequence, timestamp and tuple orientation. Future label matching can consume this interface without a second decoder.
 - Publish read and output completion separately and canonicalize both streams. Keep independent acceptance fixtures and a four-job Release/sanitizer CI matrix as regression evidence.
+
+## Phase 3 decisions
+
+- Merge the audited Phase 2 PR using its verified head and successful CI, then branch Phase 3 from the verified merge tree.
+- Acquire four complete small IoT-23 scenarios through a pinned lock, using 12,945,882 bytes of unique compressed/raw source artifacts including labels and notes. Preserve the canonical CC-BY-4.0 evidence and the mirror's older authorization notice as separate facts. Local SHA-256 pins establish reproducible bytes, while per-member equivalence to the full Zenodo archive remains unverified.
+- Quarantine Zeek connections with missed_bytes and unknown durations. The former removes most Torii windows from supervised eligibility. Resolve matching evidence and independent data support before considering new features.
+- Use an optional C++ metadata sidecar and a disk-backed Python label join. Keep all feature calculations and window assignment inside the existing C++ core.
+- Conservatively combine infected Raspberry Pi sessions into one device component because the Hakai scenario lacks verified hardware identity. Known RPi-01 and RPi-05 notes remain preserved. This avoids assuming independence from addresses, filenames or malware names.
+- Freeze splits from metadata and class support before model fitting. The pilot supports two benign components and one malicious component, so independent three-way evaluation is blocked.
+- Test estimator/metric execution on synthetic fixtures as software contracts. Scientific results require real independent groups. Use fixed baseline settings without test-set tuning, feature search or advanced optimization.
