@@ -12,7 +12,7 @@
 | Bounded queues and multithreading | Single-worker bounded reorder and flow stores implemented, with multithreading pending | 4 |
 | Custom datasets from public labeled raw PCAP | Pinned real pilot, C++ extraction, packet-label joins, quality quarantine, evidence audit and grouped split planner implemented | 3A |
 | Shared training/live feature logic | C++ finalizer and packet-observer interface tested offline, with live parity pending | 2, 4, 5 |
-| Python ML training | Four baseline estimators and both feature tiers implemented and contract-tested, with real evaluation blocked by group support | 3B, 6 |
+| Python ML training | Four baseline estimators and both feature tiers implemented and contract-tested, with grouped real results showing poor held-out generalization | 3B, 6 |
 | Feature selection and dimensionality reduction | Comparison planned | 6 |
 | Pruning and quantization | Comparison planned | 6 |
 | ONNX Runtime and two models | Artifact interface and parity gate designed | 6 |

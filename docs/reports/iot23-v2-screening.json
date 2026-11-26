@@ -1,0 +1,291 @@
+{
+  "captures": [
+    {
+      "accepted": true,
+      "errors": [],
+      "exit_code": 0,
+      "pcap_sha256": "3fb775c0391b6ad313a3f7845e634a277b07c3f6377346c2486ba63e1c22e90c",
+      "session": "CTU-Honeypot-Capture-4-1",
+      "summary": {
+        "aggregated": 16921,
+        "capture_degraded": false,
+        "capture_truncated": 0,
+        "corrections": 0,
+        "decoded": 16921,
+        "excluded": {
+          "unsupported_ethertype": 4743,
+          "unsupported_transport": 0
+        },
+        "flow_dropped": 0,
+        "incomplete_rows": 1,
+        "late": 0,
+        "output_complete": true,
+        "overflow": 0,
+        "peak_flows": 10,
+        "peak_reorder": 22,
+        "read_complete": true,
+        "records": 21664,
+        "rejected": {
+          "fragmented": 0,
+          "invalid_timestamp": 0,
+          "malformed_length": 0,
+          "truncated_header": 0,
+          "unsupported_link": 0,
+          "unsupported_protocol": 0
+        },
+        "reorder_dropped": 0,
+        "rows": 5028,
+        "source_event_loss": null,
+        "source_packet_loss": null,
+        "type": "summary"
+      }
+    },
+    {
+      "accepted": true,
+      "errors": [],
+      "exit_code": 0,
+      "pcap_sha256": "4d0a00c33a4bf11228158baddd47c38f702731ea8d75ef1201061fc8bbd878b9",
+      "session": "CTU-IoT-Malware-Capture-20-1",
+      "summary": {
+        "aggregated": 41207,
+        "capture_degraded": false,
+        "capture_truncated": 0,
+        "corrections": 0,
+        "decoded": 41207,
+        "excluded": {
+          "unsupported_ethertype": 8949,
+          "unsupported_transport": 0
+        },
+        "flow_dropped": 0,
+        "incomplete_rows": 2,
+        "late": 0,
+        "output_complete": true,
+        "overflow": 0,
+        "peak_flows": 6,
+        "peak_reorder": 7,
+        "read_complete": true,
+        "records": 50156,
+        "rejected": {
+          "fragmented": 0,
+          "invalid_timestamp": 0,
+          "malformed_length": 0,
+          "truncated_header": 0,
+          "unsupported_link": 0,
+          "unsupported_protocol": 0
+        },
+        "reorder_dropped": 0,
+        "rows": 20946,
+        "source_event_loss": null,
+        "source_packet_loss": null,
+        "type": "summary"
+      }
+    },
+    {
+      "accepted": true,
+      "errors": [],
+      "exit_code": 0,
+      "pcap_sha256": "40b6928cedcda03fe5ded8a9994ec007a6d784028f37cbc00bbe3a26a7893023",
+      "session": "CTU-IoT-Malware-Capture-21-1",
+      "summary": {
+        "aggregated": 41063,
+        "capture_degraded": false,
+        "capture_truncated": 0,
+        "corrections": 0,
+        "decoded": 41063,
+        "excluded": {
+          "unsupported_ethertype": 9146,
+          "unsupported_transport": 68
+        },
+        "flow_dropped": 0,
+        "incomplete_rows": 2,
+        "late": 0,
+        "output_complete": true,
+        "overflow": 0,
+        "peak_flows": 6,
+        "peak_reorder": 9,
+        "read_complete": true,
+        "records": 50277,
+        "rejected": {
+          "fragmented": 0,
+          "invalid_timestamp": 0,
+          "malformed_length": 0,
+          "truncated_header": 0,
+          "unsupported_link": 0,
+          "unsupported_protocol": 0
+        },
+        "reorder_dropped": 0,
+        "rows": 21394,
+        "source_event_loss": null,
+        "source_packet_loss": null,
+        "type": "summary"
+      }
+    },
+    {
+      "accepted": false,
+      "errors": [
+        "SENTINEL: truncated dump file; tried to read 91 captured bytes, only got 45"
+      ],
+      "exit_code": 1,
+      "pcap_sha256": "7573797f17aae96e3804a3cfb22d531b74c17bbae740de1e14048f89130fba37",
+      "session": "CTU-IoT-Malware-Capture-42-1",
+      "summary": {
+        "aggregated": 22748,
+        "capture_degraded": true,
+        "capture_truncated": 0,
+        "corrections": 1,
+        "decoded": 22748,
+        "excluded": {
+          "unsupported_ethertype": 1736,
+          "unsupported_transport": 0
+        },
+        "flow_dropped": 0,
+        "incomplete_rows": 1,
+        "late": 0,
+        "output_complete": true,
+        "overflow": 0,
+        "peak_flows": 10,
+        "peak_reorder": 97,
+        "read_complete": false,
+        "records": 24484,
+        "rejected": {
+          "fragmented": 0,
+          "invalid_timestamp": 0,
+          "malformed_length": 0,
+          "truncated_header": 0,
+          "unsupported_link": 0,
+          "unsupported_protocol": 0
+        },
+        "reorder_dropped": 0,
+        "rows": 7574,
+        "source_event_loss": null,
+        "source_packet_loss": null,
+        "type": "summary"
+      }
+    },
+    {
+      "accepted": true,
+      "errors": [],
+      "exit_code": 0,
+      "pcap_sha256": "92ec7e2f6658ee4b007d0b816986c46cc0338bc5e2bec6ceaaca566c695e4699",
+      "session": "CTU-IoT-Malware-Capture-34-1",
+      "summary": {
+        "aggregated": 170980,
+        "capture_degraded": true,
+        "capture_truncated": 0,
+        "corrections": 57489,
+        "decoded": 170980,
+        "excluded": {
+          "unsupported_ethertype": 5396,
+          "unsupported_transport": 0
+        },
+        "flow_dropped": 0,
+        "incomplete_rows": 9225,
+        "late": 0,
+        "output_complete": true,
+        "overflow": 0,
+        "peak_flows": 13,
+        "peak_reorder": 242,
+        "read_complete": true,
+        "records": 233865,
+        "rejected": {
+          "fragmented": 57489,
+          "invalid_timestamp": 0,
+          "malformed_length": 0,
+          "truncated_header": 0,
+          "unsupported_link": 0,
+          "unsupported_protocol": 0
+        },
+        "reorder_dropped": 0,
+        "rows": 19608,
+        "source_event_loss": null,
+        "source_packet_loss": null,
+        "type": "summary"
+      }
+    },
+    {
+      "accepted": true,
+      "errors": [],
+      "exit_code": 0,
+      "pcap_sha256": "0ec756ff0e26fc6c7d985178a35206bd7bc5b8a33cc5c7a23d6bb0b103db2a2a",
+      "session": "CTU-Honeypot-Capture-7-1_Somfy-01",
+      "summary": {
+        "aggregated": 6527,
+        "capture_degraded": false,
+        "capture_truncated": 0,
+        "corrections": 0,
+        "decoded": 6527,
+        "excluded": {
+          "unsupported_ethertype": 1217,
+          "unsupported_transport": 532
+        },
+        "flow_dropped": 0,
+        "incomplete_rows": 2,
+        "late": 0,
+        "output_complete": true,
+        "overflow": 0,
+        "peak_flows": 3,
+        "peak_reorder": 21,
+        "read_complete": true,
+        "records": 8276,
+        "rejected": {
+          "fragmented": 0,
+          "invalid_timestamp": 0,
+          "malformed_length": 0,
+          "truncated_header": 0,
+          "unsupported_link": 0,
+          "unsupported_protocol": 0
+        },
+        "reorder_dropped": 0,
+        "rows": 1169,
+        "source_event_loss": null,
+        "source_packet_loss": null,
+        "type": "summary"
+      }
+    },
+    {
+      "accepted": false,
+      "errors": [
+        "SENTINEL: truncated dump file; tried to read 381 captured bytes, only got 140"
+      ],
+      "exit_code": 1,
+      "pcap_sha256": "f6c2a4808a3fc3d7c01ae7656f1b341a1c7338bcd4d5a371f96280035efcbf79",
+      "session": "CTU-Honeypot-Capture-5-1",
+      "summary": {
+        "aggregated": 395785,
+        "capture_degraded": true,
+        "capture_truncated": 0,
+        "corrections": 1,
+        "decoded": 395785,
+        "excluded": {
+          "unsupported_ethertype": 1252,
+          "unsupported_transport": 1275
+        },
+        "flow_dropped": 0,
+        "incomplete_rows": 2,
+        "late": 0,
+        "output_complete": true,
+        "overflow": 0,
+        "peak_flows": 21,
+        "peak_reorder": 687,
+        "read_complete": false,
+        "records": 398312,
+        "rejected": {
+          "fragmented": 0,
+          "invalid_timestamp": 0,
+          "malformed_length": 0,
+          "truncated_header": 0,
+          "unsupported_link": 0,
+          "unsupported_protocol": 0
+        },
+        "reorder_dropped": 0,
+        "rows": 5557,
+        "source_event_loss": null,
+        "source_packet_loss": null,
+        "type": "summary"
+      }
+    }
+  ],
+  "engine_sha256": "c75e9dab8d90565aae4640c36ff9381fc4828420e7f90f6592696b3444e22b8f",
+  "manifest_sha256": "4aa51030026d33e70397f7f511f21c032b4f5d51b26129cf08f643aa6d0f647c",
+  "schema": "sentinel.capture-screening.v1"
+}

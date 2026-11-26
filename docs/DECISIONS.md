@@ -39,3 +39,14 @@ The following Phase 1 choices are provisional until validated against captures a
 - Conservatively combine infected Raspberry Pi sessions into one device component because the Hakai scenario lacks verified hardware identity. Known RPi-01 and RPi-05 notes remain preserved. This avoids assuming independence from addresses, filenames or malware names.
 - Freeze splits from metadata and class support before model fitting. The pilot supports two benign components and one malicious component, so independent three-way evaluation is blocked.
 - Test estimator/metric execution on synthetic fixtures as software contracts. Scientific results require real independent groups. Use fixed baseline settings without test-set tuning, feature search or advanced optimization.
+
+
+## Phase 3 real-data checkpoint decisions
+
+Use the explicitly linked university publisher distribution under its dataset-level CC-BY2.0 notice while preserving Zenodo CC-BY4.0 attribution and original scenario notices. Do not describe it as an unauthenticated third-party mirror or claim an individual permission email. Keep local integrity pins and exact screening failures.
+
+Treat explicit one-packet Zeek connections as point intervals instead of unbounded missing-duration intervals. Require zero gaps, unique source evidence and a single observed claimant. Keep all other ambiguous intervals and source gaps quarantined. Support only the observed det_label alias. Skip supervised joins for already incomplete windows and coalesce duplicate correction intervals without changing eligibility. Cached-pilot dataset bytes verify optimization parity.
+
+Exclude unknown-device Hakai and entire truncated42/Echo sources. Use documented RPi02 for training, RPi01 plus Somfy for validation, RPi05 plus Hue for final test. This replacement was fixed after framing/label-quality checks and before fitting. Select by equal-group validation macro-F1, with declared simplicity ties; persist selection before test access. Do not select the best test comparator. All eight comparators were predeclared.
+
+Retain the200,000 training cap with deterministic group/class quotas rather than random row truncation. Keep unsampled evaluation and explicit memory failure limits. The selected model's poor Hue FPR shows that the present schema has not demonstrated adequate generalization. Preserve this consumed test, prioritize independently documented benign TCP diversity and new held-out groups, and evaluate any later feature changes under a new frozen protocol. Do not begin Phase4.

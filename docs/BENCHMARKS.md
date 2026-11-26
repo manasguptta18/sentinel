@@ -18,3 +18,8 @@ Record Git commit, compiler and build flags, kernel and distribution, CPU archit
 ## Phase 3 feasibility status
 
 Dataset construction and grouping were exercised on real IoT-23 captures. The pilot lacks independent grouped class support for three-way evaluation. Scientific classification metrics are blocked and are recorded as such in the feasibility report. Synthetic estimator smoke tests validate code paths and metric structure only. Runtime/RSS and target-device benchmarks remain pending.
+
+
+## Measured real-data feasibility extension
+
+The frozen five-device experiment selected Precision Logistic Regression on validation, then measured pooled test macro-F1 0.420591, malicious recall21/21, precision21/2691, AP0.007503 and benign FPR2670/8994. Hue FPR was2669/4886. These are qualified-window classification measurements, not target-device throughput, RSS or alert-latency benchmarks. Only21 test malicious windows remain and they can be temporally correlated. See ML_FEASIBILITY.md and reports/iot23-v2-results.json. No production detection capability is established.

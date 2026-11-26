@@ -1,0 +1,31 @@
+{
+  "access_date": "2026-11-26",
+  "authors": [
+    "Sebastian Garcia",
+    "Agustin Parmisano",
+    "Maria Jose Erquiaga"
+  ],
+  "canonical_license": "CC-BY-4.0",
+  "canonical_record": "https://zenodo.org/records/4743746",
+  "citation": "IoT-23: A labeled dataset with malicious and benign IoT network traffic (Version1.0.0), Stratosphere Laboratory, 2020. DOI10.5281/zenodo.4743746",
+  "device_evidence": {
+    "Hue": "Publisher hardware inventory and capture4 README",
+    "RPi01": "Capture20 README Origin device RPi-01",
+    "RPi02": "Capture34 README Origin device RPi02",
+    "RPi05": "Capture21 README Origin device RPi-05",
+    "Somfy": "Publisher hardware inventory; all Somfy subcaptures grouped together"
+  },
+  "distribution_license": "CC-BY-2.0",
+  "excluded": {
+    "Capture42": "Complete HTTP bytes but on-disk final record truncated; entire capture rejected; README generic name41 mismatch retained",
+    "Capture5": "Complete HTTP bytes but on-disk final record truncated; entire capture rejected",
+    "Capture8": "No verified hardware identity; excludes dominant Hakai source from all model splits"
+  },
+  "publisher_project": "https://www.stratosphereips.org/datasets-iot23",
+  "publisher_quote": "The licence of the IoT-23 is [CC-BY](https://creativecommons.org/licenses/by/2.0/)",
+  "publisher_readme": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/README.md",
+  "publisher_readme_sha256": "8c645afd906d2a22c8cc9fae1251e7a35c27b09ccb6ecadf268b768643a44ab2",
+  "publisher_root": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/",
+  "resolution": "The project explicitly links individual scenario downloads on its own university-hosted distribution. Its dataset-root license applies to that distribution. Preserve attribution under both published CC-BY versions and original notices. This does not claim an individual permission email or archive-member checksum equivalence.",
+  "schema": "sentinel.publisher-provenance.v1"
+}

@@ -8,12 +8,13 @@ import os
 from pathlib import Path
 import struct
 import tempfile
+import time
 import urllib.request
 
 from common import sha256, write_json
 
 MAX_DOWNLOAD = 32 * 1024 * 1024
-MAX_EXPANDED = 64 * 1024 * 1024
+MAX_EXPANDED = 512 * 1024 * 1024
 
 
 def download(artifact, target):
@@ -23,27 +24,42 @@ def download(artifact, target):
         return
     if not artifact["url"].startswith("https://"):
         raise ValueError("HTTPS sources are required")
-    temporary = None
-    try:
-        with urllib.request.urlopen(artifact["url"], timeout=40) as response:
-            if int(response.headers.get("Content-Length", 0)) > artifact["bytes"]:
-                raise ValueError("remote artifact exceeds pinned byte budget")
-            with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as output:
-                temporary = Path(output.name)
-                size = 0
-                digest = hashlib.sha256()
-                while block := response.read(1024 * 1024):
-                    size += len(block)
-                    if size > artifact["bytes"]:
-                        raise ValueError("download exceeded pinned byte budget")
-                    digest.update(block)
-                    output.write(block)
-        if size != artifact["bytes"] or digest.hexdigest() != artifact["sha256"]:
-            raise ValueError("artifact byte count or SHA-256 mismatch")
-        os.replace(temporary, target)
-    finally:
-        if temporary and temporary.exists():
-            temporary.unlink()
+    partial = target.with_name(target.name + '.part')
+    offset = partial.stat().st_size if partial.exists() else 0
+    if offset > artifact["bytes"]:
+        raise ValueError("partial artifact exceeds pinned byte budget")
+    if offset == artifact["bytes"] and partial.exists():
+        if sha256(partial) != artifact["sha256"]:
+            partial.unlink()
+            raise ValueError("completed partial SHA-256 mismatch")
+        os.replace(partial, target)
+        return
+    request = urllib.request.Request(artifact["url"], headers={"Range": f"bytes={offset}-"} if offset else {})
+    deadline = time.monotonic() + 240
+    with urllib.request.urlopen(request, timeout=40) as response:
+        if response.status == 206:
+            expected_range = f"bytes {offset}-{artifact['bytes']-1}/{artifact['bytes']}"
+            if response.headers.get("Content-Range") != expected_range:
+                raise ValueError("partial response range differs from pinned artifact")
+        elif response.status == 200:
+            offset = 0  # Server does not support ranges; only incomplete bytes are replaced.
+        else:
+            raise ValueError("unexpected download HTTP status")
+        if int(response.headers.get("Content-Length", 0)) + offset > artifact["bytes"]:
+            raise ValueError("remote artifact exceeds pinned byte budget")
+        with partial.open("ab" if offset else "wb") as output:
+            while block := response.read(1024 * 1024):
+                output.write(block)
+                if output.tell() > artifact["bytes"]:
+                    raise ValueError("download exceeded pinned byte budget")
+                if time.monotonic() > deadline:
+                    raise TimeoutError("download deadline exceeded; partial retained for resumption")
+    if partial.stat().st_size != artifact["bytes"]:
+        raise ValueError("incomplete download retained for resumption")
+    if sha256(partial) != artifact["sha256"]:
+        partial.unlink()
+        raise ValueError("artifact SHA-256 mismatch; invalid partial removed")
+    os.replace(partial, target)
 
 
 def expand(source, target):
@@ -89,12 +105,12 @@ def inspect_pcap(path):
             "precision": "nanoseconds" if magic in (bytes.fromhex("4d3cb2a1"), bytes.fromhex("a1b23c4d")) else "microseconds"}
 
 
-def acquire(lock_path, output):
+def acquire(lock_path, output, max_download=MAX_DOWNLOAD):
     lock = json.loads(Path(lock_path).read_text())
     if lock.get("schema") != "sentinel.acquisition-lock.v1":
         raise ValueError("unsupported acquisition lock")
     expected_bytes = sum(a["bytes"] for s in lock["sessions"] for a in s["artifacts"].values())
-    if expected_bytes > MAX_DOWNLOAD or expected_bytes != lock["total_download_bytes"]:
+    if not 0 < max_download <= 1024**3 or expected_bytes > max_download or expected_bytes != lock["total_download_bytes"]:
         raise ValueError("pilot exceeds total byte budget")
     output = Path(output).resolve()
     output.mkdir(parents=True, exist_ok=True)
@@ -109,6 +125,14 @@ def acquire(lock_path, output):
         if evidence != lock["license"]["canonical_evidence"] or evidence["license"] != "cc-by-4.0":
             raise ValueError("canonical release identity/license changed")
         write_json(output / "license-evidence.json", evidence)
+        if "publisher_distribution" in lock["license"]:
+            publisher = lock["license"]["publisher_distribution"]
+            download(publisher, output / "publisher-README.md")
+            if b"https://creativecommons.org/licenses/by/2.0/" not in (output / "publisher-README.md").read_bytes():
+                raise ValueError("publisher license evidence missing")
+            if any(not a["url"].startswith(publisher["authorized_prefix"])
+                   for entry in lock["sessions"] for a in entry["artifacts"].values()):
+                raise ValueError("capture is outside the publisher-authorized distribution")
         sessions = []
         for entry in lock["sessions"]:
             if not entry["id"] or Path(entry["id"]).name != entry["id"] or entry["id"] in (".", ".."):
@@ -151,8 +175,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--lock", required=True)
     parser.add_argument("--output", required=True)
+    parser.add_argument("--max-download-mib", type=int, default=32)
     args = parser.parse_args()
-    result = acquire(args.lock, args.output)
+    result = acquire(args.lock, args.output, args.max_download_mib * 1024**2)
     print(json.dumps({"sessions": len(result["sessions"]), "manifest": str(Path(args.output) / "manifest.json")}))
 
 

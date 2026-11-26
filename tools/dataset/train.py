@@ -9,6 +9,24 @@ from common import ECO, FEATURES, sha256, write_json
 from split import PARTITIONS, plan
 
 
+def make_models():
+    from sklearn.dummy import DummyClassifier
+    from sklearn.ensemble import RandomForestClassifier
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+    from sklearn.tree import DecisionTreeClassifier
+    return {
+        "Dummy": DummyClassifier(strategy="prior", random_state=42),
+        "LogisticRegression": make_pipeline(StandardScaler(),
+            LogisticRegression(class_weight="balanced", max_iter=1000, random_state=42)),
+        "DecisionTree": DecisionTreeClassifier(max_depth=8, min_samples_leaf=2,
+            class_weight="balanced", random_state=42),
+        "RandomForest": RandomForestClassifier(n_estimators=100, max_depth=12,
+            min_samples_leaf=2, class_weight="balanced", n_jobs=1, random_state=42),
+    }
+
+
 def evaluate_models(partitions):
     import numpy as np
     import sklearn
@@ -28,15 +46,7 @@ def evaluate_models(partitions):
         indices = [FEATURES.index(name) for name in names]
         x_train = np.asarray(partitions["train"][0], dtype=np.float32)[:, indices]
         y_train = np.asarray(partitions["train"][1], dtype=np.int64)
-        models = {
-            "Dummy": DummyClassifier(strategy="prior", random_state=42),
-            "LogisticRegression": make_pipeline(StandardScaler(),
-                LogisticRegression(class_weight="balanced", max_iter=1000, random_state=42)),
-            "DecisionTree": DecisionTreeClassifier(max_depth=8, min_samples_leaf=2,
-                class_weight="balanced", random_state=42),
-            "RandomForest": RandomForestClassifier(n_estimators=100, max_depth=12,
-                min_samples_leaf=2, class_weight="balanced", n_jobs=1, random_state=42),
-        }
+        models = make_models()
         tier_results = {"features": names, "models": {}}
         for name, model in models.items():
             model.fit(x_train, y_train)
@@ -106,6 +116,8 @@ def main():
     path = Path(args.output)
     if path.exists():
         raise ValueError("experiment output must be new")
+    if json.loads(Path(args.splits).read_text())["status"] == "ready":
+        raise ValueError("ready real-data evaluation requires a frozen protocol; use protocol.py then evaluate.py")
     result = experiment(args.dataset, args.splits)
     write_json(path, result)
     print(json.dumps({"status": result["status"], "reasons": result.get("reasons", [])}))

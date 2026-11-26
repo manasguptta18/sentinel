@@ -22,6 +22,10 @@ import build as pipeline
 import split
 import train
 import acquire
+import resume
+import protocol
+import evaluate
+import screen
 
 ENGINE = sys.argv[1] if len(sys.argv) > 1 else None
 ENABLED = len(sys.argv) > 2 and sys.argv[2] == "ON"
@@ -126,6 +130,21 @@ class LabelAlignment(unittest.TestCase):
         incomplete = self.load([log_row(missed=10)], sid="incomplete")
         self.assertEqual(self.lookup(incomplete, 1), "source_incomplete")
 
+    def test_source_single_packet_missing_duration_is_point_interval(self):
+        source = self.root / "point.log"
+        source.write_text("#fields " + FIELDS + " orig_pkts resp_pkts\n" +
+                          log_row(start="1", duration="-", uid="one").strip() + " 1 0\n" +
+                          log_row(start="2", duration="-", uid="two").strip() + " 1 0\n")
+        entry = {"id": "point", "labels": {"resolved_path": str(source)}}
+        counts = labels.import_labels(self.db, entry)
+        self.assertEqual(counts["single_packet_intervals"], 2)
+        self.assertEqual(self.lookup(entry, 1_000_000_000), "matched")
+        self.assertEqual(self.lookup(entry, 1_000_000_001), "unmatched")
+        self.assertEqual(self.lookup(entry, 2_000_000_000), "matched")
+        # Unknown packet counts must retain the prior conservative policy.
+        unknown = self.load([log_row(start="1", duration="-")], sid="still-unknown")
+        self.assertEqual(self.lookup(unknown, 2_000_000_000), "ambiguous")
+
     def test_decimal_precision_and_explicit_clock_offset(self):
         entry = self.load([log_row(start="1.000001", duration="0.000001")])
         self.assertEqual(self.lookup(entry, 1_000_000_999), "unmatched")
@@ -148,6 +167,19 @@ class LabelAlignment(unittest.TestCase):
         with localcontext() as context:
             context.prec = 6
             self.assertEqual(common.ns("1538478769.600293"), 1538478769600293000)
+
+    def test_publisher_detailed_label_alias_preserves_source_hash(self):
+        source=self.root/'alias.log'
+        source.write_text('#fields '+FIELDS.replace('detailed-label','det_label')+'\n'+log_row())
+        entry={'id':'alias','labels':{'resolved_path':str(source)}}
+        labels.import_labels(self.db,entry)
+        self.assertEqual(self.lookup(entry,1000),'matched')
+        self.assertEqual(self.db.execute("SELECT detailed_label FROM connections WHERE session='alias'").fetchone(),('-',))
+        import hashlib
+        self.assertEqual(self.db.execute("SELECT row_sha256 FROM connections WHERE session='alias'").fetchone()[0],hashlib.sha256(log_row().encode()).hexdigest())
+        source.write_text('#fields '+FIELDS+' det_label\n')
+        with self.assertRaisesRegex(ValueError,'duplicate'):
+            labels.import_labels(self.db,{'id':'bad-alias','labels':{'resolved_path':str(source)}})
 
     def test_original_evidence_and_invalid_log(self):
         entry = self.load([log_row(label="benign")])
@@ -172,6 +204,33 @@ class Acquisition(unittest.TestCase):
                 path.write_bytes(b"changed")
                 with self.assertRaises(ValueError):
                     acquire.download(artifact, path)
+
+    def test_verified_http_range_resume(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as temporary:
+            target=Path(temporary)/'source'
+            target.with_name('source.part').write_bytes(b'abc')
+            artifact={'url':'https://example.invalid/source','bytes':6,'sha256':hashlib.sha256(b'abcdef').hexdigest()}
+            class Response(io.BytesIO):
+                status=206
+                headers={'Content-Length':'3','Content-Range':'bytes 3-5/6'}
+            with patch('urllib.request.urlopen',return_value=Response(b'def')) as request:
+                acquire.download(artifact,target)
+                self.assertEqual(request.call_args.args[0].get_header('Range'),'bytes=3-')
+            self.assertEqual(target.read_bytes(),b'abcdef')
+            self.assertFalse(target.with_name('source.part').exists())
+            target.unlink();target.with_name('source.part').write_bytes(b'abcdef')
+            with patch('urllib.request.urlopen',side_effect=AssertionError('complete partial redownload')):
+                acquire.download(artifact,target)
+            self.assertEqual(target.read_bytes(),b'abcdef')
+            target.unlink();target.with_name('source.part').write_bytes(b'abc')
+            class WrongRange(Response):
+                headers={'Content-Length':'3','Content-Range':'bytes 2-4/6'}
+            with patch('urllib.request.urlopen',return_value=WrongRange(b'def')):
+                with self.assertRaisesRegex(ValueError,'range'):
+                    acquire.download(artifact,target)
+            self.assertFalse(target.exists())
+            self.assertEqual(target.with_name('source.part').read_bytes(),b'abc')
 
     def test_xz_integrity_expansion_and_framing(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -215,14 +274,14 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(len(rows), 2)
         self.assertEqual(rows[0]["packets"], "2")
         self.assertEqual(rows[0]["span_ms"], "100")
-        self.assertEqual(quality["sessions"]["s"]["packets"], {"matched": 5})
-        self.assertTrue(quality["sessions"]["s"]["exact_start_anchors"])
+        self.assertEqual(quality["sessions"]["s"]["packets"], {"coverage_incomplete": 2, "matched": 3})
+        self.assertEqual(quality["sessions"]["s"]["exact_start_anchors"], []) # sole start anchor is in an incomplete boundary window
         again, _ = self.build(suffix="again")
         for name in ("dataset.csv", "quality.json", "session-000/features.csv",
                      "session-000/coverage.jsonl", "session-000/packets.csv"):
             self.assertEqual((destination / name).read_bytes(), (again / name).read_bytes())
         db = sqlite3.connect(destination / "audit.sqlite")
-        self.assertEqual(db.execute("SELECT COUNT(*) FROM events WHERE uid='C1'").fetchone()[0], 5)
+        self.assertEqual(db.execute("SELECT COUNT(*) FROM events WHERE uid='C1'").fetchone()[0], 3)
         db.close()
         result = split.plan(destination / "dataset.csv", 1)
         self.assertEqual(result["status"], "blocked")
@@ -239,7 +298,7 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(quality["sessions"]["s"]["windows"].get("mixed"), 1)
         other, q2 = self.build([log_row(port=4000)], suffix="unmatched")
         self.assertEqual(q2["accepted_classes"], {})
-        self.assertEqual(q2["sessions"]["s"]["packets"]["unmatched"], 5)
+        self.assertEqual(q2["sessions"]["s"]["packets"]["unmatched"], 3)
 
     def test_conflicts_unknown_labels_and_source_gaps(self):
         _, conflict = self.build([log_row(), log_row(uid="C2", label="Malicious")], suffix="conflict")
@@ -251,6 +310,59 @@ class EndToEnd(unittest.TestCase):
         _, missing = self.build([log_row(missed=1)], suffix="missing")
         self.assertEqual(missing["accepted_classes"], {})
         self.assertEqual(missing["sessions"]["s"]["windows"]["source_incomplete"], 2)
+
+    def test_screening_rejects_truncated_source_without_repair(self):
+        good=session(self.root,'good');bad=session(self.root,'bad')
+        capture=self.root/'bad.pcap';capture.write_bytes(capture.read_bytes()[:-1]);bad['pcap']['sha256']=common.sha256(capture)
+        original=capture.read_bytes()
+        manifest=self.root/'screen-source.json'
+        common.write_json(manifest,{'schema':'sentinel.dataset-manifest.v1','origin':'synthetic-test','sessions':[good,bad]})
+        records=screen.screen(manifest,ENGINE,self.root/'screened.json',self.root/'screen-report.json')
+        self.assertEqual([r['accepted'] for r in records],[True,False])
+        self.assertFalse(records[1]['summary']['read_complete'])
+        self.assertTrue(any('truncated' in line for line in records[1]['errors']))
+        self.assertEqual(capture.read_bytes(),original)
+        self.assertEqual(len(json.loads((self.root/'screened.json').read_text())['sessions']),1)
+
+    def test_duplicate_singleton_observations_are_quarantined(self):
+        entry = session(self.root, "singleton")
+        capture = self.root / 'singleton.pcap'
+        frame = wire()
+        data = struct.pack('<IHHIIII', 0xA1B23C4D,2,4,0,0,65535,1)
+        for sec,fraction in [(0,0),(1,100000000),(1,100000000),(2,0)]:
+            data += struct.pack('<IIII',sec,fraction,len(frame),len(frame))+frame
+        capture.write_bytes(data)
+        source = self.root / 'singleton.log'
+        source.write_text('#fields '+FIELDS+' orig_pkts resp_pkts\n'+
+                          log_row(start='1.1',duration='-').strip()+' 1 0\n')
+        entry['pcap']['sha256']=common.sha256(capture)
+        entry['labels']['sha256']=common.sha256(source)
+        manifest=self.root/'point-manifest.json'
+        common.write_json(manifest,{'schema':'sentinel.dataset-manifest.v1','origin':'synthetic-test','sessions':[entry]})
+        q=pipeline.build(manifest,ENGINE,self.root/'point-result')
+        self.assertEqual(q['sessions']['singleton']['windows']['ambiguous'],1)
+        self.assertEqual(q['accepted_classes'],{})
+
+    def test_resume_reuses_completed_session_after_later_failure(self):
+        entries=[session(self.root,sid) for sid in ('a','b')]
+        manifest=self.root/'resume-manifest.json'
+        common.write_json(manifest,{'schema':'sentinel.dataset-manifest.v1','origin':'synthetic-test','sessions':entries})
+        original=pipeline.build
+        def fail_second(path,*args,**kwargs):
+            if json.loads(Path(path).read_text())['sessions'][0]['id']=='b':
+                raise RuntimeError('deliberate interruption')
+            return original(path,*args,**kwargs)
+        with patch.object(resume,'build',side_effect=fail_second):
+            with self.assertRaisesRegex(RuntimeError,'interruption'):
+                resume.construct(manifest,ENGINE,self.root/'resumed',self.root/'cache')
+        with patch.object(resume,'build',wraps=original) as builder:
+            result=resume.construct(manifest,ENGINE,self.root/'resumed',self.root/'cache')
+            self.assertEqual(builder.call_count,1)
+            self.assertEqual(result['accepted_classes'],{'0':4})
+        cached=next(p for p in (self.root/'cache').iterdir() if p.is_dir())
+        with (cached/'session-000/packets.csv').open('a') as target:target.write('tampered\n')
+        with self.assertRaisesRegex(ValueError,'integrity'):
+            resume.construct(manifest,ENGINE,self.root/'tampered-assembly',self.root/'cache')
 
     def test_profile_mismatch_aborts_generation(self):
         original = subprocess.run
@@ -349,6 +461,76 @@ class Grouping(unittest.TestCase):
         common.write_json(split_path, frozen)
         with self.assertRaisesRegex(ValueError, "frozen"):
             train.experiment(path, split_path)
+
+
+class FrozenEvaluation(unittest.TestCase):
+    def setUp(self):
+        self.directory=tempfile.TemporaryDirectory()
+        self.root=Path(self.directory.name)
+        self.dataset=self.root/'dataset.csv'
+        manifest={'origin':'public-real','sessions':[{'id':sid,'device_group':sid,'capture_group':sid,'pcap':{'sha256':sid}} for sid in ('a','b','c')]}
+        common.write_json(self.root/'manifest.json',manifest)
+        with self.dataset.open('w',newline='') as out:
+            writer=csv.writer(out);writer.writerow(['row_id','session','label',*common.FEATURES])
+            for sid in ('a','b','c'):
+                for label in (0,1):
+                    for i in range(30):
+                        writer.writerow([f'{sid}-{label}-{i}',sid,label,6 if label else 17,i+1,100+i,28,60,40,i,i/2,.1,1])
+        common.write_json(self.root/'quality.json',{'origin':'public-real','dataset_sha256':common.sha256(self.dataset),'manifest_sha256':common.sha256(self.root/'manifest.json')})
+        self.path=self.root/'protocol.json'
+        self.frozen=protocol.freeze(self.dataset,{'a':'train','b':'validation','c':'test'},self.path,40)
+
+    def tearDown(self):
+        self.directory.cleanup()
+
+    def test_group_stratified_sampling_is_deterministic_and_bounded(self):
+        groups,_=protocol.validate(self.dataset,self.frozen)
+        ids,stats=protocol.sample(self.dataset,self.frozen,groups)
+        self.assertEqual(len(ids),40)
+        self.assertEqual(sorted(stats['selected'].values()),[20,20])
+        self.assertEqual((ids,stats),protocol.sample(self.dataset,self.frozen,groups))
+        with self.assertRaisesRegex(ValueError,'minimum training'):
+            protocol.sample(self.dataset,{**self.frozen,'training_cap':10},groups)
+        lines=self.dataset.read_text().splitlines()
+        self.dataset.write_text(lines[0]+'\n'+'\n'.join(reversed(lines[1:]))+'\n')
+        self.assertEqual((ids,stats),protocol.sample(self.dataset,self.frozen,groups))
+        with self.assertRaisesRegex(ValueError,'dataset differs'):
+            protocol.validate(self.dataset,self.frozen)
+
+    def test_frozen_group_leakage_and_partition_memory_bounds(self):
+        manifest=json.loads((self.root/'manifest.json').read_text())
+        manifest['sessions'][1]['device_group']='a'
+        common.write_json(self.root/'manifest.json',manifest)
+        quality=json.loads((self.root/'quality.json').read_text());quality['manifest_sha256']=common.sha256(self.root/'manifest.json')
+        common.write_json(self.root/'quality.json',quality)
+        self.frozen['quality_sha256']=common.sha256(self.root/'quality.json')
+        with self.assertRaisesRegex(ValueError,'components differ'):
+            protocol.validate(self.dataset,self.frozen)
+        self.frozen.pop('components')
+        with self.assertRaisesRegex(ValueError,'leaks'):
+            protocol.validate(self.dataset,self.frozen)
+        with patch.object(evaluate,'EVALUATION_CAP',2):
+            with self.assertRaisesRegex(ValueError,'bounded'):
+                evaluate.read_rows(self.dataset,self.frozen,'train',{'a':'a','b':'b','c':'c'})
+
+    @unittest.skipUnless(importlib.util.find_spec('sklearn'),'optional ML dependency')
+    def test_selection_is_persisted_before_any_test_feature_access(self):
+        original=evaluate.read_rows
+        observed=[]
+        def checked(*args,**kwargs):
+            part=args[2];observed.append(part)
+            if part=='test':
+                self.assertTrue((self.root/'evaluation/selection.json').is_file())
+            return original(*args,**kwargs)
+        with patch.object(evaluate,'read_rows',side_effect=checked):
+            result=evaluate.run(self.dataset,self.path,self.root/'evaluation')
+        self.assertEqual(observed,['train','validation','test'])
+        self.assertEqual(len(result['test']),8)
+        with self.assertRaisesRegex(ValueError,'cannot be rerun'):
+            evaluate.run(self.dataset,self.path,self.root/'evaluation')
+        single=evaluate.metrics([0],[0],[.1])
+        self.assertIsNone(single['malicious_recall'])
+        self.assertIsNone(single['pr_auc_ap'])
 
 
 @unittest.skipUnless(importlib.util.find_spec("sklearn"), "optional feasibility dependencies unavailable")

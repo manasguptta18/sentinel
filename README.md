@@ -77,33 +77,39 @@ done
 
 Diagnostic schema sentinel.offline-diagnostics.v2 requires exit status 0, read_complete=true and output_complete=true for a successful export. Complete flags and incomplete_rows describe row state at emission. Apply subsequent coverage corrections before accepting any row for training or evaluation. Rejected and excluded reason counts are separate.
 
-## Dataset construction and early ML checkpoint
+## Dataset construction and real ML feasibility
 
-The Phase 3 tools build labelled windows from paired raw PCAP and original IoT-23 Zeek logs. C++ supplies all feature values and packet window assignments. Python handles label intervals, provenance, coverage quarantine and independent group planning. The [pilot quality report](docs/DATASET_QUALITY.md) records actual results and the current blocked real-data ML evaluation.
+Phase 3 now has an independently grouped real-device experiment. Validation selected Precision Logistic Regression, but held-out test macro-F1 was 0.4206 with 29.69% benign false positives. The current schema has not demonstrated useful generalization. [Measured results, per-group evidence and recommendations](docs/ML_FEASIBILITY.md) explain the negative result. Phase 4 remains closed.
 
-The acquisition lock selects four complete scenarios and caps source downloads at 32 MiB. Existing verified artifacts are reused. A per-session processing deadline defaults to 120 seconds. Generated data remains under ignored data/artifacts directories.
+The [extended acquisition lock](datasets/iot23-feasibility.lock.json) uses the publisher-authorized IoT-23 distribution. Its dataset-root README declares CC-BY-2.0 and Zenodo declares CC-BY-4.0. Preserve attribution to Garcia, Parmisano and Erquiaga and the original notices. Screening rejects the entire truncated Echo and scenario42 sources. Five independently documented devices remain usable. The earlier four-capture pilot and blocked reports are preserved as historical checkpoints.
 
-From the repository root, with libpcap development files, Python 3 and the optional pinned feasibility dependencies available:
+C++ supplies every feature value and window assignment. Python retains exact label/source evidence, applies coverage corrections and quarantines uncertain observations. A missing duration becomes a point interval only when original packet counts explicitly sum to one. Duplicate singleton observations, overlaps, unknown labels, missed_bytes and incomplete coverage remain excluded. Already incomplete windows are counted as coverage_incomplete without unnecessary label joins.
+
+From a fresh checkout with C++20, CMake, pkg-config, libpcap development files and Python3.11+ available:
 
 ```sh
 set -eu
-cmake -S . -B build-pcap -DCMAKE_BUILD_TYPE=Release -DSENTINEL_ENABLE_PCAP=ON
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python3 -m venv .venv
+.venv/bin/python -m pip install -r tools/dataset/requirements.txt
+cmake -S . -B build-pcap -DCMAKE_BUILD_TYPE=Release -DSENTINEL_ENABLE_PCAP=ON -DPython3_EXECUTABLE="$PWD/.venv/bin/python"
 cmake --build build-pcap --parallel 2
 ctest --test-dir build-pcap --output-on-failure
-timeout 180 python3 tools/dataset/acquire.py --lock datasets/iot23-pilot.lock.json --output data/iot23-pilot
-timeout 600 python3 tools/dataset/build.py --manifest data/iot23-pilot/manifest.json --engine ./build-pcap/sentinel --output artifacts/iot23-pilot --session-timeout 120
-timeout 60 python3 tools/dataset/split.py --dataset artifacts/iot23-pilot/dataset.csv --output artifacts/iot23-pilot/splits.json
-timeout 900 python3 tools/dataset/train.py --dataset artifacts/iot23-pilot/dataset.csv --splits artifacts/iot23-pilot/splits.json --output artifacts/iot23-pilot/feasibility.json
+mkdir -p artifacts
+timeout 1200 .venv/bin/python tools/dataset/acquire.py --lock datasets/iot23-feasibility.lock.json --output data/iot23-feasibility --max-download-mib 640
+timeout 480 .venv/bin/python tools/dataset/screen.py --manifest data/iot23-feasibility/manifest.json --engine ./build-pcap/sentinel --output data/iot23-feasibility/evaluation.manifest.json --report artifacts/screening.json
+timeout 1800 .venv/bin/python tools/dataset/resume.py --manifest data/iot23-feasibility/evaluation.manifest.json --engine ./build-pcap/sentinel --output artifacts/iot23-v2 --cache artifacts/session-cache --session-timeout 300
+timeout 60 .venv/bin/python tools/dataset/protocol.py --dataset artifacts/iot23-v2/dataset.csv --assignments datasets/protocols/iot23-v2-assignments.json --output artifacts/iot23-v2/protocol.json
+timeout 180 .venv/bin/python tools/dataset/evaluate.py --dataset artifacts/iot23-v2/dataset.csv --protocol artifacts/iot23-v2/protocol.json --output artifacts/evaluation-v2
+timeout 60 .venv/bin/python tools/dataset/audit_features.py --dataset artifacts/iot23-v2/dataset.csv --protocol artifacts/iot23-v2/protocol.json --output artifacts/evaluation-v2/shortcuts.json
 ```
 
-Build, split and experiment outputs require new paths to preserve frozen generations. The generated acquisition manifest resolves paths from its acquisition directory. The copied dataset manifest preserves that metadata, with source paths still relative to the acquisition root. All source bytes are protected by SHA-256 checks.
+Acquisition reuses verified complete files and supports checked HTTP-range resumption of partials. The 640MiB option is explicit; the original default remains32MiB. Maximum expanded files are512MiB, XZ decoder memory128MiB, and acquisition has a hard1GiB aggregate ceiling. No malware executables are requested.
 
-Install optional training dependencies with a local virtual environment and `python -m pip install -r tools/dataset/requirements.txt`. The real-data readiness check runs before importing ML dependencies or fitting estimators. The current pilot returns an explicit blocked result with no classification metrics.
+Generation and evaluation outputs require new paths. A failed later session preserves successful content-addressed checkpoints. Reuse the same cache on retry. Assembly retains a separate audit.sqlite and original C++ sidecars for each session. Source paths in manifest snapshots retain their acquisition-root base. Raw captures and all generated artifacts stay outside Git.
 
-Dataset output includes labelled CSV, the acquisition manifest snapshot, quality JSON, original C++ feature/packet/coverage sidecars, and a disk-backed audit.sqlite file. SQLite retains source labels, detailed labels, UIDs, row hashes, match outcomes and window evidence. IPs, ports, IDs and label evidence stay outside the estimator feature whitelist.
+The frozen protocol uses whole device/session/capture/digest components. It selects models on equal-group validation macro-F1 and persists selection before opening test features. Deterministic group/class hash sampling bounds training to200,000 rows. Validation/test are unsampled and have explicit per-partition200,000-row memory guards, with predictions batched4096 at a time. Larger evaluation inputs fail explicitly. The old train.py CLI preserves blocked-pilot reporting and directs ready experiments to the frozen-protocol entry point.
 
-Python label joins use exact decimal-to-nanosecond conversion and session-scoped canonical tuples. Unknown durations, overlaps, conflicts, missing labels, nonzero Zeek missed_bytes and incomplete coverage are quarantined. Splits use transitive device/capture/digest components, with no random row split. Frozen dataset, manifest and split digests are checked before fitting. Standardization for Logistic Regression fits only training data.
+Eco selects protocol, packets, ip_bytes and minor_direction_fraction. Precision selects all ten schema features. Addresses, ports, IDs, timestamps and labels remain outside predictors. Logistic Regression preprocessing fits training data only. No test tuning or advanced optimization is performed. Reproducing the fixed experiment is not a new independent evaluation; future changes require a new untouched test collection.
 
-When the real-data gate opens, fixed baselines report per-class and macro precision/recall, macro-F1, average-precision PR-AUC, confusion matrices, class support and false-positive rates on validation and test. Eco uses protocol, packet count, IP bytes and minor-direction fraction. Precision uses all ten features. No test-set parameter tuning or advanced optimization is performed.
-
-CI adds a dedicated dataset job with pinned ML dependencies. Ordinary core jobs can skip the optional estimator smoke test when those packages are absent. All synthetic tests validate software contracts only. Phase 4 networking remains gated by the independent real-data checkpoint.
+The four core CI configurations and dedicated pinned-dependency dataset job use synthetic fixtures, including freeze ordering, group leakage, deterministic capped sampling, resumable checkpoints, source framing rejection and singleton label evidence. Synthetic scores test software contracts only. The [original pilot report](docs/DATASET_QUALITY.md), [new quality report](docs/reports/iot23-v2-quality.json), [selection](docs/reports/iot23-v2-selection.json), [test results](docs/reports/iot23-v2-results.json) and [implementation plan](docs/IMPLEMENTATION_PLAN.md) record scientific status and remaining limits.

@@ -1,5 +1,7 @@
 # IoT-23 pilot quality and feasibility
 
+This is the preserved initial checkpoint. The [later real-data experiment](ML_FEASIBILITY.md) resolves the authorized distribution path, corrects singleton matching and reports actual held-out results. Counts and blocked status below describe the earlier implementation.
+
 The pilot contains four complete paired captures and original labelled Zeek logs. Unique acquired artifacts total 12,945,882 bytes including compressed/raw PCAP, labels and scenario notes. Raw captures, logs, generated feature data and SQLite evidence are retained outside Git. Source URLs, byte counts, downloaded and expanded SHA-256 pins are in [the acquisition lock](../datasets/iot23-pilot.lock.json).
 
 ## Provenance and licensing

@@ -70,3 +70,10 @@ A standard-library Python pipeline invokes the C++ executable once per session, 
 A window is accepted only when C++ coverage is complete after corrections, packet counts reconcile and every observed packet has one compatible usable binary label. Zeek missed_bytes, missing durations, unknown labels, ambiguous/reused tuples and competing intervals have explicit quarantine outcomes. Data and audit artifacts are published by a directory rename after successful generation. Failures clean incomplete staging and preserve source files and prior generations. Each session has a configurable bounded processing deadline.
 
 Split planning forms transitive components across device groups, capture groups and duplicate PCAP digests. A deterministic class-support search freezes assignments before fitting. The pilot conservatively links infected Raspberry Pi captures because scenario 8 lacks a verified physical-device identity. Baseline training consumes only the feature whitelist and uses training-only scaling. Public-real provenance, dataset hashes, manifest hashes and frozen split policy are checked before fitting.
+
+
+## Phase 3 resumed construction and evaluation
+
+Screen complete source framing with the existing C++ engine before assembly. A read error excludes the entire capture. Content-addressed per-session checkpoints bind source manifest, engine binary and processing-code digests. Atomic assembly retains a separate SQLite audit store per source. File-backed indexes bound source joins and coalesce duplicate correction intervals. Already incomplete windows have explicit coverage_incomplete outcomes and cannot become supervised observations.
+
+The protocol fixes complete independent components, input digests, feature whitelist and validation selection. Training-only group/class hash quotas protect the200,000-row cap. Evaluation has an explicit200,000-row partition bound and4096-row predict batches. Selection is exclusively written and fsynced before test features are loaded. A consumed test cannot be used to tune a subsequent experiment. The present negative result keeps Phase4 closed.

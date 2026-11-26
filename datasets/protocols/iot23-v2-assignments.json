@@ -1,0 +1,7 @@
+{
+  "CTU-Honeypot-Capture-4-1": "test",
+  "CTU-Honeypot-Capture-7-1_Somfy-01": "validation",
+  "CTU-IoT-Malware-Capture-20-1": "validation",
+  "CTU-IoT-Malware-Capture-21-1": "test",
+  "CTU-IoT-Malware-Capture-34-1": "train"
+}

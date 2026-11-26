@@ -31,3 +31,10 @@ A bounded inspection of individual scenario listings identified smaller complete
 Canonical Zenodo metadata declares CC-BY-4.0 for version 1.0.0, with a public research purpose. Mirror READMEs also carry an older authorization notice. That discrepancy and the absence of independent full-archive member checksums remain explicit provenance limitations. Per-file mirror and expanded-capture SHA-256 pins support byte integrity and reproducibility, with no claim that those hashes were publisher-authenticated.
 
 The [quality report](DATASET_QUALITY.md) records packet alignment, class distributions, matching and quarantine rates. Actual source missed_bytes and unknown durations substantially reduce eligible data. Grouped real-model evaluation is blocked by insufficient independent support. The readiness gate precedes advanced networking work.
+
+
+## Authoritative distribution and measured extension
+
+The university-hosted dataset-root README explicitly declares CC-BY with a2.0 link, and the publisher project page explicitly links IndividualScenarios. The canonical Zenodo release declares CC-BY-4.0. This establishes the direct authorized distribution and attribution basis, independently of unavailable full-archive member checksums. Original notices and the version difference remain recorded in reports/iot23-provenance.json.
+
+New complete Mirai/RPi02 and Somfy captures join cached Hue, Torii/RPi01 and Torii/RPi05 inputs. Device identities come from original source notes and publisher inventory. Unknown-identity Hakai is excluded from evaluation. Complete downloaded Echo and Trojan42 files are internally truncated and rejected entirely. A different public dataset is unnecessary to run this limited checkpoint, but broader independent benign TCP and malware support remain necessary before making detection claims. See ML_FEASIBILITY.md for actual coverage, splits and negative results.

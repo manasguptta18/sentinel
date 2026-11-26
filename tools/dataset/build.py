@@ -37,12 +37,15 @@ def build(manifest_path, engine, output, session_timeout=120, progress=False):
                 timestamp_ns INTEGER, status TEXT, uid TEXT, label INTEGER, source_line INTEGER,
                 PRIMARY KEY(session,sequence));
             CREATE INDEX event_windows ON events(session,flow,window_ns);
-            CREATE TABLE corrections(session TEXT,start_ns INTEGER,end_ns INTEGER);
+            CREATE INDEX event_sources ON events(session,source_line,status);
+            CREATE TABLE corrections(session TEXT,start_ns INTEGER,end_ns INTEGER, UNIQUE(session,start_ns,end_ns));
+            CREATE TABLE eligible(flow TEXT,window_ns INTEGER,PRIMARY KEY(flow,window_ns));
             CREATE INDEX correction_windows ON corrections(session,start_ns,end_ns);
             CREATE TABLE windows(row_id TEXT PRIMARY KEY,session TEXT,flow TEXT,window_ns INTEGER,
                 status TEXT,label INTEGER,packets INTEGER);
         """)
         report = {"schema": "sentinel.dataset-quality.v1", "origin": manifest["origin"],
+                  "matching_policy": "zeek-interval.v2.single-packet-point",
                   "engine_sha256": sha256(engine), "sessions": {}, "accepted_classes": {},
                   "feature_names": FEATURES, "label_mapping": {"Benign": 0, "benign": 0, "Malicious": 1}}
         accepted = Counter()
@@ -78,7 +81,9 @@ def build(manifest_path, engine, output, session_timeout=120, progress=False):
                             if item["scope"] == "capture":
                                 capture_invalid = True
                             else:
-                                db.execute("INSERT INTO corrections VALUES (?,?,?)",
+                                if item["window_end_ns"] != item["window_start_ns"] + 1_000_000_000 or item["window_start_ns"] % 1_000_000_000:
+                                    raise ValueError("unsupported correction interval")
+                                db.execute("INSERT OR IGNORE INTO corrections VALUES (?,?,?)",
                                            (sid, item["window_start_ns"], item["window_end_ns"]))
                 if (not config or not summary or not summary["read_complete"] or not summary["output_complete"]
                         or capture_invalid or config["feature_schema"] != "sentinel.flow-window.v1"
@@ -87,6 +92,13 @@ def build(manifest_path, engine, output, session_timeout=120, progress=False):
                         or config["capture_profile"] != "classic-pcap.ethernet.ip-length.v2"
                         or config["window_ns"] != 1_000_000_000 or config["lateness_ns"] != 100_000_000):
                     raise ValueError(f"unsupported/incomplete C++ export for {sid}")
+                db.execute("DELETE FROM eligible")
+                with open(folder / "features.csv") as source:
+                    for row in csv.DictReader(source):
+                        if row["complete"] == "1" and not db.execute(
+                                "SELECT 1 FROM corrections WHERE session=? AND start_ns=? LIMIT 1",
+                                (sid, int(row["window_start_ns"])) ).fetchone():
+                            db.execute("INSERT INTO eligible VALUES (?,?)", (feature_key(row), int(row["window_start_ns"])))
                 match_counts = Counter()
                 previous_sequence = -1
                 with open(folder / "packets.csv") as source:
@@ -102,12 +114,27 @@ def build(manifest_path, engine, output, session_timeout=120, progress=False):
                         if start < 0 or start % config["window_ns"] or not start <= timestamp < start + config["window_ns"]:
                             raise ValueError("packet window metadata violates C++ profile")
                         previous_sequence = sequence
-                        status, evidence = match(db, session, flow, timestamp)
+                        if db.execute("SELECT 1 FROM eligible WHERE flow=? AND window_ns=?", (flow, start)).fetchone():
+                            status, evidence = match(db, session, flow, timestamp)
+                        else:
+                            status, evidence = "coverage_incomplete", None
                         match_counts[status] += 1
+                        if progress and sum(match_counts.values()) % 50000 == 0:
+                            print(json.dumps({'type':'packet_progress','session':sid,'labelled_packets':sum(match_counts.values())}), file=sys.stderr, flush=True)
                         db.execute("INSERT INTO events VALUES (?,?,?,?,?,?,?,?,?)",
                                    (sid, sequence, flow, start,
                                     timestamp, status, evidence[0] if evidence else None,
                                     evidence[3] if evidence else None, evidence[4] if evidence else None))
+                # A source explicitly recording one packet cannot label multiple
+                # capture observations, even with an identical timestamp/tuple.
+                db.execute("""UPDATE events SET status='ambiguous',label=NULL
+                    WHERE session=? AND status='matched' AND source_line IN (
+                        SELECT e.source_line FROM events e JOIN connections c
+                        ON c.session=e.session AND c.source_line=e.source_line
+                        WHERE e.session=? AND e.status='matched' AND c.point_packet=1
+                        GROUP BY e.source_line HAVING COUNT(*)!=1)""", (sid, sid))
+                match_counts = Counter(dict(db.execute(
+                    "SELECT status,COUNT(*) FROM events WHERE session=? GROUP BY status", (sid,))))
                 if sum(match_counts.values()) != summary["decoded"]:
                     raise ValueError("packet sidecar does not reconcile with C++ decoded count")
                 rejected = sum(summary["rejected"].values())
@@ -133,8 +160,8 @@ def build(manifest_path, engine, output, session_timeout=120, progress=False):
                             FROM events WHERE session=? AND flow=? AND window_ns=?
                             """, (sid, flow, start)).fetchone()
                         corrected = db.execute("""SELECT 1 FROM corrections
-                            WHERE session=? AND start_ns<=? AND end_ns>? LIMIT 1""",
-                            (sid, start, start)).fetchone()
+                            WHERE session=? AND start_ns=? LIMIT 1""",
+                            (sid, start)).fetchone()
                         status = "accepted"
                         if row["complete"] != "1" or corrected:
                             status = "incomplete"
