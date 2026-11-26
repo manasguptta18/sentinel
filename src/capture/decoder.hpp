@@ -10,11 +10,18 @@ namespace sentinel::capture {
 
 enum class Rejection : std::size_t {
     none, unsupported_link, truncated_header, malformed_length, fragmented,
-    unsupported_protocol, invalid_timestamp, count
+    unsupported_protocol, invalid_timestamp, unsupported_ethertype, unsupported_transport, count
 };
 inline constexpr std::array<std::string_view, static_cast<std::size_t>(Rejection::count)>
     rejection_names = {"none", "unsupported_link", "truncated_header", "malformed_length",
-                       "fragmented", "unsupported_protocol", "invalid_timestamp"};
+                       "fragmented", "unsupported_protocol", "invalid_timestamp",
+                       "unsupported_ethertype", "unsupported_transport"};
+
+// These outcomes identify traffic definitively outside the direct TCP/UDP profile.
+// Decoder traversal limits and unknown/missing supported headers remain rejections.
+inline bool intentional_exclusion(Rejection reason) {
+    return reason == Rejection::unsupported_ethertype || reason == Rejection::unsupported_transport;
+}
 
 struct DecodeResult {
     std::optional<NormalizedPacket> packet;

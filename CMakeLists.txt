@@ -31,7 +31,7 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     target_compile_options(sentinel_core PRIVATE -Wall -Wextra -Wpedantic -Wconversion)
     target_compile_options(sentinel PRIVATE -Wall -Wextra -Wpedantic)
     if(SENTINEL_ENABLE_SANITIZERS)
-        target_compile_options(sentinel_core PUBLIC -fsanitize=address,undefined -fno-omit-frame-pointer)
+        target_compile_options(sentinel_core PUBLIC -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all)
         target_link_options(sentinel_core PUBLIC -fsanitize=address,undefined)
     endif()
 elseif(SENTINEL_ENABLE_SANITIZERS)
@@ -55,4 +55,12 @@ if(BUILD_TESTING)
     add_test(NAME offline.integration COMMAND "${Python3_EXECUTABLE}"
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/offline_integration.py"
         "$<TARGET_FILE:sentinel>" "${SENTINEL_ENABLE_PCAP}")
+    add_executable(acceptance_tests tests/acceptance_tests.cpp)
+    target_link_libraries(acceptance_tests PRIVATE sentinel_core)
+    add_test(NAME offline.acceptance COMMAND acceptance_tests)
+    add_test(NAME offline.acceptance.integration COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/acceptance_integration.py"
+        "$<TARGET_FILE:sentinel>" "${SENTINEL_ENABLE_PCAP}" "$<TARGET_FILE:acceptance_tests>")
+    set_tests_properties(offline.core offline.integration offline.acceptance
+        offline.acceptance.integration PROPERTIES TIMEOUT 60)
 endif()

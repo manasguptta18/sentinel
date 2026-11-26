@@ -2,6 +2,7 @@
 
 #include "capture/decoder.hpp"
 
+#include <functional>
 #include <iosfwd>
 #include <map>
 #include <vector>
@@ -19,7 +20,7 @@ struct Limits {
 struct Counters {
     std::uint64_t records{}, decoded{}, capture_truncated{}, aggregated{}, late{}, reorder_dropped{},
         flow_dropped{}, overflow{}, rows{}, incomplete_rows{}, corrections{};
-    std::array<std::uint64_t, static_cast<std::size_t>(capture::Rejection::count)> rejected{};
+    std::array<std::uint64_t, static_cast<std::size_t>(capture::Rejection::count)> rejected{}, excluded{};
     std::size_t peak_flows{}, peak_reorder{};
 };
 struct WindowKey {
@@ -58,7 +59,13 @@ private:
     bool degraded_{false}, finished_{false};
 };
 
-// Throws for unsupported/unreadable files and failed output streams.
-void process_file(const char* path, Limits limits, std::ostream& csv, std::ostream& diagnostics);
+// Called in capture order for each successfully decoded packet, before aggregation,
+// lateness or capacity admission. Capture identity belongs to the caller's context.
+// References expire at return. Exceptions abort processing and invalidate the capture.
+using PacketObserver = std::function<void(const capture::NormalizedPacket&)>;
+
+// Throws for unsupported/unreadable files, observer errors and failed output streams.
+void process_file(const char* path, Limits limits, std::ostream& csv, std::ostream& diagnostics,
+                  const PacketObserver& observer = {});
 
 }  // namespace sentinel::offline

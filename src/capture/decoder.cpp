@@ -20,14 +20,20 @@ DecodeResult decode(std::span<const std::uint8_t> data, std::uint32_t wire_bytes
     if (data.size() < 14) return reject(Rejection::truncated_header);
     std::size_t ip = 14;
     auto type = be16(data, 12);
-    for (unsigned tags = 0; type == 0x8100 || type == 0x88a8; ++tags) {
+    unsigned tags = 0;
+    std::uint32_t vlan_domain = 0;
+    for (; type == 0x8100 || type == 0x88a8; ++tags) {
         if (tags == 2) return reject(Rejection::unsupported_protocol);
         if (data.size() < ip + 4) return reject(Rejection::truncated_header);
+        // Literal VLAN stack identity, excluding priority and drop-eligibility bits.
+        vlan_domain |= static_cast<std::uint32_t>(be16(data, ip) & 0x0fffU) << (tags == 0 ? 12 : 0);
+        if (type == 0x88a8) vlan_domain |= 1U << (tags == 0 ? 25 : 24);
         type = be16(data, ip + 2);
         ip += 4;
     }
 
     NormalizedPacket packet;
+    packet.observation_domain = vlan_domain | (tags << 26U);
     packet.timestamp_ns = timestamp_ns;
     packet.source_sequence = sequence;
     std::size_t transport = 0;
@@ -40,8 +46,10 @@ DecodeResult decode(std::span<const std::uint8_t> data, std::uint32_t wire_bytes
         if ((data[ip] >> 4U) != 4 || header < 20 || total < header ||
             total > wire_bytes - ip || (be16(data, ip + 6) & 0x8000U) != 0)
             return reject(Rejection::malformed_length);
-        if ((be16(data, ip + 6) & 0x3fffU) != 0) return reject(Rejection::fragmented);
         if (data.size() < ip + header) return reject(Rejection::truncated_header);
+        if (data[ip + 9] != 6 && data[ip + 9] != 17)
+            return reject(Rejection::unsupported_transport);
+        if ((be16(data, ip + 6) & 0x3fffU) != 0) return reject(Rejection::fragmented);
         packet.ip_version = IpVersion::IPv4;
         packet.ip_bytes = total;
         std::copy_n(data.begin() + static_cast<std::ptrdiff_t>(ip + 12), 4, packet.source.address.begin());
@@ -52,8 +60,11 @@ DecodeResult decode(std::span<const std::uint8_t> data, std::uint32_t wire_bytes
     } else if (type == 0x86dd) {
         if (data.size() < ip + 40) return reject(Rejection::truncated_header);
         const auto payload = be16(data, ip + 4);
-        if ((data[ip] >> 4U) != 6 || payload == 0 || 40U + payload > wire_bytes - ip)
+        if ((data[ip] >> 4U) != 6 || 40U + payload > wire_bytes - ip)
             return reject(Rejection::malformed_length);
+        if (payload == 0 && data[ip + 6] == 59)
+            return reject(Rejection::unsupported_transport);
+        if (payload == 0) return reject(Rejection::malformed_length);
         packet.ip_version = IpVersion::IPv6;
         packet.ip_bytes = 40U + payload;
         std::copy_n(data.begin() + static_cast<std::ptrdiff_t>(ip + 8), 16, packet.source.address.begin());
@@ -78,7 +89,7 @@ DecodeResult decode(std::span<const std::uint8_t> data, std::uint32_t wire_bytes
         }
         if (protocol == 44) return reject(Rejection::fragmented);
     } else {
-        return reject(Rejection::unsupported_protocol);
+        return reject(Rejection::unsupported_ethertype);
     }
 
     std::size_t header = 0;
@@ -96,7 +107,7 @@ DecodeResult decode(std::span<const std::uint8_t> data, std::uint32_t wire_bytes
         const auto length = be16(data, transport + 4);
         if (length < 8 || length != end - transport) return reject(Rejection::malformed_length);
     } else {
-        return reject(Rejection::unsupported_protocol);
+        return reject(Rejection::unsupported_transport);
     }
     if (data.size() < transport + header) return reject(Rejection::truncated_header);
     packet.source.port = be16(data, transport);

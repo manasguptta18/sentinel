@@ -16,6 +16,13 @@ namespace {
 bool later(const capture::NormalizedPacket& a, const capture::NormalizedPacket& b) {
     return std::tie(a.timestamp_ns, a.source_sequence) > std::tie(b.timestamp_ns, b.source_sequence);
 }
+void canonical_stream(std::ostream& out) {
+    out.imbue(std::locale::classic());
+    out.setf(std::ios::dec, std::ios::basefield);
+    out.setf(std::ios::fmtflags(0), std::ios::floatfield);
+    out.unsetf(std::ios::showbase | std::ios::showpos | std::ios::showpoint | std::ios::uppercase);
+    out.width(0);
+}
 void address(std::ostream& out, const capture::Endpoint& endpoint) {
     constexpr char digits[] = "0123456789abcdef";
     for (const auto byte : endpoint.address) out << digits[byte >> 4U] << digits[byte & 15U];
@@ -31,21 +38,25 @@ Engine::Engine(Limits limits, std::ostream& csv, std::ostream& diagnostics)
     if (std::fegetround() != FE_TONEAREST)
         throw std::runtime_error("feature conversion requires round-to-nearest mode");
     reorder_.reserve(limits.reorder_slots);
-    csv_.imbue(std::locale::classic());
+    canonical_stream(csv_);
+    canonical_stream(diagnostics_);
     csv_ << "schema,window_start_ns,domain,ip_version,endpoint_a,port_a,endpoint_b,port_b,complete,"
             "protocol,packets,ip_bytes,min_ip_bytes,max_ip_bytes,mean_ip_bytes,span_ms,mean_gap_ms,"
             "minor_direction_fraction,is_bidirectional\n";
-    diagnostics_ << "{\"type\":\"config\",\"packet_schema\":\"sentinel.packet.v1\","
+    diagnostics_ << "{\"type\":\"config\",\"diagnostics_schema\":\"sentinel.offline-diagnostics.v2\","
+        "\"packet_schema\":\"sentinel.packet.v1\","
         "\"feature_schema\":\"sentinel.flow-window.v1\",\"window_ns\":" << window_ns
         << ",\"lateness_ns\":" << limits_.lateness_ns << ",\"flow_slots\":" << limits_.flow_slots
         << ",\"reorder_slots\":" << limits_.reorder_slots
-        << ",\"config_id\":\"sentinel.offline.v1/w1000000000/l" << limits_.lateness_ns
+        << ",\"config_id\":\"sentinel.offline.v2/w1000000000/l" << limits_.lateness_ns
         << "/f" << limits_.flow_slots << "/r" << limits_.reorder_slots << "\""
-        << ",\"capture_profile\":\"classic-pcap.ethernet.ip-length.v1\"}\n";
+        << ",\"capture_profile\":\"classic-pcap.ethernet.ip-length.v2\"}\n";
 }
 
 void Engine::correction(std::int64_t start, std::string_view reason) {
     degraded_ = true;
+    if (counters_.corrections == std::numeric_limits<std::uint64_t>::max())
+        throw std::overflow_error("coverage correction counter exhausted");
     ++counters_.corrections;
     diagnostics_ << "{\"type\":\"coverage_correction\",\"window_start_ns\":" << start
         << ",\"window_end_ns\":" << start + window_ns
@@ -56,6 +67,27 @@ void Engine::correction(std::int64_t start, std::string_view reason) {
 
 void Engine::ingest(std::int64_t timestamp, capture::DecodeResult result) {
     if (finished_) throw std::logic_error("input after finish");
+    const auto reason = static_cast<std::size_t>(result.rejection);
+    if (reason >= counters_.rejected.size() || result.packet.has_value() != (reason == 0))
+        throw std::invalid_argument("inconsistent decode outcome");
+    if (result.packet) {
+        const auto& packet = *result.packet;
+        if (packet.timestamp_ns != timestamp)
+            throw std::invalid_argument("packet and observation timestamp differ");
+        if ((packet.ip_version != capture::IpVersion::IPv4 && packet.ip_version != capture::IpVersion::IPv6) ||
+            (packet.protocol != capture::Protocol::TCP && packet.protocol != capture::Protocol::UDP))
+            throw std::invalid_argument("unsupported normalized packet version/protocol");
+        const std::uint32_t base = packet.ip_version == capture::IpVersion::IPv4 ? 20 : 40;
+        const std::uint32_t transport = packet.protocol == capture::Protocol::TCP ? 20 : 8;
+        if (packet.ip_bytes < base + transport || packet.ip_bytes > (base == 20 ? 65535U : 65575U))
+            throw std::invalid_argument("invalid normalized IP length");
+        if (base == 20 &&
+            (!std::all_of(packet.source.address.begin() + 4, packet.source.address.end(), [](auto b) { return b == 0; }) ||
+             !std::all_of(packet.destination.address.begin() + 4, packet.destination.address.end(), [](auto b) { return b == 0; })))
+            throw std::invalid_argument("invalid normalized IPv4 padding");
+    }
+    if (counters_.records == std::numeric_limits<std::uint64_t>::max())
+        throw std::overflow_error("input record counter exhausted");
     ++counters_.records;
     if (timestamp < 0 || timestamp > std::numeric_limits<std::int64_t>::max() - window_ns) {
         ++counters_.rejected[static_cast<std::size_t>(capture::Rejection::invalid_timestamp)];
@@ -67,14 +99,13 @@ void Engine::ingest(std::int64_t timestamp, capture::DecodeResult result) {
     max_seen_ = std::max(max_seen_, timestamp);
     const auto next_watermark = std::max<std::int64_t>(-1, max_seen_ - limits_.lateness_ns);
     if (!result.packet) {
-        const auto reason = static_cast<std::size_t>(result.rejection);
-        if (reason == 0 || reason >= counters_.rejected.size())
-            throw std::invalid_argument("missing packet rejection reason");
-        ++counters_.rejected[reason];
-        correction(start, capture::rejection_names[reason]);
+        if (capture::intentional_exclusion(result.rejection)) {
+            ++counters_.excluded[reason];
+        } else {
+            ++counters_.rejected[reason];
+            correction(start, capture::rejection_names[reason]);
+        }
     } else {
-        if (result.packet->timestamp_ns != timestamp)
-            throw std::invalid_argument("packet and observation timestamp differ");
         ++counters_.decoded;
         counters_.capture_truncated += static_cast<unsigned>(result.capture_truncated);
         if (timestamp < watermark_) {
@@ -135,12 +166,18 @@ bool Aggregate::add(const capture::NormalizedPacket& packet, bool first_directio
     if (packets == std::numeric_limits<std::uint64_t>::max() ||
         bytes > std::numeric_limits<std::uint64_t>::max() - packet.ip_bytes)
         return false;
+    if (packets == 0) {
+        min_bytes = max_bytes = packet.ip_bytes;
+        first_ts = last_ts = packet.timestamp_ns;
+    } else {
+        min_bytes = std::min(min_bytes, packet.ip_bytes);
+        max_bytes = std::max(max_bytes, packet.ip_bytes);
+        first_ts = std::min(first_ts, packet.timestamp_ns);
+        last_ts = std::max(last_ts, packet.timestamp_ns);
+    }
     ++packets;
     bytes += packet.ip_bytes;
     first_direction += static_cast<unsigned>(first_direction_packet);
-    min_bytes = std::min(min_bytes, packet.ip_bytes);
-    max_bytes = std::max(max_bytes, packet.ip_bytes);
-    last_ts = packet.timestamp_ns;
     return true;
 }
 
@@ -184,6 +221,8 @@ void Engine::finish(bool read_complete) {
     drain(std::numeric_limits<std::int64_t>::max());
     close(std::numeric_limits<std::int64_t>::max(), true);
     finished_ = true;
+    csv_.flush();
+    const bool output_complete = static_cast<bool>(csv_);
     diagnostics_ << "{\"type\":\"summary\",\"records\":" << counters_.records
         << ",\"decoded\":" << counters_.decoded << ",\"capture_truncated\":" << counters_.capture_truncated
         << ",\"aggregated\":" << counters_.aggregated
@@ -193,14 +232,23 @@ void Engine::finish(bool read_complete) {
         << ",\"corrections\":" << counters_.corrections << ",\"peak_flows\":" << counters_.peak_flows
         << ",\"peak_reorder\":" << counters_.peak_reorder
         << ",\"source_packet_loss\":null,\"source_event_loss\":null,\"read_complete\":"
-        << (read_complete ? "true" : "false") << ",\"capture_degraded\":"
+        << (read_complete ? "true" : "false") << ",\"output_complete\":"
+        << (output_complete ? "true" : "false") << ",\"capture_degraded\":"
         << (degraded_ ? "true" : "false") << ",\"rejected\":{";
     for (std::size_t i = 1; i < counters_.rejected.size(); ++i) {
+        if (capture::intentional_exclusion(static_cast<capture::Rejection>(i))) continue;
         if (i != 1) diagnostics_ << ',';
         diagnostics_ << '"' << capture::rejection_names[i] << "\":" << counters_.rejected[i];
     }
+    diagnostics_ << "},\"excluded\":{";
+    bool first = true;
+    for (std::size_t i = 1; i < counters_.excluded.size(); ++i) {
+        if (!capture::intentional_exclusion(static_cast<capture::Rejection>(i))) continue;
+        if (!first) diagnostics_ << ',';
+        first = false;
+        diagnostics_ << '"' << capture::rejection_names[i] << "\":" << counters_.excluded[i];
+    }
     diagnostics_ << "}}\n";
-    csv_.flush();
     diagnostics_.flush();
     if (!csv_ || !diagnostics_) throw std::runtime_error("output stream failed");
 }

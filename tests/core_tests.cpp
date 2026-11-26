@@ -106,7 +106,7 @@ void decoder_cases() {
     rejection(bad, capture::Rejection::malformed_length);
     bad = frame();
     bad[23] = 1;
-    rejection(bad, capture::Rejection::unsupported_protocol);
+    rejection(bad, capture::Rejection::unsupported_transport);
     bad = frame(true);
     bad[20] = 44;
     rejection(bad, capture::Rejection::fragmented);

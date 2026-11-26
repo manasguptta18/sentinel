@@ -71,3 +71,31 @@ Enabled integration tests perform 78 checks using generated classic PCAP fixture
 The implementation accepts seekable Ethernet classic PCAP 2.4 with snaplen up to 262144 bytes, IPv4 options, up to eight supported IPv6 extension headers, and up to two VLAN tags. Fragment reassembly, checksum verification and TCP stream reconstruction are outside the header-feature profile. All parser exclusions and capacity losses are visible in diagnostics. After a quality failure, subsequent rows are conservatively incomplete. Earlier rows may be invalidated by window/capture corrections. Apply the complete diagnostics stream and successful EOF before accepting complete rows.
 
 Memory limits bound reorder and flow-window entries, while library/container overhead depends on the implementation. Throughput, RSS and target-device benchmarks remain unmeasured. Upstream capture loss remains unknown. Phase 3 dataset labeling and training work has not started.
+
+## 2026-11-26 · Final Phase 2 acceptance audit
+
+The audit reproduced the following defects with independent regression fixtures before applying fixes.
+
+| Finding | Fix and evidence |
+| --- | --- |
+| Ordinary ARP/ICMP poisoned later supported windows | Definitive profile exclusions have separate counters. Mixed captures now produce the same supported-flow CSV as their TCP/UDP-only counterparts, with no loss corrections. Malformed packets, fragments, traversal limits and actual admission losses retain conservative coverage corrections. |
+| Equal tuples on different VLANs merged | The decoder assigns collision-free literal tag-stack domains, including tag count and TPID. PCP/DEI changes retain a flow's domain. Separate and stacked VLAN fixtures now remain isolated. |
+| libpcap could hide malformed on-disk lengths by snaplen trimming | A bounded raw-record header check precedes every read. Independent fixtures cover both byte orders, both timestamp precisions, caplen above snaplen/original length and invalid native timestamp fractions. |
+| Invalid normalized input mutated counters and watermark | Outcome and normalized-field invariants are validated before state mutation. Invalid input followed by valid earlier packets no longer produces spurious lateness. |
+| Caller numeric formatting or locale changed CSV/JSON | Both streams now normalize locale, numeric flags and width. Regression outputs match canonical baseline bytes. |
+| Output failure lacked explicit completion status | CSV flush precedes the summary, which reports output_complete. Real /dev/full and failed-stream tests return failure and report incomplete output. |
+| Reader did not expose packet-level alignment evidence | An optional synchronous observer now exposes source-order normalized packets before aggregation admission. Tests preserve original endpoints, nanosecond timestamps and raw record ordinals across exclusions, reverse traffic, duplicates, out-of-order input and late packets. Callback exceptions invalidate the capture. |
+
+Aggregate initialization and time extrema were hardened and tested directly. Timestamp arithmetic, checked byte/count accumulation, source-sequence bounds and bounded map/heap ownership were reviewed. A 50,000-observation stress regression exhausts both stores, verifies configured occupancy limits and reconciles every decoded disposition. No memory-safety defect was observed in the exercised decoder paths.
+
+### Final local verification
+
+GCC 14.2.0, libpcap 1.10.5 and the existing workspace-local CMake 3.31.6 toolchain were used. Release with libpcap disabled, Release enabled, ASan+UBSan disabled and ASan+UBSan enabled each passed 9/9 CTest cases. Sanitizer runs used leak detection and halt-on-error settings and produced no sanitizer diagnostics.
+
+The original CLI regressions, 15,300 core checks and 78 enabled reader integration checks still pass. Two independent acceptance suites cover the audit findings, counter equations, retroactive correction of an already emitted window, exact watermark admission, the upper timestamp boundary, output failures, sustained bounds and observer behavior. Diagnostic reconciliation counts exclude partial unreadable records and requires successful final drain. Unknown upstream loss remains null.
+
+A pinned-checkout, read-only GitHub Actions workflow defines the same four configurations on Ubuntu 24.04. Its YAML structure and four matrix entries were validated locally. Hosted execution results belong to the pull request checks and must be inspected separately from these local results.
+
+### Remaining limits
+
+Input remains seekable Ethernet classic PCAP 2.4 with bounded snaplen, two VLAN tags and eight supported IPv6 extensions. Checksums, fragment reassembly, payload semantics and TCP stream reconstruction remain outside the profile. Capture/session identity and reliable attack-label joins are Phase 3 responsibilities. Incomplete-row counts describe emission-time flags, and consumers must apply all later corrections. The header peek/restore has bounded space and unmeasured throughput overhead. Actual target-device RSS and performance benchmarks remain pending.
