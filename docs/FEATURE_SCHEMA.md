@@ -1,0 +1,32 @@
+# Feature schema
+
+Proposed schema `sentinel.flow-window.v1`. Dataset export and inference share a single finalizer. Model manifests declare the schema, ordered feature list, numeric conversion, preprocessing version, and supported observation profile.
+
+## Normalized packet input
+
+Each accepted event carries integer timestamp in nanoseconds, observation domain, IP version, TCP or UDP protocol number, source and destination addresses and ports, IP-layer length in bytes, and source metadata such as observation direction when known. Decode addresses and ports consistently across capture adapters. Use IPv4 total length or 40 plus IPv6 payload length. Exclude fragmented traffic, IPv6 jumbograms, unsupported protocols and link types, missing transport headers, and malformed lengths, with explicit counters. A record truncated after the validated transport header can supply these fields when trustworthy original length and the IP header agree with available metadata. Count supported packet observations as delivered, including genuine retransmissions. Audit known collector duplicates and offload artifacts at source level.
+
+Use one key per transport protocol and canonical endpoint pair in an observation domain. Each endpoint is an IP address and port. Order endpoints by network-order IP bytes then unsigned port. Sum both directions in each window and retain directional information for diagnostics and label transfer. Ingress and egress are observation properties independent of that canonical order.
+
+## Timing
+
+Use fixed 1-second tumbling event-time windows aligned to a fixed epoch in a shared timestamp domain. Window start is `floor(timestamp_ns / 1_000_000_000) * 1_000_000_000`. Assign a boundary event to the later window. Use 100 ms maximum lateness as the initial configuration. Order equally timed events by source sequence for reproducible replay. Close once the watermark reaches the window end, after dispatching all admitted records preceding it. Count later arrivals and record corrections to coverage for affected windows. Exclude the first and last partial windows and any window with known loss from training and baseline evaluation. Use known coverage intervals to distinguish a complete final window from EOF with unknown trailing coverage.
+
+## Ordered tensor columns
+
+| Index | Feature | Calculation |
+| --- | --- | --- |
+| 0 | `protocol` | IP transport protocol number, 6 or 17 |
+| 1 | `packets` | Total accepted observations |
+| 2 | `ip_bytes` | Sum of IP lengths |
+| 3 | `min_ip_bytes` | Minimum IP length |
+| 4 | `max_ip_bytes` | Maximum IP length |
+| 5 | `mean_ip_bytes` | `ip_bytes / packets` |
+| 6 | `span_ms` | `(last_ts_ns - first_ts_ns) / 1_000_000`, zero for one packet |
+| 7 | `mean_gap_ms` | `span_ms / (packets - 1)` for multiple packets, otherwise zero |
+| 8 | `minor_direction_fraction` | Smaller directional packet count divided by total count |
+| 9 | `is_bidirectional` | 1 if both directions occur, otherwise 0 |
+
+Store integer counts and durations with checked arithmetic. Divide in binary64 and convert in schema order to finite float32 once, with round-to-nearest ties-to-even. Quarantine overflow or invalid numeric data. Emit rows only for observed nonempty flow windows. Use feature indices 0, 1, 2 and 8 as the initial lightweight model candidate and all ten as the detailed candidate. Any training-fitted transform must be reproducible through the deployed model pipeline.
+
+Keep addresses, ports, absolute timestamps, capture IDs, interface labels, source records, completeness, join confidence, and class labels as metadata outside the model input. Keep topology-dependent and application-layer fields outside this schema. Include exact schema/configuration fingerprints in export and inference.

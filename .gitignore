@@ -1,0 +1,7 @@
+/build/
+/build-*/
+/work/
+/data/
+/artifacts/
+__pycache__/
+.venv/

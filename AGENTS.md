@@ -1,0 +1,9 @@
+# Working on SENTINEL
+
+- Check the current milestone in [progress](docs/PROGRESS.md) before expanding scope. Update progress and the feature matrix when a milestone changes. Record changes to architectural decisions in [decisions](docs/DECISIONS.md).
+- Maintain one C++ implementation for flow aggregation, windows, feature ordering, units, and numeric conversion. Treat changes to model inputs or capture semantics as versioned compatibility changes. Run offline and live adapter parity tests before accepting a new input.
+- Keep label sources, capture digests, join evidence, exclusions, and session assignments. Fit transformations using training sessions only. Keep ambiguous, unmatched, and incomplete data outside supervised training.
+- Give queues, per-shard flow slots, reorder buffers, and export buffers explicit hard limits. Expose overflows, unknown loss, and degraded coverage. Keep detection passive.
+- Use synthetic fixtures or pre-existing captures for parser and replay tests. Perform security testing only in authorized, isolated environments. Obtain explicit approval for privileged system changes, kernel attachments, or unnecessarily large dataset downloads in Phase 1.
+- Keep raw captures, generated datasets, models, and local builds out of Git. Record benchmark commands, environment, input digests, and observed results. Leave unmeasured items marked pending.
+- Configure, build, and run CTest using the commands in [README.md](README.md). Update fixtures and acceptance criteria when behavior changes.
