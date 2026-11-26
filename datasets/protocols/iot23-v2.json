@@ -1,0 +1,52 @@
+{
+  "assignments": {
+    "CTU-Honeypot-Capture-4-1": "test",
+    "CTU-Honeypot-Capture-7-1_Somfy-01": "validation",
+    "CTU-IoT-Malware-Capture-20-1": "validation",
+    "CTU-IoT-Malware-Capture-21-1": "test",
+    "CTU-IoT-Malware-Capture-34-1": "train"
+  },
+  "components": {
+    "CTU-Honeypot-Capture-4-1": "CTU-Honeypot-Capture-4-1",
+    "CTU-Honeypot-Capture-7-1_Somfy-01": "CTU-Honeypot-Capture-7-1_Somfy-01",
+    "CTU-IoT-Malware-Capture-20-1": "CTU-IoT-Malware-Capture-20-1",
+    "CTU-IoT-Malware-Capture-21-1": "CTU-IoT-Malware-Capture-21-1",
+    "CTU-IoT-Malware-Capture-34-1": "CTU-IoT-Malware-Capture-34-1"
+  },
+  "dataset_sha256": "d81610e80d17676aaf79497c5e5c4cf646bc1400f53a89a2fde5e0b67faaaa6d",
+  "features": [
+    "protocol",
+    "packets",
+    "ip_bytes",
+    "min_ip_bytes",
+    "max_ip_bytes",
+    "mean_ip_bytes",
+    "span_ms",
+    "mean_gap_ms",
+    "minor_direction_fraction",
+    "is_bidirectional"
+  ],
+  "minimum_class_windows": 20,
+  "partition_classes": {
+    "test": {
+      "0": 8994,
+      "1": 21
+    },
+    "train": {
+      "0": 1756,
+      "1": 8595
+    },
+    "validation": {
+      "0": 4799,
+      "1": 23
+    }
+  },
+  "quality_sha256": "3bc53dc5bf0268282ae47f50f3fa288be1b6cb18c2ce90c65563a2a45122c214",
+  "sampling": "training-only lowest SHA256(row_id|42), equal quotas by independent group and class",
+  "schema": "sentinel.evaluation-protocol.v1",
+  "seed": 42,
+  "selection": "validation equal-group macro-F1; tie Eco then Dummy, LogisticRegression, DecisionTree, RandomForest",
+  "test_policy": "one final predeclared comparison after selection is written",
+  "threshold": "estimator predict defaults",
+  "training_cap": 200000
+}

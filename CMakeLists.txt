@@ -7,6 +7,7 @@ option(SENTINEL_ENABLE_PCAP "Enable streaming offline libpcap support" OFF)
 option(SENTINEL_ENABLE_SANITIZERS "Enable AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
 
 add_library(sentinel_core
+    src/capture/packet.cpp
     src/capture/decoder.cpp
     src/offline/engine.cpp
     src/offline/reader.cpp)
@@ -63,4 +64,8 @@ if(BUILD_TESTING)
         "$<TARGET_FILE:sentinel>" "${SENTINEL_ENABLE_PCAP}" "$<TARGET_FILE:acceptance_tests>")
     set_tests_properties(offline.core offline.integration offline.acceptance
         offline.acceptance.integration PROPERTIES TIMEOUT 60)
+    add_test(NAME dataset.pipeline COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/dataset/test_pipeline.py"
+        "$<TARGET_FILE:sentinel>" "${SENTINEL_ENABLE_PCAP}")
+    set_tests_properties(dataset.pipeline PROPERTIES TIMEOUT 120)
 endif()

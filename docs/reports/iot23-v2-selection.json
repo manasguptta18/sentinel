@@ -1,0 +1,898 @@
+{
+  "dataset_sha256": "d81610e80d17676aaf79497c5e5c4cf646bc1400f53a89a2fde5e0b67faaaa6d",
+  "fit_warnings": {
+    "Eco/DecisionTree": [],
+    "Eco/Dummy": [],
+    "Eco/LogisticRegression": [],
+    "Eco/RandomForest": [],
+    "Precision/DecisionTree": [],
+    "Precision/Dummy": [],
+    "Precision/LogisticRegression": [],
+    "Precision/RandomForest": []
+  },
+  "numpy_version": "2.3.5",
+  "protocol_sha256": "d84c6763778a098644485d443944c878aadc124823a747aed571301e2a4d3f6a",
+  "sampling": {
+    "available": {
+      "('CTU-IoT-Malware-Capture-34-1', '0')": 1756,
+      "('CTU-IoT-Malware-Capture-34-1', '1')": 8595
+    },
+    "cap": 200000,
+    "quota_per_group_class": 100000,
+    "selected": {
+      "('CTU-IoT-Malware-Capture-34-1', '0')": 1756,
+      "('CTU-IoT-Malware-Capture-34-1', '1')": 8595
+    },
+    "selected_row_ids_sha256": "15ce385fcfbf856f2d5e099aa23fbb2612fbb5593adc9fe10bbda6d3d19d4fca"
+  },
+  "schema": "sentinel.validation-selection.v1",
+  "selected": "Precision/LogisticRegression",
+  "sklearn_version": "1.8.0",
+  "test_access": "test feature rows have not been loaded or evaluated",
+  "validation": {
+    "Eco/DecisionTree": {
+      "equal_group": {
+        "class_support": {
+          "0": 1.9937072503420061,
+          "1": 0.006292749658002736
+        },
+        "confusion_matrix": [
+          [
+            1.6078295394202284,
+            0.3858777109217545
+          ],
+          [
+            0.0,
+            0.006292749658002736
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 0.19354782947976162,
+        "macro_f1": 0.46222129101837406,
+        "malicious_precision": 0.016045955242778815,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.016045955242778808,
+        "pr_auc_note": "average precision; null when either class is absent"
+      },
+      "groups": {
+        "CTU-Honeypot-Capture-7-1_Somfy-01": {
+          "class_support": {
+            "0": 1167.0,
+            "1": 0.0
+          },
+          "confusion_matrix": [
+            [
+              717,
+              450
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 0.3856041131105398,
+          "macro_f1": 0.38057324840764334,
+          "malicious_precision": 0.0,
+          "malicious_recall": null,
+          "pr_auc_ap": null,
+          "pr_auc_note": "average precision; null when either class is absent"
+        },
+        "CTU-IoT-Malware-Capture-20-1": {
+          "class_support": {
+            "0": 3632.0,
+            "1": 23.0
+          },
+          "confusion_matrix": [
+            [
+              3631,
+              1
+            ],
+            [
+              0,
+              23
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 0.00027533039647577095,
+          "macro_f1": 0.9892928600513826,
+          "malicious_precision": 0.9583333333333334,
+          "malicious_recall": 1.0,
+          "pr_auc_ap": 0.9583333333333334,
+          "pr_auc_note": "average precision; null when either class is absent"
+        }
+      },
+      "pooled": {
+        "class_support": {
+          "0": 4799.0,
+          "1": 23.0
+        },
+        "confusion_matrix": [
+          [
+            4348,
+            451
+          ],
+          [
+            0,
+            23
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 0.09397791206501355,
+        "macro_f1": 0.5216247743375086,
+        "malicious_precision": 0.04852320675105485,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.04852320675105485,
+        "pr_auc_note": "average precision; null when either class is absent"
+      }
+    },
+    "Eco/Dummy": {
+      "equal_group": {
+        "class_support": {
+          "0": 1.9937072503420061,
+          "1": 0.006292749658002736
+        },
+        "confusion_matrix": [
+          [
+            0.0,
+            1.9937072503420061
+          ],
+          [
+            0.0,
+            0.006292749658002736
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 1.0,
+        "macro_f1": 0.003136506204827479,
+        "malicious_precision": 0.0031463748290013545,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.003146374829001354,
+        "pr_auc_note": "average precision; null when either class is absent"
+      },
+      "groups": {
+        "CTU-Honeypot-Capture-7-1_Somfy-01": {
+          "class_support": {
+            "0": 1167.0,
+            "1": 0.0
+          },
+          "confusion_matrix": [
+            [
+              0,
+              1167
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 1.0,
+          "macro_f1": 0.0,
+          "malicious_precision": 0.0,
+          "malicious_recall": null,
+          "pr_auc_ap": null,
+          "pr_auc_note": "average precision; null when either class is absent"
+        },
+        "CTU-IoT-Malware-Capture-20-1": {
+          "class_support": {
+            "0": 3632.0,
+            "1": 23.0
+          },
+          "confusion_matrix": [
+            [
+              0,
+              3632
+            ],
+            [
+              0,
+              23
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 1.0,
+          "macro_f1": 0.006253398586188146,
+          "malicious_precision": 0.006292749658002736,
+          "malicious_recall": 1.0,
+          "pr_auc_ap": 0.006292749658002736,
+          "pr_auc_note": "average precision; null when either class is absent"
+        }
+      },
+      "pooled": {
+        "class_support": {
+          "0": 4799.0,
+          "1": 23.0
+        },
+        "confusion_matrix": [
+          [
+            0,
+            4799
+          ],
+          [
+            0,
+            23
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 1.0,
+        "macro_f1": 0.004747162022703818,
+        "malicious_precision": 0.00476980506014102,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.00476980506014102,
+        "pr_auc_note": "average precision; null when either class is absent"
+      }
+    },
+    "Eco/LogisticRegression": {
+      "equal_group": {
+        "class_support": {
+          "0": 1.9937072503420061,
+          "1": 0.006292749658002736
+        },
+        "confusion_matrix": [
+          [
+            1.5744105162839799,
+            0.4192967340580009
+          ],
+          [
+            0.0,
+            0.006292749658002736
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 0.21031008137532672,
+        "macro_f1": 0.45581451109461313,
+        "malicious_precision": 0.014785961351906657,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.0325886228177425,
+        "pr_auc_note": "average precision; null when either class is absent"
+      },
+      "groups": {
+        "CTU-Honeypot-Capture-7-1_Somfy-01": {
+          "class_support": {
+            "0": 1167.0,
+            "1": 0.0
+          },
+          "confusion_matrix": [
+            [
+              678,
+              489
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 0.4190231362467866,
+          "macro_f1": 0.367479674796748,
+          "malicious_precision": 0.0,
+          "malicious_recall": null,
+          "pr_auc_ap": null,
+          "pr_auc_note": "average precision; null when either class is absent"
+        },
+        "CTU-IoT-Malware-Capture-20-1": {
+          "class_support": {
+            "0": 3632.0,
+            "1": 23.0
+          },
+          "confusion_matrix": [
+            [
+              3631,
+              1
+            ],
+            [
+              0,
+              23
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 0.00027533039647577095,
+          "macro_f1": 0.9892928600513826,
+          "malicious_precision": 0.9583333333333334,
+          "malicious_recall": 1.0,
+          "pr_auc_ap": 1.0,
+          "pr_auc_note": "average precision; null when either class is absent"
+        }
+      },
+      "pooled": {
+        "class_support": {
+          "0": 4799.0,
+          "1": 23.0
+        },
+        "confusion_matrix": [
+          [
+            4309,
+            490
+          ],
+          [
+            0,
+            23
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 0.10210460512606793,
+        "macro_f1": 0.5160110186878519,
+        "malicious_precision": 0.04483430799220273,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.0954356846473029,
+        "pr_auc_note": "average precision; null when either class is absent"
+      }
+    },
+    "Eco/RandomForest": {
+      "equal_group": {
+        "class_support": {
+          "0": 1.9937072503420061,
+          "1": 0.006292749658002736
+        },
+        "confusion_matrix": [
+          [
+            1.7972040038589703,
+            0.19650324648302492
+          ],
+          [
+            0.0,
+            0.006292749658002736
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 0.09856173540489321,
+        "macro_f1": 0.5041783910229795,
+        "malicious_precision": 0.03102995018514398,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.032542513439654405,
+        "pr_auc_note": "average precision; null when either class is absent"
+      },
+      "groups": {
+        "CTU-Honeypot-Capture-7-1_Somfy-01": {
+          "class_support": {
+            "0": 1167.0,
+            "1": 0.0
+          },
+          "confusion_matrix": [
+            [
+              938,
+              229
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 0.19622964867180806,
+          "macro_f1": 0.4456057007125891,
+          "malicious_precision": 0.0,
+          "malicious_recall": null,
+          "pr_auc_ap": null,
+          "pr_auc_note": "average precision; null when either class is absent"
+        },
+        "CTU-IoT-Malware-Capture-20-1": {
+          "class_support": {
+            "0": 3632.0,
+            "1": 23.0
+          },
+          "confusion_matrix": [
+            [
+              3631,
+              1
+            ],
+            [
+              0,
+              23
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 0.00027533039647577095,
+          "macro_f1": 0.9892928600513826,
+          "malicious_precision": 0.9583333333333334,
+          "malicious_recall": 1.0,
+          "pr_auc_ap": 0.9583333333333334,
+          "pr_auc_note": "average precision; null when either class is absent"
+        }
+      },
+      "pooled": {
+        "class_support": {
+          "0": 4799.0,
+          "1": 23.0
+        },
+        "confusion_matrix": [
+          [
+            4569,
+            230
+          ],
+          [
+            0,
+            23
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 0.04792665138570536,
+        "macro_f1": 0.5710575007116425,
+        "malicious_precision": 0.09090909090909091,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.09504132231404959,
+        "pr_auc_note": "average precision; null when either class is absent"
+      }
+    },
+    "Precision/DecisionTree": {
+      "equal_group": {
+        "class_support": {
+          "0": 1.9937072503420061,
+          "1": 0.006292749658002736
+        },
+        "confusion_matrix": [
+          [
+            1.9505887510740598,
+            0.04311849926794413
+          ],
+          [
+            0.0,
+            0.006292749658002736
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 0.021627297217556643,
+        "macro_f1": 0.6075017162091094,
+        "malicious_precision": 0.12735459626680853,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.12735459626680845,
+        "pr_auc_note": "average precision; null when either class is absent"
+      },
+      "groups": {
+        "CTU-Honeypot-Capture-7-1_Somfy-01": {
+          "class_support": {
+            "0": 1167.0,
+            "1": 0.0
+          },
+          "confusion_matrix": [
+            [
+              1117,
+              50
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 0.04284490145672665,
+          "macro_f1": 0.4890542907180385,
+          "malicious_precision": 0.0,
+          "malicious_recall": null,
+          "pr_auc_ap": null,
+          "pr_auc_note": "average precision; null when either class is absent"
+        },
+        "CTU-IoT-Malware-Capture-20-1": {
+          "class_support": {
+            "0": 3632.0,
+            "1": 23.0
+          },
+          "confusion_matrix": [
+            [
+              3631,
+              1
+            ],
+            [
+              0,
+              23
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 0.00027533039647577095,
+          "macro_f1": 0.9892928600513826,
+          "malicious_precision": 0.9583333333333334,
+          "malicious_recall": 1.0,
+          "pr_auc_ap": 0.9583333333333334,
+          "pr_auc_note": "average precision; null when either class is absent"
+        }
+      },
+      "pooled": {
+        "class_support": {
+          "0": 4799.0,
+          "1": 23.0
+        },
+        "confusion_matrix": [
+          [
+            4748,
+            51
+          ],
+          [
+            0,
+            23
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 0.010627214002917275,
+        "macro_f1": 0.7344424059374186,
+        "malicious_precision": 0.3108108108108108,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.3108108108108108,
+        "pr_auc_note": "average precision; null when either class is absent"
+      }
+    },
+    "Precision/Dummy": {
+      "equal_group": {
+        "class_support": {
+          "0": 1.9937072503420061,
+          "1": 0.006292749658002736
+        },
+        "confusion_matrix": [
+          [
+            0.0,
+            1.9937072503420061
+          ],
+          [
+            0.0,
+            0.006292749658002736
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 1.0,
+        "macro_f1": 0.003136506204827479,
+        "malicious_precision": 0.0031463748290013545,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.003146374829001354,
+        "pr_auc_note": "average precision; null when either class is absent"
+      },
+      "groups": {
+        "CTU-Honeypot-Capture-7-1_Somfy-01": {
+          "class_support": {
+            "0": 1167.0,
+            "1": 0.0
+          },
+          "confusion_matrix": [
+            [
+              0,
+              1167
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 1.0,
+          "macro_f1": 0.0,
+          "malicious_precision": 0.0,
+          "malicious_recall": null,
+          "pr_auc_ap": null,
+          "pr_auc_note": "average precision; null when either class is absent"
+        },
+        "CTU-IoT-Malware-Capture-20-1": {
+          "class_support": {
+            "0": 3632.0,
+            "1": 23.0
+          },
+          "confusion_matrix": [
+            [
+              0,
+              3632
+            ],
+            [
+              0,
+              23
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 1.0,
+          "macro_f1": 0.006253398586188146,
+          "malicious_precision": 0.006292749658002736,
+          "malicious_recall": 1.0,
+          "pr_auc_ap": 0.006292749658002736,
+          "pr_auc_note": "average precision; null when either class is absent"
+        }
+      },
+      "pooled": {
+        "class_support": {
+          "0": 4799.0,
+          "1": 23.0
+        },
+        "confusion_matrix": [
+          [
+            0,
+            4799
+          ],
+          [
+            0,
+            23
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 1.0,
+        "macro_f1": 0.004747162022703818,
+        "malicious_precision": 0.00476980506014102,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.00476980506014102,
+        "pr_auc_note": "average precision; null when either class is absent"
+      }
+    },
+    "Precision/LogisticRegression": {
+      "equal_group": {
+        "class_support": {
+          "0": 1.9937072503420061,
+          "1": 0.006292749658002736
+        },
+        "confusion_matrix": [
+          [
+            1.9505887510740598,
+            0.04311849926794413
+          ],
+          [
+            0.0,
+            0.006292749658002736
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 0.021627297217556643,
+        "macro_f1": 0.6075017162091094,
+        "malicious_precision": 0.12735459626680853,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.12806370502550213,
+        "pr_auc_note": "average precision; null when either class is absent"
+      },
+      "groups": {
+        "CTU-Honeypot-Capture-7-1_Somfy-01": {
+          "class_support": {
+            "0": 1167.0,
+            "1": 0.0
+          },
+          "confusion_matrix": [
+            [
+              1117,
+              50
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 0.04284490145672665,
+          "macro_f1": 0.4890542907180385,
+          "malicious_precision": 0.0,
+          "malicious_recall": null,
+          "pr_auc_ap": null,
+          "pr_auc_note": "average precision; null when either class is absent"
+        },
+        "CTU-IoT-Malware-Capture-20-1": {
+          "class_support": {
+            "0": 3632.0,
+            "1": 23.0
+          },
+          "confusion_matrix": [
+            [
+              3631,
+              1
+            ],
+            [
+              0,
+              23
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 0.00027533039647577095,
+          "macro_f1": 0.9892928600513826,
+          "malicious_precision": 0.9583333333333334,
+          "malicious_recall": 1.0,
+          "pr_auc_ap": 1.0,
+          "pr_auc_note": "average precision; null when either class is absent"
+        }
+      },
+      "pooled": {
+        "class_support": {
+          "0": 4799.0,
+          "1": 23.0
+        },
+        "confusion_matrix": [
+          [
+            4748,
+            51
+          ],
+          [
+            0,
+            23
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 0.010627214002917275,
+        "macro_f1": 0.7344424059374186,
+        "malicious_precision": 0.3108108108108108,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.3150684931506849,
+        "pr_auc_note": "average precision; null when either class is absent"
+      }
+    },
+    "Precision/RandomForest": {
+      "equal_group": {
+        "class_support": {
+          "0": 1.9937072503420061,
+          "1": 0.006292749658002736
+        },
+        "confusion_matrix": [
+          [
+            1.9505887510740598,
+            0.04311849926794413
+          ],
+          [
+            0.0,
+            0.006292749658002736
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 0.021627297217556643,
+        "macro_f1": 0.6075017162091094,
+        "malicious_precision": 0.12735459626680853,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.12806370502550213,
+        "pr_auc_note": "average precision; null when either class is absent"
+      },
+      "groups": {
+        "CTU-Honeypot-Capture-7-1_Somfy-01": {
+          "class_support": {
+            "0": 1167.0,
+            "1": 0.0
+          },
+          "confusion_matrix": [
+            [
+              1117,
+              50
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 0.04284490145672665,
+          "macro_f1": 0.4890542907180385,
+          "malicious_precision": 0.0,
+          "malicious_recall": null,
+          "pr_auc_ap": null,
+          "pr_auc_note": "average precision; null when either class is absent"
+        },
+        "CTU-IoT-Malware-Capture-20-1": {
+          "class_support": {
+            "0": 3632.0,
+            "1": 23.0
+          },
+          "confusion_matrix": [
+            [
+              3631,
+              1
+            ],
+            [
+              0,
+              23
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 0.00027533039647577095,
+          "macro_f1": 0.9892928600513826,
+          "malicious_precision": 0.9583333333333334,
+          "malicious_recall": 1.0,
+          "pr_auc_ap": 1.0,
+          "pr_auc_note": "average precision; null when either class is absent"
+        }
+      },
+      "pooled": {
+        "class_support": {
+          "0": 4799.0,
+          "1": 23.0
+        },
+        "confusion_matrix": [
+          [
+            4748,
+            51
+          ],
+          [
+            0,
+            23
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 0.010627214002917275,
+        "macro_f1": 0.7344424059374186,
+        "malicious_precision": 0.3108108108108108,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.3150684931506849,
+        "pr_auc_note": "average precision; null when either class is absent"
+      }
+    }
+  }
+}

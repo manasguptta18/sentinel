@@ -10,6 +10,9 @@
 namespace sentinel::offline {
 
 inline constexpr std::int64_t window_ns = 1'000'000'000;
+inline std::int64_t window_start(std::int64_t timestamp_ns) {
+    return timestamp_ns / window_ns * window_ns;
+}
 inline constexpr std::string_view feature_schema = "sentinel.flow-window.v1";
 
 struct Limits {

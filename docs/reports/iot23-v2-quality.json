@@ -1,0 +1,965 @@
+{
+  "accepted_classes": {
+    "0": 15549,
+    "1": 8639
+  },
+  "audit_layout": "per-session audit.sqlite",
+  "dataset_sha256": "d81610e80d17676aaf79497c5e5c4cf646bc1400f53a89a2fde5e0b67faaaa6d",
+  "engine_sha256": "c75e9dab8d90565aae4640c36ff9381fc4828420e7f90f6592696b3444e22b8f",
+  "feature_names": [
+    "protocol",
+    "packets",
+    "ip_bytes",
+    "min_ip_bytes",
+    "max_ip_bytes",
+    "mean_ip_bytes",
+    "span_ms",
+    "mean_gap_ms",
+    "minor_direction_fraction",
+    "is_bidirectional"
+  ],
+  "label_mapping": {
+    "Benign": 0,
+    "Malicious": 1,
+    "benign": 0
+  },
+  "manifest_sha256": "f114604033f5f5045167dffdc999f178103f2cc633e1b9fa2a3d02f776eda5d9",
+  "matching_policy": "zeek-interval.v2.single-packet-point",
+  "origin": "public-real",
+  "processing_code_sha256": "f205f21d4e5cdb75882096a172bb09ec9a9206fe5d42a7ad6133faf9971899b1",
+  "schema": "sentinel.dataset-quality.v1",
+  "sessions": {
+    "CTU-Honeypot-Capture-4-1": {
+      "accepted_classes": {
+        "0": 4886
+      },
+      "ambiguity_causes": {},
+      "audited_windows": {
+        "0": 30,
+        "1": 0
+      },
+      "capture_group": "CTU-Honeypot-Capture-4-1",
+      "capture_sha256": "3fb775c0391b6ad313a3f7845e634a277b07c3f6377346c2486ba63e1c22e90c",
+      "clock_offset_ns": 0,
+      "config": {
+        "capture_profile": "classic-pcap.ethernet.ip-length.v2",
+        "config_id": "sentinel.offline.v2/w1000000000/l100000000/f4096/r4096",
+        "diagnostics_schema": "sentinel.offline-diagnostics.v2",
+        "feature_schema": "sentinel.flow-window.v1",
+        "flow_slots": 4096,
+        "lateness_ns": 100000000,
+        "packet_schema": "sentinel.packet.v1",
+        "reorder_slots": 4096,
+        "type": "config",
+        "window_ns": 1000000000
+      },
+      "device_group": "philips-hue",
+      "exact_start_anchors": [
+        {
+          "label": 0,
+          "sequence": 6,
+          "source_line": 459,
+          "timestamp_ns": 1540469198477548000,
+          "uid": "CkHQfG3B034MyvP3W"
+        },
+        {
+          "label": 0,
+          "sequence": 29,
+          "source_line": 9,
+          "timestamp_ns": 1540469302538640000,
+          "uid": "CGm6jB4dXK71ZDWUDh"
+        },
+        {
+          "label": 0,
+          "sequence": 55,
+          "source_line": 11,
+          "timestamp_ns": 1540469385734089000,
+          "uid": "CUrxU238nt0m6yTgKf"
+        },
+        {
+          "label": 0,
+          "sequence": 62,
+          "source_line": 14,
+          "timestamp_ns": 1540469418379528000,
+          "uid": "CAvXOZ3htimWEtglii"
+        },
+        {
+          "label": 0,
+          "sequence": 21623,
+          "source_line": 458,
+          "timestamp_ns": 1540547904130404000,
+          "uid": "Caxyou4MZpRXfDBG8h"
+        },
+        {
+          "label": 0,
+          "sequence": 21451,
+          "source_line": 456,
+          "timestamp_ns": 1540547242647507000,
+          "uid": "CaITg437HfJAXTXZ44"
+        },
+        {
+          "label": 0,
+          "sequence": 21449,
+          "source_line": 457,
+          "timestamp_ns": 1540547242580300000,
+          "uid": "ChD10Y1fVGrFvMpD6g"
+        },
+        {
+          "label": 0,
+          "sequence": 21371,
+          "source_line": 455,
+          "timestamp_ns": 1540546960912617000,
+          "uid": "CDjRbg4l3sbCPrEpmh"
+        }
+      ],
+      "label_rows": {
+        "missing_duration": 1,
+        "outside_profile": 0,
+        "rows": 452,
+        "single_packet_intervals": 1,
+        "source_incomplete": 7
+      },
+      "labels_sha256": "aebe40ea0e03b120265a5c7bc140dd9b0d3fe2fce65559e84776b7dd5360e71e",
+      "packet_match_rate": 0.9856982447845872,
+      "packets": {
+        "coverage_incomplete": 6,
+        "matched": 16679,
+        "source_incomplete": 94,
+        "unmatched": 142
+      },
+      "source_class_distribution": [
+        {
+          "connections": 452,
+          "detail": "-",
+          "label": "benign"
+        }
+      ],
+      "source_counters": {
+        "aggregated": 16921,
+        "capture_degraded": false,
+        "capture_truncated": 0,
+        "corrections": 0,
+        "decoded": 16921,
+        "excluded": {
+          "unsupported_ethertype": 4743,
+          "unsupported_transport": 0
+        },
+        "flow_dropped": 0,
+        "incomplete_rows": 1,
+        "late": 0,
+        "output_complete": true,
+        "overflow": 0,
+        "peak_flows": 10,
+        "peak_reorder": 22,
+        "read_complete": true,
+        "records": 21664,
+        "rejected": {
+          "fragmented": 0,
+          "invalid_timestamp": 0,
+          "malformed_length": 0,
+          "truncated_header": 0,
+          "unsupported_link": 0,
+          "unsupported_protocol": 0
+        },
+        "reorder_dropped": 0,
+        "rows": 5028,
+        "source_event_loss": null,
+        "source_packet_loss": null,
+        "type": "summary"
+      },
+      "source_exclusion_rate": 0.21893463810930577,
+      "tolerance_ns": 0,
+      "window_quarantine_rate": 0.028241845664280008,
+      "windows": {
+        "accepted": 4886,
+        "incomplete": 1,
+        "source_incomplete": 1,
+        "unmatched": 140
+      }
+    },
+    "CTU-Honeypot-Capture-7-1_Somfy-01": {
+      "accepted_classes": {
+        "0": 1167
+      },
+      "ambiguity_causes": {},
+      "audited_windows": {
+        "0": 30,
+        "1": 0
+      },
+      "capture_group": "CTU-Honeypot-Capture-7-1",
+      "capture_sha256": "0ec756ff0e26fc6c7d985178a35206bd7bc5b8a33cc5c7a23d6bb0b103db2a2a",
+      "clock_offset_ns": 0,
+      "config": {
+        "capture_profile": "classic-pcap.ethernet.ip-length.v2",
+        "config_id": "sentinel.offline.v2/w1000000000/l100000000/f4096/r4096",
+        "diagnostics_schema": "sentinel.offline-diagnostics.v2",
+        "feature_schema": "sentinel.flow-window.v1",
+        "flow_slots": 4096,
+        "lateness_ns": 100000000,
+        "packet_schema": "sentinel.packet.v1",
+        "reorder_slots": 4096,
+        "type": "config",
+        "window_ns": 1000000000
+      },
+      "device_group": "somfy-gateway",
+      "exact_start_anchors": [
+        {
+          "label": 0,
+          "sequence": 8,
+          "source_line": 9,
+          "timestamp_ns": 1562159819172195000,
+          "uid": "CUg3u41D8SwgQw1Job"
+        },
+        {
+          "label": 0,
+          "sequence": 24,
+          "source_line": 10,
+          "timestamp_ns": 1562159849173340000,
+          "uid": "CUpk9Y381SJuOHyK2d"
+        },
+        {
+          "label": 0,
+          "sequence": 54,
+          "source_line": 20,
+          "timestamp_ns": 1562159952145222000,
+          "uid": "C7gDkZ19d7UhgM5Rxc"
+        },
+        {
+          "label": 0,
+          "sequence": 60,
+          "source_line": 11,
+          "timestamp_ns": 1562159953959669000,
+          "uid": "CC5CQA3Ptzma7a0by4"
+        },
+        {
+          "label": 0,
+          "sequence": 8179,
+          "source_line": 132,
+          "timestamp_ns": 1562164798255806000,
+          "uid": "CJsqFF39a49wClB85a"
+        },
+        {
+          "label": 0,
+          "sequence": 8172,
+          "source_line": 131,
+          "timestamp_ns": 1562164798189386000,
+          "uid": "ChH89F2587AqrZOgw1"
+        },
+        {
+          "label": 0,
+          "sequence": 8158,
+          "source_line": 130,
+          "timestamp_ns": 1562164798087180000,
+          "uid": "CgXCDk2L4MsMdYuKo9"
+        },
+        {
+          "label": 0,
+          "sequence": 8061,
+          "source_line": 129,
+          "timestamp_ns": 1562164753909988000,
+          "uid": "CQvPbq1jyfEfb2bLJh"
+        }
+      ],
+      "label_rows": {
+        "missing_duration": 0,
+        "outside_profile": 49,
+        "rows": 130,
+        "single_packet_intervals": 0,
+        "source_incomplete": 0
+      },
+      "labels_sha256": "fb37fb38393c48b064d3afd373b075ffe31063d4924a2df1c5d13fc490b830cc",
+      "packet_match_rate": 0.9986211123027424,
+      "packets": {
+        "coverage_incomplete": 9,
+        "matched": 6518
+      },
+      "source_class_distribution": [
+        {
+          "connections": 81,
+          "detail": "-",
+          "label": "benign"
+        }
+      ],
+      "source_counters": {
+        "aggregated": 6527,
+        "capture_degraded": false,
+        "capture_truncated": 0,
+        "corrections": 0,
+        "decoded": 6527,
+        "excluded": {
+          "unsupported_ethertype": 1217,
+          "unsupported_transport": 532
+        },
+        "flow_dropped": 0,
+        "incomplete_rows": 2,
+        "late": 0,
+        "output_complete": true,
+        "overflow": 0,
+        "peak_flows": 3,
+        "peak_reorder": 21,
+        "read_complete": true,
+        "records": 8276,
+        "rejected": {
+          "fragmented": 0,
+          "invalid_timestamp": 0,
+          "malformed_length": 0,
+          "truncated_header": 0,
+          "unsupported_link": 0,
+          "unsupported_protocol": 0
+        },
+        "reorder_dropped": 0,
+        "rows": 1169,
+        "source_event_loss": null,
+        "source_packet_loss": null,
+        "type": "summary"
+      },
+      "source_exclusion_rate": 0.21133397776703722,
+      "tolerance_ns": 0,
+      "window_quarantine_rate": 0.0017108639863130382,
+      "windows": {
+        "accepted": 1167,
+        "incomplete": 2
+      }
+    },
+    "CTU-IoT-Malware-Capture-20-1": {
+      "accepted_classes": {
+        "0": 3632,
+        "1": 23
+      },
+      "ambiguity_causes": {},
+      "audited_windows": {
+        "0": 30,
+        "1": 23
+      },
+      "capture_group": "CTU-IoT-Malware-Capture-20-1",
+      "capture_sha256": "4d0a00c33a4bf11228158baddd47c38f702731ea8d75ef1201061fc8bbd878b9",
+      "clock_offset_ns": 0,
+      "config": {
+        "capture_profile": "classic-pcap.ethernet.ip-length.v2",
+        "config_id": "sentinel.offline.v2/w1000000000/l100000000/f4096/r4096",
+        "diagnostics_schema": "sentinel.offline-diagnostics.v2",
+        "feature_schema": "sentinel.flow-window.v1",
+        "flow_slots": 4096,
+        "lateness_ns": 100000000,
+        "packet_schema": "sentinel.packet.v1",
+        "reorder_slots": 4096,
+        "type": "config",
+        "window_ns": 1000000000
+      },
+      "device_group": "rpi-01",
+      "exact_start_anchors": [
+        {
+          "label": 0,
+          "sequence": 2,
+          "source_line": 10,
+          "timestamp_ns": 1538478779610847000,
+          "uid": "COTbdG2BhtGBlmf6r"
+        },
+        {
+          "label": 0,
+          "sequence": 6,
+          "source_line": 12,
+          "timestamp_ns": 1538478779620088000,
+          "uid": "CeTMJi2TydRSaVdsG4"
+        },
+        {
+          "label": 0,
+          "sequence": 10,
+          "source_line": 11,
+          "timestamp_ns": 1538478789630642000,
+          "uid": "CP48WJ2HOnLuGtr5kb"
+        },
+        {
+          "label": 0,
+          "sequence": 14,
+          "source_line": 14,
+          "timestamp_ns": 1538478789634890000,
+          "uid": "CmOsCc16kkxJiJ3zF6"
+        },
+        {
+          "label": 0,
+          "sequence": 50131,
+          "source_line": 3217,
+          "timestamp_ns": 1538565109550107000,
+          "uid": "Cr70I22hK5v40Wu9mh"
+        },
+        {
+          "label": 0,
+          "sequence": 50092,
+          "source_line": 3215,
+          "timestamp_ns": 1538565043549967000,
+          "uid": "CXya0e36iFhSxS3Mf9"
+        },
+        {
+          "label": 0,
+          "sequence": 50054,
+          "source_line": 3214,
+          "timestamp_ns": 1538564976550152000,
+          "uid": "CuyoPRuDeCX9EleYd"
+        },
+        {
+          "label": 0,
+          "sequence": 50019,
+          "source_line": 3213,
+          "timestamp_ns": 1538564911550179000,
+          "uid": "CgenZ5oaUlAs8oOP8"
+        },
+        {
+          "label": 1,
+          "sequence": 150,
+          "source_line": 62,
+          "timestamp_ns": 1538479103951732000,
+          "uid": "CNgUZj2l83jIcPrLi2"
+        },
+        {
+          "label": 1,
+          "sequence": 161,
+          "source_line": 64,
+          "timestamp_ns": 1538479111185870000,
+          "uid": "CMvZfV3A0fj2GCfJs2"
+        },
+        {
+          "label": 1,
+          "sequence": 163,
+          "source_line": 68,
+          "timestamp_ns": 1538479119665537000,
+          "uid": "CkYqtu3UaUFRMgWRtl"
+        },
+        {
+          "label": 1,
+          "sequence": 212,
+          "source_line": 96,
+          "timestamp_ns": 1538479226570537000,
+          "uid": "CF49552MEZIPhghQJ3"
+        },
+        {
+          "label": 1,
+          "sequence": 24807,
+          "source_line": 1847,
+          "timestamp_ns": 1538520787472071000,
+          "uid": "CsnYKr3Uz7O6PbCqe8"
+        },
+        {
+          "label": 1,
+          "sequence": 24806,
+          "source_line": 1846,
+          "timestamp_ns": 1538520778831958000,
+          "uid": "CZIOiq4kCqrzOyTnr9"
+        },
+        {
+          "label": 1,
+          "sequence": 24803,
+          "source_line": 1844,
+          "timestamp_ns": 1538520771606545000,
+          "uid": "CJ4kZO1ywwJo2JI9hj"
+        },
+        {
+          "label": 1,
+          "sequence": 24778,
+          "source_line": 1836,
+          "timestamp_ns": 1538520732205573000,
+          "uid": "CAeI0M2CvsuJgdMglf"
+        }
+      ],
+      "label_rows": {
+        "missing_duration": 885,
+        "outside_profile": 0,
+        "rows": 3209,
+        "single_packet_intervals": 885,
+        "source_incomplete": 3
+      },
+      "labels_sha256": "ef48ad72f65efd13d517223e61e4d877ba53a082ddb8159324b18d3f310d0711",
+      "packet_match_rate": 0.14611595117334433,
+      "packets": {
+        "coverage_incomplete": 4,
+        "matched": 6021,
+        "source_incomplete": 35181,
+        "unmatched": 1
+      },
+      "source_class_distribution": [
+        {
+          "connections": 3193,
+          "detail": "-",
+          "label": "Benign"
+        },
+        {
+          "connections": 16,
+          "detail": "C&C-Torii",
+          "label": "Malicious"
+        }
+      ],
+      "source_counters": {
+        "aggregated": 41207,
+        "capture_degraded": false,
+        "capture_truncated": 0,
+        "corrections": 0,
+        "decoded": 41207,
+        "excluded": {
+          "unsupported_ethertype": 8949,
+          "unsupported_transport": 0
+        },
+        "flow_dropped": 0,
+        "incomplete_rows": 2,
+        "late": 0,
+        "output_complete": true,
+        "overflow": 0,
+        "peak_flows": 6,
+        "peak_reorder": 7,
+        "read_complete": true,
+        "records": 50156,
+        "rejected": {
+          "fragmented": 0,
+          "invalid_timestamp": 0,
+          "malformed_length": 0,
+          "truncated_header": 0,
+          "unsupported_link": 0,
+          "unsupported_protocol": 0
+        },
+        "reorder_dropped": 0,
+        "rows": 20946,
+        "source_event_loss": null,
+        "source_packet_loss": null,
+        "type": "summary"
+      },
+      "source_exclusion_rate": 0.17842331924395885,
+      "tolerance_ns": 0,
+      "window_quarantine_rate": 0.8255036761195456,
+      "windows": {
+        "accepted": 3655,
+        "incomplete": 2,
+        "source_incomplete": 17288,
+        "unmatched": 1
+      }
+    },
+    "CTU-IoT-Malware-Capture-21-1": {
+      "accepted_classes": {
+        "0": 4108,
+        "1": 21
+      },
+      "ambiguity_causes": {},
+      "audited_windows": {
+        "0": 30,
+        "1": 21
+      },
+      "capture_group": "CTU-IoT-Malware-Capture-21-1",
+      "capture_sha256": "40b6928cedcda03fe5ded8a9994ec007a6d784028f37cbc00bbe3a26a7893023",
+      "clock_offset_ns": 0,
+      "config": {
+        "capture_profile": "classic-pcap.ethernet.ip-length.v2",
+        "config_id": "sentinel.offline.v2/w1000000000/l100000000/f4096/r4096",
+        "diagnostics_schema": "sentinel.offline-diagnostics.v2",
+        "feature_schema": "sentinel.flow-window.v1",
+        "flow_slots": 4096,
+        "lateness_ns": 100000000,
+        "packet_schema": "sentinel.packet.v1",
+        "reorder_slots": 4096,
+        "type": "config",
+        "window_ns": 1000000000
+      },
+      "device_group": "rpi-05",
+      "exact_start_anchors": [
+        {
+          "label": 0,
+          "sequence": 3,
+          "source_line": 10,
+          "timestamp_ns": 1538572958715995000,
+          "uid": "Cbetl72NeXczaqQ8Lj"
+        },
+        {
+          "label": 0,
+          "sequence": 7,
+          "source_line": 11,
+          "timestamp_ns": 1538572982666603000,
+          "uid": "CUmQWl2ZA2hrbNtohe"
+        },
+        {
+          "label": 0,
+          "sequence": 9,
+          "source_line": 12,
+          "timestamp_ns": 1538572992677145000,
+          "uid": "C9oEZWtG35wx1Mqq5"
+        },
+        {
+          "label": 0,
+          "sequence": 13,
+          "source_line": 13,
+          "timestamp_ns": 1538572992679377000,
+          "uid": "CbhqpU1oZZyrP7PE6i"
+        },
+        {
+          "label": 0,
+          "sequence": 50097,
+          "source_line": 3293,
+          "timestamp_ns": 1538659000666495000,
+          "uid": "CHg7OGn02ubAXL4Fc"
+        },
+        {
+          "label": 0,
+          "sequence": 50020,
+          "source_line": 3292,
+          "timestamp_ns": 1538658859666630000,
+          "uid": "CM1PRb4VLsTg6NwpP3"
+        },
+        {
+          "label": 0,
+          "sequence": 49997,
+          "source_line": 3291,
+          "timestamp_ns": 1538658812666424000,
+          "uid": "CsqptL3U3IopamCGQ6"
+        },
+        {
+          "label": 0,
+          "sequence": 49890,
+          "source_line": 3290,
+          "timestamp_ns": 1538658604666507000,
+          "uid": "Co564F1QNSoTE46mad"
+        },
+        {
+          "label": 1,
+          "sequence": 84,
+          "source_line": 29,
+          "timestamp_ns": 1538573133455854000,
+          "uid": "CaFD7t4x11rNjJyXpe"
+        },
+        {
+          "label": 1,
+          "sequence": 92,
+          "source_line": 31,
+          "timestamp_ns": 1538573140654508000,
+          "uid": "C2gDegk8EvlOlAaJi"
+        },
+        {
+          "label": 1,
+          "sequence": 98,
+          "source_line": 34,
+          "timestamp_ns": 1538573148814347000,
+          "uid": "CY9Vox2T9RVyTvV5Zc"
+        },
+        {
+          "label": 1,
+          "sequence": 21345,
+          "source_line": 2044,
+          "timestamp_ns": 1538607127958390000,
+          "uid": "CPQreG2wGyBw1Fdqa2"
+        },
+        {
+          "label": 1,
+          "sequence": 21385,
+          "source_line": 2064,
+          "timestamp_ns": 1538607276826906000,
+          "uid": "Cqx3Nn1myl6TuT2YP6"
+        },
+        {
+          "label": 1,
+          "sequence": 21382,
+          "source_line": 2062,
+          "timestamp_ns": 1538607252491797000,
+          "uid": "C50Is73ulQc4Xfpv5e"
+        },
+        {
+          "label": 1,
+          "sequence": 21381,
+          "source_line": 2061,
+          "timestamp_ns": 1538607244011889000,
+          "uid": "C0qgcP3QHZRIkuOkm8"
+        },
+        {
+          "label": 1,
+          "sequence": 21376,
+          "source_line": 2059,
+          "timestamp_ns": 1538607236790758000,
+          "uid": "CzVVJTZ4ssdqivqr1"
+        }
+      ],
+      "label_rows": {
+        "missing_duration": 1161,
+        "outside_profile": 1,
+        "rows": 3286,
+        "single_packet_intervals": 1161,
+        "source_incomplete": 3
+      },
+      "labels_sha256": "b63db259aead078f50fc150aa97ace4d1f69576e1245334962759d978ce437eb",
+      "packet_match_rate": 0.14385212965443342,
+      "packets": {
+        "coverage_incomplete": 3,
+        "matched": 5907,
+        "source_incomplete": 35152,
+        "unmatched": 1
+      },
+      "source_class_distribution": [
+        {
+          "connections": 3271,
+          "detail": "-",
+          "label": "Benign"
+        },
+        {
+          "connections": 14,
+          "detail": "C&C-Torii",
+          "label": "Malicious"
+        }
+      ],
+      "source_counters": {
+        "aggregated": 41063,
+        "capture_degraded": false,
+        "capture_truncated": 0,
+        "corrections": 0,
+        "decoded": 41063,
+        "excluded": {
+          "unsupported_ethertype": 9146,
+          "unsupported_transport": 68
+        },
+        "flow_dropped": 0,
+        "incomplete_rows": 2,
+        "late": 0,
+        "output_complete": true,
+        "overflow": 0,
+        "peak_flows": 6,
+        "peak_reorder": 9,
+        "read_complete": true,
+        "records": 50277,
+        "rejected": {
+          "fragmented": 0,
+          "invalid_timestamp": 0,
+          "malformed_length": 0,
+          "truncated_header": 0,
+          "unsupported_link": 0,
+          "unsupported_protocol": 0
+        },
+        "reorder_dropped": 0,
+        "rows": 21394,
+        "source_event_loss": null,
+        "source_packet_loss": null,
+        "type": "summary"
+      },
+      "source_exclusion_rate": 0.18326471348728046,
+      "tolerance_ns": 0,
+      "window_quarantine_rate": 0.8070019631672432,
+      "windows": {
+        "accepted": 4129,
+        "incomplete": 2,
+        "source_incomplete": 17262,
+        "unmatched": 1
+      }
+    },
+    "CTU-IoT-Malware-Capture-34-1": {
+      "accepted_classes": {
+        "0": 1756,
+        "1": 8595
+      },
+      "ambiguity_causes": {},
+      "audited_windows": {
+        "0": 30,
+        "1": 30
+      },
+      "capture_group": "CTU-IoT-Malware-Capture-34-1",
+      "capture_sha256": "92ec7e2f6658ee4b007d0b816986c46cc0338bc5e2bec6ceaaca566c695e4699",
+      "clock_offset_ns": 0,
+      "config": {
+        "capture_profile": "classic-pcap.ethernet.ip-length.v2",
+        "config_id": "sentinel.offline.v2/w1000000000/l100000000/f4096/r4096",
+        "diagnostics_schema": "sentinel.offline-diagnostics.v2",
+        "feature_schema": "sentinel.flow-window.v1",
+        "flow_slots": 4096,
+        "lateness_ns": 100000000,
+        "packet_schema": "sentinel.packet.v1",
+        "reorder_slots": 4096,
+        "type": "config",
+        "window_ns": 1000000000
+      },
+      "device_group": "rpi-02",
+      "exact_start_anchors": [
+        {
+          "label": 0,
+          "sequence": 12,
+          "source_line": 10,
+          "timestamp_ns": 1545403824181240000,
+          "uid": "CY9lJW3gh1Eje4usP6"
+        },
+        {
+          "label": 0,
+          "sequence": 13,
+          "source_line": 11,
+          "timestamp_ns": 1545403832341331000,
+          "uid": "CcFXLynukEDnUlvgl"
+        },
+        {
+          "label": 0,
+          "sequence": 14,
+          "source_line": 20,
+          "timestamp_ns": 1545403840458700000,
+          "uid": "CkR8dc2LOAmAv9mxV4"
+        },
+        {
+          "label": 0,
+          "sequence": 269,
+          "source_line": 13,
+          "timestamp_ns": 1545403850554283000,
+          "uid": "CTWZQf2oJSvq6zmPAc"
+        },
+        {
+          "label": 0,
+          "sequence": 67272,
+          "source_line": 5082,
+          "timestamp_ns": 1545456112458258000,
+          "uid": "Cd4bta4o6R8aSgZC0c"
+        },
+        {
+          "label": 0,
+          "sequence": 67252,
+          "source_line": 5081,
+          "timestamp_ns": 1545456026458480000,
+          "uid": "CZ0qqZ1vHvVWWaT4v3"
+        },
+        {
+          "label": 0,
+          "sequence": 67244,
+          "source_line": 5080,
+          "timestamp_ns": 1545455959458383000,
+          "uid": "C55RTK2lDuc6CWHxdl"
+        },
+        {
+          "label": 0,
+          "sequence": 67241,
+          "source_line": 5079,
+          "timestamp_ns": 1545455893458210000,
+          "uid": "CISvDr2vRgMWNkJ0Lk"
+        },
+        {
+          "label": 1,
+          "sequence": 1244,
+          "source_line": 34,
+          "timestamp_ns": 1545404132353979000,
+          "uid": "CnkuiE1ejnVWSFRkzg"
+        },
+        {
+          "label": 1,
+          "sequence": 1258,
+          "source_line": 5059,
+          "timestamp_ns": 1545404139541643000,
+          "uid": "CgWRxLnD9A4DVGPhj"
+        },
+        {
+          "label": 1,
+          "sequence": 1601,
+          "source_line": 131,
+          "timestamp_ns": 1545404409843814000,
+          "uid": "C9JNfI2LrTTIXKmW5d"
+        },
+        {
+          "label": 1,
+          "sequence": 1615,
+          "source_line": 57,
+          "timestamp_ns": 1545404410924437000,
+          "uid": "C9PK3i4DqlOcw7lQ68"
+        },
+        {
+          "label": 1,
+          "sequence": 66890,
+          "source_line": 5801,
+          "timestamp_ns": 1545452605551799000,
+          "uid": "CPSnnB3x5BuMeunot"
+        },
+        {
+          "label": 1,
+          "sequence": 66889,
+          "source_line": 5047,
+          "timestamp_ns": 1545452602741650000,
+          "uid": "CNMms34XpOo6oC9xc"
+        },
+        {
+          "label": 1,
+          "sequence": 66886,
+          "source_line": 5046,
+          "timestamp_ns": 1545452595549244000,
+          "uid": "Clfsvn3cDh0ZZ8GRKd"
+        },
+        {
+          "label": 1,
+          "sequence": 66885,
+          "source_line": 5045,
+          "timestamp_ns": 1545452592741842000,
+          "uid": "C4q6Uy2hqxzu2427x2"
+        }
+      ],
+      "label_rows": {
+        "missing_duration": 17824,
+        "outside_profile": 0,
+        "rows": 23145,
+        "single_packet_intervals": 3564,
+        "source_incomplete": 11
+      },
+      "labels_sha256": "d69e49b2aae8c1bd33286936531658202dec47d989f0439bad3f8be180467a6e",
+      "packet_match_rate": 0.3642414317464031,
+      "packets": {
+        "coverage_incomplete": 106916,
+        "matched": 62278,
+        "source_incomplete": 1771,
+        "unmatched": 15
+      },
+      "source_class_distribution": [
+        {
+          "connections": 1923,
+          "detail": "-",
+          "label": "Benign"
+        },
+        {
+          "connections": 6706,
+          "detail": "C&C",
+          "label": "Malicious"
+        },
+        {
+          "connections": 14394,
+          "detail": "DDoS",
+          "label": "Malicious"
+        },
+        {
+          "connections": 122,
+          "detail": "PartOfAHorizontalPortScan",
+          "label": "Malicious"
+        }
+      ],
+      "source_counters": {
+        "aggregated": 170980,
+        "capture_degraded": true,
+        "capture_truncated": 0,
+        "corrections": 57489,
+        "decoded": 170980,
+        "excluded": {
+          "unsupported_ethertype": 5396,
+          "unsupported_transport": 0
+        },
+        "flow_dropped": 0,
+        "incomplete_rows": 9225,
+        "late": 0,
+        "output_complete": true,
+        "overflow": 0,
+        "peak_flows": 13,
+        "peak_reorder": 242,
+        "read_complete": true,
+        "records": 233865,
+        "rejected": {
+          "fragmented": 57489,
+          "invalid_timestamp": 0,
+          "malformed_length": 0,
+          "truncated_header": 0,
+          "unsupported_link": 0,
+          "unsupported_protocol": 0
+        },
+        "reorder_dropped": 0,
+        "rows": 19608,
+        "source_event_loss": null,
+        "source_packet_loss": null,
+        "type": "summary"
+      },
+      "source_exclusion_rate": 0.023073140487033118,
+      "tolerance_ns": 0,
+      "window_quarantine_rate": 0.4721032231742146,
+      "windows": {
+        "accepted": 10351,
+        "incomplete": 9225,
+        "source_incomplete": 19,
+        "unmatched": 13
+      }
+    }
+  }
+}

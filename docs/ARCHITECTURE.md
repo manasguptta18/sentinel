@@ -60,3 +60,20 @@ The decoder assigns the observed VLAN stack to the existing observation-domain f
 A caller-supplied PacketObserver receives each successfully decoded packet exactly once in source order before late/queue/flow admission, including packets that are later discarded by those policies. The caller provides capture/session identity externally and can pair it with the source record sequence. No packet history is retained by the adapter. The callback is synchronous, may copy the packet, and must preserve the floating-point environment and avoid reentering the same pipeline. A callback exception aborts processing, emits capture-wide invalidation and propagates to the caller.
 
 Engine input invariants are validated before counters, watermark or flow state change. Numeric stream flags and locales are normalized for both output streams. Aggregate extrema initialize on their first packet and remain correct for out-of-order direct updates. Counter exhaustion is an explicit failure.
+
+## Phase 3 dataset path
+
+The optional --packet-events output serializes the existing packet observer to a new CSV file with exclusive creation. It contains source record ordinal, original nanosecond timestamp, C++-assigned window start, observation domain, IP version, protocol, original oriented endpoints and IP length. The same address serializer is used by feature and packet exports, and the same C++ window-start helper is used by the engine and sidecar. Existing packet sidecars and source captures are protected from overwrite.
+
+A standard-library Python pipeline invokes the C++ executable once per session, streaming features, packet evidence and diagnostics to staging files. It uses disk-backed SQLite with a bounded page cache for original connection intervals, packet matches, corrections and window evidence. Feature values are copied from C++ CSV. Python implements label matching and provenance, with no feature calculations or analysis-window assignment.
+
+A window is accepted only when C++ coverage is complete after corrections, packet counts reconcile and every observed packet has one compatible usable binary label. Zeek missed_bytes, missing durations, unknown labels, ambiguous/reused tuples and competing intervals have explicit quarantine outcomes. Data and audit artifacts are published by a directory rename after successful generation. Failures clean incomplete staging and preserve source files and prior generations. Each session has a configurable bounded processing deadline.
+
+Split planning forms transitive components across device groups, capture groups and duplicate PCAP digests. A deterministic class-support search freezes assignments before fitting. The pilot conservatively links infected Raspberry Pi captures because scenario 8 lacks a verified physical-device identity. Baseline training consumes only the feature whitelist and uses training-only scaling. Public-real provenance, dataset hashes, manifest hashes and frozen split policy are checked before fitting.
+
+
+## Phase 3 resumed construction and evaluation
+
+Screen complete source framing with the existing C++ engine before assembly. A read error excludes the entire capture. Content-addressed per-session checkpoints bind source manifest, engine binary and processing-code digests. Atomic assembly retains a separate SQLite audit store per source. File-backed indexes bound source joins and coalesce duplicate correction intervals. Already incomplete windows have explicit coverage_incomplete outcomes and cannot become supervised observations.
+
+The protocol fixes complete independent components, input digests, feature whitelist and validation selection. Training-only group/class hash quotas protect the200,000-row cap. Evaluation has an explicit200,000-row partition bound and4096-row predict batches. Selection is exclusively written and fsynced before test features are loaded. A consumed test cannot be used to tune a subsequent experiment. The present negative result keeps Phase4 closed.

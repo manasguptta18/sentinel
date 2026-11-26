@@ -99,3 +99,51 @@ A pinned-checkout, read-only GitHub Actions workflow defines the same four confi
 ### Remaining limits
 
 Input remains seekable Ethernet classic PCAP 2.4 with bounded snaplen, two VLAN tags and eight supported IPv6 extensions. Checksums, fragment reassembly, payload semantics and TCP stream reconstruction remain outside the profile. Capture/session identity and reliable attack-label joins are Phase 3 responsibilities. Incomplete-row counts describe emission-time flags, and consumers must apply all later corrections. The header peek/restore has bounded space and unmeasured throughput overhead. Actual target-device RSS and performance benchmarks remain pending.
+
+
+## 2026-11-26 · Phase 2 merged and Phase 3 construction checkpoint
+
+PR #1 was verified at 342993a387ed6aff871ba0b7b2b7688bb420579a with successful CI, then merged into main as a3d650d27066da2bb3dfc4cd3e1cafe9602be995. The resulting tree is 901e0e2943d63b00b8be0d01066a6380583b2dd7, matching the audited source. The remote phase-3/dataset-pipeline branch was created from that merge. Local Phase 3 development uses a separate worktree preserving the existing local lineage. Plugin publication uses the remote merge as parent and verifies identical tree contents. No existing history was rewritten.
+
+### Resume inspection and resolved execution blocker
+
+The current worktree, cached datasets and existing outputs were inspected before resuming. No acquisition, build or processing job remained running. The earlier failed command reported LZMAError: Memory usage limit exceeded. The decoder budget is now 128 MiB, sufficient for the source XZ dictionary, while the expanded-file limit remains 64 MiB and aggregate download cap remains 32 MiB. Existing verified source files were reused. No successful pilot download was repeated during resume.
+
+### Implemented and measured
+
+The C++ observer now has an exclusive-create packet-events CSV adapter with checked output failures. Its window helper is shared with the engine. Python imports original labelled Zeek intervals, matches session-scoped canonical tuples with exact integer nanosecond times, applies all C++ coverage corrections, quarantines uncertain windows and retains disk-backed packet/source evidence. Feature formulas remain exclusively in C++. Acquisition verifies pinned source checksums, PCAP format and canonical release metadata. Reproducible grouping and four baseline estimators with Eco/Precision whitelists are implemented.
+
+Four complete paired IoT-23 scenarios require 12,945,882 unique source bytes. C++ emitted 61,883 candidate windows. Strict source-completeness and alignment checks accept 17,378 windows, comprising 11,180 benign and 6,198 malicious, and quarantine 44,505. In particular, nonzero Zeek missed_bytes excludes most long Torii connections. The earlier relaxed output remains preserved but is ineligible. The final labelled CSV SHA-256 is a6589ff053362197933607d59beb7a3be0e245c909f5f8f4b159390fd224b204. Reprocessing the cached captures produced the same dataset bytes. A deterministic evidence audit rechecked 180 accepted windows. Exact alignment anchors, rates and source categories are in DATASET_QUALITY.md and docs/reports.
+
+### Verified tests
+
+GCC 14.2.0, libpcap 1.10.5 and workspace-local CMake 3.31.6 compiled all four configurations. Release with libpcap OFF and ON, plus Debug ASan+UBSan with libpcap OFF and ON, each passed 10/10 CTest cases. The final enabled Python suite passed 17 tests, including packet/source alignment, exact arithmetic, source gaps, profile rejection, grouping leakage, deterministic exports, safe acquisition reuse and synthetic estimator/metric contracts. Disabled reader builds skip reader-dependent dataset cases. All original CLI, core and offline acceptance regressions remain passing. No sanitizer diagnostics were observed. CI adds a fifth pinned-dependency dataset contract job without network capture downloads.
+
+### Remaining scientific and provenance limits
+
+The pilot supplies only two independent benign components and one malicious component under the conservative device/capture/digest grouping policy. Three per class are needed for independent train/validation/test partitions. Real-data evaluation is therefore blocked, no estimators were fitted to this pilot, and no detection metrics are claimed. The baseline code is exercised only as a software contract with synthetic data. The exact blocked split and experiment reports are committed.
+
+The canonical release declares CC-BY-4.0, while mirror scenario notes retain an older authorization notice. Archive member equivalence could not be independently established without the large archive. These limitations are disclosed and raw data is not redistributed. Unknown upstream capture loss, capture-profile limitations and target-device performance measurements remain unresolved. Phase 4 has not started. The next task is to resolve source permission/provenance ambiguity and acquire sufficient independently identified, usable real groups before opening the scientific feasibility gate.
+
+The original /workspace/sentinel repository, commit 7631e1b, existing Phase 2 worktree and sentinel.bundle remain preserved. Raw captures and generated datasets remain outside Git.
+
+
+## 2026-11-26 · Resumed Phase 3: actual real-device feasibility
+
+The existing phase-3/dataset-pipeline worktree and PR#2 were preserved at remote bcd5a05b2028174139c8c8941a8da599e874c6a4 before changes. Publisher project and university-hosted dataset-root evidence establish an explicitly linked individual-scenario distribution under CC-BY2.0, alongside canonical Zenodo CC-BY4.0. Attribution, older notices, version differences, observed checksums and the absence of archive-member equivalence claims are recorded.
+
+Added complete Mirai/RPi02 and Somfy captures and screened additional Trojan42 and Echo sources. All successful capture downloads were reused. Both42 and Echo are internally truncated despite complete HTTP bytes and are rejected entirely. The extended pinned artifact budget is525,839,692 bytes, including reused inputs. Original pilot files, reports, worktrees, Phase1 history and Git bundle remain intact.
+
+A verified matcher defect treated explicit single-packet missing-duration connections as unbounded intervals. Matching policy v2 uses exact point intervals only with source packet-count evidence and quarantines duplicate claimants. All uncertainty, source gaps and time tolerances remain conservative. A publisher det_label alias is supported with original row hashes retained. On the original cached pilot, accepted windows increase from17,378 to27,183 and quarantine falls from71.92% to56.07%. Source-gapped traffic remains excluded; unknown-device Hakai remains outside all model partitions.
+
+The larger capture exposed a300-second SQLite deadline failure. Indexed source-line joins, deduplicated corrections and avoiding supervised joins for already incomplete windows resolved the operational blocker. Accepted dataset bytes on the original cached pilot are identical before and after this optimization. Every skipped normalized observation is counted as coverage_incomplete. Content-addressed session checkpoints retain completed sources across later failure, seal all artifact hashes and reject tampering. Reusing all five successful checkpoints reproduced identical combined dataset and quality bytes without re-extraction.
+
+The final usable collection has24,188 accepted windows:15,549 benign and8,639 malicious. A224-window source-evidence audit includes every eligible validation/test malicious observation. Training uses Mirai/RPi02; validation uses Torii/RPi01 and Somfy; final test uses Torii/RPi05 and Hue. All five capture digests and documented devices are disjoint across partitions. Frozen dataset digest d81610e80d17676aaf79497c5e5c4cf646bc1400f53a89a2fde5e0b67faaaa6d and quality digest bind the protocol.
+
+Deterministic group/class training quotas replace a hard failure for inputs above the200,000-row cap. This run is below the cap and uses all10,351 training rows. Validation/test are unsampled, explicitly bounded per partition, and predicted in batches. Validation equal-group macro-F1 selects Precision Logistic Regression. Selection is fsynced before test feature access and test comparisons are predeclared. The old train CLI directs ready experiments through the new frozen protocol.
+
+The selected model's actual test confusion is[[6324,2670],[0,21]], macro-F1 0.420591, malicious recall1.0, precision0.007804, AP0.007503 and benign FPR0.296865. Hue alone has54.63% false positives. Training malicious traffic is entirely TCP; held-out Torii positives mostly repeat a single-packet TCP feature vector. Only21 test malicious windows exist and can be temporally correlated. Qualified malicious labels cover C&C and horizontal scans in training and C&C-Torii in validation/test, with no qualified DDoS measurement. These results do not establish useful real-world detection.
+
+Local Release and ASan+UBSan with libpcap OFF and ON each passed10/10 CTest cases. The enabled dataset suite passed26 tests covering singleton and duplicate alignment, alias provenance, raw-source screening, checkpoint recovery and integrity, group leakage, sampling bounds/order independence, frozen selection ordering, undefined metrics and all eight estimator/tier contracts. No sanitizer diagnostic was observed. Full per-group metrics, quality, split/selection evidence, provenance and shortcut analysis are committed under docs/reports and documented in ML_FEASIBILITY.md.
+
+Recommendation: the current schema has not demonstrated sufficient benign-device generalization. Preserve this consumed test, obtain additional independent benign TCP and usable malicious groups, and use a new untouched test before changing models or features. Phase4 remains closed and was not started. No model was tuned using the final test.

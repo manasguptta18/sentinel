@@ -7,3 +7,7 @@
 - Use synthetic fixtures or pre-existing captures for parser and replay tests. Perform security testing only in authorized, isolated environments. Obtain explicit approval for privileged system changes, kernel attachments, or unnecessarily large dataset downloads in Phase 1.
 - Keep raw captures, generated datasets, models, and local builds out of Git. Record benchmark commands, environment, input digests, and observed results. Leave unmeasured items marked pending.
 - Configure, build, and run CTest using the commands in [README.md](README.md). Update fixtures and acceptance criteria when behavior changes.
+
+- Phase 3 dataset generation must consume C++ feature and packet-event exports. Maintain the feature whitelist and frozen grouping policy. Treat synthetic estimator results solely as software tests. Check the real-data feasibility gate in docs/DATASET_QUALITY.md before advancing networking milestones.
+
+- The v2 real-data test is consumed. Read docs/ML_FEASIBILITY.md before changing models or features. Preserve the frozen protocol and reports, require new untouched groups for subsequent selection, and keep Phase4 closed.

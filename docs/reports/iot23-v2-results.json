@@ -1,0 +1,1139 @@
+{
+  "dataset_sha256": "d81610e80d17676aaf79497c5e5c4cf646bc1400f53a89a2fde5e0b67faaaa6d",
+  "protocol_sha256": "d84c6763778a098644485d443944c878aadc124823a747aed571301e2a4d3f6a",
+  "schema": "sentinel.real-feasibility.v2",
+  "selected": "Precision/LogisticRegression",
+  "selection_sha256": "ed78462fcf2b9057282089e168fb16cca7ff565ff7fa16b7bba0699f1eb789a1",
+  "test": {
+    "Eco/DecisionTree": {
+      "equal_group": {
+        "class_support": {
+          "0": 1.9949140227653634,
+          "1": 0.005085977234197144
+        },
+        "confusion_matrix": [
+          [
+            1.4463330414435434,
+            0.5485809813220716
+          ],
+          [
+            0.0,
+            0.005085977234197144
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 0.27498978655809725,
+        "macro_f1": 0.42939565970096144,
+        "malicious_precision": 0.009185986549494011,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.008769572359987123,
+        "pr_auc_note": "average precision; null when either class is absent"
+      },
+      "groups": {
+        "CTU-Honeypot-Capture-4-1": {
+          "class_support": {
+            "0": 4886.0,
+            "1": 0.0
+          },
+          "confusion_matrix": [
+            [
+              2208,
+              2678
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 0.5480966025378633,
+          "macro_f1": 0.3112489427685368,
+          "malicious_precision": 0.0,
+          "malicious_recall": null,
+          "pr_auc_ap": null,
+          "pr_auc_note": "average precision; null when either class is absent"
+        },
+        "CTU-IoT-Malware-Capture-21-1": {
+          "class_support": {
+            "0": 4108.0,
+            "1": 21.0
+          },
+          "confusion_matrix": [
+            [
+              4106,
+              2
+            ],
+            [
+              0,
+              21
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 0.0004868549172346641,
+          "macro_f1": 0.9771509839077407,
+          "malicious_precision": 0.9130434782608695,
+          "malicious_recall": 1.0,
+          "pr_auc_ap": 0.88543823326432,
+          "pr_auc_note": "average precision; null when either class is absent"
+        }
+      },
+      "pooled": {
+        "class_support": {
+          "0": 8994.0,
+          "1": 21.0
+        },
+        "confusion_matrix": [
+          [
+            6314,
+            2680
+          ],
+          [
+            0,
+            21
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 0.29797642873026464,
+        "macro_f1": 0.42017898657725467,
+        "malicious_precision": 0.00777489818585709,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.007422426612771658,
+        "pr_auc_note": "average precision; null when either class is absent"
+      }
+    },
+    "Eco/Dummy": {
+      "equal_group": {
+        "class_support": {
+          "0": 1.9949140227653634,
+          "1": 0.005085977234197144
+        },
+        "confusion_matrix": [
+          [
+            0.0,
+            1.9949140227653634
+          ],
+          [
+            0.0,
+            0.005085977234197144
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 1.0,
+        "macro_f1": 0.0025365382292553006,
+        "malicious_precision": 0.0025429886170991334,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.0025429886170991304,
+        "pr_auc_note": "average precision; null when either class is absent"
+      },
+      "groups": {
+        "CTU-Honeypot-Capture-4-1": {
+          "class_support": {
+            "0": 4886.0,
+            "1": 0.0
+          },
+          "confusion_matrix": [
+            [
+              0,
+              4886
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 1.0,
+          "macro_f1": 0.0,
+          "malicious_precision": 0.0,
+          "malicious_recall": null,
+          "pr_auc_ap": null,
+          "pr_auc_note": "average precision; null when either class is absent"
+        },
+        "CTU-IoT-Malware-Capture-21-1": {
+          "class_support": {
+            "0": 4108.0,
+            "1": 21.0
+          },
+          "confusion_matrix": [
+            [
+              0,
+              4108
+            ],
+            [
+              0,
+              21
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 1.0,
+          "macro_f1": 0.005060240963855421,
+          "malicious_precision": 0.005085977234197142,
+          "malicious_recall": 1.0,
+          "pr_auc_ap": 0.005085977234197142,
+          "pr_auc_note": "average precision; null when either class is absent"
+        }
+      },
+      "pooled": {
+        "class_support": {
+          "0": 8994.0,
+          "1": 21.0
+        },
+        "confusion_matrix": [
+          [
+            0,
+            8994
+          ],
+          [
+            0,
+            21
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 1.0,
+        "macro_f1": 0.0023240371845949536,
+        "malicious_precision": 0.002329450915141431,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.002329450915141431,
+        "pr_auc_note": "average precision; null when either class is absent"
+      }
+    },
+    "Eco/LogisticRegression": {
+      "equal_group": {
+        "class_support": {
+          "0": 1.9949140227653634,
+          "1": 0.005085977234197144
+        },
+        "confusion_matrix": [
+          [
+            1.4463330414435434,
+            0.5485809813220716
+          ],
+          [
+            0.0,
+            0.005085977234197144
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 0.27498978655809725,
+        "macro_f1": 0.42939565970096144,
+        "malicious_precision": 0.009185986549494011,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.008858637767342668,
+        "pr_auc_note": "average precision; null when either class is absent"
+      },
+      "groups": {
+        "CTU-Honeypot-Capture-4-1": {
+          "class_support": {
+            "0": 4886.0,
+            "1": 0.0
+          },
+          "confusion_matrix": [
+            [
+              2208,
+              2678
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 0.5480966025378633,
+          "macro_f1": 0.3112489427685368,
+          "malicious_precision": 0.0,
+          "malicious_recall": null,
+          "pr_auc_ap": null,
+          "pr_auc_note": "average precision; null when either class is absent"
+        },
+        "CTU-IoT-Malware-Capture-21-1": {
+          "class_support": {
+            "0": 4108.0,
+            "1": 21.0
+          },
+          "confusion_matrix": [
+            [
+              4106,
+              2
+            ],
+            [
+              0,
+              21
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 0.0004868549172346641,
+          "macro_f1": 0.9771509839077407,
+          "malicious_precision": 0.9130434782608695,
+          "malicious_recall": 1.0,
+          "pr_auc_ap": 0.9329004329004329,
+          "pr_auc_note": "average precision; null when either class is absent"
+        }
+      },
+      "pooled": {
+        "class_support": {
+          "0": 8994.0,
+          "1": 21.0
+        },
+        "confusion_matrix": [
+          [
+            6314,
+            2680
+          ],
+          [
+            0,
+            21
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 0.29797642873026464,
+        "macro_f1": 0.42017898657725467,
+        "malicious_precision": 0.00777489818585709,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.007497414587226516,
+        "pr_auc_note": "average precision; null when either class is absent"
+      }
+    },
+    "Eco/RandomForest": {
+      "equal_group": {
+        "class_support": {
+          "0": 1.9949140227653634,
+          "1": 0.005085977234197144
+        },
+        "confusion_matrix": [
+          [
+            1.4465377078373214,
+            0.5483763149282934
+          ],
+          [
+            0.0,
+            0.005085977234197144
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 0.2748871924655988,
+        "macro_f1": 0.4294334707505635,
+        "malicious_precision": 0.009189383461563727,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.008779626821361181,
+        "pr_auc_note": "average precision; null when either class is absent"
+      },
+      "groups": {
+        "CTU-Honeypot-Capture-4-1": {
+          "class_support": {
+            "0": 4886.0,
+            "1": 0.0
+          },
+          "confusion_matrix": [
+            [
+              2209,
+              2677
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 0.5478919361440852,
+          "macro_f1": 0.3113460183227625,
+          "malicious_precision": 0.0,
+          "malicious_recall": null,
+          "pr_auc_ap": null,
+          "pr_auc_note": "average precision; null when either class is absent"
+        },
+        "CTU-IoT-Malware-Capture-21-1": {
+          "class_support": {
+            "0": 4108.0,
+            "1": 21.0
+          },
+          "confusion_matrix": [
+            [
+              4106,
+              2
+            ],
+            [
+              0,
+              21
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 0.0004868549172346641,
+          "macro_f1": 0.9771509839077407,
+          "malicious_precision": 0.9130434782608695,
+          "malicious_recall": 1.0,
+          "pr_auc_ap": 0.88543823326432,
+          "pr_auc_note": "average precision; null when either class is absent"
+        }
+      },
+      "pooled": {
+        "class_support": {
+          "0": 8994.0,
+          "1": 21.0
+        },
+        "confusion_matrix": [
+          [
+            6315,
+            2679
+          ],
+          [
+            0,
+            21
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 0.2978652434956638,
+        "macro_f1": 0.4202202003663884,
+        "malicious_precision": 0.0077777777777777776,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.007430934604847648,
+        "pr_auc_note": "average precision; null when either class is absent"
+      }
+    },
+    "Precision/DecisionTree": {
+      "equal_group": {
+        "class_support": {
+          "0": 1.9949140227653634,
+          "1": 0.005085977234197144
+        },
+        "confusion_matrix": [
+          [
+            1.4484172283796501,
+            0.5464967943859637
+          ],
+          [
+            0.0,
+            0.005085977234197144
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 0.27394503630203443,
+        "macro_f1": 0.4297806254199759,
+        "malicious_precision": 0.009220696323161312,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.008802709392360745,
+        "pr_auc_note": "average precision; null when either class is absent"
+      },
+      "groups": {
+        "CTU-Honeypot-Capture-4-1": {
+          "class_support": {
+            "0": 4886.0,
+            "1": 0.0
+          },
+          "confusion_matrix": [
+            [
+              2217,
+              2669
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 0.54625460499386,
+          "macro_f1": 0.3121216387441926,
+          "malicious_precision": 0.0,
+          "malicious_recall": null,
+          "pr_auc_ap": null,
+          "pr_auc_note": "average precision; null when either class is absent"
+        },
+        "CTU-IoT-Malware-Capture-21-1": {
+          "class_support": {
+            "0": 4108.0,
+            "1": 21.0
+          },
+          "confusion_matrix": [
+            [
+              4107,
+              1
+            ],
+            [
+              0,
+              21
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 0.00024342745861733204,
+          "macro_f1": 0.9883112287505839,
+          "malicious_precision": 0.9545454545454546,
+          "malicious_recall": 1.0,
+          "pr_auc_ap": 0.9329004329004329,
+          "pr_auc_note": "average precision; null when either class is absent"
+        }
+      },
+      "pooled": {
+        "class_support": {
+          "0": 8994.0,
+          "1": 21.0
+        },
+        "confusion_matrix": [
+          [
+            6324,
+            2670
+          ],
+          [
+            0,
+            21
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 0.2968645763842562,
+        "macro_f1": 0.42059099307079295,
+        "malicious_precision": 0.007803790412486065,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.00745000951730234,
+        "pr_auc_note": "average precision; null when either class is absent"
+      }
+    },
+    "Precision/Dummy": {
+      "equal_group": {
+        "class_support": {
+          "0": 1.9949140227653634,
+          "1": 0.005085977234197144
+        },
+        "confusion_matrix": [
+          [
+            0.0,
+            1.9949140227653634
+          ],
+          [
+            0.0,
+            0.005085977234197144
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 1.0,
+        "macro_f1": 0.0025365382292553006,
+        "malicious_precision": 0.0025429886170991334,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.0025429886170991304,
+        "pr_auc_note": "average precision; null when either class is absent"
+      },
+      "groups": {
+        "CTU-Honeypot-Capture-4-1": {
+          "class_support": {
+            "0": 4886.0,
+            "1": 0.0
+          },
+          "confusion_matrix": [
+            [
+              0,
+              4886
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 1.0,
+          "macro_f1": 0.0,
+          "malicious_precision": 0.0,
+          "malicious_recall": null,
+          "pr_auc_ap": null,
+          "pr_auc_note": "average precision; null when either class is absent"
+        },
+        "CTU-IoT-Malware-Capture-21-1": {
+          "class_support": {
+            "0": 4108.0,
+            "1": 21.0
+          },
+          "confusion_matrix": [
+            [
+              0,
+              4108
+            ],
+            [
+              0,
+              21
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 1.0,
+          "macro_f1": 0.005060240963855421,
+          "malicious_precision": 0.005085977234197142,
+          "malicious_recall": 1.0,
+          "pr_auc_ap": 0.005085977234197142,
+          "pr_auc_note": "average precision; null when either class is absent"
+        }
+      },
+      "pooled": {
+        "class_support": {
+          "0": 8994.0,
+          "1": 21.0
+        },
+        "confusion_matrix": [
+          [
+            0,
+            8994
+          ],
+          [
+            0,
+            21
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 1.0,
+        "macro_f1": 0.0023240371845949536,
+        "malicious_precision": 0.002329450915141431,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.002329450915141431,
+        "pr_auc_note": "average precision; null when either class is absent"
+      }
+    },
+    "Precision/LogisticRegression": {
+      "equal_group": {
+        "class_support": {
+          "0": 1.9949140227653634,
+          "1": 0.005085977234197144
+        },
+        "confusion_matrix": [
+          [
+            1.4484172283796501,
+            0.5464967943859637
+          ],
+          [
+            0.0,
+            0.005085977234197144
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 0.27394503630203443,
+        "macro_f1": 0.4297806254199759,
+        "malicious_precision": 0.009220696323161312,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.00886476558055121,
+        "pr_auc_note": "average precision; null when either class is absent"
+      },
+      "groups": {
+        "CTU-Honeypot-Capture-4-1": {
+          "class_support": {
+            "0": 4886.0,
+            "1": 0.0
+          },
+          "confusion_matrix": [
+            [
+              2217,
+              2669
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 0.54625460499386,
+          "macro_f1": 0.3121216387441926,
+          "malicious_precision": 0.0,
+          "malicious_recall": null,
+          "pr_auc_ap": null,
+          "pr_auc_note": "average precision; null when either class is absent"
+        },
+        "CTU-IoT-Malware-Capture-21-1": {
+          "class_support": {
+            "0": 4108.0,
+            "1": 21.0
+          },
+          "confusion_matrix": [
+            [
+              4107,
+              1
+            ],
+            [
+              0,
+              21
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 0.00024342745861733204,
+          "macro_f1": 0.9883112287505839,
+          "malicious_precision": 0.9545454545454546,
+          "malicious_recall": 1.0,
+          "pr_auc_ap": 0.9567099567099566,
+          "pr_auc_note": "average precision; null when either class is absent"
+        }
+      },
+      "pooled": {
+        "class_support": {
+          "0": 8994.0,
+          "1": 21.0
+        },
+        "confusion_matrix": [
+          [
+            6324,
+            2670
+          ],
+          [
+            0,
+            21
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 0.2968645763842562,
+        "macro_f1": 0.42059099307079295,
+        "malicious_precision": 0.007803790412486065,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.00750259257858011,
+        "pr_auc_note": "average precision; null when either class is absent"
+      }
+    },
+    "Precision/RandomForest": {
+      "equal_group": {
+        "class_support": {
+          "0": 1.9949140227653634,
+          "1": 0.005085977234197144
+        },
+        "confusion_matrix": [
+          [
+            1.446779897229426,
+            0.5481341255361888
+          ],
+          [
+            0.0,
+            0.005085977234197144
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 0.2747657890420222,
+        "macro_f1": 0.4294782118406685,
+        "malicious_precision": 0.009193406401408515,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.008950908060755077,
+        "pr_auc_note": "average precision; null when either class is absent"
+      },
+      "groups": {
+        "CTU-Honeypot-Capture-4-1": {
+          "class_support": {
+            "0": 4886.0,
+            "1": 0.0
+          },
+          "confusion_matrix": [
+            [
+              2209,
+              2677
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 0.5478919361440852,
+          "macro_f1": 0.3113460183227625,
+          "malicious_precision": 0.0,
+          "malicious_recall": null,
+          "pr_auc_ap": null,
+          "pr_auc_note": "average precision; null when either class is absent"
+        },
+        "CTU-IoT-Malware-Capture-21-1": {
+          "class_support": {
+            "0": 4108.0,
+            "1": 21.0
+          },
+          "confusion_matrix": [
+            [
+              4107,
+              1
+            ],
+            [
+              0,
+              21
+            ]
+          ],
+          "confusion_order": [
+            "Benign",
+            "Malicious"
+          ],
+          "false_positive_rate": 0.00024342745861733204,
+          "macro_f1": 0.9883112287505839,
+          "malicious_precision": 0.9545454545454546,
+          "malicious_recall": 1.0,
+          "pr_auc_ap": 0.9567099567099566,
+          "pr_auc_note": "average precision; null when either class is absent"
+        }
+      },
+      "pooled": {
+        "class_support": {
+          "0": 8994.0,
+          "1": 21.0
+        },
+        "confusion_matrix": [
+          [
+            6316,
+            2678
+          ],
+          [
+            0,
+            21
+          ]
+        ],
+        "confusion_order": [
+          "Benign",
+          "Malicious"
+        ],
+        "false_positive_rate": 0.29775405826106294,
+        "macro_f1": 0.42026141122680294,
+        "malicious_precision": 0.007780659503519822,
+        "malicious_recall": 1.0,
+        "pr_auc_ap": 0.007575475233347969,
+        "pr_auc_note": "average precision; null when either class is absent"
+      }
+    }
+  },
+  "test_diagnostics": {
+    "Eco": {
+      "conflicting_vector_groups": 1,
+      "distinct_vectors": 76,
+      "minimum_errors_for_any_deterministic_classifier_on_these_features": 1,
+      "rows": 9015,
+      "rows_with_training_feature_vector": 3691
+    },
+    "Precision": {
+      "conflicting_vector_groups": 1,
+      "distinct_vectors": 2470,
+      "minimum_errors_for_any_deterministic_classifier_on_these_features": 1,
+      "rows": 9015,
+      "rows_with_training_feature_vector": 2435
+    },
+    "group_features": {
+      "CTU-Honeypot-Capture-4-1": {
+        "feature_quantiles_p10_p50_p90": {
+          "ip_bytes": [
+            80.0,
+            194.0,
+            2052.0
+          ],
+          "is_bidirectional": [
+            0.0,
+            1.0,
+            1.0
+          ],
+          "max_ip_bytes": [
+            40.0,
+            79.0,
+            347.0
+          ],
+          "mean_gap_ms": [
+            8.74100018,
+            17.2390003,
+            50.3713989
+          ],
+          "mean_ip_bytes": [
+            40.0,
+            64.6666641,
+            342.0
+          ],
+          "min_ip_bytes": [
+            40.0,
+            40.0,
+            338.0
+          ],
+          "minor_direction_fraction": [
+            0.0,
+            0.333333343,
+            0.5
+          ],
+          "packets": [
+            2.0,
+            2.0,
+            6.0
+          ],
+          "protocol": [
+            6.0,
+            6.0,
+            17.0
+          ],
+          "span_ms": [
+            16.9820004,
+            17.493,
+            251.100006
+          ]
+        },
+        "support": {
+          "0": 4886
+        }
+      },
+      "CTU-IoT-Malware-Capture-21-1": {
+        "feature_quantiles_p10_p50_p90": {
+          "ip_bytes": [
+            67.0,
+            76.0,
+            152.0
+          ],
+          "is_bidirectional": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "max_ip_bytes": [
+            67.0,
+            73.0,
+            76.0
+          ],
+          "mean_gap_ms": [
+            0.0,
+            0.0,
+            31.217799760000002
+          ],
+          "mean_ip_bytes": [
+            67.0,
+            73.0,
+            76.0
+          ],
+          "min_ip_bytes": [
+            67.0,
+            73.0,
+            76.0
+          ],
+          "minor_direction_fraction": [
+            0.0,
+            0.0,
+            0.5
+          ],
+          "packets": [
+            1.0,
+            1.0,
+            2.0
+          ],
+          "protocol": [
+            17.0,
+            17.0,
+            17.0
+          ],
+          "span_ms": [
+            0.0,
+            0.0,
+            31.47860066
+          ]
+        },
+        "support": {
+          "0": 4108,
+          "1": 21
+        }
+      }
+    }
+  },
+  "validation_diagnostics": {
+    "Eco": {
+      "conflicting_vector_groups": 0,
+      "distinct_vectors": 94,
+      "minimum_errors_for_any_deterministic_classifier_on_these_features": 0,
+      "rows": 4822,
+      "rows_with_training_feature_vector": 3308
+    },
+    "Precision": {
+      "conflicting_vector_groups": 0,
+      "distinct_vectors": 1886,
+      "minimum_errors_for_any_deterministic_classifier_on_these_features": 0,
+      "rows": 4822,
+      "rows_with_training_feature_vector": 1816
+    },
+    "group_features": {
+      "CTU-Honeypot-Capture-7-1_Somfy-01": {
+        "feature_quantiles_p10_p50_p90": {
+          "ip_bytes": [
+            188.0,
+            778.0,
+            2878.0
+          ],
+          "is_bidirectional": [
+            0.0,
+            1.0,
+            1.0
+          ],
+          "max_ip_bytes": [
+            188.0,
+            349.0,
+            861.0
+          ],
+          "mean_gap_ms": [
+            0.0,
+            3.24499989,
+            56.689445480000096
+          ],
+          "mean_ip_bytes": [
+            188.0,
+            262.5,
+            336.666656
+          ],
+          "min_ip_bytes": [
+            40.0,
+            40.0,
+            328.0
+          ],
+          "minor_direction_fraction": [
+            0.0,
+            0.333333343,
+            0.5
+          ],
+          "packets": [
+            1.0,
+            4.0,
+            12.0
+          ],
+          "protocol": [
+            6.0,
+            6.0,
+            17.0
+          ],
+          "span_ms": [
+            0.0,
+            9.74300003,
+            541.4393924
+          ]
+        },
+        "support": {
+          "0": 1167
+        }
+      },
+      "CTU-IoT-Malware-Capture-20-1": {
+        "feature_quantiles_p10_p50_p90": {
+          "ip_bytes": [
+            67.0,
+            152.0,
+            152.0
+          ],
+          "is_bidirectional": [
+            0.0,
+            1.0,
+            1.0
+          ],
+          "max_ip_bytes": [
+            67.0,
+            76.0,
+            76.0
+          ],
+          "mean_gap_ms": [
+            0.0,
+            2.73200011,
+            57.96320114
+          ],
+          "mean_ip_bytes": [
+            67.0,
+            76.0,
+            76.0
+          ],
+          "min_ip_bytes": [
+            67.0,
+            76.0,
+            76.0
+          ],
+          "minor_direction_fraction": [
+            0.0,
+            0.5,
+            0.5
+          ],
+          "packets": [
+            1.0,
+            2.0,
+            2.0
+          ],
+          "protocol": [
+            17.0,
+            17.0,
+            17.0
+          ],
+          "span_ms": [
+            0.0,
+            2.73300004,
+            57.96320114
+          ]
+        },
+        "support": {
+          "0": 3632,
+          "1": 23
+        }
+      }
+    }
+  }
+}

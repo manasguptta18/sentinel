@@ -1,0 +1,327 @@
+{
+  "dataset_sha256": "d81610e80d17676aaf79497c5e5c4cf646bc1400f53a89a2fde5e0b67faaaa6d",
+  "groups": [
+    {
+      "TCP": 2686,
+      "UDP": 2200,
+      "group": "CTU-Honeypot-Capture-4-1",
+      "label": "0",
+      "partition": "test",
+      "top_eco_vectors": [
+        {
+          "vector": [
+            "6",
+            "2",
+            "80",
+            "0.5"
+          ],
+          "windows": 1971
+        },
+        {
+          "vector": [
+            "17",
+            "6",
+            "2052",
+            "0"
+          ],
+          "windows": 1134
+        },
+        {
+          "vector": [
+            "6",
+            "3",
+            "194",
+            "0.333333343"
+          ],
+          "windows": 605
+        },
+        {
+          "vector": [
+            "17",
+            "2",
+            "152",
+            "0.5"
+          ],
+          "windows": 92
+        }
+      ],
+      "windows": 4886
+    },
+    {
+      "TCP": 2,
+      "UDP": 4106,
+      "group": "CTU-IoT-Malware-Capture-21-1",
+      "label": "0",
+      "partition": "test",
+      "top_eco_vectors": [
+        {
+          "vector": [
+            "17",
+            "1",
+            "67",
+            "0"
+          ],
+          "windows": 1272
+        },
+        {
+          "vector": [
+            "17",
+            "2",
+            "146",
+            "0.5"
+          ],
+          "windows": 1059
+        },
+        {
+          "vector": [
+            "17",
+            "1",
+            "76",
+            "0"
+          ],
+          "windows": 1025
+        },
+        {
+          "vector": [
+            "17",
+            "2",
+            "152",
+            "0.5"
+          ],
+          "windows": 519
+        }
+      ],
+      "windows": 4108
+    },
+    {
+      "TCP": 21,
+      "group": "CTU-IoT-Malware-Capture-21-1",
+      "label": "1",
+      "partition": "test",
+      "top_eco_vectors": [
+        {
+          "vector": [
+            "6",
+            "1",
+            "60",
+            "0"
+          ],
+          "windows": 20
+        },
+        {
+          "vector": [
+            "6",
+            "1",
+            "40",
+            "0"
+          ],
+          "windows": 1
+        }
+      ],
+      "windows": 21
+    },
+    {
+      "TCP": 102,
+      "UDP": 1654,
+      "group": "CTU-IoT-Malware-Capture-34-1",
+      "label": "0",
+      "partition": "train",
+      "top_eco_vectors": [
+        {
+          "vector": [
+            "17",
+            "2",
+            "152",
+            "0.5"
+          ],
+          "windows": 841
+        },
+        {
+          "vector": [
+            "17",
+            "1",
+            "76",
+            "0"
+          ],
+          "windows": 581
+        },
+        {
+          "vector": [
+            "17",
+            "1",
+            "67",
+            "0"
+          ],
+          "windows": 185
+        },
+        {
+          "vector": [
+            "6",
+            "1",
+            "60",
+            "0"
+          ],
+          "windows": 82
+        }
+      ],
+      "windows": 1756
+    },
+    {
+      "TCP": 8595,
+      "group": "CTU-IoT-Malware-Capture-34-1",
+      "label": "1",
+      "partition": "train",
+      "top_eco_vectors": [
+        {
+          "vector": [
+            "6",
+            "1",
+            "60",
+            "0"
+          ],
+          "windows": 5758
+        },
+        {
+          "vector": [
+            "6",
+            "5",
+            "409",
+            "0.400000006"
+          ],
+          "windows": 813
+        },
+        {
+          "vector": [
+            "6",
+            "8",
+            "601",
+            "0.5"
+          ],
+          "windows": 533
+        },
+        {
+          "vector": [
+            "6",
+            "3",
+            "207",
+            "0.333333343"
+          ],
+          "windows": 511
+        }
+      ],
+      "windows": 8595
+    },
+    {
+      "TCP": 755,
+      "UDP": 412,
+      "group": "CTU-Honeypot-Capture-7-1_Somfy-01",
+      "label": "0",
+      "partition": "validation",
+      "top_eco_vectors": [
+        {
+          "vector": [
+            "17",
+            "1",
+            "328",
+            "0"
+          ],
+          "windows": 233
+        },
+        {
+          "vector": [
+            "6",
+            "4",
+            "778",
+            "0.5"
+          ],
+          "windows": 166
+        },
+        {
+          "vector": [
+            "6",
+            "6",
+            "2020",
+            "0.333333343"
+          ],
+          "windows": 110
+        },
+        {
+          "vector": [
+            "17",
+            "1",
+            "188",
+            "0"
+          ],
+          "windows": 91
+        }
+      ],
+      "windows": 1167
+    },
+    {
+      "TCP": 1,
+      "UDP": 3631,
+      "group": "CTU-IoT-Malware-Capture-20-1",
+      "label": "0",
+      "partition": "validation",
+      "top_eco_vectors": [
+        {
+          "vector": [
+            "17",
+            "2",
+            "152",
+            "0.5"
+          ],
+          "windows": 2001
+        },
+        {
+          "vector": [
+            "17",
+            "1",
+            "76",
+            "0"
+          ],
+          "windows": 831
+        },
+        {
+          "vector": [
+            "17",
+            "1",
+            "67",
+            "0"
+          ],
+          "windows": 407
+        },
+        {
+          "vector": [
+            "17",
+            "2",
+            "146",
+            "0.5"
+          ],
+          "windows": 285
+        }
+      ],
+      "windows": 3632
+    },
+    {
+      "TCP": 23,
+      "group": "CTU-IoT-Malware-Capture-20-1",
+      "label": "1",
+      "partition": "validation",
+      "top_eco_vectors": [
+        {
+          "vector": [
+            "6",
+            "1",
+            "60",
+            "0"
+          ],
+          "windows": 23
+        }
+      ],
+      "windows": 23
+    }
+  ],
+  "purpose": "post-evaluation descriptive analysis only; no model or threshold changes",
+  "schema": "sentinel.shortcut-audit.v1"
+}

@@ -1,0 +1,49 @@
+{
+  "dataset_sha256": "d81610e80d17676aaf79497c5e5c4cf646bc1400f53a89a2fde5e0b67faaaa6d",
+  "schema": "sentinel.qualified-label-coverage.v1",
+  "sessions": [
+    {
+      "qualified_malicious_details": [],
+      "session": "CTU-Honeypot-Capture-4-1"
+    },
+    {
+      "qualified_malicious_details": [
+        {
+          "detail": "C&C-Torii",
+          "packets": 23,
+          "windows": 23
+        }
+      ],
+      "session": "CTU-IoT-Malware-Capture-20-1"
+    },
+    {
+      "qualified_malicious_details": [
+        {
+          "detail": "C&C-Torii",
+          "packets": 21,
+          "windows": 21
+        }
+      ],
+      "session": "CTU-IoT-Malware-Capture-21-1"
+    },
+    {
+      "qualified_malicious_details": [
+        {
+          "detail": "C&C",
+          "packets": 21056,
+          "windows": 8449
+        },
+        {
+          "detail": "PartOfAHorizontalPortScan",
+          "packets": 38060,
+          "windows": 146
+        }
+      ],
+      "session": "CTU-IoT-Malware-Capture-34-1"
+    },
+    {
+      "qualified_malicious_details": [],
+      "session": "CTU-Honeypot-Capture-7-1_Somfy-01"
+    }
+  ]
+}

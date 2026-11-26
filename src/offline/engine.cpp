@@ -23,10 +23,7 @@ void canonical_stream(std::ostream& out) {
     out.unsetf(std::ios::showbase | std::ios::showpos | std::ios::showpoint | std::ios::uppercase);
     out.width(0);
 }
-void address(std::ostream& out, const capture::Endpoint& endpoint) {
-    constexpr char digits[] = "0123456789abcdef";
-    for (const auto byte : endpoint.address) out << digits[byte >> 4U] << digits[byte & 15U];
-}
+
 }
 
 Engine::Engine(Limits limits, std::ostream& csv, std::ostream& diagnostics)
@@ -94,7 +91,7 @@ void Engine::ingest(std::int64_t timestamp, capture::DecodeResult result) {
         correction(0, "invalid_timestamp");
         return;
     }
-    const auto start = timestamp / window_ns * window_ns;
+    const auto start = window_start(timestamp);
     if (first_window_ < 0 || start < first_window_) first_window_ = start;
     max_seen_ = std::max(max_seen_, timestamp);
     const auto next_watermark = std::max<std::int64_t>(-1, max_seen_ - limits_.lateness_ns);
@@ -141,7 +138,7 @@ void Engine::drain(std::int64_t watermark) {
 
 void Engine::aggregate(const capture::NormalizedPacket& packet) {
     close(packet.timestamp_ns, false);
-    const WindowKey key{packet.timestamp_ns / window_ns * window_ns, capture::flow_key(packet)};
+    const WindowKey key{window_start(packet.timestamp_ns), capture::flow_key(packet)};
     auto it = flows_.find(key);
     if (it == flows_.end()) {
         if (flows_.size() == limits_.flow_slots) {
@@ -204,9 +201,9 @@ void Engine::emit(const WindowKey& key, const Aggregate& value, bool complete) {
         smaller > 0 ? 1.0 : 0.0};
     csv_ << feature_schema << ',' << key.start << ',' << key.flow.observation_domain << ','
          << static_cast<unsigned>(key.flow.ip_version) << ',';
-    address(csv_, key.flow.first);
+    capture::write_address(csv_, key.flow.first);
     csv_ << ',' << key.flow.first.port << ',';
-    address(csv_, key.flow.second);
+    capture::write_address(csv_, key.flow.second);
     csv_ << ',' << key.flow.second.port << ',' << static_cast<unsigned>(complete);
     csv_ << std::setprecision(std::numeric_limits<float>::max_digits10);
     for (const auto feature : features) csv_ << ',' << static_cast<float>(feature);

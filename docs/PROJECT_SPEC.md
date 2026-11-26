@@ -15,3 +15,14 @@ SENTINEL observes network traffic on a Linux device and emits timely security al
 ## Phase 1 boundary
 
 Deliver a tested C++20/CMake scaffold, environment and dataset research, and a design with measurable milestones. Subsequent milestones implement collection, features, training, inference, alerting, and benchmarks. Target hardware and production operating thresholds are pending.
+
+## Dataset and feasibility checkpoint
+
+Phase 3 constructs labelled windows with the existing C++ engine and packet observer. Python imports original labels, matches packet tuples and exact times to connection intervals, applies coverage corrections and records provenance. Incomplete, conflicting, ambiguous and unmatched evidence is quarantined.
+
+Before live/concurrent and kernel networking milestones, evaluate fixed baseline classifiers only when independent session/device/capture groups support train, validation and test. Compare the four-feature Eco and ten-feature Precision candidates. A blocked result must report missing support and retain the gate, with no scientific performance claim from synthetic fixtures or random row splits.
+
+
+## Current feasibility evidence
+
+Phase3 now reports a fixed, independently grouped real-device experiment and its negative generalization outcome. An experiment can be correctly implemented while failing the detection objective. The current feature schema has not demonstrated acceptable false-positive behavior on held-out benign devices. Preserve the consumed test and require new independent data before subsequent model/feature selection. Phase4 remains out of scope.
