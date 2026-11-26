@@ -1,15 +1,41 @@
 cmake_minimum_required(VERSION 3.20)
 
 project(Sentinel VERSION 0.1.0 LANGUAGES CXX)
-
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+option(SENTINEL_ENABLE_PCAP "Enable streaming offline libpcap support" OFF)
+option(SENTINEL_ENABLE_SANITIZERS "Enable AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
+
+add_library(sentinel_core
+    src/capture/decoder.cpp
+    src/offline/engine.cpp
+    src/offline/reader.cpp)
+target_include_directories(sentinel_core PUBLIC src)
+target_compile_features(sentinel_core PUBLIC cxx_std_20)
+
+if(SENTINEL_ENABLE_PCAP)
+    find_package(PkgConfig REQUIRED)
+    pkg_check_modules(PCAP QUIET IMPORTED_TARGET libpcap>=1.5.1)
+    if(NOT PCAP_FOUND)
+        message(FATAL_ERROR "SENTINEL_ENABLE_PCAP requires libpcap development files and pkg-config. Install libpcap-dev or set PKG_CONFIG_PATH. Disable with -DSENTINEL_ENABLE_PCAP=OFF.")
+    endif()
+    target_link_libraries(sentinel_core PRIVATE PkgConfig::PCAP)
+    target_compile_definitions(sentinel_core PRIVATE SENTINEL_HAS_PCAP=1)
+endif()
+
 add_executable(sentinel src/main.cpp)
-target_compile_features(sentinel PRIVATE cxx_std_20)
+target_link_libraries(sentinel PRIVATE sentinel_core)
 target_compile_definitions(sentinel PRIVATE SENTINEL_VERSION="${PROJECT_VERSION}")
 
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(sentinel_core PRIVATE -Wall -Wextra -Wpedantic -Wconversion)
     target_compile_options(sentinel PRIVATE -Wall -Wextra -Wpedantic)
+    if(SENTINEL_ENABLE_SANITIZERS)
+        target_compile_options(sentinel_core PUBLIC -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all)
+        target_link_options(sentinel_core PUBLIC -fsanitize=address,undefined)
+    endif()
+elseif(SENTINEL_ENABLE_SANITIZERS)
+    message(FATAL_ERROR "Sanitizers require GCC or Clang")
 endif()
 
 include(CTest)
@@ -22,4 +48,19 @@ if(BUILD_TESTING)
                 "-DVERSION=${PROJECT_VERSION}"
                 -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_cli.cmake")
     endforeach()
+    add_executable(core_tests tests/core_tests.cpp)
+    target_link_libraries(core_tests PRIVATE sentinel_core)
+    add_test(NAME offline.core COMMAND core_tests)
+    find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    add_test(NAME offline.integration COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/offline_integration.py"
+        "$<TARGET_FILE:sentinel>" "${SENTINEL_ENABLE_PCAP}")
+    add_executable(acceptance_tests tests/acceptance_tests.cpp)
+    target_link_libraries(acceptance_tests PRIVATE sentinel_core)
+    add_test(NAME offline.acceptance COMMAND acceptance_tests)
+    add_test(NAME offline.acceptance.integration COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/acceptance_integration.py"
+        "$<TARGET_FILE:sentinel>" "${SENTINEL_ENABLE_PCAP}" "$<TARGET_FILE:acceptance_tests>")
+    set_tests_properties(offline.core offline.integration offline.acceptance
+        offline.acceptance.integration PROPERTIES TIMEOUT 60)
 endif()

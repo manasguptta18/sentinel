@@ -1,0 +1,56 @@
+name: Offline core acceptance
+
+on:
+  push:
+    branches: [phase-2/packet-capture]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    name: ${{ matrix.build.type }} / libpcap ${{ matrix.pcap }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        pcap: ["OFF", "ON"]
+        build:
+          - type: Release
+            sanitizers: "OFF"
+          - type: Debug
+            sanitizers: "ON"
+    env:
+      ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+      UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+    steps:
+      - name: Check out the proposed commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes cmake g++ pkg-config python3
+      - name: Install optional capture dependency
+        if: matrix.pcap == 'ON'
+        run: sudo apt-get install --yes libpcap-dev
+      - name: Record toolchain
+        run: |
+          g++ --version
+          cmake --version
+          python3 --version
+      - name: Configure
+        run: >-
+          cmake -S . -B build
+          -DCMAKE_BUILD_TYPE=${{ matrix.build.type }}
+          -DSENTINEL_ENABLE_PCAP=${{ matrix.pcap }}
+          -DSENTINEL_ENABLE_SANITIZERS=${{ matrix.build.sanitizers }}
+      - name: Build
+        run: cmake --build build --parallel 2
+      - name: Test
+        run: ctest --test-dir build --output-on-failure

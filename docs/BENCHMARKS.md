@@ -1,6 +1,6 @@
 # Benchmark protocol
 
-Phase 1 verified the CLI build and behavior. Packet throughput, CPU cost, memory cost, alert latency and model quality measurements are pending. No benchmark numbers are available.
+Phases 1 and 2 verified CLI behavior and offline correctness with synthetic fixtures. Packet throughput, CPU cost, memory cost, alert latency and model quality measurements are pending. No benchmark numbers are available.
 
 ## Reproducible run manifest
 
