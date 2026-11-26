@@ -12,3 +12,12 @@ The following Phase 1 choices are provisional until validated against captures a
 | Use libpcap as the baseline and XDP ingress plus a verified TC or TCX egress path as an optional backend. | A single active backend per observation domain avoids duplication. Coverage and fallback are visible, and passive verdicts preserve forwarding. |
 | Use per-shard ownership and capped storage. | Workers can aggregate without shared flow updates. Full queues and tables have explicit, observable admission outcomes. |
 | Adapt detailed-model admission first and retain fixed feature geometry. | The controller reduces inference work while preserving the model input contract and reporting missed escalations. |
+
+## Phase 2 decisions
+
+- Extend the pre-existing remote capture foundation on phase-2/packet-capture. Keep the original Phase 1 checkout and Git bundle as preserved artifacts.
+- Use ordered flow-window keys and a preallocated reorder heap. This bounds active state and streams canonical output without collecting an entire capture in memory.
+- Stream retrospective coverage corrections alongside rows. A loss or exclusion conservatively degrades subsequent rows until EOF, and unknown-time errors invalidate the capture. Consumers must apply corrections before accepting complete rows.
+- Treat the first and last observed windows as incomplete until external coverage bounds are available. Continue counting duplicate observations because identical bytes and timestamps can represent genuine traffic.
+- Require classic PCAP 2.4, plain Ethernet link metadata, and a bounded snaplen. Use the same validated descriptor for libpcap ownership. Support extension header structure with an eight-header limit and exclude fragments. Leave checksum and stream validation outside this header-derived feature profile.
+- Keep the original CLI regression outputs and introduce offline invocation through --offline, documented in the README. Build the core without libpcap, and give an explicit dependency error when the optional reader is requested.

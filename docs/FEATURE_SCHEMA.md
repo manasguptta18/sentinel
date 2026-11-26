@@ -1,6 +1,6 @@
 # Feature schema
 
-Proposed schema `sentinel.flow-window.v1`. Dataset export and inference share a single finalizer. Model manifests declare the schema, ordered feature list, numeric conversion, preprocessing version, and supported observation profile.
+Implemented Phase 2 schema `sentinel.flow-window.v1`. Dataset export and inference share a single finalizer. Model manifests declare the schema, ordered feature list, numeric conversion, preprocessing version, and supported observation profile.
 
 ## Normalized packet input
 
@@ -30,3 +30,11 @@ Use fixed 1-second tumbling event-time windows aligned to a fixed epoch in a sha
 Store integer counts and durations with checked arithmetic. Divide in binary64 and convert in schema order to finite float32 once, with round-to-nearest ties-to-even. Quarantine overflow or invalid numeric data. Emit rows only for observed nonempty flow windows. Use feature indices 0, 1, 2 and 8 as the initial lightweight model candidate and all ten as the detailed candidate. Any training-fitted transform must be reproducible through the deployed model pipeline.
 
 Keep addresses, ports, absolute timestamps, capture IDs, interface labels, source records, completeness, join confidence, and class labels as metadata outside the model input. Keep topology-dependent and application-layer fields outside this schema. Include exact schema/configuration fingerprints in export and inference.
+
+## Offline export contract
+
+The C++ finalizer emits the ten tensor columns after eight metadata columns and a completeness flag. Float32 values use nine significant decimal digits for round-trip recovery, the classic locale, and round-to-nearest ties-to-even. Integer accumulation is checked before mutation. An overflowing observation is excluded and counted, with a coverage correction that quarantines the affected window and subsequent output.
+
+The diagnostic configuration record contains a stable textual identifier encoding window length, lateness, flow capacity and reorder capacity, along with the packet schema, feature schema and observation profile. The offline adapter uses nanoseconds from classic PCAP timestamps and source-order sequence numbers. Capture start/end bounds are unknown, so first and last observed windows are conservatively incomplete.
+
+Apply every window correction retroactively to its half-open interval. A capture-scoped correction invalidates every row. The summary exposes persistent degradation, rejected records by reason, truncation with sufficient headers, aggregation, each capacity loss, late arrivals, overflow, emitted/incomplete rows and peak occupancy. Source capture loss is unknown. Source identifiers, original capture digests and external coverage intervals will belong to later dataset manifests.
