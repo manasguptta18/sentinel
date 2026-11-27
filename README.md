@@ -1,12 +1,18 @@
 # SENTINEL
 
-The revised project goal is to compress an intrusion-detection ML model so it uses less storage, RAM and CPU, with minimal loss of detection quality. Development starts on a Linux laptop. Current work is **revised Phase 1: Network Traffic Analysis**. Dataset suitability is now researched at the user’s request; acquisition and model selection/training remain future work.
+The revised project goal is to compress an intrusion-detection ML model so it uses less storage, RAM and CPU, with minimal loss of detection quality. Development starts on a Linux laptop. Current work is **revised Phase 2: labelled raw-data selection**. The all28 engine has run successfully on the user’s Omarchy laptop. A small authentic raw/labelled pilot is verified; no model is trained.
 
 The C++20 engine now supports28 selectable features for recorded PCAP and passive live inspection. Omit --features to preserve the original ten-feature output, or use --features all / an ordered name list. No model is trained. The strict reader, bounded flow/window engine and original feature formulas are reused. The new Linux sentinel-inspect tool inspects features from an existing PCAP or an explicitly authorized live interface, and measures a synthetic extraction workload. It is passive and does not implement a trained detector.
 
-Previous code, branches, datasets outside Git and experimental reports are preserved. The new branch is revised/phase-1-traffic-analysis; phase-3/dataset-pipeline and PR#2 are historical work and remain unchanged. [Earlier specification](docs/LEGACY_PROJECT_SPEC.md) and [earlier roadmap](docs/LEGACY_IMPLEMENTATION_PLAN.md) retain the former scope.
+Previous code, branches, datasets outside Git and experimental reports are preserved. Current branch: revised/phase-2-dataset-selection, based on preserved revised/phase-1-traffic-analysis. phase-3/dataset-pipeline and PR#2 are historical work and remain unchanged. [Earlier specification](docs/LEGACY_PROJECT_SPEC.md) and [earlier roadmap](docs/LEGACY_IMPLEMENTATION_PLAN.md) retain the former scope.
 
-## One local test block for Omarchy
+## Current dataset decision
+
+[Complete source comparison, measured pilot and one local command block](docs/revised/RAW_DATASET_SELECTION.md). **IoT-23 v1 is the best immediate construction source**, using original PCAPs and labelled Zeek logs. A new complete Muhstik pair plus reused Hue traffic produced325,550 reproducible all28 rows:11,178 normal and314,372 malicious. Two captures, severe imbalance and no decoded IPv6 make this a plumbing pilot, not sufficient training/evaluation data. CTU-13 is unsuitable as the primary two-class raw source because full mixed PCAPs are withheld. Corrected CICIDS2017 annotations are a broader follow-up candidate. No raw captures or generated datasets are committed.
+
+[Laptop measurement](docs/revised/LAPTOP_LIVE_RESULTS.md): user reports all28,30s,2,377 captured,2,373 processed,0.26% of one core and6.49MiB peak RAM. Four intentional unsupported exclusions reconcile the counts;99 rows include9 incomplete,1,183 snapshots are truncated with zero truncated-header errors, reported drops are zero and upstream loss is unknown. Raw logs/hardware/build are not independently verified; training_eligible=false.
+
+## One local engine test block for Omarchy
 
 Run from your Sentinel checkout. Package installation and the capture command use sudo on your own laptop. Only name an interface you own or are explicitly authorized to monitor. Normal browsing during an optional ten-second capture is sufficient; no attack traffic is needed. Set RUN_AUTHORIZED_LIVE=1 only when you intend to run that optional test.
 
@@ -40,11 +46,11 @@ The default build needs CMake3.20+, a C++20 compiler and Python3 for tests, with
 
 The original sentinel --help/--version behavior is unchanged. sentinel-inspect --help documents its options. Flow/reorder stores retain4096 slots each. Synthetic inputs have at most1024 distinct flows. Live snapshots are256 bytes with a requested1MiB capture buffer. Samples are capped at16; duration at300s and synthetic/live packet count at10million.
 
-GCC/Clang sanitizer builds use SENTINEL_ENABLE_SANITIZERS=ON and CMAKE_BUILD_TYPE=Debug. CI builds Release and ASan+UBSan with libpcap ON/OFF. Tests use synthetic files and a libpcap fixture, not real interfaces. Archived dataset/ML tests remain available through SENTINEL_ENABLE_LEGACY_DATASET_TESTS=ON but are outside revised Phase1 and are not run by its CI.
+GCC/Clang sanitizer builds use SENTINEL_ENABLE_SANITIZERS=ON and CMAKE_BUILD_TYPE=Debug. CI builds Release and ASan+UBSan with libpcap ON/OFF. Tests use synthetic files and a libpcap fixture, not real interfaces. Archived dataset/ML tests remain available through SENTINEL_ENABLE_LEGACY_DATASET_TESTS=ON but are outside current revised validation and are not run by its CI. The new standard dataset.v2_pilot test uses stdlib-only fixtures and never imports model-fitting modules.
 
 ## Dataset and feature research
 
-The [complete four-dataset comparison](docs/revised/DATASET_FEATURE_COMPARISON.md) includes419 non-label fields, original-method/reference-code caveats and a proposed48-feature engineering ceiling. CIC IoT-DIAD2024’s AD flow track is the conditional best fit; N-BaIoT’s native115-feature release is the weakest primary fit for this live pipeline. No native CSV vector has passed paired replay, and no new feature or model is implemented. The user’s537-packet TShark observation is documented separately from C++ parity/resource measurements.
+The [complete four-dataset comparison](docs/revised/DATASET_FEATURE_COMPARISON.md) includes419 non-label fields, original-method/reference-code caveats and a proposed48-feature engineering ceiling. CIC IoT-DIAD2024’s AD flow track is the conditional best fit; N-BaIoT’s native115-feature release is the weakest primary fit for this live pipeline. No native CSV vector has passed paired replay. This earlier comparison predates the now-implemented selective engine; no model is trained. The user’s537-packet TShark observation is documented separately from C++ parity/resource measurements.
 
 The preserved [DIAD validation decision](docs/revised/DIAD_VALIDATION_DECISION.md) now places native DIAD CSV adoption on hold: the official download is registration-gated and original producer/pair provenance remains unavailable. A cached raw-to-labelled-feature smoke check regenerated8,541 windows reproducibly, with no training. Its28-feature implementation catalogue is now implemented;20 earlier candidates remain deferred. [Selective C++ design](docs/revised/SELECTIVE_FEATURE_ENGINE.md) is preserved, and the implementation now calculates only requested outputs/dependencies. Six independent IPv4/IPv6 cases passed for the existing ten features.
 
@@ -52,13 +58,13 @@ The preserved [DIAD validation decision](docs/revised/DIAD_VALIDATION_DECISION.m
 
 [Implementation, exact formulas and usage](docs/revised/SELECTIVE_FEATURE_IMPLEMENTATION.md) · [Actual performance and validation](docs/revised/SELECTIVE_FEATURE_RESULTS.md)
 
-The28-feature catalogue includes the original ten, IP version, directional counts/bytes, IP-size dispersion, gap statistics and nine TCP flag counters. Users select only the inputs they require. Optional statistics are bounded and allocated only when needed; disabled calculations are verified by instrumentation. The old v1 output remains byte-compatible, and explicit selections use v2. The archived dataset builder intentionally rejects v2 until its feature whitelist/schema handling is explicitly adapted. The next task is sufficient independent, reliably labelled raw captures—not training on the small cached smoke data.
+The28-feature catalogue includes the original ten, IP version, directional counts/bytes, IP-size dispersion, gap statistics and nine TCP flag counters. Users select only the inputs they require. Optional statistics are bounded and allocated only when needed; disabled calculations are verified by instrumentation. The old v1 output remains byte-compatible, and explicit selections use v2. The archived dataset builder intentionally rejects v2. A bounded pilot bridge now verifies exact packet/window/legacy-feature projection before carrying its audited labels to all28 C++ values. It does not relax quarantine or define a training split. The next task is adequate independent normal/attack groups and labelled IPv6 evidence.
 
 ## Historical results and next step
 
 The cloud synthetic benchmark measured median CPU0.271637s for one million decoded/aggregated packets versus0.024934s for decoding alone, with feature-mode median peak RSS2244KiB. These numbers include synthetic generation and feature CSV formatting to a discard stream. They exclude network collection and are not laptop measurements or detection-quality results.
 
-This workspace has no effective or bounding capture capabilities, so no cloud interface was opened. Run the block above on the authorized laptop to finish real live validation. Check packet/rejection/loss counters, idle stopping, normal network operation and RAM/CPU under your ordinary workload before moving on.
+This workspace has no effective or bounding capture capabilities, so no cloud interface was opened. The user has completed one all28 laptop run, recorded above. Repeated idle/busy-load behavior, exact build/hardware and raw logs remain useful follow-up measurements; do not treat the light workload as a throughput limit.
 
 - [Revised project specification](docs/PROJECT_SPEC.md)
 - [Revised roadmap and acceptance criteria](docs/IMPLEMENTATION_PLAN.md)

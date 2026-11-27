@@ -38,3 +38,7 @@ Use the single command block in README.md on an authorized Ethernet or managed W
 6. Normal connectivity continues and the tool made no network configuration changes. Raw payload is not exported, and inspection artifacts remain ignored by Git.
 
 If the device uses cooked/radiotap framing, permissions are unavailable or counters cannot be trusted, record that exact limitation. Do not silently switch to any-device or monitor-mode capture. Phase1 laptop acceptance remains pending until these local observations exist. The next work item is this laptop validation, followed by a future evaluation/data design phase, not training or compression now.
+
+## Subsequent user-confirmed laptop observation,28 November2026
+
+The pending-laptop statements above describe the original cloud checkpoint. The user has since run all28 features on Omarchy:30s,2,377 captured,2,373 processed,0.26% of one core and6.49MiB peak RAM. Four unsupported exclusions reconcile;99 rows/9 incomplete,1,183 capture-truncated/zero header errors, zero reported drops, unknown upstream loss, training_eligible=false. [Full record and evidence limits](LAPTOP_LIVE_RESULTS.md). This is a user-reported light-workload observation; raw logs/build/hardware are not supplied. It is not a controlled comparison with cloud timings. Current next task is raw dataset selection, documented in RAW_DATASET_SELECTION.md.

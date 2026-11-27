@@ -1,5 +1,7 @@
 # Dataset research
 
+Current revised source decision: [raw dataset selection and authentic all28 pilot](revised/RAW_DATASET_SELECTION.md),28 November2026. IoT-23v1 is the immediate construction source; no sufficient training/evaluation corpus is approved. Historical counts/results below remain unchanged.
+
 Revised-project notice: this document preserves earlier work. The current scope is [Network Traffic Analysis](revised/NETWORK_TRAFFIC_ANALYSIS.md) under the [revised specification](PROJECT_SPEC.md). Existing engine/schema details are reused; old kernel, dataset and dual-model plans are not current requirements.
 
 Reviewed 2026-11-25. Size figures are publisher or archive listing values and measure different things as indicated. This phase used landing pages, papers, and file listings.

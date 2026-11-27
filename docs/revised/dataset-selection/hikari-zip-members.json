@@ -1,0 +1,66 @@
+[
+  {
+    "name": "anonymized/",
+    "method": 0,
+    "crc32": 0,
+    "compressed_size": 0,
+    "size": 0,
+    "local_offset": 0
+  },
+  {
+    "name": "anonymized/full_anonymized/",
+    "method": 0,
+    "crc32": 0,
+    "compressed_size": 0,
+    "size": 0,
+    "local_offset": 41
+  },
+  {
+    "name": "anonymized/full_anonymized/Monday_2021-03-29.anonymized.pcap",
+    "method": 8,
+    "crc32": 2443656098,
+    "compressed_size": 7505672,
+    "size": 27748188,
+    "local_offset": 98
+  },
+  {
+    "name": "anonymized/full_anonymized/Saturday_2021-04-10_1628.anonymized.pcap",
+    "method": 8,
+    "crc32": 4268513115,
+    "compressed_size": 11126238,
+    "size": 44278524,
+    "local_offset": 7505860
+  },
+  {
+    "name": "anonymized/full_anonymized/Saturday_2021-05-01_0520.anonymized.pcap",
+    "method": 8,
+    "crc32": 3629473180,
+    "compressed_size": 39604056,
+    "size": 155004036,
+    "local_offset": 18632195
+  },
+  {
+    "name": "anonymized/full_anonymized/Sunday_2021-03-28.anonymized.pcap",
+    "method": 8,
+    "crc32": 3685241179,
+    "compressed_size": 11069398,
+    "size": 43347666,
+    "local_offset": 58236348
+  },
+  {
+    "name": "anonymized/full_anonymized/Tuesday_2021-03-30.anonymized.pcap",
+    "method": 8,
+    "crc32": 2267308149,
+    "compressed_size": 13982217,
+    "size": 54382250,
+    "local_offset": 69305836
+  },
+  {
+    "name": "anonymized/full_anonymized/Wednesday_2021-04-07.anonymized.pcap",
+    "method": 8,
+    "crc32": 4137220038,
+    "compressed_size": 14055824,
+    "size": 53521396,
+    "local_offset": 83288144
+  }
+]

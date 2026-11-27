@@ -1,0 +1,12 @@
+{
+  "all_session_source_digests_and_group_clock_policy_equal_measured_manifest": true,
+  "cached_artifacts_reused": true,
+  "canonical_license_verified": true,
+  "measured_manifest_sha256": "3818e78403f4a2f001af1b0deb0f5aa597ecb39c6e2e4c5449b73d2d9e097ad4",
+  "note": "Exploratory measured manifest is preserved. New pinned-acquirer manifest differs in paths, metadata and lock digest; actual input bytes and group/clock policies match exactly.",
+  "pinned_lock_sha256": "c2ea50694e1b696f3bd553574e4011c2fe3cb68721e6efc13a2df20d21c30541",
+  "pinned_manifest_sha256": "89117c37197b9b5b5b7db5cd82446a74f9ee2bee8d34927ff8da7e75c78cb55a",
+  "publisher_notice_verified": true,
+  "raw_bytes_redownloaded": 0,
+  "schema": "sentinel.pilot-acquisition-validation.v1"
+}

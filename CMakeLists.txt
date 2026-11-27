@@ -71,6 +71,10 @@ if(BUILD_TESTING)
     target_link_libraries(core_tests PRIVATE sentinel_core)
     add_test(NAME offline.core COMMAND core_tests)
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    add_test(NAME dataset.v2_pilot COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/dataset/test_v2_pilot.py"
+        "$<TARGET_FILE:sentinel>" "${SENTINEL_ENABLE_PCAP}")
+    set_tests_properties(dataset.v2_pilot PROPERTIES TIMEOUT 60)
     add_test(NAME offline.integration COMMAND "${Python3_EXECUTABLE}"
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/offline_integration.py"
         "$<TARGET_FILE:sentinel>" "${SENTINEL_ENABLE_PCAP}")

@@ -1,0 +1,20 @@
+[
+  {
+    "file": "BRUTEFORCE_XML/pcap/Monday_2021-04-12_0611.pcap",
+    "url": "https://zenodo.org/api/records/6463389/files/BRUTEFORCE_XML/pcap/Monday_2021-04-12_0611.pcap/content",
+    "start": 0,
+    "end": 23,
+    "status": 206,
+    "content_range": "bytes 0-23/271079071",
+    "bytes_retained": 24
+  },
+  {
+    "file": "ground-truth.zip",
+    "url": "https://zenodo.org/api/records/6463389/files/ground-truth.zip/content",
+    "start": 97279619,
+    "end": 97345154,
+    "status": 206,
+    "content_range": "bytes 97279619-97345154/97345155",
+    "bytes_retained": 65536
+  }
+]

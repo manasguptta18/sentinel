@@ -1,6 +1,6 @@
 # Progress
 
-Current milestone: revised Phase1 Network Traffic Analysis on revised/phase-1-traffic-analysis. See revised/MEASUREMENTS.md. Earlier entries and phase numbers below are preserved historical work.
+Current milestone: revised Phase2 raw dataset selection on revised/phase-2-dataset-selection. See revised/RAW_DATASET_SELECTION.md and revised/LAPTOP_LIVE_RESULTS.md. Earlier entries and phase numbers below are preserved historical work.
 
 ## 2026-11-25 · Phase 1
 
@@ -194,3 +194,11 @@ Final Release and ASan+UBSan with libpcap ON/OFF each pass12/12 CTest cases, inc
 Actual five-repeat250,000-packet mixed-PCAP benchmark: current default10 CPU0.127761s/RSS2384KiB/1.957M packets/s; full28 CPU0.171341s/RSS2980KiB/1.458M packets/s; subset4 CPU0.106489s/RSS2432KiB/2.348M packets/s; subset8 CPU0.118273s/RSS2604KiB/2.113M packets/s (medians). Full optional capacity576KiB versus64KiB for subset4; no rejected, late or dropped packets in measured runs. Current default10 measured10.2% more CPU than the preserved historical10 binary; this known overhead is reported, not hidden. Counts/CSV costs and cloud limitations are explicit. Raw runs/build/source hashes are committed under revised/selective-engine.
 
 README/implementation provide one bounded Omarchy build/test/benchmark block and optional authorized passive live test. Real laptop selected capture/overhead remains pending. Next: sufficiently independent reliably labelled raw captures, then explicit v2 dataset-pipeline adaptation. Native DIAD parity and training remain gated; earlier experiments, branches and bundle preserved. See revised/SELECTIVE_FEATURE_IMPLEMENTATION.md and SELECTIVE_FEATURE_RESULTS.md.
+
+## 2026-11-28 · Revised raw data selection
+
+Recorded user-confirmed Omarchy all28 metrics:30s,2,377 captured,2,373 processed,0.26% one-core CPU,6.49MiB peak RAM. Four intentional exclusions reconcile;99 rows/9 incomplete,1,183 capture-truncated/zero header errors, reported drops0, unknown upstream loss and training_eligible=false. Raw artifacts/build identity were not supplied.
+
+Compared IoT-23v1/v2, corrected CICIDS2017, UNSW-NB15, HIKARI2021, CTU-13, MQTT-IoT-IDS2020 and prior CIC candidates. Downloaded only82,306,972B new complete Muhstik PCAP/original labels/README; reused Hue. All28 C++ pilot yields325,550 accepted rows (11,178 normal/314,372 malicious);6,151/331,701 windows quarantined. Two full28 replays have identical SHA-256 and exact legacy projection. Synthetic pipeline tests and all four Release/sanitizer ×PCAP configurations passed13/13 CTest cases. No source formulas/features changed or models trained.
+
+IoT-23 is the immediate construction-pilot source; independent training support remains insufficient. All decoded pilot traffic is IPv4. More diverse normal/attack groups and labelled IPv6 evidence are next; historical consumed tests/negative results are preserved. Full sources, hashes, counters, limits and local command: revised/RAW_DATASET_SELECTION.md.

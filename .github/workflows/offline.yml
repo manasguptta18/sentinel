@@ -2,7 +2,7 @@ name: Revised traffic inspection acceptance
 
 on:
   push:
-    branches: [revised/phase-1-traffic-analysis]
+    branches: [revised/phase-1-traffic-analysis, revised/phase-2-dataset-selection]
   pull_request:
     branches: [main]
   workflow_dispatch:

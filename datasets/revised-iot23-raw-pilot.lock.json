@@ -1,0 +1,90 @@
+{
+  "license": {
+    "canonical_evidence": {
+      "doi": "10.5281/zenodo.4743746",
+      "license": "cc-by-4.0",
+      "record_id": 4743746,
+      "title": "IoT-23: A labeled dataset with malicious and benign IoT network traffic",
+      "version": "1.0.0"
+    },
+    "canonical_record": "https://zenodo.org/records/4743746",
+    "id": "CC-BY-4.0",
+    "metadata_url": "https://zenodo.org/api/records/4743746",
+    "mirror_notice": "Direct publisher distribution: dataset-root README explicitly CC-BY-2.0 and publisher project page explicitly lists IndividualScenarios. Zenodo canonical release CC-BY-4.0. Older scenario notices retained; attribution satisfies both published licenses. No claim of archive-member byte equivalence.",
+    "publisher_distribution": {
+      "authorized_prefix": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/",
+      "bytes": 5806,
+      "sha256": "8c645afd906d2a22c8cc9fae1251e7a35c27b09ccb6ecadf268b768643a44ab2",
+      "url": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/README.md"
+    }
+  },
+  "origin": "public-real",
+  "schema": "sentinel.acquisition-lock.v1",
+  "sessions": [
+    {
+      "artifacts": {
+        "labels": {
+          "bytes": 61653,
+          "compression": "none",
+          "download_name": "CTU-Honeypot-Capture-4-1-bro_conn.log.labeled",
+          "sha256": "aebe40ea0e03b120265a5c7bc140dd9b0d3fe2fce65559e84776b7dd5360e71e",
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-Honeypot-Capture-4-1/bro/conn.log.labeled"
+        },
+        "pcap": {
+          "bytes": 376840,
+          "compression": "xz",
+          "download_name": "CTU-Honeypot-Capture-4-1-2018-10-25-14-06-32-192.168.1.132.pcap.xz",
+          "expanded_sha256": "3fb775c0391b6ad313a3f7845e634a277b07c3f6377346c2486ba63e1c22e90c",
+          "sha256": "bc5a57306d9a5f614b09d9c0976f007667fee5b6de3427fbab094fa3084b9b64",
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-Honeypot-Capture-4-1/2018-10-25-14-06-32-192.168.1.132.pcap.xz"
+        },
+        "readme": {
+          "bytes": 2821,
+          "compression": "none",
+          "download_name": "CTU-Honeypot-Capture-4-1-README.md",
+          "sha256": "640e713a2864cd3c6b0343518375fde49fed0b10f266c939cc96c1b81e3c0a30",
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-Honeypot-Capture-4-1/README.md"
+        }
+      },
+      "capture_group": "CTU-Honeypot-Capture-4-1",
+      "clock_offset_ns": 0,
+      "device_evidence": "Original scenario README origin device, or publisher benign-device inventory",
+      "device_group": "philips-hue",
+      "id": "CTU-Honeypot-Capture-4-1",
+      "tolerance_ns": 0
+    },
+    {
+      "artifacts": {
+        "labels": {
+          "bytes": 24383537,
+          "compression": "none",
+          "download_name": "conn.log.labeled",
+          "sha256": "9851009bbca03e15089fa1a356dd4b5eee4a98161a51703626058a0b507f50d0",
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-IoT-Malware-Capture-3-1/bro/conn.log.labeled"
+        },
+        "pcap": {
+          "bytes": 57919772,
+          "compression": "none",
+          "download_name": "2018-05-21_capture.pcap",
+          "expanded_sha256": "c674dc0c8d584fa66e6f00c60df973c5fbacad551c850a76d75ec9952641d00b",
+          "sha256": "c674dc0c8d584fa66e6f00c60df973c5fbacad551c850a76d75ec9952641d00b",
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-IoT-Malware-Capture-3-1/2018-05-21_capture.pcap"
+        },
+        "readme": {
+          "bytes": 3663,
+          "compression": "none",
+          "download_name": "README.md",
+          "sha256": "426f8ce8680c2593815f6d8bdc4f1f9cf183210a26d9459f135d4d100e91558f",
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-IoT-Malware-Capture-3-1/README.md"
+        }
+      },
+      "capture_group": "CTU-IoT-Malware-Capture-3-1",
+      "clock_offset_ns": 0,
+      "device_evidence": "Original README identifies Raspberry Pi infection; no proven physical-device identity across sessions. Do not assume independent hardware.",
+      "device_group": "rpi-physical-identity-unverified",
+      "id": "CTU-IoT-Malware-Capture-3-1",
+      "tolerance_ns": 0
+    }
+  ],
+  "total_download_bytes": 82748286
+}

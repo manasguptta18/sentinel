@@ -1,16 +1,16 @@
 # Revised feature matrix
 
-| Component or requirement | Revised Phase 1 status |
+| Component or requirement | Current revised status |
 | --- | --- |
 | Objective and laptop-first roadmap | Updated; historical specification/roadmap preserved |
 | C++20 decoder, normalized packets, bounded flows/windows | Reused unchanged with existing regressions |
 | Existing ten feature formulas and original CLI | Unchanged |
 | Available libpcap fields and cost classes | Documented in revised/NETWORK_TRAFFIC_ANALYSIS.md |
 | Strict offline inspection | Reuses existing reader; exact CSV parity tested |
-| Minimal passive Linux live inspection | Implemented; control/error paths simulated, real laptop capture pending |
-| CPU, RAM and processing-time measurements | Actual repeated cloud synthetic benchmark committed; laptop measurements pending |
+| Minimal passive Linux live inspection | Implemented; fixtures tested and user reports successful all28 laptop capture, raw logs/build identity pending |
+| CPU, RAM and processing-time measurements | Cloud benchmarks preserved; user-reported all28 laptop0.26% CPU/6.49MiB RAM recorded with workload/coverage limits |
 | Authorized-interface/time/packet limits | Enforced and tested; no any-device capture |
-| Dataset selection and training | Outside Phase 1; no new dataset or project model |
+| Dataset selection and training | Revised Phase2 raw selection active; small IoT-23 all28 pilot verified, no model trained |
 | Model compression | Future work after a credible baseline |
 | eBPF, dual models and adaptive IDS infrastructure | Outside revised scope |
 
@@ -60,3 +60,15 @@ See [full audit](revised/DATASET_FEATURE_COMPARISON.md), which distinguishes fie
 | Dataset ingestion /training | V2 adaptation and sufficient independent labelled raw data remain next; no model trained |
 
 [Implementation](revised/SELECTIVE_FEATURE_IMPLEMENTATION.md), [measured results](revised/SELECTIVE_FEATURE_RESULTS.md). Earlier feature/design entries above are dated historical checkpoints.
+
+## Revised Phase2 raw selection
+
+| Item | Status |
+| --- | --- |
+| Public raw-source comparison/licensing | Documented with authoritative sources in revised/RAW_DATASET_SELECTION.md |
+| Authentic small source sample | New Muhstik3-1 PCAP + original labels + README, pinned; Hue cache reused |
+| All28 labelled construction pilot |325,550 accepted rows; exact packet/window/ten-feature projection; deterministic repeated hash |
+| Quality/quarantine |6,151/331,701 windows excluded, no relaxed rules; full counters/hashes committed |
+| Independent train/validation/test support | Insufficient; no splits or training, consumed tests preserved |
+| Labelled IPv6 data | Unverified; decoded sample entirely IPv4, software IPv6 tests preserved |
+| Regression/CI |13/13 local CTest checks each Release/sanitizer ×PCAP ON/OFF; branch added to CI |

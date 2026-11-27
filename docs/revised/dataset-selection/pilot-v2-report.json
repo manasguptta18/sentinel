@@ -1,0 +1,112 @@
+{
+  "accepted_classes": {
+    "0": 11178,
+    "1": 314372
+  },
+  "dataset_sha256": "c697d1da0cb4398236827fcc35d8353b2c9d844a2b01e7547bf3e564976194e1",
+  "engine_sha256": "d752d5d468984cb1b9f42a61ead78bc1018ad3b6a9a9b12579d903318068a626",
+  "features": [
+    "protocol",
+    "packets",
+    "ip_bytes",
+    "min_ip_bytes",
+    "max_ip_bytes",
+    "mean_ip_bytes",
+    "span_ms",
+    "mean_gap_ms",
+    "minor_direction_fraction",
+    "is_bidirectional",
+    "ip_version",
+    "packets_a",
+    "packets_b",
+    "ip_bytes_a",
+    "ip_bytes_b",
+    "ip_bytes_stddev",
+    "gap_stddev_ms",
+    "gap_min_ms",
+    "gap_max_ms",
+    "syn_count",
+    "ack_count",
+    "fin_count",
+    "rst_count",
+    "psh_count",
+    "urg_count",
+    "ece_count",
+    "cwr_count",
+    "syn_without_ack_count"
+  ],
+  "label_policy": "unchanged v1 conservative packet interval matcher; v2 labels transferred only after exact packet/window/legacy-feature projection checks",
+  "legacy_dataset_sha256": "b7256d3c37cbcd28cf4a0e04f20983077897254ac5289fa16862eca52d23191a",
+  "models_trained": false,
+  "origin": "public-real",
+  "plan_id": "sentinel.features.v2/0/1/2/3/4/5/6/7/8/9/10/11/12/13/14/15/20/21/22/34/35/36/37/38/39/40/41/42",
+  "schema": "sentinel.v2-pilot-bridge.v1",
+  "scope": "construction pilot only; no model training or evaluation approval",
+  "sessions": {
+    "CTU-Honeypot-Capture-4-1": {
+      "accepted_classes": {
+        "0": 4886
+      },
+      "decoded": 16921,
+      "decoded_ip_versions": {
+        "4": 16921
+      },
+      "exact_projection_and_membership": true,
+      "excluded": {
+        "unsupported_ethertype": 4743,
+        "unsupported_transport": 0
+      },
+      "feature_csv_sha256": "f0594238e63edbb28de0ee56a247665910b29c863cd3e737c7e7bb839a9bc307",
+      "packet_csv_sha256": "52d992cd304b6f307bcb7af59119064f7d014f020e495b28b44d34fb9516a70c",
+      "records": 21664,
+      "rejected": {
+        "fragmented": 0,
+        "invalid_timestamp": 0,
+        "malformed_length": 0,
+        "truncated_header": 0,
+        "unsupported_link": 0,
+        "unsupported_protocol": 0
+      },
+      "windows": {
+        "accepted": 4886,
+        "incomplete": 1,
+        "source_incomplete": 1,
+        "unmatched": 140
+      }
+    },
+    "CTU-IoT-Malware-Capture-3-1": {
+      "accepted_classes": {
+        "0": 6292,
+        "1": 314372
+      },
+      "decoded": 489567,
+      "decoded_ip_versions": {
+        "4": 489567
+      },
+      "exact_projection_and_membership": true,
+      "excluded": {
+        "unsupported_ethertype": 5658,
+        "unsupported_transport": 1734
+      },
+      "feature_csv_sha256": "d5f20a547fcf70d608b46af14f9908f67e4fae2833d3336c911b8d8d70ccd73e",
+      "packet_csv_sha256": "5cf189f506861d1f25e4926febf2a692f8ce14593a89f73ee178807828f79ad3",
+      "records": 496959,
+      "rejected": {
+        "fragmented": 0,
+        "invalid_timestamp": 0,
+        "malformed_length": 0,
+        "truncated_header": 0,
+        "unsupported_link": 0,
+        "unsupported_protocol": 0
+      },
+      "windows": {
+        "accepted": 320664,
+        "incomplete": 3,
+        "mixed": 2,
+        "unmatched": 6004
+      }
+    }
+  },
+  "source_manifest_sha256": "3818e78403f4a2f001af1b0deb0f5aa597ecb39c6e2e4c5449b73d2d9e097ad4",
+  "training_readiness": "not established; independent groups/class support/coverage must be audited"
+}
