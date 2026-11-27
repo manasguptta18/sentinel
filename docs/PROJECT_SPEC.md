@@ -42,3 +42,7 @@ No model is trained. The next task is sufficient independently grouped, reliably
 The user authorizes compact authentic raw PCAP plus original labels, processed using our own28 C++ features. [Source comparison and measured pilot](revised/RAW_DATASET_SELECTION.md) recommends IoT-23 v1 for construction, not as an adequate final training corpus. A new Muhstik pair and reused Hue capture yield reproducible all28 exports through a strictly verified label bridge. Preserve native DIAD blockers and historical negative/consumed ML results. Require independent session/device/duplicate groups, normal and attack diversity, reliable interval matching and explicit IPv6 evidence before freezing future evaluation. Do not train yet.
 
 [Laptop evidence](revised/LAPTOP_LIVE_RESULTS.md) records the user-confirmed all28 run and reconciled exclusions; supplied CPU/RAM/drop counters are not an independently inspected raw artifact or a detection-quality result.
+
+## Expanded data quality checkpoint
+
+The latest authorized expansion preserves the28-feature C++ schema and generates344,852 labelled construction windows across six captures. New raw normal sources with missing label fields are retained only for inspection. Feature-pattern conflicts, class/source imbalance, physical-device uncertainty, historical test consumption and lack of malicious IPv6 remain explicit gates. No model is trained; no independent untouched split is claimed. See revised/DATASET_EXPANSION.md.

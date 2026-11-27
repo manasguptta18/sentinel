@@ -72,3 +72,18 @@ See [full audit](revised/DATASET_FEATURE_COMPARISON.md), which distinguishes fie
 | Independent train/validation/test support | Insufficient; no splits or training, consumed tests preserved |
 | Labelled IPv6 data | Unverified; decoded sample entirely IPv4, software IPv6 tests preserved |
 | Regression/CI |13/13 local CTest checks each Release/sanitizer ×PCAP ON/OFF; branch added to CI |
+
+## Expanded raw-data audit
+
+| Requirement | Measured status |
+| --- | --- |
+| Expanded all28 labelled data |344,852 rows from six original labelled captures; no feature changes |
+| New normal acquisition | Two complete dated PCAP/log/README sets;21,409 generated windows entirely quarantined for absent labels |
+| Accepted behavior diversity | Scanning, C&C/Torii and unspecified Attack; zero accepted DDoS/brute-force/exploit coverage |
+| Native labelled IPv6 |159 normal windows/353 packets from Somfy-01; malicious support unverified |
+| Pattern/bias audit |32,851 unique input vectors;28 both-label vectors, severe source/class imbalance documented |
+| Independent splits | Blocked, null assignments; device uncertainty and consumed groups retained |
+| Tests |14/14 local CTest cases per Release/sanitizer ×PCAP configuration |
+| Training | Not authorized or performed; source/diversity/holdout gates remain |
+
+Full evidence and next source requirements: revised/DATASET_EXPANSION.md.

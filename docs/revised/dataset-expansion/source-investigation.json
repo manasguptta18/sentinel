@@ -1,0 +1,25 @@
+[
+  {
+    "name": "IoT-23v2 dataset README",
+    "url": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset-v2/README.md",
+    "local_sha256": "cae20a1d17c5b80fb604251dbd03b00a5561c76371791002b909a17c19ae6faa",
+    "finding": "Work in progress; same v1 recordings, relabeling/repairs/splits. No per-file native malicious IPv6 verified."
+  },
+  {
+    "name": "CICIoT2022",
+    "url": "https://www.unb.ca/cic/datasets/iotdataset-2022.html",
+    "download_url": "https://cicresearch.ca/IOTDataset/CIC_IOT_Dataset2022/",
+    "observed_download_status": "registration form; no identity submitted",
+    "finding": "Official power/interactions/scenario normal-workload and attack experiments could broaden lab/device diversity, but paired binary annotations and downloadable samples not verified."
+  },
+  {
+    "name": "IPv6-CyberBench",
+    "url": "https://zenodo.org/records/19503446",
+    "finding": "Publisher explicitly describes IPv4-derived translated synthetic flow tables; not native IPv6 labelled packet capture. Not acquired or used."
+  },
+  {
+    "name": "Wireshark IPv6 samples",
+    "url": "https://wiki.wireshark.org/samplecaptures",
+    "finding": "IPv6 protocol example captures are not reliable normal/malicious ground truth. Not admitted."
+  }
+]

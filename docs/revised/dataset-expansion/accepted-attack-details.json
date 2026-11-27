@@ -1,0 +1,17 @@
+{
+  "CTU-IoT-Malware-Capture-20-1": {
+    "C&C-Torii": 23
+  },
+  "CTU-IoT-Malware-Capture-21-1": {
+    "C&C-Torii": 21
+  },
+  "CTU-IoT-Malware-Capture-3-1": {
+    "Attack": 19770,
+    "C&C": 4268,
+    "PartOfAHorizontalPortScan": 290334
+  },
+  "CTU-IoT-Malware-Capture-34-1": {
+    "C&C": 8449,
+    "PartOfAHorizontalPortScan": 146
+  }
+}

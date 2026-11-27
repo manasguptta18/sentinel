@@ -1,0 +1,41 @@
+{
+  "labelled_windows": [
+    {
+      "ip_version": "4",
+      "label": "0",
+      "windows": 21682,
+      "contributing_packets": 49460
+    },
+    {
+      "ip_version": "4",
+      "label": "1",
+      "windows": 323011,
+      "contributing_packets": 495999
+    },
+    {
+      "ip_version": "6",
+      "label": "0",
+      "windows": 159,
+      "contributing_packets": 353
+    }
+  ],
+  "new_unlabelled_observations": {
+    "7-2": {
+      "candidate_windows": {
+        "4": 14077
+      },
+      "aggregated_packets": {
+        "4": 110624
+      }
+    },
+    "7-3": {
+      "candidate_windows": {
+        "4": 7332
+      },
+      "aggregated_packets": {
+        "4": 58006
+      }
+    }
+  },
+  "native_malicious_ipv6_established": false
+}

@@ -75,6 +75,9 @@ if(BUILD_TESTING)
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/dataset/test_v2_pilot.py"
         "$<TARGET_FILE:sentinel>" "${SENTINEL_ENABLE_PCAP}")
     set_tests_properties(dataset.v2_pilot PROPERTIES TIMEOUT 60)
+    add_test(NAME dataset.collection COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/dataset/test_collection.py")
+    set_tests_properties(dataset.collection PROPERTIES TIMEOUT 60)
     add_test(NAME offline.integration COMMAND "${Python3_EXECUTABLE}"
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/offline_integration.py"
         "$<TARGET_FILE:sentinel>" "${SENTINEL_ENABLE_PCAP}")

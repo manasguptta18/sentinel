@@ -42,3 +42,7 @@ The [quality report](DATASET_QUALITY.md) records packet alignment, class distrib
 The university-hosted dataset-root README explicitly declares CC-BY with a2.0 link, and the publisher project page explicitly links IndividualScenarios. The canonical Zenodo release declares CC-BY-4.0. This establishes the direct authorized distribution and attribution basis, independently of unavailable full-archive member checksums. Original notices and the version difference remain recorded in reports/iot23-provenance.json.
 
 New complete Mirai/RPi02 and Somfy captures join cached Hue, Torii/RPi01 and Torii/RPi05 inputs. Device identities come from original source notes and publisher inventory. Unknown-identity Hakai is excluded from evaluation. Complete downloaded Echo and Trojan42 files are internally truncated and rejected entirely. A different public dataset is unnecessary to run this limited checkpoint, but broader independent benign TCP and malware support remain necessary before making detection claims. See ML_FEASIBILITY.md for actual coverage, splits and negative results.
+
+## Current expansion evidence
+
+See revised/DATASET_EXPANSION.md for measured six-capture all28 data, original benign IPv6 evidence, two newly acquired but unlabelled normal sources, source registration/annotation blockers and exact-feature/group bias audit. Training readiness remains blocked; prior results below remain historical.

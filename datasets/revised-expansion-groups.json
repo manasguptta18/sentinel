@@ -1,0 +1,23 @@
+{
+  "components": {
+    "CTU-Honeypot-Capture-4-1": "philips-hue",
+    "CTU-Honeypot-Capture-7-1_Somfy-01": "somfy-gateway",
+    "CTU-IoT-Malware-Capture-20-1": "lab-rpi-identity-conservative",
+    "CTU-IoT-Malware-Capture-21-1": "lab-rpi-identity-conservative",
+    "CTU-IoT-Malware-Capture-3-1": "lab-rpi-identity-conservative",
+    "CTU-IoT-Malware-Capture-34-1": "lab-rpi-identity-conservative"
+  },
+  "historically_consumed_sessions": [
+    "CTU-Honeypot-Capture-4-1",
+    "CTU-IoT-Malware-Capture-20-1",
+    "CTU-IoT-Malware-Capture-21-1",
+    "CTU-IoT-Malware-Capture-34-1",
+    "CTU-Honeypot-Capture-7-1_Somfy-01"
+  ],
+  "new_normal_quarantine_components": {
+    "CTU-Honeypot-Capture-7-2": "somfy-gateway",
+    "CTU-Honeypot-Capture-7-3": "somfy-gateway"
+  },
+  "rationale": "Muhstik physical RPi identity is unverified and may overlap historical known RPis; merge all RPi sources rather than infer independence. Somfy rotations/versions share device/capture group. Prior test consumption persists.",
+  "schema": "sentinel.source-group-policy.v1"
+}

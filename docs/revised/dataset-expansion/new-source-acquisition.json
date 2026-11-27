@@ -1,0 +1,50 @@
+[
+  {
+    "session": "CTU-Honeypot-Capture-7-2",
+    "file": "capture.pcap",
+    "url": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset-v2/CTU-Honeypot-Capture-7-2/pcap/2019-07-03-16-41-09-192.168.1.158.pcap",
+    "bytes": 33104424,
+    "sha256": "2a32158374fce6635272ff8fc0ff39b88e1e759100a6384b9a2c8b14ad5dc7b6",
+    "publisher_digest": null
+  },
+  {
+    "session": "CTU-Honeypot-Capture-7-2",
+    "file": "conn.log",
+    "url": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset-v2/CTU-Honeypot-Capture-7-2/2019-07-03-16-41-09-192.168.1.158-zeek-conn-log.labeled",
+    "bytes": 6911,
+    "sha256": "1ecb4f1f94196b74f5cddc11c4b8c9b5881a01b81365ecb79f9e037624c75c24",
+    "publisher_digest": null
+  },
+  {
+    "session": "CTU-Honeypot-Capture-7-2",
+    "file": "README.md",
+    "url": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset-v2/CTU-Honeypot-Capture-7-2/README.md",
+    "bytes": 2301,
+    "sha256": "fe3ebf4fe68ddca190f586f42e95b39e9d8b3a3de7605a9e3cd0df5905771667",
+    "publisher_digest": null
+  },
+  {
+    "session": "CTU-Honeypot-Capture-7-3",
+    "file": "capture.pcap",
+    "url": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset-v2/CTU-Honeypot-Capture-7-3/pcap/2019-07-04-16-41-10-192.168.1.158.pcap",
+    "bytes": 17182474,
+    "sha256": "a31800a81b634bf834027ccd11c7d0e0f55d06abce3176c5238b703620d12860",
+    "publisher_digest": null
+  },
+  {
+    "session": "CTU-Honeypot-Capture-7-3",
+    "file": "conn.log",
+    "url": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset-v2/CTU-Honeypot-Capture-7-3/2019-07-04-16-41-10-192.168.1.158-zeek-conn-log.labeled",
+    "bytes": 3697,
+    "sha256": "6b86a6ef0e4c1f96a793e13ccddfedea846e77571cb6c949aa4e56023d3a5b03",
+    "publisher_digest": null
+  },
+  {
+    "session": "CTU-Honeypot-Capture-7-3",
+    "file": "README.md",
+    "url": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset-v2/CTU-Honeypot-Capture-7-3/README.md",
+    "bytes": 2304,
+    "sha256": "2190bdfefbb6cc4c1f74fc5fb99447e4ae6e26b1f7876bc5ee15c41b118cbd0b",
+    "publisher_digest": null
+  }
+]

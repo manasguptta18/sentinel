@@ -1,0 +1,130 @@
+{
+  "7-2": {
+    "source_header": [
+      "ts",
+      "uid",
+      "id.orig_h",
+      "id.orig_p",
+      "id.resp_h",
+      "id.resp_p",
+      "proto",
+      "service",
+      "duration",
+      "orig_bytes",
+      "resp_bytes",
+      "conn_state",
+      "local_orig",
+      "local_resp",
+      "missed_bytes",
+      "history",
+      "orig_pkts",
+      "orig_ip_bytes",
+      "resp_pkts",
+      "resp_ip_bytes",
+      "tunnel_parents"
+    ],
+    "missing_required_label_columns": [
+      "detailed-label",
+      "label"
+    ],
+    "accepted_labelled_rows": 0,
+    "all_candidate_rows_label_quarantined": 14077,
+    "source_summary": {
+      "type": "summary",
+      "records": 119638,
+      "decoded": 110624,
+      "capture_truncated": 0,
+      "aggregated": 110624,
+      "late": 0,
+      "reorder_dropped": 0,
+      "flow_dropped": 0,
+      "overflow": 0,
+      "rows": 14077,
+      "incomplete_rows": 2,
+      "corrections": 0,
+      "peak_flows": 3,
+      "peak_reorder": 22,
+      "source_packet_loss": null,
+      "source_event_loss": null,
+      "read_complete": true,
+      "output_complete": true,
+      "capture_degraded": false,
+      "rejected": {
+        "unsupported_link": 0,
+        "truncated_header": 0,
+        "malformed_length": 0,
+        "fragmented": 0,
+        "unsupported_protocol": 0,
+        "invalid_timestamp": 0
+      },
+      "excluded": {
+        "unsupported_ethertype": 9014,
+        "unsupported_transport": 0
+      }
+    }
+  },
+  "7-3": {
+    "source_header": [
+      "ts",
+      "uid",
+      "id.orig_h",
+      "id.orig_p",
+      "id.resp_h",
+      "id.resp_p",
+      "proto",
+      "service",
+      "duration",
+      "orig_bytes",
+      "resp_bytes",
+      "conn_state",
+      "local_orig",
+      "local_resp",
+      "missed_bytes",
+      "history",
+      "orig_pkts",
+      "orig_ip_bytes",
+      "resp_pkts",
+      "resp_ip_bytes",
+      "tunnel_parents"
+    ],
+    "missing_required_label_columns": [
+      "detailed-label",
+      "label"
+    ],
+    "accepted_labelled_rows": 0,
+    "all_candidate_rows_label_quarantined": 7332,
+    "source_summary": {
+      "type": "summary",
+      "records": 62850,
+      "decoded": 58006,
+      "capture_truncated": 0,
+      "aggregated": 58006,
+      "late": 0,
+      "reorder_dropped": 0,
+      "flow_dropped": 0,
+      "overflow": 0,
+      "rows": 7332,
+      "incomplete_rows": 0,
+      "corrections": 0,
+      "peak_flows": 2,
+      "peak_reorder": 16,
+      "source_packet_loss": null,
+      "source_event_loss": null,
+      "read_complete": true,
+      "output_complete": true,
+      "capture_degraded": false,
+      "rejected": {
+        "unsupported_link": 0,
+        "truncated_header": 0,
+        "malformed_length": 0,
+        "fragmented": 0,
+        "unsupported_protocol": 0,
+        "invalid_timestamp": 0
+      },
+      "excluded": {
+        "unsupported_ethertype": 4844,
+        "unsupported_transport": 0
+      }
+    }
+  }
+}

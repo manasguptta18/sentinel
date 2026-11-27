@@ -1,0 +1,17 @@
+{
+  "assignments": null,
+  "class_component_support": {
+    "0": 3,
+    "1": 1
+  },
+  "fresh_test_class_component_support": {
+    "0": 0,
+    "1": 0
+  },
+  "policy": "group before splitting; never reuse consumed tests or row-split. Audit exact pattern overlap after any future assignment; predeclare training-only removal if required.",
+  "reasons": [
+    "class 1 has 1 conservative independent components; three required",
+    "no fresh independent component with each class for a new untouched test"
+  ],
+  "status": "blocked"
+}

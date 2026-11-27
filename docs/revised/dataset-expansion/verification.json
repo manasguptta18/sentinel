@@ -1,0 +1,13 @@
+{
+  "schema": "sentinel.expansion-verification.v1",
+  "repeated_collection_report_and_csv_equal": true,
+  "dataset_sha256": "b3e2dfa4ab49d74a8430290e5e83e28d6653e24045fb6074ff6ad4ba73dcab9f",
+  "dataset_bytes": 99030318,
+  "no_models_trained": true,
+  "cxx_feature_catalogue_changed": false,
+  "raw_captures_committed": false,
+  "new_complete_candidate_artifacts_bytes": 50302111,
+  "expanded_download_lock_bytes": 223086033,
+  "raw_redownload_bytes": 0,
+  "note": "Two new normal raw captures inspected and quarantined for missing labels; four existing labelled raw captures regenerated using unchanged C++ engine. Exploratory source downloads and previous results preserved."
+}

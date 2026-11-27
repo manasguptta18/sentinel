@@ -1,0 +1,215 @@
+{
+  "conflicting_pattern_rows_by_label": {
+    "0": 2394,
+    "1": 298588
+  },
+  "largest_conflicting_patterns": [
+    {
+      "values": [
+        6.0,
+        1.0,
+        60.0,
+        60.0,
+        60.0,
+        60.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        4.0,
+        0.0,
+        1.0,
+        0.0,
+        60.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rows": 197309,
+      "classes": {
+        "0": 1029,
+        "1": 196280
+      },
+      "sessions": {
+        "CTU-IoT-Malware-Capture-20-1": 23,
+        "CTU-IoT-Malware-Capture-21-1": 20,
+        "CTU-IoT-Malware-Capture-3-1": 191426,
+        "CTU-IoT-Malware-Capture-34-1": 5840
+      }
+    },
+    {
+      "values": [
+        6.0,
+        1.0,
+        60.0,
+        60.0,
+        60.0,
+        60.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        4.0,
+        1.0,
+        0.0,
+        60.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rows": 101269,
+      "classes": {
+        "0": 380,
+        "1": 100889
+      },
+      "sessions": {
+        "CTU-IoT-Malware-Capture-3-1": 101269
+      }
+    },
+    {
+      "values": [
+        6.0,
+        1.0,
+        52.0,
+        52.0,
+        52.0,
+        52.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        4.0,
+        1.0,
+        0.0,
+        52.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rows": 963,
+      "classes": {
+        "0": 30,
+        "1": 933
+      },
+      "sessions": {
+        "CTU-IoT-Malware-Capture-3-1": 948,
+        "CTU-IoT-Malware-Capture-34-1": 15
+      }
+    },
+    {
+      "values": [
+        6.0,
+        1.0,
+        40.0,
+        40.0,
+        40.0,
+        40.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        4.0,
+        1.0,
+        0.0,
+        40.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rows": 553,
+      "classes": {
+        "0": 552,
+        "1": 1
+      },
+      "sessions": {
+        "CTU-IoT-Malware-Capture-21-1": 1,
+        "CTU-IoT-Malware-Capture-3-1": 552
+      }
+    },
+    {
+      "values": [
+        6.0,
+        1.0,
+        40.0,
+        40.0,
+        40.0,
+        40.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        4.0,
+        0.0,
+        1.0,
+        0.0,
+        40.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rows": 316,
+      "classes": {
+        "0": 289,
+        "1": 27
+      },
+      "sessions": {
+        "CTU-Honeypot-Capture-4-1": 4,
+        "CTU-IoT-Malware-Capture-3-1": 312
+      }
+    }
+  ],
+  "interpretation": "Identical observations can have different source-context labels. No relabeling, deduplication or model fitting. All source capture digests are distinct."
+}

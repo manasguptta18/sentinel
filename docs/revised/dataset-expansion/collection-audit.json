@@ -1,0 +1,154 @@
+{
+  "classes": {
+    "0": 21841,
+    "1": 323011
+  },
+  "dataset_sha256": "b3e2dfa4ab49d74a8430290e5e83e28d6653e24045fb6074ff6ad4ba73dcab9f",
+  "features": [
+    "protocol",
+    "packets",
+    "ip_bytes",
+    "min_ip_bytes",
+    "max_ip_bytes",
+    "mean_ip_bytes",
+    "span_ms",
+    "mean_gap_ms",
+    "minor_direction_fraction",
+    "is_bidirectional",
+    "ip_version",
+    "packets_a",
+    "packets_b",
+    "ip_bytes_a",
+    "ip_bytes_b",
+    "ip_bytes_stddev",
+    "gap_stddev_ms",
+    "gap_min_ms",
+    "gap_max_ms",
+    "syn_count",
+    "ack_count",
+    "fin_count",
+    "rst_count",
+    "psh_count",
+    "urg_count",
+    "ece_count",
+    "cwr_count",
+    "syn_without_ack_count"
+  ],
+  "groups": {
+    "lab-rpi-identity-conservative": {
+      "classes": {
+        "0": 15788,
+        "1": 323011
+      },
+      "historically_consumed": true,
+      "sessions": [
+        "CTU-IoT-Malware-Capture-3-1",
+        "CTU-IoT-Malware-Capture-20-1",
+        "CTU-IoT-Malware-Capture-21-1",
+        "CTU-IoT-Malware-Capture-34-1"
+      ]
+    },
+    "philips-hue": {
+      "classes": {
+        "0": 4886
+      },
+      "historically_consumed": true,
+      "sessions": [
+        "CTU-Honeypot-Capture-4-1"
+      ]
+    },
+    "somfy-gateway": {
+      "classes": {
+        "0": 1167
+      },
+      "historically_consumed": true,
+      "sessions": [
+        "CTU-Honeypot-Capture-7-1_Somfy-01"
+      ]
+    }
+  },
+  "models_trained": false,
+  "origin": "public-real",
+  "patterns": {
+    "duplicate_rows_beyond_first": 312001,
+    "interpretation": "feature equality is not proof of duplicate packets. Conflicts remain original evidence; no deduplication/relabeling is performed.",
+    "rows_in_vectors_with_both_labels": 300982,
+    "unique_float32_vectors": 32851,
+    "vectors_shared_across_sessions": 286,
+    "vectors_with_both_labels": 28
+  },
+  "policy_sha256": "1ae1b6fd1706b7b7b8b0c3ae83d84ab3354f9dac082be99d6b8adb16067b544e",
+  "rows": 344852,
+  "schema": "sentinel.collection-audit.v1",
+  "sessions": {
+    "CTU-Honeypot-Capture-4-1": {
+      "classes": {
+        "0": 4886
+      },
+      "single_packet_rows": 232
+    },
+    "CTU-Honeypot-Capture-7-1_Somfy-01": {
+      "classes": {
+        "0": 1167
+      },
+      "single_packet_rows": 344
+    },
+    "CTU-IoT-Malware-Capture-20-1": {
+      "classes": {
+        "0": 3632,
+        "1": 23
+      },
+      "single_packet_rows": 1306
+    },
+    "CTU-IoT-Malware-Capture-21-1": {
+      "classes": {
+        "0": 4108,
+        "1": 21
+      },
+      "single_packet_rows": 2391
+    },
+    "CTU-IoT-Malware-Capture-3-1": {
+      "classes": {
+        "0": 6292,
+        "1": 314372
+      },
+      "single_packet_rows": 296082
+    },
+    "CTU-IoT-Malware-Capture-34-1": {
+      "classes": {
+        "0": 1756,
+        "1": 8595
+      },
+      "single_packet_rows": 6783
+    }
+  },
+  "source_batches": [
+    {
+      "dataset_sha256": "c697d1da0cb4398236827fcc35d8353b2c9d844a2b01e7547bf3e564976194e1",
+      "manifest_sha256": "db9c3adc260dddf9db38ffe81dd95c3f0219286ffcf7b257e75654373781c5b1",
+      "report_sha256": "e51b9849fa13d8569558ae40ff138547923e91583ae86cddf8ff07fdd46fc0d8"
+    },
+    {
+      "dataset_sha256": "7e386c9f7765434775a357524223177f1dba404ba86c5a16a2b97e25a85866fb",
+      "manifest_sha256": "5c14ef86793b85aab73ec0a081b738c130945df9f5b93bb83af161de86b8172f",
+      "report_sha256": "94e1a44cc72e0ca1e3cae4258b217967e43a7c6401da8855f34d3d74eaff2155"
+    }
+  ],
+  "split_readiness": {
+    "assignments": null,
+    "class_component_support": {
+      "0": 3,
+      "1": 1
+    },
+    "fresh_test_class_component_support": {
+      "0": 0,
+      "1": 0
+    },
+    "policy": "group before splitting; never reuse consumed tests or row-split. Audit exact pattern overlap after any future assignment; predeclare training-only removal if required.",
+    "reasons": [
+      "class 1 has 1 conservative independent components; three required",
+      "no fresh independent component with each class for a new untouched test"
+    ],
+    "status": "blocked"
+  }
+}
