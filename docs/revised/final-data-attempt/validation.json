@@ -1,0 +1,30 @@
+{
+  "scope": "documentation and bounded source-metadata investigation; no implementation changes",
+  "existing_regressions": [
+    {
+      "build": "build-release-on",
+      "ctest_passed": 14,
+      "ctest_total": 14
+    },
+    {
+      "build": "build-release-off",
+      "ctest_passed": 14,
+      "ctest_total": 14
+    },
+    {
+      "build": "build-sanitized-on",
+      "ctest_passed": 14,
+      "ctest_total": 14
+    },
+    {
+      "build": "build-sanitized-off",
+      "ctest_passed": 14,
+      "ctest_total": 14
+    }
+  ],
+  "new_features_implemented": false,
+  "models_trained": false,
+  "lab_executed": false,
+  "complete_pcaps_downloaded": 0,
+  "new_tests_added": 0
+}

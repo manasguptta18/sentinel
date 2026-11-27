@@ -1,0 +1,106 @@
+[
+  {
+    "name": "gather/webserver/logs/suricata/log.pcap.1643023053",
+    "method": 8,
+    "crc32": 1502792115,
+    "packed": 168108641,
+    "bytes": 188613595,
+    "offset": 2705239899
+  },
+  {
+    "name": "gather/attacker_0/logs/ait.aecid.attacker.wpdiscuz/traffic.pcap",
+    "method": 8,
+    "crc32": 382812597,
+    "packed": 188454585,
+    "bytes": 324142517,
+    "offset": 4302105668
+  },
+  {
+    "name": "gather/mail/logs/suricata/log.pcap.1642684586",
+    "method": 8,
+    "crc32": 2128724730,
+    "packed": 211887161,
+    "bytes": 280654024,
+    "offset": 3792871699
+  },
+  {
+    "name": "gather/internal_share/logs/suricata/log.pcap.1642684613",
+    "method": 8,
+    "crc32": 886142939,
+    "packed": 218180002,
+    "bytes": 262791706,
+    "offset": 4690036935
+  },
+  {
+    "name": "gather/attacker_0/logs/dnsteal/traffic.pcap",
+    "method": 8,
+    "crc32": 3344152519,
+    "packed": 285204632,
+    "bytes": 442066091,
+    "offset": 4011078519
+  },
+  {
+    "name": "gather/intranet_server/logs/suricata/log.pcap.1642684613",
+    "method": 8,
+    "crc32": 55161529,
+    "packed": 291883232,
+    "bytes": 343232723,
+    "offset": 6820279205
+  },
+  {
+    "name": "gather/vpn/logs/suricata/log.pcap.1642964618",
+    "method": 8,
+    "crc32": 3833093642,
+    "packed": 367450182,
+    "bytes": 435024588,
+    "offset": 5890315606
+  },
+  {
+    "name": "gather/cloud_share/logs/suricata/log.pcap.1642684647",
+    "method": 8,
+    "crc32": 3074706299,
+    "packed": 464709023,
+    "bytes": 525862169,
+    "offset": 6345484912
+  },
+  {
+    "name": "gather/inet-firewall/logs/suricata/log.pcap.1642957916",
+    "method": 8,
+    "crc32": 2278223961,
+    "packed": 694128142,
+    "bytes": 789200482,
+    "offset": 1037404189
+  },
+  {
+    "name": "gather/webserver/logs/suricata/log.pcap.1642684648",
+    "method": 8,
+    "crc32": 8349121,
+    "packed": 894754262,
+    "bytes": 1032053160,
+    "offset": 2885626389
+  },
+  {
+    "name": "gather/inet-firewall/logs/suricata/log.pcap.1642771729",
+    "method": 8,
+    "crc32": 2683988600,
+    "packed": 935707107,
+    "bytes": 1033959495,
+    "offset": 1731532443
+  },
+  {
+    "name": "gather/vpn/logs/suricata/log.pcap.1642684648",
+    "method": 8,
+    "crc32": 4247687244,
+    "packed": 942225156,
+    "bytes": 1033920708,
+    "offset": 4948090348
+  },
+  {
+    "name": "gather/inet-firewall/logs/suricata/log.pcap.1642684610",
+    "method": 8,
+    "crc32": 774196346,
+    "packed": 947816126,
+    "bytes": 1036594242,
+    "offset": 89587951
+  }
+]

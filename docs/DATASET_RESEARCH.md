@@ -50,3 +50,7 @@ See revised/DATASET_EXPANSION.md for measured six-capture all28 data, original b
 ## New current strategy: independent behaviors
 
 The latest strategy is revised/ACQUISITION_STRATEGY.md: corrected CICIDS2017 first public pilot, AIT raw configured testbeds for new source/group diversity, older ISCX2012 fallback, public CIDDS flow tables not admitted as raw. Original code/metadata/access evidence and collision witnesses are recorded without new dataset body downloads. Earlier IoT-23 research/results remain preserved; do not restart those searches by default.
+
+## Final focused attempt closed
+
+The final source-specific check is in revised/FINAL_PUBLIC_DATA_ATTEMPT.md. Official AIT ZIP member range access works; the inspected attacker link type is113, the smaller Ethernet rotation is not an established two-class pair, and relevant victim Ethernet/label lineage remains unvalidated. Corrected CIC index503/raw registration persists. No complete source PCAP was downloaded and no suitable pair admitted. Stop repeating investigations; use revised/LAPTOP_LAB_SETUP.md for the next practical local preflight/pilot path.

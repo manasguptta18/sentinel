@@ -1,0 +1,23 @@
+[
+  {
+    "url": "https://zenodo.org/api/records/5789064/files/russellmitchell.zip/content",
+    "range": "bytes 7132605042-7132670598/7132670599",
+    "bytes": 65557,
+    "sha256": "ce54433897b921df4e0bcbaf0f0679447f5a6a0f830e859ab7b6db391c3062f6",
+    "etag": null
+  },
+  {
+    "url": "https://zenodo.org/api/records/5789064/files/russellmitchell.zip/content",
+    "range": "bytes 7132670501-7132670556/7132670599",
+    "bytes": 56,
+    "sha256": "5ca3764236ae440c0a8177cf9f281475692916e1f1d5ae283cd933cff733f0d9",
+    "etag": null
+  },
+  {
+    "url": "https://zenodo.org/api/records/5789064/files/russellmitchell.zip/content",
+    "range": "bytes 7130371669-7132670500/7132670599",
+    "bytes": 2298832,
+    "sha256": "08c3da9e33ddc9056672fbf0a0d351243de26c6f7aecc4e1073039b464e17920",
+    "etag": null
+  }
+]

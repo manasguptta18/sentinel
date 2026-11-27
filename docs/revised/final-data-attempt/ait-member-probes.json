@@ -1,0 +1,36 @@
+{
+  "dataset.yaml": {
+    "complete": true,
+    "bytes": 97,
+    "sha256": "fba756deba1ccc5db4cb3e7674026c9d6aa8ba07ba5e601396abc0f81fb1a5e5",
+    "crc32_verified": true
+  },
+  "gather/attacker_0/logs/attacks.log": {
+    "complete": true,
+    "bytes": 2576,
+    "sha256": "eb7e96b8ad1270ab96c43de8575631aafb48a0a865e97c1c5c9f8cc117289f06",
+    "crc32_verified": true
+  },
+  "processing/config/servers.yaml": {
+    "complete": true,
+    "bytes": 14835,
+    "sha256": "992bb3533597cb597023697c6172a92f267605ff1a6c55321934a162c8a808e2",
+    "crc32_verified": true
+  },
+  "gather/webserver/logs/suricata/log.pcap.1643023053": {
+    "complete": false,
+    "compressed_prefix_bytes": 32768,
+    "decompressed_prefix_bytes": 36140,
+    "pcap_version": [
+      2,
+      4
+    ],
+    "snaplen": 262144,
+    "linktype": 1,
+    "first_packet_seconds": 1643023053,
+    "first_packet_fraction": 614194,
+    "first_caplen": 1408,
+    "first_wirelen": 1408,
+    "not_training_data": true
+  }
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "name": "gather/attacker_0/logs/ait.aecid.attacker.wpdiscuz/traffic.pcap",
+    "member_compressed_bytes": 188454585,
+    "member_uncompressed_bytes": 324142517,
+    "prefix_compressed_bytes": 32768,
+    "prefix_sha256": "286c24c4e0ed4c8c3fa1f3d8f9ef82aa47ee0a17eb0f9ba7df06002b87a7087b",
+    "link_type": 113,
+    "snaplen": 262144,
+    "first_packet_UTC": "2022-01-20T13:47:50+00:00",
+    "first_caplen": 104,
+    "first_wirelen": 104,
+    "complete_pcap_obtained": false
+  },
+  {
+    "name": "gather/intranet_server/logs/suricata/log.pcap.1642684613",
+    "member_compressed_bytes": 291883232,
+    "member_uncompressed_bytes": 343232723,
+    "prefix_compressed_bytes": 32768,
+    "prefix_sha256": "d20619a437116a335213aff216d1b97a1300d628c770d250cca8894ae65e2c8f",
+    "link_type": 1,
+    "snaplen": 262144,
+    "first_packet_UTC": "2022-01-20T13:16:53+00:00",
+    "first_caplen": 1464,
+    "first_wirelen": 1464,
+    "complete_pcap_obtained": false
+  }
+]

@@ -50,3 +50,7 @@ The latest authorized expansion preserves the28-feature C++ schema and generates
 ## Acquisition strategy and IPv4-first scope
 
 Current strategy prioritizes corrected CICIDS2017 and AIT enterprise raw captures with original source-specific label witnesses. Do not keep expanding one IoT botnet by row count. A credible baseline may target IPv4 TCP/UDP first, with frozen fresh grouped evaluation and explicit exclusion/coverage of out-of-scope IPv6. This does not certify the current dataset or claim IPv6 detection. Proposed lightweight host context and an isolated lab fallback remain unimplemented/unmeasured. No feature catalogue, source data or labels change in this strategy task. See revised/ACQUISITION_STRATEGY.md, BEHAVIORAL_FEATURE_PROPOSAL.md and ISOLATED_LAB_PLAN.md.
+
+## Finalized local fallback requirements
+
+The immediate target remains IPv4 TCP/UDP normal-versus-malicious classification for a later model-compression comparison. The final focused public-source attempt did not yield a validated pair. Exact local capacity, software, isolation, capture, label-evidence and pilot requirements are now in revised/LAPTOP_LAB_SETUP.md. This is a controlled-lab plan with explicit campaign/hardware limits, not real-world detection evidence. No current dataset is newly approved, no feature changes and no training.

@@ -103,3 +103,14 @@ Full evidence and next source requirements: revised/DATASET_EXPANSION.md.
 | Isolated lab | Proposed only, no network or workload executed |
 
 Evidence and limitations: revised/ACQUISITION_STRATEGY.md.
+
+## Final focused source attempt
+
+| Item | Status |
+| --- | --- |
+| Corrected CIC2017 |Final check503/index, registration/raw; no pair |
+| AIT archive access |Exact HTTP206 ZIP64 metadata/member access verified, not generally inaccessible |
+| Suitable complete paired sample |Not obtained; no prefix or unverified label admitted |
+| Engine/catalogue/data |Unchanged28; no training or label-policy changes |
+| Local lab requirements |Finalized in revised/LAPTOP_LAB_SETUP.md; hardware not yet verified |
+| Lab execution |None; next preflight then authorized five-minute pilot |
