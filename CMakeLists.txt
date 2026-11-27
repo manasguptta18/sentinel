@@ -3,7 +3,8 @@ cmake_minimum_required(VERSION 3.20)
 project(Sentinel VERSION 0.1.0 LANGUAGES CXX)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-option(SENTINEL_ENABLE_PCAP "Enable streaming offline libpcap support" OFF)
+option(SENTINEL_ENABLE_PCAP "Enable offline and passive inspection libpcap support" OFF)
+option(SENTINEL_ENABLE_LEGACY_DATASET_TESTS "Run archived dataset/ML contracts outside revised Phase 1" OFF)
 option(SENTINEL_ENABLE_SANITIZERS "Enable AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
 
 add_library(sentinel_core
@@ -39,6 +40,18 @@ elseif(SENTINEL_ENABLE_SANITIZERS)
     message(FATAL_ERROR "Sanitizers require GCC or Clang")
 endif()
 
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    add_executable(sentinel-inspect src/inspection/main.cpp)
+    target_link_libraries(sentinel-inspect PRIVATE sentinel_core)
+    if(SENTINEL_ENABLE_PCAP)
+        target_link_libraries(sentinel-inspect PRIVATE PkgConfig::PCAP)
+        target_compile_definitions(sentinel-inspect PRIVATE SENTINEL_HAS_PCAP=1)
+    endif()
+    if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+        target_compile_options(sentinel-inspect PRIVATE -Wall -Wextra -Wpedantic -Wconversion)
+    endif()
+endif()
+
 include(CTest)
 if(BUILD_TESTING)
     foreach(case IN ITEMS default version help invalid extra)
@@ -64,8 +77,23 @@ if(BUILD_TESTING)
         "$<TARGET_FILE:sentinel>" "${SENTINEL_ENABLE_PCAP}" "$<TARGET_FILE:acceptance_tests>")
     set_tests_properties(offline.core offline.integration offline.acceptance
         offline.acceptance.integration PROPERTIES TIMEOUT 60)
+    if(SENTINEL_ENABLE_LEGACY_DATASET_TESTS)
     add_test(NAME dataset.pipeline COMMAND "${Python3_EXECUTABLE}"
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/dataset/test_pipeline.py"
         "$<TARGET_FILE:sentinel>" "${SENTINEL_ENABLE_PCAP}")
     set_tests_properties(dataset.pipeline PROPERTIES TIMEOUT 120)
+    endif()
+    if(TARGET sentinel-inspect)
+        set(INSPECTION_FIXTURE "-")
+        if(SENTINEL_ENABLE_PCAP)
+            add_executable(inspection_fixture src/inspection/main.cpp tests/inspection_pcap_stub.cpp)
+            target_link_libraries(inspection_fixture PRIVATE sentinel_core PkgConfig::PCAP)
+            target_compile_definitions(inspection_fixture PRIVATE SENTINEL_HAS_PCAP=1)
+            set(INSPECTION_FIXTURE "$<TARGET_FILE:inspection_fixture>")
+        endif()
+        add_test(NAME inspection.contracts COMMAND "${Python3_EXECUTABLE}"
+            "${CMAKE_CURRENT_SOURCE_DIR}/tests/inspection.py" "$<TARGET_FILE:sentinel-inspect>"
+            "$<TARGET_FILE:sentinel>" "${SENTINEL_ENABLE_PCAP}" "${INSPECTION_FIXTURE}")
+        set_tests_properties(inspection.contracts PROPERTIES TIMEOUT 60)
+    endif()
 endif()

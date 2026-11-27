@@ -1,5 +1,7 @@
 # Working on SENTINEL
 
+Active scope is the revised laptop-first model-compression project, Phase1 Network Traffic Analysis, on revised/phase-1-traffic-analysis. The user explicitly authorized minimal passive inspection in this revised phase. Earlier phase numbers/gates below apply to the preserved old plan. Do not select/acquire datasets, train project models, implement eBPF, dual models or extra infrastructure now. Keep archived ML tests disabled for revised-phase validation. Read docs/revised/NETWORK_TRAFFIC_ANALYSIS.md and docs/PROJECT_SPEC.md first.
+
 - Check the current milestone in [progress](docs/PROGRESS.md) before expanding scope. Update progress and the feature matrix when a milestone changes. Record changes to architectural decisions in [decisions](docs/DECISIONS.md).
 - Maintain one C++ implementation for flow aggregation, windows, feature ordering, units, and numeric conversion. Treat changes to model inputs or capture semantics as versioned compatibility changes. Run offline and live adapter parity tests before accepting a new input.
 - Keep label sources, capture digests, join evidence, exclusions, and session assignments. Fit transformations using training sessions only. Keep ambiguous, unmatched, and incomplete data outside supervised training.

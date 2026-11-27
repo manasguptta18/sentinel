@@ -1,5 +1,7 @@
 # Feature schema
 
+Revised-project notice: this document preserves earlier work. The current scope is [Network Traffic Analysis](revised/NETWORK_TRAFFIC_ANALYSIS.md) under the [revised specification](PROJECT_SPEC.md). Existing engine/schema details are reused; old kernel, dataset and dual-model plans are not current requirements.
+
 Implemented Phase 2 schema `sentinel.flow-window.v1`. Dataset export and inference share a single finalizer. Model manifests declare the schema, ordered feature list, numeric conversion, preprocessing version, and supported observation profile.
 
 ## Normalized packet input

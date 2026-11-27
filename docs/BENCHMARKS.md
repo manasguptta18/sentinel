@@ -23,3 +23,8 @@ Dataset construction and grouping were exercised on real IoT-23 captures. The pi
 ## Measured real-data feasibility extension
 
 The frozen five-device experiment selected Precision Logistic Regression on validation, then measured pooled test macro-F1 0.420591, malicious recall21/21, precision21/2691, AP0.007503 and benign FPR2670/8994. Hue FPR was2669/4886. These are qualified-window classification measurements, not target-device throughput, RSS or alert-latency benchmarks. Only21 test malicious windows remain and they can be temporally correlated. See ML_FEASIBILITY.md and reports/iot23-v2-results.json. No production detection capability is established.
+
+
+## Revised Phase1 traffic-analysis benchmark
+
+Current scope and raw repeated measurements are in revised/MEASUREMENTS.md and revised/reports/cloud-extraction.json. One million generated headers cost median0.024934 CPU seconds for decode and0.271637 seconds for decode plus features, with median feature-mode peak RSS2244KiB. These cloud synthetic results are separate from old ML experiments, real NIC performance and unmeasured Omarchy laptop behavior. No compression or accuracy result is claimed.

@@ -1,5 +1,7 @@
 # Processing architecture
 
+Revised-project notice: this document preserves earlier work. The current scope is [Network Traffic Analysis](revised/NETWORK_TRAFFIC_ANALYSIS.md) under the [revised specification](PROJECT_SPEC.md). Existing engine/schema details are reused; old kernel, dataset and dual-model plans are not current requirements.
+
 ```mermaid
 flowchart TD
     A[Offline PCAP] --> N[Packet normalization]

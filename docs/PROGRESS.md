@@ -1,5 +1,7 @@
 # Progress
 
+Current milestone: revised Phase1 Network Traffic Analysis on revised/phase-1-traffic-analysis. See revised/MEASUREMENTS.md. Earlier entries and phase numbers below are preserved historical work.
+
 ## 2026-11-25 · Phase 1
 
 The C++20 CLI foundation, test harness, dataset comparison and design are complete. No kernel programs were attached, no live capture was opened, and no dataset archives were downloaded. CMake was installed without root in a workspace-local Python virtual environment. No system packages were changed.
@@ -147,3 +149,18 @@ The selected model's actual test confusion is[[6324,2670],[0,21]], macro-F1 0.42
 Local Release and ASan+UBSan with libpcap OFF and ON each passed10/10 CTest cases. The enabled dataset suite passed26 tests covering singleton and duplicate alignment, alias provenance, raw-source screening, checkpoint recovery and integrity, group leakage, sampling bounds/order independence, frozen selection ordering, undefined metrics and all eight estimator/tier contracts. No sanitizer diagnostic was observed. Full per-group metrics, quality, split/selection evidence, provenance and shortcut analysis are committed under docs/reports and documented in ML_FEASIBILITY.md.
 
 Recommendation: the current schema has not demonstrated sufficient benign-device generalization. Preserve this consumed test, obtain additional independent benign TCP and usable malicious groups, and use a new untouched test before changing models or features. Phase4 remains closed and was not started. No model was tuned using the final test.
+
+
+## 2026-11-27: Revised Phase1 network traffic analysis
+
+Created a separate development branch/worktree from the verified published Phase3 tree. Prior branches, PR#2, experimental results, raw cached data outside Git and the original Git bundle remain untouched. Updated the active objective to laptop-first compression of one validated model with minimal quality degradation. Previous specification, roadmap and matrix remain in LEGACY_ documents.
+
+Reviewed and reused the C++20 decoder, normalized metadata, strict reader, canonical flows,4096-slot stores and one-second finalizer without changing their formulas or the original CLI. Added a separate Linux inspection tool with passive authorized-interface capture, no promiscuous/monitor mode or packet injection, Ethernet-only validation, snaplen256, requested1MiB capture buffer, nonblocking idle stop and explicit loss/unknown-coverage reporting. All inspection exports remain training-ineligible.
+
+Documented direct libpcap/header fields, existing calculated statistics and expensive unimplemented analysis. The bounded benchmark uses generated headers only, one warm-up per mode and five alternating measured repetitions. The one-million-packet64-flow workload measured median CPU0.024934s decode versus0.271637s decode/features, an added246.703ns/packet, with median feature-mode process peak RSS2244KiB. Full raw observations and environment are committed. No dataset or trained project model was added.
+
+The cloud has no effective or bounding capture capabilities, so no real interface was opened. Synthetic offline parity and simulated live-control tests cover limits, idle stopping, drops, unavailable statistics, invalid metadata, unsupported framing and output failure. Real laptop capture and resource measurements remain pending. README supplies one Omarchy build/test/measurement/authorized-capture block.
+
+Archived ML tests remain preserved but are disabled for revised Phase1 and its CI. The next task is to run the local checklist, record actual authorized-interface behavior and idle/normal-workload CPU/RAM, then consider future evaluation/data design. No dataset selection, eBPF, dual-model or compression implementation has begun.
+
+Final local verification: all four Release/ASan+UBSan × libpcap ON/OFF configurations passed10/10 CTest cases. Inspection has four unit/integration cases, with two PCAP-dependent skips in OFF builds. Original CLI, decoder/core and offline acceptance tests remain passing. No sanitizer diagnostics were observed. The archived dataset/ML suite was excluded from these revised-phase configurations.

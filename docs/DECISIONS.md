@@ -50,3 +50,12 @@ Treat explicit one-packet Zeek connections as point intervals instead of unbound
 Exclude unknown-device Hakai and entire truncated42/Echo sources. Use documented RPi02 for training, RPi01 plus Somfy for validation, RPi05 plus Hue for final test. This replacement was fixed after framing/label-quality checks and before fitting. Select by equal-group validation macro-F1, with declared simplicity ties; persist selection before test access. Do not select the best test comparator. All eight comparators were predeclared.
 
 Retain the200,000 training cap with deterministic group/class quotas rather than random row truncation. Keep unsampled evaluation and explicit memory failure limits. The selected model's poor Hue FPR shows that the present schema has not demonstrated adequate generalization. Preserve this consumed test, prioritize independently documented benign TCP diversity and new held-out groups, and evaluate any later feature changes under a new frozen protocol. Do not begin Phase4.
+
+
+## 2026-11-27: Revised laptop-first objective
+
+The user replaced the adaptive IDS objective with compression of a single validated ML model. Revised Phase1 reviews traffic and feature cost only. The new revised/phase-1-traffic-analysis branch forks the published Phase3 tree without changing main, the previous branch or PR#2. Original specification, roadmap and matrix are preserved under LEGACY_ filenames and Git history.
+
+Reuse the original decoder, normalizer, reader, bounded engine and feature formulas. Add a separate sentinel-inspect executable instead of changing the old CLI. Restrict live collection to an explicitly named authorized Ethernet interface, non-promiscuous mode, bounded duration/packets and a small snapshot. No persistent privileges or live cloud capture are attempted. Treat unavailable statistics or known loss conservatively and mark every inspection as ineligible for training.
+
+Benchmark identical synthetic header generation/decoding with and without the shared feature pipeline, using warm-ups, repeated raw observations and current-process RSS high-water marks. Do not interpret this as live or laptop performance or per-feature isolation. Preserve old ML code/tests but disable its optional test suite by default in this revised phase; CI runs the four capture/inspection configurations without ML packages.
