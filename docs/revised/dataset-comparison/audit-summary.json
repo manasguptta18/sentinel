@@ -1,0 +1,87 @@
+{
+  "catalogue_counts": {
+    "ciciot2023-features.csv": 46,
+    "diad2024-flow-features.csv": 83,
+    "diad2024-packet-features.csv": 132,
+    "nbaiot-features.csv": 115,
+    "nf-ton-iot-v2-features.csv": 43
+  },
+  "classification_counts": {
+    "ciciot2023-features.csv": {
+      "C": 21,
+      "D": 24,
+      "E": 1,
+      "U": 0
+    },
+    "diad2024-flow-features.csv": {
+      "C": 76,
+      "D": 7,
+      "E": 0,
+      "U": 0
+    },
+    "diad2024-packet-features.csv": {
+      "C": 82,
+      "D": 12,
+      "E": 18,
+      "U": 20
+    },
+    "nbaiot-features.csv": {
+      "C": 75,
+      "D": 0,
+      "E": 40,
+      "U": 0
+    },
+    "nf-ton-iot-v2-features.csv": {
+      "C": 27,
+      "D": 5,
+      "E": 5,
+      "U": 6
+    }
+  },
+  "classification_legend": {
+    "C": "calculable with bounded counters/moments after defining the contract",
+    "D": "direct/header-derived ingredient, not current implementation nor native-row equality",
+    "E": "additional state/pairing/dissection/expensive or semantically unresolved family",
+    "U": "not provided by listed fields/current profile or exact original method inaccessible"
+  },
+  "date": "2026-11-27",
+  "implemented_primitive_equivalence": {
+    "CIC IoT-DIAD2024 flow": [
+      "Protocol"
+    ],
+    "CIC IoT-DIAD2024 packet": [],
+    "CICIoT2023": [],
+    "N-BaIoT": [],
+    "NF-ToN-IoT-v2": [
+      "PROTOCOL"
+    ]
+  },
+  "label_columns_not_predictors": {
+    "CIC IoT-DIAD2024 flow": [
+      "Label"
+    ],
+    "CIC IoT-DIAD2024 packet": [
+      "(device_mac) Label1 for DI",
+      "Label2 for AD"
+    ],
+    "CICIoT2023": [
+      "label"
+    ],
+    "N-BaIoT": [
+      "external file/device/class context"
+    ],
+    "NF-ToN-IoT-v2": [
+      "Label",
+      "Attack"
+    ]
+  },
+  "native_row_parity_validated": {
+    "CIC IoT-DIAD2024 flow": 0,
+    "CIC IoT-DIAD2024 packet": 0,
+    "CICIoT2023": 0,
+    "N-BaIoT": 0,
+    "NF-ToN-IoT-v2": 0
+  },
+  "schema": "sentinel.dataset-feature-research.v1",
+  "scope": "documentation only; no extractor implementation, model fitting or raw-capture acquisition"
+}

@@ -1,6 +1,6 @@
 # SENTINEL
 
-The revised project goal is to compress an intrusion-detection ML model so it uses less storage, RAM and CPU, with minimal loss of detection quality. Development starts on a Linux laptop. Current work is **revised Phase 1: Network Traffic Analysis**. No dataset or model is selected in this phase.
+The revised project goal is to compress an intrusion-detection ML model so it uses less storage, RAM and CPU, with minimal loss of detection quality. Development starts on a Linux laptop. Current work is **revised Phase 1: Network Traffic Analysis**. Dataset suitability is now researched at the user’s request; acquisition and model selection/training remain future work.
 
 The existing C++20 decoder, strict offline reader, bounded flow/window engine and feature formulas are reused. The new Linux sentinel-inspect tool inspects features from an existing PCAP or an explicitly authorized live interface, and measures a synthetic extraction workload. It is passive and does not implement a trained detector.
 
@@ -39,6 +39,10 @@ The default build needs CMake3.20+, a C++20 compiler and Python3 for tests, with
 The original sentinel --help/--version behavior is unchanged. sentinel-inspect --help documents its options. Flow/reorder stores retain4096 slots each. Synthetic inputs have at most1024 distinct flows. Live snapshots are256 bytes with a requested1MiB capture buffer. Samples are capped at16; duration at300s and synthetic/live packet count at10million.
 
 GCC/Clang sanitizer builds use SENTINEL_ENABLE_SANITIZERS=ON and CMAKE_BUILD_TYPE=Debug. CI builds Release and ASan+UBSan with libpcap ON/OFF. Tests use synthetic files and a libpcap fixture, not real interfaces. Archived dataset/ML tests remain available through SENTINEL_ENABLE_LEGACY_DATASET_TESTS=ON but are outside revised Phase1 and are not run by its CI.
+
+## Dataset and feature research
+
+The [complete four-dataset comparison](docs/revised/DATASET_FEATURE_COMPARISON.md) includes419 non-label fields, original-method/reference-code caveats and a proposed48-feature engineering ceiling. CIC IoT-DIAD2024’s AD flow track is the conditional best fit; N-BaIoT’s native115-feature release is the weakest primary fit for this live pipeline. No native CSV vector has passed paired replay, and no new feature or model is implemented. The user’s537-packet TShark observation is documented separately from C++ parity/resource measurements.
 
 ## Results and next step
 

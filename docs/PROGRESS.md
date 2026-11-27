@@ -164,3 +164,13 @@ The cloud has no effective or bounding capture capabilities, so no real interfac
 Archived ML tests remain preserved but are disabled for revised Phase1 and its CI. The next task is to run the local checklist, record actual authorized-interface behavior and idle/normal-workload CPU/RAM, then consider future evaluation/data design. No dataset selection, eBPF, dual-model or compression implementation has begun.
 
 Final local verification: all four Release/ASan+UBSan × libpcap ON/OFF configurations passed10/10 CTest cases. Inspection has four unit/integration cases, with two PCAP-dependent skips in OFF builds. Original CLI, decoder/core and offline acceptance tests remain passing. No sanitizer diagnostics were observed. The archived dataset/ML suite was excluded from these revised-phase configurations.
+
+## 2026-11-27: Dataset and feature compatibility research
+
+Completed a documentation-only comparison of four datasets and both DIAD tracks. Original CIC2023/N-BaIoT/NF methods, publisher tables, UCI115-column header and pinned public reference code were inspected; DIAD paper metadata/abstract were accessible but full text returned HTTP418. The report does not claim its packet formulas were recovered. All419 non-label columns have inventories, methods or explicit uncertainties, units, evidence and cost classes. Small source artifacts were hashed; no dataset body or raw capture was downloaded.
+
+Preserved the user-reported537-packet Omarchy TShark observations (496IPv6), separately from our existing engine/parity measurements. Current10 features remain unchanged. Exact native release-row parity is unvalidated for every dataset; protocol6/17 is the single statically equivalent primitive in NF and DIAD flow. The conditional recommendation is DIAD AD flow; native N-BaIoT115 is the least suitable primary live-pipeline choice. Proposed48-input bounded engineering envelope is documentation only.
+
+Next: obtain authentic producer/configuration plus a small paired raw/row/label example and validate IPv6 and grouping, or explicitly choose a new shared contract rather than claim native equivalence. No code changes, feature additions, model fitting, Phase4/eBPF or changes to earlier branches/results. See revised/DATASET_FEATURE_COMPARISON.md for the full evidence and future validation gates.
+
+Research validation: all419 catalogue names/counts/classes,12 source IDs,19 retained source hashes,48 proposed formulas,10 unchanged existing definitions,32 named laptop fields,537-packet partitions and local links passed checks; git diff --check passed. Local CTest could not start because ctest is unavailable (exit127). No prior test result is relabelled as a current run. CI is checked against the published research commit.

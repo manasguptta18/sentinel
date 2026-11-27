@@ -8,7 +8,7 @@ Review reusable C++20 packet decoding, bounded bidirectional aggregation and the
 
 The separate sentinel-inspect executable uses the existing decoder, engine and feature schema. It supports a synthetic parser/feature benchmark, the existing strict offline PCAP path and a minimal bounded Linux libpcap adapter. The original sentinel CLI and feature formulas remain unchanged. This is a traffic-analysis tool, not a trained detector or deployment service.
 
-No dataset is selected or acquired, no project model is trained, and no compression experiment runs in this phase. eBPF, dual-model inference, confidence cascades, adaptive controllers, sharding and deployment infrastructure are outside this revised scope.
+At the user’s subsequent request, Phase1 now includes a documentation-only dataset/feature suitability comparison and a conditional recommendation. No dataset body is acquired, no new feature is implemented, no project model is trained, and no compression experiment runs in this phase. eBPF, dual-model inference, confidence cascades, adaptive controllers, sharding and deployment infrastructure are outside this revised scope.
 
 ## Engineering requirements
 
@@ -24,3 +24,5 @@ No dataset is selected or acquired, no project model is trained, and no compress
 Compare the same model before and after compression on fixed independently grouped data and the same laptop. Measure artifact bytes, process RSS, CPU and inference latency alongside precision, recall, macro-F1, PR-AUC and false positives. Set permissible quality degradation before compression experiments. File size alone does not establish reduced RAM or CPU use, and plain accuracy alone is insufficient under class imbalance. No numeric compression/quality claims are made in Phase 1.
 
 See [roadmap](IMPLEMENTATION_PLAN.md), [traffic analysis](revised/NETWORK_TRAFFIC_ANALYSIS.md) and [measurements](revised/MEASUREMENTS.md). The previous specification is preserved in [the legacy document](LEGACY_PROJECT_SPEC.md) and its original branches.
+
+See the [dataset compatibility audit](revised/DATASET_FEATURE_COMPARISON.md) for the researched recommendation, all419 non-label definitions and unresolved original-extractor/parity gates.

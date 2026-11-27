@@ -1,0 +1,71 @@
+{
+  "provenance": "user-reported TShark inspection on authorized Omarchy laptop; no raw capture, command or TShark version supplied",
+  "reported_date_received": "2026-11-27",
+  "total_packets": 537,
+  "transport_or_arp_counts": {
+    "TCP": 472,
+    "UDP": 63,
+    "ARP": 2
+  },
+  "network_or_arp_counts": {
+    "IPv4": 39,
+    "IPv6": 496,
+    "ARP": 2
+  },
+  "reported_inspected_fields": 34,
+  "named_observed_fields": {
+    "frame": [
+      "time_epoch",
+      "time_delta",
+      "len",
+      "cap_len"
+    ],
+    "eth": [
+      "src",
+      "dst",
+      "type"
+    ],
+    "ip": [
+      "src",
+      "dst",
+      "len",
+      "proto",
+      "ttl",
+      "flags",
+      "hdr_len",
+      "frag_offset"
+    ],
+    "ipv6": [
+      "src",
+      "dst",
+      "plen",
+      "nxt",
+      "hlim"
+    ],
+    "tcp": [
+      "srcport",
+      "dstport",
+      "flags",
+      "seq",
+      "ack",
+      "window_size_value",
+      "len",
+      "hdr_len"
+    ],
+    "udp": [
+      "srcport",
+      "dstport",
+      "length"
+    ],
+    "arp": [
+      "opcode"
+    ]
+  },
+  "unobserved_protocols": [
+    "ICMP",
+    "ICMPv6"
+  ],
+  "missing_two_field_names": "not supplied",
+  "sentinel_live_parity_established": false,
+  "new_cpu_ram_measurements": null
+}

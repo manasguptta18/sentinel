@@ -1,0 +1,202 @@
+{
+  "date": "2026-11-27",
+  "inspected_small_artifacts": [
+    {
+      "bytes_retained": 108656,
+      "name": "ciciot2023.html",
+      "sha256": "99ae08c233d26aaa1c6cc5baa9eb6860587077cc2bc1097c63457bface422852",
+      "url": "https://www.unb.ca/cic/datasets/iotdataset-2023.html"
+    },
+    {
+      "bytes_retained": 112151,
+      "name": "diad2024.html",
+      "sha256": "95b50940d3b6cacf031ecab38b36c2cf8bcf1c56c9e77465d64de0123b8250bb",
+      "url": "https://www.unb.ca/cic/datasets/iot-diad-2024.html"
+    },
+    {
+      "bytes_retained": 168711,
+      "name": "uq.html",
+      "sha256": "af69e489dc1284245fc29623cad9e5cfbbd9b2f720d2faf544de1767c83ec15c",
+      "url": "https://staff.itee.uq.edu.au/marius/NIDS_datasets/"
+    },
+    {
+      "bytes_retained": 1776,
+      "name": "nbaiot-header.txt",
+      "sha256": "7ef0a9e20164c601b8f79311174a32758e5a3bd4e8bb525627369af8cf3fcb6f",
+      "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/00442/Danmini_Doorbell/benign_traffic.csv",
+      "retained_scope": "first CSV header line only; no data rows"
+    },
+    {
+      "bytes_retained": 5834,
+      "name": "netStat.py",
+      "sha256": "e9bd3584ac40f9ba519a5b11d7a67354a7006f018bab4c69fc16d38d92540388",
+      "url": "https://raw.githubusercontent.com/ymirsky/Kitsune-py/7c8ea51e89268d9a20399dca4bf32d663e638eb4/netStat.py"
+    },
+    {
+      "bytes_retained": 16442,
+      "name": "AfterImage.py",
+      "sha256": "baff6a4e490ced5c56eafdba49421b46040f9fb1b3bf268a5030aeb5cefc3836",
+      "url": "https://raw.githubusercontent.com/ymirsky/Kitsune-py/7c8ea51e89268d9a20399dca4bf32d663e638eb4/AfterImage.py"
+    },
+    {
+      "bytes_retained": 8441,
+      "name": "FeatureExtractor.py",
+      "sha256": "e0eaa2055c8a578829886977d59c913fc5bd1d340ac6423c1b20fcdcf60a89eb",
+      "url": "https://raw.githubusercontent.com/ymirsky/Kitsune-py/7c8ea51e89268d9a20399dca4bf32d663e638eb4/FeatureExtractor.py"
+    },
+    {
+      "bytes_retained": 36972,
+      "name": "BasicFlow.java",
+      "sha256": "cfbb46fa2d509db0168449b47bd0238731a69d6050cb3774cb5fca0f58391a97",
+      "url": "https://raw.githubusercontent.com/CanadianInstituteForCybersecurity/CICFlowMeter/acaf8bea8611fb4b996b4d33964dfd9155d9efdf/src/main/java/cic/cs/unb/ca/jnetpcap/BasicFlow.java"
+    },
+    {
+      "bytes_retained": 5304,
+      "name": "BasicPacketInfo.java",
+      "sha256": "7a5c07d4d8f802a0de590d823bba38e4583c91faea9085202a58b1e373805a42",
+      "url": "https://raw.githubusercontent.com/CanadianInstituteForCybersecurity/CICFlowMeter/acaf8bea8611fb4b996b4d33964dfd9155d9efdf/src/main/java/cic/cs/unb/ca/jnetpcap/BasicPacketInfo.java"
+    },
+    {
+      "bytes_retained": 15352,
+      "name": "PacketReader.java",
+      "sha256": "af2c08f298fef4fde099b8f2d833cf63ddc9ff88e46a82a4dee27481b6f6e2f3",
+      "url": "https://raw.githubusercontent.com/CanadianInstituteForCybersecurity/CICFlowMeter/acaf8bea8611fb4b996b4d33964dfd9155d9efdf/src/main/java/cic/cs/unb/ca/jnetpcap/PacketReader.java"
+    },
+    {
+      "bytes_retained": 9383,
+      "name": "FlowGenerator.java",
+      "sha256": "d5d534711be00aa19d6fea4e5acc589fff6e715b83eb3f155a8e646c06a0cc2a",
+      "url": "https://raw.githubusercontent.com/CanadianInstituteForCybersecurity/CICFlowMeter/acaf8bea8611fb4b996b4d33964dfd9155d9efdf/src/main/java/cic/cs/unb/ca/jnetpcap/FlowGenerator.java"
+    },
+    {
+      "bytes_retained": 7421,
+      "name": "FlowFeature.java",
+      "sha256": "941611e67a7a9cd72895cdb110510519a39051a2eedffdc8433b157601b41511",
+      "url": "https://raw.githubusercontent.com/CanadianInstituteForCybersecurity/CICFlowMeter/acaf8bea8611fb4b996b4d33964dfd9155d9efdf/src/main/java/cic/cs/unb/ca/jnetpcap/FlowFeature.java"
+    },
+    {
+      "bytes_retained": 1076,
+      "name": "recovered-cic/Communication_features.py",
+      "sha256": "e1c0a0bc274f512d35187ee8f7d1f34e3d4474b24b17b27c0f980db6ce3f1d25",
+      "url": "https://huggingface.co/datasets/bencorn/CIC-IoT-2023/resolve/dac6afc7c1f6242202abf6059932e4c4d166e662/Supplementary%2BMaterials/pcap2csv/Communication_features.py"
+    },
+    {
+      "bytes_retained": 1693,
+      "name": "recovered-cic/Connectivity_features.py",
+      "sha256": "5acd87c8999edc76fc868f38b2e89dd1149e3c2bab5bfb2027ab52f1444848f8",
+      "url": "https://huggingface.co/datasets/bencorn/CIC-IoT-2023/resolve/dac6afc7c1f6242202abf6059932e4c4d166e662/Supplementary%2BMaterials/pcap2csv/Connectivity_features.py"
+    },
+    {
+      "bytes_retained": 1481,
+      "name": "recovered-cic/Dynamic_features.py",
+      "sha256": "d2d3bedbd74610b77a3de39dcc4140c0ef564797beb4d0c3f1b20b8778781c6c",
+      "url": "https://huggingface.co/datasets/bencorn/CIC-IoT-2023/resolve/dac6afc7c1f6242202abf6059932e4c4d166e662/Supplementary%2BMaterials/pcap2csv/Dynamic_features.py"
+    },
+    {
+      "bytes_retained": 27154,
+      "name": "recovered-cic/Feature_extraction.py",
+      "sha256": "e64abadaac0eb08f3837f6e4dd36425b15eeac9d41406e55e95f07fc761addc4",
+      "url": "https://huggingface.co/datasets/bencorn/CIC-IoT-2023/resolve/dac6afc7c1f6242202abf6059932e4c4d166e662/Supplementary%2BMaterials/pcap2csv/Feature_extraction.py"
+    },
+    {
+      "bytes_retained": 2937,
+      "name": "recovered-cic/Generating_dataset.py",
+      "sha256": "0a36338b1403700ecacb02d7fec5a195f9bd806fca75c8e0d855b967d484158f",
+      "url": "https://huggingface.co/datasets/bencorn/CIC-IoT-2023/resolve/dac6afc7c1f6242202abf6059932e4c4d166e662/Supplementary%2BMaterials/pcap2csv/Generating_dataset.py"
+    },
+    {
+      "bytes_retained": 2794,
+      "name": "recovered-cic/Layered_features.py",
+      "sha256": "eefad44c746fd11e103485162e8a30ac966e45688bd0b99b0af06babacb421ed",
+      "url": "https://huggingface.co/datasets/bencorn/CIC-IoT-2023/resolve/dac6afc7c1f6242202abf6059932e4c4d166e662/Supplementary%2BMaterials/pcap2csv/Layered_features.py"
+    },
+    {
+      "bytes_retained": 6396,
+      "name": "recovered-cic/Supporting_functions.py",
+      "sha256": "2984aa528e99014e79f1f794ccf34cf1a5023d2af3bbefc2a538b810f8101da8",
+      "url": "https://huggingface.co/datasets/bencorn/CIC-IoT-2023/resolve/dac6afc7c1f6242202abf6059932e4c4d166e662/Supplementary%2BMaterials/pcap2csv/Supporting_functions.py"
+    }
+  ],
+  "limitations": [
+    "No native CSV/PCAP paired replay performed",
+    "No datasets or captures downloaded in bulk; N-BaIoT request saved header only",
+    "No extractor, model or external source code executed",
+    "IEEE full paper unavailable; public publisher schema and abstract do not define all packet formulas",
+    "Publisher CIC download portal returns registration form; no personal information submitted"
+  ],
+  "schema": "sentinel.research-source-manifest.v1",
+  "sources": [
+    {
+      "id": "S1",
+      "scope": "Original paper; full text inspected, section4 and table4",
+      "title": "CICIoT2023 original paper",
+      "url": "https://doi.org/10.3390/s23135941"
+    },
+    {
+      "id": "S2",
+      "scope": "Publisher46-feature summary and PCAP/CSV/supplementary distribution",
+      "title": "CICIoT2023 publisher schema",
+      "url": "https://www.unb.ca/cic/datasets/iotdataset-2023.html"
+    },
+    {
+      "id": "S3",
+      "scope": "Original115-feature grouping and device-wise experiment; no new results measured",
+      "title": "N-BaIoT original paper",
+      "url": "https://arxiv.org/abs/1805.03409"
+    },
+    {
+      "id": "S4",
+      "scope": "UCI schema/feature-family description; one CSV header line inspected, no data rows saved",
+      "title": "N-BaIoT publisher/UCI",
+      "url": "https://archive.ics.uci.edu/dataset/442/detection+of+iot+botnet+attacks+n+baiot"
+    },
+    {
+      "id": "S5",
+      "scope": "Table1 full43 fields and nProbe extraction/label matching; version2 is dataset version",
+      "title": "NetFlow v2 original paper",
+      "url": "https://arxiv.org/abs/2101.11315"
+    },
+    {
+      "id": "S6",
+      "scope": "Publisherv2 definition and dataset descriptions; v3 not substituted",
+      "title": "UQ publisher",
+      "url": "https://staff.itee.uq.edu.au/marius/NIDS_datasets/"
+    },
+    {
+      "id": "S7",
+      "scope": "Public reference implementation, not proven generating release for DIAD2024",
+      "title": "CICFlowMeter author project",
+      "url": "https://github.com/CanadianInstituteForCybersecurity/CICFlowMeter/tree/acaf8bea8611fb4b996b4d33964dfd9155d9efdf"
+    },
+    {
+      "id": "S8",
+      "scope": "Related reference algorithm, not authenticated N-BaIoT generating release; currentnetStat100 not115",
+      "title": "Kitsune/AfterImage author project",
+      "url": "https://github.com/ymirsky/Kitsune-py/tree/7c8ea51e89268d9a20399dca4bf32d663e638eb4"
+    },
+    {
+      "id": "S9",
+      "scope": "Immutable secondary copy,39 columns not native46; no publisher byte-equivalence claim",
+      "title": "Recovered CIC supplement mirror",
+      "url": "https://huggingface.co/datasets/bencorn/CIC-IoT-2023/tree/dac6afc7c1f6242202abf6059932e4c4d166e662/Supplementary%2BMaterials/pcap2csv"
+    },
+    {
+      "id": "S10",
+      "scope": "Current vendor field/timeout docs; not proof of historical nProbe configuration",
+      "title": "nProbe vendor manual",
+      "url": "https://ntop.org/guides/nprobe/cli_options.html"
+    },
+    {
+      "id": "S11",
+      "scope": "Two distinct tracks;134 packet columns including2 labels,84 flow columns including1 label",
+      "title": "DIAD publisher",
+      "url": "https://www.unb.ca/cic/datasets/iot-diad-2024.html"
+    },
+    {
+      "id": "S12",
+      "scope": "Publisher abstract/metadata verified; full text inaccessible through IEEE418, no exact packet writer recovered",
+      "title": "DIAD original paper",
+      "url": "https://doi.org/10.1109/JIOT.2024.3522863"
+    }
+  ]
+}

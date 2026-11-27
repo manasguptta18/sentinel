@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-27",
+  "scope": "documentation-only research change",
+  "checks": {
+    "catalogue_rows": 419,
+    "catalogue_unique_names": true,
+    "classification_counts": true,
+    "source_ids": 12,
+    "retained_artifact_sha256_verified": 19,
+    "proposed_features": 48,
+    "unchanged_existing_features_in_proposal": 10,
+    "named_observed_laptop_fields": 32,
+    "laptop_packet_partitions_reconcile": 537,
+    "local_document_links": "pass",
+    "git_diff_check": "pass"
+  },
+  "local_regression_attempt": {
+    "command": "timeout 90s ctest --test-dir build-{release,sanitized}-{on,off} --output-on-failure",
+    "result": "not run",
+    "error": "timeout: failed to run command ctest: No such file or directory",
+    "exit_code": 127
+  },
+  "notes": [
+    "Existing build directories and earlier test evidence are preserved; they are not evidence of a new run.",
+    "No executable source/build/test or feature implementation changed.",
+    "No dataset processing, model fitting or live capture performed.",
+    "GitHub CI status is reported separately against the published commit."
+  ]
+}
