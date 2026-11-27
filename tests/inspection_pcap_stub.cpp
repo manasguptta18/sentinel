@@ -3,16 +3,26 @@
 #include <cstdlib>
 #include <cstring>
 #include <string_view>
+#include <fstream>
+#include <array>
 namespace {
 char storage;
 unsigned packets=0;
+std::ifstream input;
+std::array<unsigned char,256> captured{};
+unsigned little32(const unsigned char* p) {return p[0]|(static_cast<unsigned>(p[1])<<8U)|(static_cast<unsigned>(p[2])<<16U)|(static_cast<unsigned>(p[3])<<24U);}
 bool mode(std::string_view name) {
     const char* value=std::getenv("SENTINEL_PCAP_FIXTURE");return value && name==value;
 }
 }
 extern "C" {
-pcap_t* pcap_create(const char*,char*) {packets=0;return reinterpret_cast<pcap_t*>(&storage);}
-void pcap_close(pcap_t*) {}
+pcap_t* pcap_create(const char*,char*) {
+    packets=0;input.close();input.clear();
+    if (mode("file")) {const char* path=std::getenv("SENTINEL_PCAP_FIXTURE_FILE");if (!path) return nullptr;
+        input.open(path,std::ios::binary);char global[24];input.read(global,24);if (!input) return nullptr;}
+    return reinterpret_cast<pcap_t*>(&storage);
+}
+void pcap_close(pcap_t*) {input.close();}
 int pcap_set_snaplen(pcap_t*,int) {return 0;}
 int pcap_set_promisc(pcap_t*,int value) {return value==0 ? 0 : -1;}
 int pcap_set_timeout(pcap_t*,int) {return 0;}
@@ -30,6 +40,15 @@ int pcap_next_ex(pcap_t*,pcap_pkthdr** h,const unsigned char** data) {
     static const unsigned char bytes[]={0,0,0,0,0,0,0,0,0,0,0,0,8,0,
         0x45,0,0,28,0,0,0,0,64,17,0,0,10,0,0,1,10,0,0,2,4,0xd2,0,53,0,8,0,0};
     static pcap_pkthdr header{};
+    if (mode("file")) {
+        std::array<unsigned char,16> record{};input.read(reinterpret_cast<char*>(record.data()),16);
+        if (!input) return -1;
+        header={};header.ts.tv_sec=little32(record.data());header.ts.tv_usec=little32(record.data()+4);
+        header.caplen=little32(record.data()+8);header.len=little32(record.data()+12);
+        if (header.caplen>captured.size()) return -1;
+        input.read(reinterpret_cast<char*>(captured.data()),header.caplen);if (!input) return -1;
+        ++packets;*h=&header;*data=captured.data();return 1;
+    }
     if (mode("idle")) return 0;
     if (mode("read-error")) return -1;
     header={};header.ts.tv_sec=static_cast<decltype(header.ts.tv_sec)>(++packets);

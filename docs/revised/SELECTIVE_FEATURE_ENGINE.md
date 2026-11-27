@@ -1,5 +1,7 @@
 # Selective feature engine design
 
+Implementation follow-up,28 November2026: [the28-feature engine is implemented](SELECTIVE_FEATURE_IMPLEMENTATION.md); [actual validation and measurements](SELECTIVE_FEATURE_RESULTS.md). The dated design/decision below is preserved as historical context. Native DIAD compatibility and training-data adequacy remain unverified.
+
 Status: design only,27 November2026. No new CLI flag, normalized field or C++ feature implementation is introduced by this document. [Dataset decision](DIAD_VALIDATION_DECISION.md) approves28 own-schema available features for implementation, not native DIAD compatibility. [The design manifest](diad-validation/feature-plan-design.json) lists their formulas and units. Preserve the current v1 executable defaults and all historical results.
 
 ## Small interface

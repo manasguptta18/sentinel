@@ -12,13 +12,14 @@
 
 namespace sentinel::offline {
 void process_file(const char* path, Limits limits, std::ostream& csv, std::ostream& diagnostics,
-                  const PacketObserver& observer) {
+                  const PacketObserver& observer, features::Plan plan) {
 #ifndef SENTINEL_HAS_PCAP
     (void)path;
     (void)limits;
     (void)csv;
     (void)diagnostics;
     (void)observer;
+    (void)plan;
     throw std::runtime_error("offline capture requires a build with -DSENTINEL_ENABLE_PCAP=ON and libpcap development files");
 #else
     // Whitelist classic PCAP and cap snaplen before libpcap allocates its packet buffer.
@@ -58,7 +59,7 @@ void process_file(const char* path, Limits limits, std::ostream& csv, std::ostre
     if (!handle) throw std::runtime_error(error.data());
     // pcap_close owns and closes the same validated file descriptor from this point.
     (void)input.release();
-    Engine engine(limits, csv, diagnostics);
+    Engine engine(limits, csv, diagnostics, plan);
     std::uint64_t sequence = 0;
     try {
         for (;;) {
@@ -110,7 +111,7 @@ void process_file(const char* path, Limits limits, std::ostream& csv, std::ostre
             if (timestamp != raw_timestamp)
                 throw std::runtime_error("libpcap changed validated record timestamp");
             const auto packet = capture::decode({data, header->caplen}, header->len,
-                                                pcap_datalink(handle.get()), timestamp, sequence++);
+                                                pcap_datalink(handle.get()), timestamp, sequence++, plan.needs_flags());
             if (packet.packet && observer) observer(*packet.packet);
             engine.ingest(timestamp, packet);
         }

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "capture/decoder.hpp"
+#include "offline/features.hpp"
 
 #include <functional>
 #include <iosfwd>
@@ -35,15 +36,17 @@ struct Aggregate {
     std::uint64_t packets{}, bytes{}, first_direction{};
     std::uint32_t min_bytes{}, max_bytes{};
     std::int64_t first_ts{}, last_ts{};
+    std::size_t feature_slot{};
     bool add(const capture::NormalizedPacket& packet, bool first_direction_packet);
 };
 
 class Engine {
 public:
-    Engine(Limits limits, std::ostream& csv, std::ostream& diagnostics);
+    Engine(Limits limits, std::ostream& csv, std::ostream& diagnostics, features::Plan plan = {});
     void ingest(std::int64_t timestamp, capture::DecodeResult result);
     void finish(bool read_complete = true);
     const Counters& counters() const { return counters_; }
+    const features::Storage& feature_storage() const { return storage_; }
 
 private:
     void drain(std::int64_t watermark);
@@ -51,8 +54,11 @@ private:
     void close(std::int64_t watermark, bool eof);
     void correction(std::int64_t start, std::string_view reason);
     void emit(const WindowKey& key, const Aggregate& value, bool complete);
+    double feature_value(features::Id id, const WindowKey& key, const Aggregate& value) const;
 
     Limits limits_;
+    features::Plan plan_;
+    features::Storage storage_;
     std::ostream& csv_;
     std::ostream& diagnostics_;
     Counters counters_;
@@ -69,6 +75,6 @@ using PacketObserver = std::function<void(const capture::NormalizedPacket&)>;
 
 // Throws for unsupported/unreadable files, observer errors and failed output streams.
 void process_file(const char* path, Limits limits, std::ostream& csv, std::ostream& diagnostics,
-                  const PacketObserver& observer = {});
+                  const PacketObserver& observer = {}, features::Plan plan = {});
 
 }  // namespace sentinel::offline

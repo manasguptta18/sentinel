@@ -44,3 +44,19 @@ See [full audit](revised/DATASET_FEATURE_COMPARISON.md), which distinguishes fie
 | Model training / new production features | Not performed |
 
 [Decision/evidence](revised/DIAD_VALIDATION_DECISION.md), [C++ design](revised/SELECTIVE_FEATURE_ENGINE.md).
+
+## Implemented selective extraction,28 November2026
+
+| Capability | Status |
+| --- | --- |
+| Catalogue28 /18 additions | Implemented with independent hand-derived feature/flag tests |
+| Original10 default | Preserved; CSV/diagnostic/packet-sidecar byte comparisons with pre-change executable |
+| Ordered user/future-model selection | CLI --features and C++ Plan API; invalid/duplicate/empty/deferred selections rejected |
+| Selective work and memory | Optional columns/pool only when needed; updater instrumentation; bounded by flow capacity |
+| Shared offline/live formulas | Same decoder, plan and finalizer; IPv4/IPv6 options/extensions and simulated-live equality tested |
+| Release/sanitizer × PCAP ON/OFF |12 CTest cases/configuration; PCAP-specific subtests skipped when disabled |
+| CPU/RAM/throughput | Actual identical mixed-PCAP benchmark; raw repetitions in revised/selective-engine |
+| Real laptop live selected-feature validation | Pending authorized laptop execution; no cloud interface opened |
+| Dataset ingestion /training | V2 adaptation and sufficient independent labelled raw data remain next; no model trained |
+
+[Implementation](revised/SELECTIVE_FEATURE_IMPLEMENTATION.md), [measured results](revised/SELECTIVE_FEATURE_RESULTS.md). Earlier feature/design entries above are dated historical checkpoints.

@@ -28,3 +28,9 @@ The frozen five-device experiment selected Precision Logistic Regression on vali
 ## Revised Phase1 traffic-analysis benchmark
 
 Current scope and raw repeated measurements are in revised/MEASUREMENTS.md and revised/reports/cloud-extraction.json. One million generated headers cost median0.024934 CPU seconds for decode and0.271637 seconds for decode plus features, with median feature-mode peak RSS2244KiB. These cloud synthetic results are separate from old ML experiments, real NIC performance and unmeasured Omarchy laptop behavior. No compression or accuracy result is claimed.
+
+## Revised selective engine benchmark,28 November2026
+
+[Actual results](revised/SELECTIVE_FEATURE_RESULTS.md) and [all raw runs](revised/selective-engine/benchmark.json) compare the preserved pre-change10-feature binary, current legacy10, full28, subset4 and subset8 on identical generated mixed IPv4/IPv6 TCP/UDP classic PCAP bytes. One warm-up/profile and five rotated-order repetitions; no build runs concurrently. The workload includes payload-length variation, all TCP flag values over time, options/extensions and canonical reverse directions. Counters require zero rejection/loss/late/overflow.
+
+Measured scope is offline read/decode/reorder/aggregation/finalization plus CSV formatting to discard, with process CPU, steady-clock wall time and Linux VmHWM peak RSS. Optional-vector payload bytes are reported separately from total process memory. The benchmark is not live network throughput, isolated per-statistic timing, model inference, detection quality or an Omarchy measurement. tools/inspection/benchmark_selective.py reproduces the workload with standard-library Python only.

@@ -32,6 +32,7 @@ struct Options {
     std::uint64_t packets{1000000};
     unsigned seconds{10}, flows{64}, samples{0};
     bool features{true}, quiet{false};
+    sentinel::features::Plan plan;
 };
 std::uint64_t number(const char* text, std::uint64_t maximum, bool zero = false) {
     std::uint64_t result{};
@@ -43,7 +44,7 @@ std::uint64_t number(const char* text, std::uint64_t maximum, bool zero = false)
 }
 Options parse(int argc, char** argv) {
     Options o;
-    bool packet_option=false, second_option=false, flow_option=false;
+    bool packet_option=false, second_option=false, flow_option=false, feature_option=false;
     for (int i=1; i<argc; ++i) {
         const std::string_view name(argv[i]);
         if (name == "--benchmark") {
@@ -58,6 +59,9 @@ Options parse(int argc, char** argv) {
                 o.source=argv[i];
                 if (o.source.empty() || (o.input == Options::Input::live && (o.source == "any" || o.source.size()>15)))
                     throw std::runtime_error("name one explicitly authorized Linux interface, not any");
+            } else if (name == "--features") {
+                if (feature_option) throw std::runtime_error("duplicate features option");
+                o.plan=sentinel::features::Plan::parse(argv[i]);feature_option=true;
             } else if (name == "--packets") {o.packets=number(argv[i],10000000);packet_option=true;}
             else if (name == "--seconds") {o.seconds=static_cast<unsigned>(number(argv[i],300));second_option=true;}
             else if (name == "--flows") {o.flows=static_cast<unsigned>(number(argv[i],1024));flow_option=true;}
@@ -69,6 +73,7 @@ Options parse(int argc, char** argv) {
             } else throw std::runtime_error("unknown inspection option");
         }
     }
+    if (feature_option && !o.features) throw std::runtime_error("features selection requires feature mode");
     if (o.input == Options::Input::none) throw std::runtime_error("choose an input");
     if (o.input != Options::Input::benchmark && !o.features)
         throw std::runtime_error("decode-only comparison is available only for the synthetic benchmark");
@@ -106,13 +111,13 @@ Result run(const Options& o, std::ostream& csv) {
         offline::process_file(o.source.c_str(),{},csv,std::cerr,[&](const auto& p) {
             ++result.decoded;
             if (samples<o.samples) { sample(p);++samples; }
-        });
+        },o.plan);
         // The existing offline summary is authoritative for total record/loss counters.
         result.stop="offline_eof";
         return result;
     }
     std::unique_ptr<offline::Engine> engine;
-    if (o.features) engine=std::make_unique<offline::Engine>(offline::Limits{},csv,std::cerr);
+    if (o.features) engine=std::make_unique<offline::Engine>(offline::Limits{},csv,std::cerr,o.plan);
     const auto consume = [&](std::int64_t ts, capture::DecodeResult decoded) {
         ++result.records;
         if (decoded.packet) {
@@ -137,7 +142,7 @@ Result run(const Options& o, std::ostream& csv) {
                 std::swap(frame[34],frame[36]); std::swap(frame[35],frame[37]);
             }
             const auto ts=static_cast<std::int64_t>(i)*1000000;
-            consume(ts,capture::decode(frame,42,1,ts,i));
+            consume(ts,capture::decode(frame,42,1,ts,i,o.plan.needs_flags()));
         }
     } else {
 #ifndef SENTINEL_HAS_PCAP
@@ -169,7 +174,7 @@ Result run(const Options& o, std::ostream& csv) {
                     h->ts.tv_usec<0 || h->ts.tv_usec>=1000000 || h->caplen>256 || h->caplen>h->len)
                     throw std::runtime_error("invalid live record metadata");
                 const auto ts=static_cast<std::int64_t>(h->ts.tv_sec)*billion+static_cast<std::int64_t>(h->ts.tv_usec)*1000;
-                consume(ts,capture::decode({data,h->caplen},h->len,1,ts,result.records));
+                consume(ts,capture::decode({data,h->caplen},h->len,1,ts,result.records,o.plan.needs_flags()));
             }
             if (result.records==o.packets) result.stop="packet_limit";
             pcap_stat stats{};
@@ -187,10 +192,15 @@ Result run(const Options& o, std::ostream& csv) {
 }
 }
 int main(int argc,char** argv) {
+    if (argc==2 && std::string_view(argv[1])=="--list-features") {
+        for (const auto& e: sentinel::features::catalogue()) std::cout << e.name << ',' << static_cast<unsigned>(e.id) << ',' << e.units << '\n';
+        return 0;
+    }
     if (argc==2 && std::string_view(argv[1])=="--help") {
         std::cout << "sentinel-inspect (--benchmark | --offline PCAP | --authorized-interface NAME)\n"
                      "  --mode decode|features (decode is benchmark only) --quiet\n"
                      "  --packets 1..10000000 --seconds 1..300 (live only)\n"
+                     "  --features all|legacy|NAME,NAME,... (ordered, version2; omit for legacy default)\n"
                      "  --flows 1..1024 (synthetic only) --samples 0..16\n"
                      "Live: passive, no promiscuous mode, no injection, Ethernet only.\n";
         return 0;

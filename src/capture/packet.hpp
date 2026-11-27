@@ -4,11 +4,13 @@
 #include <compare>
 #include <cstdint>
 #include <iosfwd>
+#include <optional>
 #include <string_view>
 
 namespace sentinel::capture {
 
 inline constexpr std::string_view packet_schema = "sentinel.packet.v1";
+inline constexpr std::string_view extended_packet_schema = "sentinel.packet.v2";
 enum class IpVersion : std::uint8_t { IPv4 = 4, IPv6 = 6 };
 enum class Protocol : std::uint8_t { TCP = 6, UDP = 17 };
 enum class Direction : std::uint8_t { Unknown, Ingress, Egress };
@@ -32,6 +34,8 @@ struct NormalizedPacket {
     Endpoint destination{};
     std::uint32_t ip_bytes{};
     Direction direction{Direction::Unknown};
+    // Only populated when the immutable feature plan requests TCP flag fields.
+    std::optional<std::uint8_t> tcp_flags;
 };
 
 struct FlowKey {

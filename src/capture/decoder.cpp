@@ -12,7 +12,7 @@ DecodeResult reject(Rejection reason) { return {std::nullopt, reason}; }
 }
 
 DecodeResult decode(std::span<const std::uint8_t> data, std::uint32_t wire_bytes,
-                    int link_type, std::int64_t timestamp_ns, std::uint64_t sequence) {
+                    int link_type, std::int64_t timestamp_ns, std::uint64_t sequence, bool retain_tcp_flags) {
     if (timestamp_ns < 0 || timestamp_ns > std::numeric_limits<std::int64_t>::max() - 1'000'000'000)
         return reject(Rejection::invalid_timestamp);
     if (link_type != 1) return reject(Rejection::unsupported_link);
@@ -110,6 +110,7 @@ DecodeResult decode(std::span<const std::uint8_t> data, std::uint32_t wire_bytes
         return reject(Rejection::unsupported_transport);
     }
     if (data.size() < transport + header) return reject(Rejection::truncated_header);
+    if (retain_tcp_flags && packet.protocol == Protocol::TCP) packet.tcp_flags = data[transport + 13];
     packet.source.port = be16(data, transport);
     packet.destination.port = be16(data, transport + 2);
     return {packet, Rejection::none, data.size() < wire_bytes};

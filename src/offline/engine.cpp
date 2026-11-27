@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cfenv>
+#include <cmath>
 #include <iomanip>
 #include <limits>
 #include <locale>
@@ -26,8 +27,8 @@ void canonical_stream(std::ostream& out) {
 
 }
 
-Engine::Engine(Limits limits, std::ostream& csv, std::ostream& diagnostics)
-    : limits_(limits), csv_(csv), diagnostics_(diagnostics) {
+Engine::Engine(Limits limits, std::ostream& csv, std::ostream& diagnostics, features::Plan plan)
+    : limits_(limits), plan_(plan), storage_(plan,limits.flow_slots), csv_(csv), diagnostics_(diagnostics) {
     if (limits.flow_slots == 0 || limits.flow_slots > 65536 ||
         limits.reorder_slots == 0 || limits.reorder_slots > 65536 ||
         limits.lateness_ns < 0 || limits.lateness_ns > window_ns)
@@ -37,17 +38,37 @@ Engine::Engine(Limits limits, std::ostream& csv, std::ostream& diagnostics)
     reorder_.reserve(limits.reorder_slots);
     canonical_stream(csv_);
     canonical_stream(diagnostics_);
-    csv_ << "schema,window_start_ns,domain,ip_version,endpoint_a,port_a,endpoint_b,port_b,complete,"
-            "protocol,packets,ip_bytes,min_ip_bytes,max_ip_bytes,mean_ip_bytes,span_ms,mean_gap_ms,"
-            "minor_direction_fraction,is_bidirectional\n";
-    diagnostics_ << "{\"type\":\"config\",\"diagnostics_schema\":\"sentinel.offline-diagnostics.v2\","
-        "\"packet_schema\":\"sentinel.packet.v1\","
-        "\"feature_schema\":\"sentinel.flow-window.v1\",\"window_ns\":" << window_ns
-        << ",\"lateness_ns\":" << limits_.lateness_ns << ",\"flow_slots\":" << limits_.flow_slots
-        << ",\"reorder_slots\":" << limits_.reorder_slots
-        << ",\"config_id\":\"sentinel.offline.v2/w1000000000/l" << limits_.lateness_ns
-        << "/f" << limits_.flow_slots << "/r" << limits_.reorder_slots << "\""
-        << ",\"capture_profile\":\"classic-pcap.ethernet.ip-length.v2\"}\n";
+    if (plan_.legacy()) {
+        csv_ << "schema,window_start_ns,domain,ip_version,endpoint_a,port_a,endpoint_b,port_b,complete,"
+                "protocol,packets,ip_bytes,min_ip_bytes,max_ip_bytes,mean_ip_bytes,span_ms,mean_gap_ms,"
+                "minor_direction_fraction,is_bidirectional\n";
+        diagnostics_ << "{\"type\":\"config\",\"diagnostics_schema\":\"sentinel.offline-diagnostics.v2\","
+            "\"packet_schema\":\"sentinel.packet.v1\","
+            "\"feature_schema\":\"sentinel.flow-window.v1\",\"window_ns\":" << window_ns
+            << ",\"lateness_ns\":" << limits_.lateness_ns << ",\"flow_slots\":" << limits_.flow_slots
+            << ",\"reorder_slots\":" << limits_.reorder_slots
+            << ",\"config_id\":\"sentinel.offline.v2/w1000000000/l" << limits_.lateness_ns
+            << "/f" << limits_.flow_slots << "/r" << limits_.reorder_slots << "\""
+            << ",\"capture_profile\":\"classic-pcap.ethernet.ip-length.v2\"}\n";
+    } else {
+        csv_ << "schema,window_start_ns,domain,flow_ip_version,endpoint_a,port_a,endpoint_b,port_b,complete,plan_id";
+        for (const auto id: plan_.outputs()) csv_ << ',' << features::describe(id).name;
+        csv_ << '\n';
+        diagnostics_ << "{\"type\":\"config\",\"diagnostics_schema\":\"sentinel.offline-diagnostics.v2\","
+            "\"packet_schema\":\"sentinel.packet.v2\",\"feature_schema\":\"sentinel.flow-window.v2\","
+            "\"window_ns\":" << window_ns << ",\"lateness_ns\":" << limits_.lateness_ns
+            << ",\"flow_slots\":" << limits_.flow_slots << ",\"reorder_slots\":" << limits_.reorder_slots
+            << ",\"plan_id\":\"" << plan_.identity() << "\",\"capture_profile\":\"classic-pcap.ethernet.ip-length.v2\","
+            << "\"feature_state_bytes\":" << storage_.allocated_bytes() << ",\"features\":[";
+        bool first=true;
+        for (const auto id: plan_.outputs()) {
+            if (!first) diagnostics_ << ',';
+            first=false;diagnostics_ << "{\"id\":" << static_cast<unsigned>(id)
+                << ",\"name\":\"" << features::describe(id).name << "\",\"units\":\""
+                << features::describe(id).units << "\"}";
+    }
+        diagnostics_ << "]}\n";
+    }
 }
 
 void Engine::correction(std::int64_t start, std::string_view reason) {
@@ -76,6 +97,9 @@ void Engine::ingest(std::int64_t timestamp, capture::DecodeResult result) {
             throw std::invalid_argument("unsupported normalized packet version/protocol");
         const std::uint32_t base = packet.ip_version == capture::IpVersion::IPv4 ? 20 : 40;
         const std::uint32_t transport = packet.protocol == capture::Protocol::TCP ? 20 : 8;
+        if ((packet.protocol==capture::Protocol::UDP && packet.tcp_flags) ||
+            (plan_.needs_flags() && packet.protocol==capture::Protocol::TCP && !packet.tcp_flags))
+            throw std::invalid_argument("normalized TCP flags do not match protocol/feature plan");
         if (packet.ip_bytes < base + transport || packet.ip_bytes > (base == 20 ? 65535U : 65575U))
             throw std::invalid_argument("invalid normalized IP length");
         if (base == 20 &&
@@ -148,10 +172,29 @@ void Engine::aggregate(const capture::NormalizedPacket& packet) {
         }
         it = flows_.emplace(key, Aggregate{0, 0, 0, packet.ip_bytes, packet.ip_bytes,
                                          packet.timestamp_ns, packet.timestamp_ns}).first;
+        if (!plan_.legacy()) it->second.feature_slot=storage_.acquire();
         counters_.peak_flows = std::max(counters_.peak_flows, flows_.size());
     }
     auto& value = it->second;
-    if (!value.add(packet, packet.source == key.flow.first)) {
+    bool ok=true;
+    if (plan_.legacy()) ok=value.add(packet,packet.source==key.flow.first);
+    else {
+        if (value.packets==std::numeric_limits<std::uint64_t>::max() ||
+            value.bytes>std::numeric_limits<std::uint64_t>::max()-packet.ip_bytes) ok=false;
+        else if (!storage_.add(value.feature_slot,packet,packet.source==key.flow.first,value.packets,value.last_ts)) ok=false;
+        else {
+            const bool first=value.packets==0;
+            if (first) value.first_ts=packet.timestamp_ns;
+            value.last_ts=packet.timestamp_ns;
+            if (plan_.has(features::Id::min_ip_bytes)) value.min_bytes=first ? packet.ip_bytes : std::min(value.min_bytes,packet.ip_bytes);
+            if (plan_.has(features::Id::max_ip_bytes)) value.max_bytes=first ? packet.ip_bytes : std::max(value.max_bytes,packet.ip_bytes);
+            if (plan_.has(features::Id::packets_a) || plan_.has(features::Id::packets_b) ||
+                plan_.has(features::Id::minor_direction_fraction) || plan_.has(features::Id::is_bidirectional))
+                value.first_direction+=static_cast<unsigned>(packet.source==key.flow.first);
+            ++value.packets;value.bytes+=packet.ip_bytes;
+        }
+    }
+    if (!ok) {
         ++counters_.overflow;
         correction(key.start, "arithmetic_overflow");
         return;
@@ -185,28 +228,53 @@ void Engine::close(std::int64_t watermark, bool eof) {
         const bool complete = !degraded_ && it->first.start > first_window_ &&
                               it->first.start + window_ns <= max_seen_;
         emit(it->first, it->second, complete);
+        if (!plan_.legacy()) storage_.release(it->second.feature_slot);
         flows_.erase(it);
     }
 }
 
-void Engine::emit(const WindowKey& key, const Aggregate& value, bool complete) {
-    const double span_ms = static_cast<double>(value.last_ts - value.first_ts) / 1'000'000.0;
-    const auto smaller = std::min(value.first_direction, value.packets - value.first_direction);
-    const std::array<double, 10> features{
-        static_cast<double>(key.flow.protocol), static_cast<double>(value.packets),
-        static_cast<double>(value.bytes), static_cast<double>(value.min_bytes),
-        static_cast<double>(value.max_bytes), static_cast<double>(value.bytes) / static_cast<double>(value.packets),
-        span_ms, value.packets > 1 ? span_ms / static_cast<double>(value.packets - 1) : 0.0,
-        static_cast<double>(smaller) / static_cast<double>(value.packets),
-        smaller > 0 ? 1.0 : 0.0};
-    csv_ << feature_schema << ',' << key.start << ',' << key.flow.observation_domain << ','
-         << static_cast<unsigned>(key.flow.ip_version) << ',';
-    capture::write_address(csv_, key.flow.first);
-    csv_ << ',' << key.flow.first.port << ',';
-    capture::write_address(csv_, key.flow.second);
-    csv_ << ',' << key.flow.second.port << ',' << static_cast<unsigned>(complete);
+double Engine::feature_value(features::Id id,const WindowKey& key,const Aggregate& value) const {
+    using features::Id;
+    switch (id) {
+    case Id::protocol:return static_cast<unsigned>(key.flow.protocol);
+    case Id::ip_version:return static_cast<unsigned>(key.flow.ip_version);
+    case Id::packets:return static_cast<double>(value.packets);
+    case Id::ip_bytes:return static_cast<double>(value.bytes);
+    case Id::min_ip_bytes:return value.min_bytes;
+    case Id::max_ip_bytes:return value.max_bytes;
+    case Id::mean_ip_bytes:return static_cast<double>(value.bytes)/static_cast<double>(value.packets);
+    case Id::span_ms:return static_cast<double>(value.last_ts-value.first_ts)/1e6;
+    case Id::mean_gap_ms:return value.packets>1 ? static_cast<double>(value.last_ts-value.first_ts)/1e6/static_cast<double>(value.packets-1) : 0;
+    case Id::minor_direction_fraction:return static_cast<double>(std::min(value.first_direction,value.packets-value.first_direction))/static_cast<double>(value.packets);
+    case Id::is_bidirectional:return value.first_direction && value.first_direction<value.packets ? 1 : 0;
+    case Id::packets_a:return static_cast<double>(value.first_direction);
+    case Id::packets_b:return static_cast<double>(value.packets-value.first_direction);
+    default:return storage_.value(id,value.feature_slot,value.packets);
+    }
+}
+
+void Engine::emit(const WindowKey& key,const Aggregate& value,bool complete) {
+    csv_ << (plan_.legacy() ? feature_schema : "sentinel.flow-window.v2") << ',' << key.start << ','
+         << key.flow.observation_domain << ',' << static_cast<unsigned>(key.flow.ip_version) << ',';
+    capture::write_address(csv_,key.flow.first);csv_ << ',' << key.flow.first.port << ',';
+    capture::write_address(csv_,key.flow.second);csv_ << ',' << key.flow.second.port << ',' << static_cast<unsigned>(complete);
+    if (!plan_.legacy()) csv_ << ',' << plan_.identity();
     csv_ << std::setprecision(std::numeric_limits<float>::max_digits10);
-    for (const auto feature : features) csv_ << ',' << static_cast<float>(feature);
+    if (plan_.legacy()) {
+        // Fixed-size legacy export allows constant-ID specialization while sharing formulas.
+        using features::Id;
+        const std::array<double,10> values{
+            feature_value(Id::protocol,key,value),feature_value(Id::packets,key,value),
+            feature_value(Id::ip_bytes,key,value),feature_value(Id::min_ip_bytes,key,value),
+            feature_value(Id::max_ip_bytes,key,value),feature_value(Id::mean_ip_bytes,key,value),
+            feature_value(Id::span_ms,key,value),feature_value(Id::mean_gap_ms,key,value),
+            feature_value(Id::minor_direction_fraction,key,value),feature_value(Id::is_bidirectional,key,value)};
+        for (const auto x:values) csv_ << ',' << static_cast<float>(x);
+    } else for (const auto id:plan_.outputs()) {
+        const auto x=feature_value(id,key,value);
+        if (!std::isfinite(x) || !std::isfinite(static_cast<float>(x))) throw std::overflow_error("nonfinite feature export");
+        csv_ << ',' << static_cast<float>(x);
+    }
     csv_ << '\n';
     ++counters_.rows;
     if (!complete) ++counters_.incomplete_rows;
@@ -246,6 +314,14 @@ void Engine::finish(bool read_complete) {
         diagnostics_ << '"' << capture::rejection_names[i] << "\":" << counters_.excluded[i];
     }
     diagnostics_ << "}}\n";
+    if (!plan_.legacy()) {
+        const auto& w=storage_.work();
+        diagnostics_ << "{\"type\":\"feature_work\",\"state_bytes\":" << storage_.allocated_bytes()
+            << ",\"size_moments\":" << w.size_moments << ",\"gap_moments\":" << w.gap_moments
+            << ",\"gap_min\":" << w.gap_min << ",\"gap_max\":" << w.gap_max
+            << ",\"direction_bytes\":" << w.direction_bytes << ",\"flag_counters\":" << w.flag_counters
+            << ",\"syn_without_ack\":" << w.syn_without_ack << "}\n";
+    }
     diagnostics_.flush();
     if (!csv_ || !diagnostics_) throw std::runtime_error("output stream failed");
 }

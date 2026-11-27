@@ -1,0 +1,86 @@
+{
+  "schema": "sentinel.selective-validation.v1",
+  "date_Asia_Kolkata": "2026-11-28",
+  "base_remote_commit": "3cb648afee9f51d71adfb9b972057ed29675936b",
+  "matrix": {
+    "release-on": {
+      "ctest_cases_passed": 12,
+      "selective_checks": 4122,
+      "pcap_adapter_subtests_skipped": 0,
+      "inspection_pcap_subtests_skipped": 0,
+      "sanitizers": false,
+      "test_log_sha256": "92b98502adeca170791931b73a2e2f39d90ce470e4b240958b5eafd970fb4852",
+      "binary_sha256": "d752d5d468984cb1b9f42a61ead78bc1018ad3b6a9a9b12579d903318068a626"
+    },
+    "release-off": {
+      "ctest_cases_passed": 12,
+      "selective_checks": 4122,
+      "pcap_adapter_subtests_skipped": 2,
+      "inspection_pcap_subtests_skipped": 2,
+      "sanitizers": false,
+      "test_log_sha256": "3ebc34d2bf2df4051b363edcd7f157c6d97ee4663738847a304f2465fad3aaf1",
+      "binary_sha256": "863e40a4aede7b5d3ad83900ebcc3a069c7ae91330793e70f3edf5fa2eb1133a"
+    },
+    "sanitized-on": {
+      "ctest_cases_passed": 12,
+      "selective_checks": 4122,
+      "pcap_adapter_subtests_skipped": 0,
+      "inspection_pcap_subtests_skipped": 0,
+      "sanitizers": true,
+      "test_log_sha256": "cd8611c8872e3c050c9e818c3885401aad450fd8a2a850a32bc19615bb3e375e",
+      "binary_sha256": "960b9a57c2f7116e9e3534755a2571403c21adf7f58a0726c063998eaccf9c7f"
+    },
+    "sanitized-off": {
+      "ctest_cases_passed": 12,
+      "selective_checks": 4122,
+      "pcap_adapter_subtests_skipped": 2,
+      "inspection_pcap_subtests_skipped": 2,
+      "sanitizers": true,
+      "test_log_sha256": "b386cc09449aab813f0792a401aeb70cbd47805a675882b876add9bb1cf594ce",
+      "binary_sha256": "406342641eaef65f1f27539cb16237621bd9206c03b88c6bcb7e05cac43eb3e2"
+    }
+  },
+  "source_sha256": {
+    "src/capture/decoder.cpp": "6fdfbfb0177e826c5abe0e46de0a4aa6f87f28fe0369a114c6aebe4108e5b5bf",
+    "src/capture/decoder.hpp": "f03949b3f62358a6eb8c187e1d931db7a20e4200b1d2d89f7078c95e880320b9",
+    "src/capture/packet.cpp": "bcd0cbff39830dde4c14424d282d0facb8662e025599ab9c6393c245e6868115",
+    "src/capture/packet.hpp": "a341f5518778cc51909ecb2e58c7783cf99ca959ee2ad6445bdd93af53f27de5",
+    "src/inspection/main.cpp": "dfe17e29e41e7c75203ff0031ba4aa1e79a84e8091887c9fe085b90696b6a3fe",
+    "src/main.cpp": "425ee46ca1a49c71a7b473cde9239bc41f00cf974af6bab6471a63866f72f37e",
+    "src/offline/engine.cpp": "8a5d20668aa1efdebd4f5b9820dcc5f93c9c511768b708e984100390c8a73b9e",
+    "src/offline/engine.hpp": "17d7230ea706ad8bbc571c4e50e71a0ed1d324b56cbfb6ebd86ee69317beea19",
+    "src/offline/reader.cpp": "44b16f50bfa5553e73c7d3f0809d047c2c17fac7b48320b29e60952a9e421956",
+    "src/offline/features.hpp": "e8400444062c196a9bc9e3d296f338e5e85a7333618e6c839e01ce4195731f0d",
+    "src/offline/features.cpp": "32948ac63802854720a72ec324a6acc74d54edc1d44469867601339c0e94fd9a",
+    "CMakeLists.txt": "94f1703129e9b9a9f41542fb13eed646b68811851ae5c54ca6ce22550037e809"
+  },
+  "catalogue_count": 28,
+  "new_features": 18,
+  "full_singleton_and_ordered_subset_projection": "pass",
+  "ordered_permutation_plans": 60,
+  "tcp_flag_combinations_tested": 256,
+  "live_adapter": "link-time libpcap fixture only; no interface opened",
+  "ip_adapter_cases": 7,
+  "defaults_byte_identical_cases": 3,
+  "memory_limit_test": "full optional payload <=256*4096 bytes",
+  "disabled_work_and_optional_allocation": "pass",
+  "benchmark_profiles": [
+    "historical10",
+    "legacy10",
+    "full28",
+    "subset4",
+    "subset8"
+  ],
+  "benchmark_measured_runs": 25,
+  "models_trained": false,
+  "dataset_downloads": 0,
+  "historical_test_consumed": true,
+  "new_labelled_ipv6_evidence": false,
+  "native_diad_parity_certified": false,
+  "limits": [
+    "Real laptop selected capture still pending",
+    "Archived labelled dataset builder deliberately v1-only until adapted",
+    "Common aggregate retains fixed storage; optional columns shrink",
+    "Measured processing includes CSV formatting and cloud scheduling variability"
+  ]
+}

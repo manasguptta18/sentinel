@@ -30,3 +30,9 @@ See the [dataset compatibility audit](revised/DATASET_FEATURE_COMPARISON.md) for
 ## DIAD compatibility checkpoint
 
 The latest user authorization permits obtaining official small paired data/code and validating native formulas, with fallback own-schema regeneration. [The decision](revised/DIAD_VALIDATION_DECISION.md) leaves native DIAD CSV on hold because its paired PCAP/CSV and producing revision/configuration are not established. The practical initial own-schema catalogue is28 inputs (10 existing,18 pending), available selectively to a future single model. [The selective-engine design](revised/SELECTIVE_FEATURE_ENGINE.md) is approved for implementation; runtime functionality is not claimed. No model is trained and no original source capture/experimental result is changed.
+
+## Selective28-feature extraction implementation
+
+The latest authorized task implements18 additions and ordered selective calculation over a28-feature own-schema catalogue. The old10-feature default/serialized contract stays compatible; explicit selections use a new v2 schema with recorded plan/order/units. Recorded PCAP and passive live traffic share decoder/window/finalizer logic. Bounded optional storage, independent tests and same-input resource benchmarks are required and documented in [implementation](revised/SELECTIVE_FEATURE_IMPLEMENTATION.md) and [results](revised/SELECTIVE_FEATURE_RESULTS.md).
+
+No model is trained. The next task is sufficient independently grouped, reliably labelled raw captures, including an honest assessment of IPv6 support, before explicit v2 dataset-pipeline adaptation and any training. Historical consumed tests/results and the blocked native DIAD compatibility gate remain preserved.

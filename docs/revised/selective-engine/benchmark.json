@@ -1,0 +1,2457 @@
+{
+  "schema": "sentinel.selective-benchmark.v1",
+  "measured_at_utc": "2026-11-27T19:16:57.887829+00:00",
+  "build": {
+    "CMAKE_BUILD_TYPE": "Release",
+    "CMAKE_CXX_COMPILER": "/usr/bin/c++",
+    "CMAKE_CXX_FLAGS": "",
+    "CMAKE_CXX_FLAGS_RELEASE": "-O3 -DNDEBUG",
+    "SENTINEL_ENABLE_LEGACY_DATASET_TESTS": "OFF",
+    "SENTINEL_ENABLE_PCAP": "ON",
+    "SENTINEL_ENABLE_SANITIZERS": "OFF"
+  },
+  "environment": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "logical_cpus": 3,
+    "affinity_cpu_count": 3,
+    "memory_total_kib": 10207480,
+    "cpu_quota": "200000 100000",
+    "memory_limit": "8589934592",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "compiler": "c++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "binary_sha256": "ec03a624ff76208c51714db8be72d200438e775bb9c7fcba786bbdce0008f092",
+  "baseline_sha256": "6b5541b7e278fa03486bab5ff54758955de4cadb91073f5b955860cf8f41e12a",
+  "source": {
+    "sha256": "fb0614c6d401612c60fdcb69ebaa81f1dba4a246b4b6b8d953c696cce1088ce5",
+    "bytes": 27113280,
+    "packets": 250000,
+    "recipe": "mixed-ip.v1:64 bidirectional flows, equal IPv4/IPv6 and TCP/UDP, TCP flags0..255, payload0..64, options/extensions,1ms spacing"
+  },
+  "repetitions": 5,
+  "warmup": [
+    {
+      "profile": "historical10",
+      "metrics": {
+        "type": "inspection_metrics",
+        "input": "offline",
+        "mode": "features",
+        "records": null,
+        "decoded": 250000,
+        "wall_seconds": 0.109983766,
+        "cpu_seconds": 0.109833,
+        "cpu_percent_one_core": 99.8629198,
+        "peak_rss_kib": 2352,
+        "peak_flows": null,
+        "peak_reorder": null,
+        "stop": "offline_eof",
+        "pcap_stats_available": false,
+        "pcap_received": 0,
+        "pcap_dropped": 0,
+        "pcap_interface_dropped": 0,
+        "upstream_loss_known": false,
+        "training_eligible": false
+      },
+      "summary": {
+        "type": "summary",
+        "records": 250000,
+        "decoded": 250000,
+        "capture_truncated": 0,
+        "aggregated": 250000,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 16000,
+        "incomplete_rows": 128,
+        "corrections": 0,
+        "peak_flows": 64,
+        "peak_reorder": 100,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 0,
+          "unsupported_transport": 0
+        }
+      },
+      "work": null,
+      "feature_state_bytes": 0,
+      "command": [
+        "/workspace/work/selective-validation/baseline-inspect",
+        "--offline",
+        "/tmp/sentinel-benchmark-rx58cxf6/mixed.pcap",
+        "--quiet"
+      ],
+      "wall_packets_per_second": 2273062.735458613,
+      "cpu_ns_per_packet": 439.332
+    },
+    {
+      "profile": "legacy10",
+      "metrics": {
+        "type": "inspection_metrics",
+        "input": "offline",
+        "mode": "features",
+        "records": null,
+        "decoded": 250000,
+        "wall_seconds": 0.130576625,
+        "cpu_seconds": 0.130527,
+        "cpu_percent_one_core": 99.9619955,
+        "peak_rss_kib": 2380,
+        "peak_flows": null,
+        "peak_reorder": null,
+        "stop": "offline_eof",
+        "pcap_stats_available": false,
+        "pcap_received": 0,
+        "pcap_dropped": 0,
+        "pcap_interface_dropped": 0,
+        "upstream_loss_known": false,
+        "training_eligible": false
+      },
+      "summary": {
+        "type": "summary",
+        "records": 250000,
+        "decoded": 250000,
+        "capture_truncated": 0,
+        "aggregated": 250000,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 16000,
+        "incomplete_rows": 128,
+        "corrections": 0,
+        "peak_flows": 64,
+        "peak_reorder": 100,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 0,
+          "unsupported_transport": 0
+        }
+      },
+      "work": null,
+      "feature_state_bytes": 0,
+      "command": [
+        "/workspace/sentinel-revised/build-release-on/sentinel-inspect",
+        "--offline",
+        "/tmp/sentinel-benchmark-rx58cxf6/mixed.pcap",
+        "--quiet"
+      ],
+      "wall_packets_per_second": 1914584.6356497575,
+      "cpu_ns_per_packet": 522.108
+    },
+    {
+      "profile": "full28",
+      "metrics": {
+        "type": "inspection_metrics",
+        "input": "offline",
+        "mode": "features",
+        "records": null,
+        "decoded": 250000,
+        "wall_seconds": 0.183065033,
+        "cpu_seconds": 0.1827,
+        "cpu_percent_one_core": 99.8005993,
+        "peak_rss_kib": 2976,
+        "peak_flows": null,
+        "peak_reorder": null,
+        "stop": "offline_eof",
+        "pcap_stats_available": false,
+        "pcap_received": 0,
+        "pcap_dropped": 0,
+        "pcap_interface_dropped": 0,
+        "upstream_loss_known": false,
+        "training_eligible": false
+      },
+      "summary": {
+        "type": "summary",
+        "records": 250000,
+        "decoded": 250000,
+        "capture_truncated": 0,
+        "aggregated": 250000,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 16000,
+        "incomplete_rows": 128,
+        "corrections": 0,
+        "peak_flows": 64,
+        "peak_reorder": 100,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 0,
+          "unsupported_transport": 0
+        }
+      },
+      "work": {
+        "type": "feature_work",
+        "state_bytes": 589824,
+        "size_moments": 250000,
+        "gap_moments": 234000,
+        "gap_min": 234000,
+        "gap_max": 234000,
+        "direction_bytes": 250000,
+        "flag_counters": 1000000,
+        "syn_without_ack": 125000
+      },
+      "feature_state_bytes": 589824,
+      "command": [
+        "/workspace/sentinel-revised/build-release-on/sentinel-inspect",
+        "--offline",
+        "/tmp/sentinel-benchmark-rx58cxf6/mixed.pcap",
+        "--quiet",
+        "--features",
+        "all"
+      ],
+      "wall_packets_per_second": 1365634.9107368856,
+      "cpu_ns_per_packet": 730.8
+    },
+    {
+      "profile": "subset4",
+      "metrics": {
+        "type": "inspection_metrics",
+        "input": "offline",
+        "mode": "features",
+        "records": null,
+        "decoded": 250000,
+        "wall_seconds": 0.113391796,
+        "cpu_seconds": 0.113391,
+        "cpu_percent_one_core": 99.999298,
+        "peak_rss_kib": 2420,
+        "peak_flows": null,
+        "peak_reorder": null,
+        "stop": "offline_eof",
+        "pcap_stats_available": false,
+        "pcap_received": 0,
+        "pcap_dropped": 0,
+        "pcap_interface_dropped": 0,
+        "upstream_loss_known": false,
+        "training_eligible": false
+      },
+      "summary": {
+        "type": "summary",
+        "records": 250000,
+        "decoded": 250000,
+        "capture_truncated": 0,
+        "aggregated": 250000,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 16000,
+        "incomplete_rows": 128,
+        "corrections": 0,
+        "peak_flows": 64,
+        "peak_reorder": 100,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 0,
+          "unsupported_transport": 0
+        }
+      },
+      "work": {
+        "type": "feature_work",
+        "state_bytes": 65536,
+        "size_moments": 0,
+        "gap_moments": 0,
+        "gap_min": 0,
+        "gap_max": 0,
+        "direction_bytes": 0,
+        "flag_counters": 125000,
+        "syn_without_ack": 0
+      },
+      "feature_state_bytes": 65536,
+      "command": [
+        "/workspace/sentinel-revised/build-release-on/sentinel-inspect",
+        "--offline",
+        "/tmp/sentinel-benchmark-rx58cxf6/mixed.pcap",
+        "--quiet",
+        "--features",
+        "protocol,packets,mean_ip_bytes,syn_count"
+      ],
+      "wall_packets_per_second": 2204745.0416959617,
+      "cpu_ns_per_packet": 453.564
+    },
+    {
+      "profile": "subset8",
+      "metrics": {
+        "type": "inspection_metrics",
+        "input": "offline",
+        "mode": "features",
+        "records": null,
+        "decoded": 250000,
+        "wall_seconds": 0.127380563,
+        "cpu_seconds": 0.127168,
+        "cpu_percent_one_core": 99.8331276,
+        "peak_rss_kib": 2600,
+        "peak_flows": null,
+        "peak_reorder": null,
+        "stop": "offline_eof",
+        "pcap_stats_available": false,
+        "pcap_received": 0,
+        "pcap_dropped": 0,
+        "pcap_interface_dropped": 0,
+        "upstream_loss_known": false,
+        "training_eligible": false
+      },
+      "summary": {
+        "type": "summary",
+        "records": 250000,
+        "decoded": 250000,
+        "capture_truncated": 0,
+        "aggregated": 250000,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 16000,
+        "incomplete_rows": 128,
+        "corrections": 0,
+        "peak_flows": 64,
+        "peak_reorder": 100,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 0,
+          "unsupported_transport": 0
+        }
+      },
+      "work": {
+        "type": "feature_work",
+        "state_bytes": 229376,
+        "size_moments": 250000,
+        "gap_moments": 234000,
+        "gap_min": 0,
+        "gap_max": 0,
+        "direction_bytes": 0,
+        "flag_counters": 250000,
+        "syn_without_ack": 0
+      },
+      "feature_state_bytes": 229376,
+      "command": [
+        "/workspace/sentinel-revised/build-release-on/sentinel-inspect",
+        "--offline",
+        "/tmp/sentinel-benchmark-rx58cxf6/mixed.pcap",
+        "--quiet",
+        "--features",
+        "protocol,packets,mean_ip_bytes,ip_bytes_stddev,mean_gap_ms,gap_stddev_ms,syn_count,rst_count"
+      ],
+      "wall_packets_per_second": 1962622.8218193697,
+      "cpu_ns_per_packet": 508.672
+    }
+  ],
+  "runs": [
+    {
+      "repetition": 0,
+      "profile": "historical10",
+      "metrics": {
+        "type": "inspection_metrics",
+        "input": "offline",
+        "mode": "features",
+        "records": null,
+        "decoded": 250000,
+        "wall_seconds": 0.121047907,
+        "cpu_seconds": 0.121046,
+        "cpu_percent_one_core": 99.9984246,
+        "peak_rss_kib": 2344,
+        "peak_flows": null,
+        "peak_reorder": null,
+        "stop": "offline_eof",
+        "pcap_stats_available": false,
+        "pcap_received": 0,
+        "pcap_dropped": 0,
+        "pcap_interface_dropped": 0,
+        "upstream_loss_known": false,
+        "training_eligible": false
+      },
+      "summary": {
+        "type": "summary",
+        "records": 250000,
+        "decoded": 250000,
+        "capture_truncated": 0,
+        "aggregated": 250000,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 16000,
+        "incomplete_rows": 128,
+        "corrections": 0,
+        "peak_flows": 64,
+        "peak_reorder": 100,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 0,
+          "unsupported_transport": 0
+        }
+      },
+      "work": null,
+      "feature_state_bytes": 0,
+      "command": [
+        "/workspace/work/selective-validation/baseline-inspect",
+        "--offline",
+        "/tmp/sentinel-benchmark-rx58cxf6/mixed.pcap",
+        "--quiet"
+      ],
+      "wall_packets_per_second": 2065297.998089302,
+      "cpu_ns_per_packet": 484.184
+    },
+    {
+      "repetition": 0,
+      "profile": "legacy10",
+      "metrics": {
+        "type": "inspection_metrics",
+        "input": "offline",
+        "mode": "features",
+        "records": null,
+        "decoded": 250000,
+        "wall_seconds": 0.124597769,
+        "cpu_seconds": 0.124387,
+        "cpu_percent_one_core": 99.8308405,
+        "peak_rss_kib": 2356,
+        "peak_flows": null,
+        "peak_reorder": null,
+        "stop": "offline_eof",
+        "pcap_stats_available": false,
+        "pcap_received": 0,
+        "pcap_dropped": 0,
+        "pcap_interface_dropped": 0,
+        "upstream_loss_known": false,
+        "training_eligible": false
+      },
+      "summary": {
+        "type": "summary",
+        "records": 250000,
+        "decoded": 250000,
+        "capture_truncated": 0,
+        "aggregated": 250000,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 16000,
+        "incomplete_rows": 128,
+        "corrections": 0,
+        "peak_flows": 64,
+        "peak_reorder": 100,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 0,
+          "unsupported_transport": 0
+        }
+      },
+      "work": null,
+      "feature_state_bytes": 0,
+      "command": [
+        "/workspace/sentinel-revised/build-release-on/sentinel-inspect",
+        "--offline",
+        "/tmp/sentinel-benchmark-rx58cxf6/mixed.pcap",
+        "--quiet"
+      ],
+      "wall_packets_per_second": 2006456.4719453363,
+      "cpu_ns_per_packet": 497.548
+    },
+    {
+      "repetition": 0,
+      "profile": "full28",
+      "metrics": {
+        "type": "inspection_metrics",
+        "input": "offline",
+        "mode": "features",
+        "records": null,
+        "decoded": 250000,
+        "wall_seconds": 0.175834917,
+        "cpu_seconds": 0.175265,
+        "cpu_percent_one_core": 99.6758795,
+        "peak_rss_kib": 2928,
+        "peak_flows": null,
+        "peak_reorder": null,
+        "stop": "offline_eof",
+        "pcap_stats_available": false,
+        "pcap_received": 0,
+        "pcap_dropped": 0,
+        "pcap_interface_dropped": 0,
+        "upstream_loss_known": false,
+        "training_eligible": false
+      },
+      "summary": {
+        "type": "summary",
+        "records": 250000,
+        "decoded": 250000,
+        "capture_truncated": 0,
+        "aggregated": 250000,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 16000,
+        "incomplete_rows": 128,
+        "corrections": 0,
+        "peak_flows": 64,
+        "peak_reorder": 100,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 0,
+          "unsupported_transport": 0
+        }
+      },
+      "work": {
+        "type": "feature_work",
+        "state_bytes": 589824,
+        "size_moments": 250000,
+        "gap_moments": 234000,
+        "gap_min": 234000,
+        "gap_max": 234000,
+        "direction_bytes": 250000,
+        "flag_counters": 1000000,
+        "syn_without_ack": 125000
+      },
+      "feature_state_bytes": 589824,
+      "command": [
+        "/workspace/sentinel-revised/build-release-on/sentinel-inspect",
+        "--offline",
+        "/tmp/sentinel-benchmark-rx58cxf6/mixed.pcap",
+        "--quiet",
+        "--features",
+        "all"
+      ],
+      "wall_packets_per_second": 1421788.142340352,
+      "cpu_ns_per_packet": 701.06
+    },
+    {
+      "repetition": 0,
+      "profile": "subset4",
+      "metrics": {
+        "type": "inspection_metrics",
+        "input": "offline",
+        "mode": "features",
+        "records": null,
+        "decoded": 250000,
+        "wall_seconds": 0.113079297,
+        "cpu_seconds": 0.113034,
+        "cpu_percent_one_core": 99.9599423,
+        "peak_rss_kib": 2432,
+        "peak_flows": null,
+        "peak_reorder": null,
+        "stop": "offline_eof",
+        "pcap_stats_available": false,
+        "pcap_received": 0,
+        "pcap_dropped": 0,
+        "pcap_interface_dropped": 0,
+        "upstream_loss_known": false,
+        "training_eligible": false
+      },
+      "summary": {
+        "type": "summary",
+        "records": 250000,
+        "decoded": 250000,
+        "capture_truncated": 0,
+        "aggregated": 250000,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 16000,
+        "incomplete_rows": 128,
+        "corrections": 0,
+        "peak_flows": 64,
+        "peak_reorder": 100,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 0,
+          "unsupported_transport": 0
+        }
+      },
+      "work": {
+        "type": "feature_work",
+        "state_bytes": 65536,
+        "size_moments": 0,
+        "gap_moments": 0,
+        "gap_min": 0,
+        "gap_max": 0,
+        "direction_bytes": 0,
+        "flag_counters": 125000,
+        "syn_without_ack": 0
+      },
+      "feature_state_bytes": 65536,
+      "command": [
+        "/workspace/sentinel-revised/build-release-on/sentinel-inspect",
+        "--offline",
+        "/tmp/sentinel-benchmark-rx58cxf6/mixed.pcap",
+        "--quiet",
+        "--features",
+        "protocol,packets,mean_ip_bytes,syn_count"
+      ],
+      "wall_packets_per_second": 2210837.939680506,
+      "cpu_ns_per_packet": 452.136
+    },
+    {
+      "repetition": 0,
+      "profile": "subset8",
+      "metrics": {
+        "type": "inspection_metrics",
+        "input": "offline",
+        "mode": "features",
+        "records": null,
+        "decoded": 250000,
+        "wall_seconds": 0.115092416,
+        "cpu_seconds": 0.115087,
+        "cpu_percent_one_core": 99.9952942,
+        "peak_rss_kib": 2604,
+        "peak_flows": null,
+        "peak_reorder": null,
+        "stop": "offline_eof",
+        "pcap_stats_available": false,
+        "pcap_received": 0,
+        "pcap_dropped": 0,
+        "pcap_interface_dropped": 0,
+        "upstream_loss_known": false,
+        "training_eligible": false
+      },
+      "summary": {
+        "type": "summary",
+        "records": 250000,
+        "decoded": 250000,
+        "capture_truncated": 0,
+        "aggregated": 250000,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 16000,
+        "incomplete_rows": 128,
+        "corrections": 0,
+        "peak_flows": 64,
+        "peak_reorder": 100,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 0,
+          "unsupported_transport": 0
+        }
+      },
+      "work": {
+        "type": "feature_work",
+        "state_bytes": 229376,
+        "size_moments": 250000,
+        "gap_moments": 234000,
+        "gap_min": 0,
+        "gap_max": 0,
+        "direction_bytes": 0,
+        "flag_counters": 250000,
+        "syn_without_ack": 0
+      },
+      "feature_state_bytes": 229376,
+      "command": [
+        "/workspace/sentinel-revised/build-release-on/sentinel-inspect",
+        "--offline",
+        "/tmp/sentinel-benchmark-rx58cxf6/mixed.pcap",
+        "--quiet",
+        "--features",
+        "protocol,packets,mean_ip_bytes,ip_bytes_stddev,mean_gap_ms,gap_stddev_ms,syn_count,rst_count"
+      ],
+      "wall_packets_per_second": 2172167.451937059,
+      "cpu_ns_per_packet": 460.348
+    },
+    {
+      "repetition": 1,
+      "profile": "legacy10",
+      "metrics": {
+        "type": "inspection_metrics",
+        "input": "offline",
+        "mode": "features",
+        "records": null,
+        "decoded": 250000,
+        "wall_seconds": 0.144499813,
+        "cpu_seconds": 0.144353,
+        "cpu_percent_one_core": 99.8983992,
+        "peak_rss_kib": 2384,
+        "peak_flows": null,
+        "peak_reorder": null,
+        "stop": "offline_eof",
+        "pcap_stats_available": false,
+        "pcap_received": 0,
+        "pcap_dropped": 0,
+        "pcap_interface_dropped": 0,
+        "upstream_loss_known": false,
+        "training_eligible": false
+      },
+      "summary": {
+        "type": "summary",
+        "records": 250000,
+        "decoded": 250000,
+        "capture_truncated": 0,
+        "aggregated": 250000,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 16000,
+        "incomplete_rows": 128,
+        "corrections": 0,
+        "peak_flows": 64,
+        "peak_reorder": 100,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 0,
+          "unsupported_transport": 0
+        }
+      },
+      "work": null,
+      "feature_state_bytes": 0,
+      "command": [
+        "/workspace/sentinel-revised/build-release-on/sentinel-inspect",
+        "--offline",
+        "/tmp/sentinel-benchmark-rx58cxf6/mixed.pcap",
+        "--quiet"
+      ],
+      "wall_packets_per_second": 1730106.045189138,
+      "cpu_ns_per_packet": 577.412
+    },
+    {
+      "repetition": 1,
+      "profile": "full28",
+      "metrics": {
+        "type": "inspection_metrics",
+        "input": "offline",
+        "mode": "features",
+        "records": null,
+        "decoded": 250000,
+        "wall_seconds": 0.171419711,
+        "cpu_seconds": 0.171341,
+        "cpu_percent_one_core": 99.9540829,
+        "peak_rss_kib": 2988,
+        "peak_flows": null,
+        "peak_reorder": null,
+        "stop": "offline_eof",
+        "pcap_stats_available": false,
+        "pcap_received": 0,
+        "pcap_dropped": 0,
+        "pcap_interface_dropped": 0,
+        "upstream_loss_known": false,
+        "training_eligible": false
+      },
+      "summary": {
+        "type": "summary",
+        "records": 250000,
+        "decoded": 250000,
+        "capture_truncated": 0,
+        "aggregated": 250000,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 16000,
+        "incomplete_rows": 128,
+        "corrections": 0,
+        "peak_flows": 64,
+        "peak_reorder": 100,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 0,
+          "unsupported_transport": 0
+        }
+      },
+      "work": {
+        "type": "feature_work",
+        "state_bytes": 589824,
+        "size_moments": 250000,
+        "gap_moments": 234000,
+        "gap_min": 234000,
+        "gap_max": 234000,
+        "direction_bytes": 250000,
+        "flag_counters": 1000000,
+        "syn_without_ack": 125000
+      },
+      "feature_state_bytes": 589824,
+      "command": [
+        "/workspace/sentinel-revised/build-release-on/sentinel-inspect",
+        "--offline",
+        "/tmp/sentinel-benchmark-rx58cxf6/mixed.pcap",
+        "--quiet",
+        "--features",
+        "all"
+      ],
+      "wall_packets_per_second": 1458408.7124029745,
+      "cpu_ns_per_packet": 685.364
+    },
+    {
+      "repetition": 1,
+      "profile": "subset4",
+      "metrics": {
+        "type": "inspection_metrics",
+        "input": "offline",
+        "mode": "features",
+        "records": null,
+        "decoded": 250000,
+        "wall_seconds": 0.106491148,
+        "cpu_seconds": 0.106489,
+        "cpu_percent_one_core": 99.9979829,
+        "peak_rss_kib": 2460,
+        "peak_flows": null,
+        "peak_reorder": null,
+        "stop": "offline_eof",
+        "pcap_stats_available": false,
+        "pcap_received": 0,
+        "pcap_dropped": 0,
+        "pcap_interface_dropped": 0,
+        "upstream_loss_known": false,
+        "training_eligible": false
+      },
+      "summary": {
+        "type": "summary",
+        "records": 250000,
+        "decoded": 250000,
+        "capture_truncated": 0,
+        "aggregated": 250000,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 16000,
+        "incomplete_rows": 128,
+        "corrections": 0,
+        "peak_flows": 64,
+        "peak_reorder": 100,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 0,
+          "unsupported_transport": 0
+        }
+      },
+      "work": {
+        "type": "feature_work",
+        "state_bytes": 65536,
+        "size_moments": 0,
+        "gap_moments": 0,
+        "gap_min": 0,
+        "gap_max": 0,
+        "direction_bytes": 0,
+        "flag_counters": 125000,
+        "syn_without_ack": 0
+      },
+      "feature_state_bytes": 65536,
+      "command": [
+        "/workspace/sentinel-revised/build-release-on/sentinel-inspect",
+        "--offline",
+        "/tmp/sentinel-benchmark-rx58cxf6/mixed.pcap",
+        "--quiet",
+        "--features",
+        "protocol,packets,mean_ip_bytes,syn_count"
+      ],
+      "wall_packets_per_second": 2347612.967793342,
+      "cpu_ns_per_packet": 425.956
+    },
+    {
+      "repetition": 1,
+      "profile": "subset8",
+      "metrics": {
+        "type": "inspection_metrics",
+        "input": "offline",
+        "mode": "features",
+        "records": null,
+        "decoded": 250000,
+        "wall_seconds": 0.118311984,
+        "cpu_seconds": 0.118273,
+        "cpu_percent_one_core": 99.9670498,
+        "peak_rss_kib": 2600,
+        "peak_flows": null,
+        "peak_reorder": null,
+        "stop": "offline_eof",
+        "pcap_stats_available": false,
+        "pcap_received": 0,
+        "pcap_dropped": 0,
+        "pcap_interface_dropped": 0,
+        "upstream_loss_known": false,
+        "training_eligible": false
+      },
+      "summary": {
+        "type": "summary",
+        "records": 250000,
+        "decoded": 250000,
+        "capture_truncated": 0,
+        "aggregated": 250000,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 16000,
+        "incomplete_rows": 128,
+        "corrections": 0,
+        "peak_flows": 64,
+        "peak_reorder": 100,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 0,
+          "unsupported_transport": 0
+        }
+      },
+      "work": {
+        "type": "feature_work",
+        "state_bytes": 229376,
+        "size_moments": 250000,
+        "gap_moments": 234000,
+        "gap_min": 0,
+        "gap_max": 0,
+        "direction_bytes": 0,
+        "flag_counters": 250000,
+        "syn_without_ack": 0
+      },
+      "feature_state_bytes": 229376,
+      "command": [
+        "/workspace/sentinel-revised/build-release-on/sentinel-inspect",
+        "--offline",
+        "/tmp/sentinel-benchmark-rx58cxf6/mixed.pcap",
+        "--quiet",
+        "--features",
+        "protocol,packets,mean_ip_bytes,ip_bytes_stddev,mean_gap_ms,gap_stddev_ms,syn_count,rst_count"
+      ],
+      "wall_packets_per_second": 2113057.2875863533,
+      "cpu_ns_per_packet": 473.092
+    },
+    {
+      "repetition": 1,
+      "profile": "historical10",
+      "metrics": {
+        "type": "inspection_metrics",
+        "input": "offline",
+        "mode": "features",
+        "records": null,
+        "decoded": 250000,
+        "wall_seconds": 0.114809221,
+        "cpu_seconds": 0.114727,
+        "cpu_percent_one_core": 99.9283847,
+        "peak_rss_kib": 2328,
+        "peak_flows": null,
+        "peak_reorder": null,
+        "stop": "offline_eof",
+        "pcap_stats_available": false,
+        "pcap_received": 0,
+        "pcap_dropped": 0,
+        "pcap_interface_dropped": 0,
+        "upstream_loss_known": false,
+        "training_eligible": false
+      },
+      "summary": {
+        "type": "summary",
+        "records": 250000,
+        "decoded": 250000,
+        "capture_truncated": 0,
+        "aggregated": 250000,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 16000,
+        "incomplete_rows": 128,
+        "corrections": 0,
+        "peak_flows": 64,
+        "peak_reorder": 100,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 0,
+          "unsupported_transport": 0
+        }
+      },
+      "work": null,
+      "feature_state_bytes": 0,
+      "command": [
+        "/workspace/work/selective-validation/baseline-inspect",
+        "--offline",
+        "/tmp/sentinel-benchmark-rx58cxf6/mixed.pcap",
+        "--quiet"
+      ],
+      "wall_packets_per_second": 2177525.444580797,
+      "cpu_ns_per_packet": 458.908
+    },
+    {
+      "repetition": 2,
+      "profile": "full28",
+      "metrics": {
+        "type": "inspection_metrics",
+        "input": "offline",
+        "mode": "features",
+        "records": null,
+        "decoded": 250000,
+        "wall_seconds": 0.170484088,
+        "cpu_seconds": 0.170444,
+        "cpu_percent_one_core": 99.9764858,
+        "peak_rss_kib": 2984,
+        "peak_flows": null,
+        "peak_reorder": null,
+        "stop": "offline_eof",
+        "pcap_stats_available": false,
+        "pcap_received": 0,
+        "pcap_dropped": 0,
+        "pcap_interface_dropped": 0,
+        "upstream_loss_known": false,
+        "training_eligible": false
+      },
+      "summary": {
+        "type": "summary",
+        "records": 250000,
+        "decoded": 250000,
+        "capture_truncated": 0,
+        "aggregated": 250000,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 16000,
+        "incomplete_rows": 128,
+        "corrections": 0,
+        "peak_flows": 64,
+        "peak_reorder": 100,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 0,
+          "unsupported_transport": 0
+        }
+      },
+      "work": {
+        "type": "feature_work",
+        "state_bytes": 589824,
+        "size_moments": 250000,
+        "gap_moments": 234000,
+        "gap_min": 234000,
+        "gap_max": 234000,
+        "direction_bytes": 250000,
+        "flag_counters": 1000000,
+        "syn_without_ack": 125000
+      },
+      "feature_state_bytes": 589824,
+      "command": [
+        "/workspace/sentinel-revised/build-release-on/sentinel-inspect",
+        "--offline",
+        "/tmp/sentinel-benchmark-rx58cxf6/mixed.pcap",
+        "--quiet",
+        "--features",
+        "all"
+      ],
+      "wall_packets_per_second": 1466412.5135244292,
+      "cpu_ns_per_packet": 681.776
+    },
+    {
+      "repetition": 2,
+      "profile": "subset4",
+      "metrics": {
+        "type": "inspection_metrics",
+        "input": "offline",
+        "mode": "features",
+        "records": null,
+        "decoded": 250000,
+        "wall_seconds": 0.106255654,
+        "cpu_seconds": 0.106205,
+        "cpu_percent_one_core": 99.9523282,
+        "peak_rss_kib": 2428,
+        "peak_flows": null,
+        "peak_reorder": null,
+        "stop": "offline_eof",
+        "pcap_stats_available": false,
+        "pcap_received": 0,
+        "pcap_dropped": 0,
+        "pcap_interface_dropped": 0,
+        "upstream_loss_known": false,
+        "training_eligible": false
+      },
+      "summary": {
+        "type": "summary",
+        "records": 250000,
+        "decoded": 250000,
+        "capture_truncated": 0,
+        "aggregated": 250000,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 16000,
+        "incomplete_rows": 128,
+        "corrections": 0,
+        "peak_flows": 64,
+        "peak_reorder": 100,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 0,
+          "unsupported_transport": 0
+        }
+      },
+      "work": {
+        "type": "feature_work",
+        "state_bytes": 65536,
+        "size_moments": 0,
+        "gap_moments": 0,
+        "gap_min": 0,
+        "gap_max": 0,
+        "direction_bytes": 0,
+        "flag_counters": 125000,
+        "syn_without_ack": 0
+      },
+      "feature_state_bytes": 65536,
+      "command": [
+        "/workspace/sentinel-revised/build-release-on/sentinel-inspect",
+        "--offline",
+        "/tmp/sentinel-benchmark-rx58cxf6/mixed.pcap",
+        "--quiet",
+        "--features",
+        "protocol,packets,mean_ip_bytes,syn_count"
+      ],
+      "wall_packets_per_second": 2352815.9734445754,
+      "cpu_ns_per_packet": 424.82
+    },
+    {
+      "repetition": 2,
+      "profile": "subset8",
+      "metrics": {
+        "type": "inspection_metrics",
+        "input": "offline",
+        "mode": "features",
+        "records": null,
+        "decoded": 250000,
+        "wall_seconds": 0.114655871,
+        "cpu_seconds": 0.114626,
+        "cpu_percent_one_core": 99.9739473,
+        "peak_rss_kib": 2624,
+        "peak_flows": null,
+        "peak_reorder": null,
+        "stop": "offline_eof",
+        "pcap_stats_available": false,
+        "pcap_received": 0,
+        "pcap_dropped": 0,
+        "pcap_interface_dropped": 0,
+        "upstream_loss_known": false,
+        "training_eligible": false
+      },
+      "summary": {
+        "type": "summary",
+        "records": 250000,
+        "decoded": 250000,
+        "capture_truncated": 0,
+        "aggregated": 250000,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 16000,
+        "incomplete_rows": 128,
+        "corrections": 0,
+        "peak_flows": 64,
+        "peak_reorder": 100,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 0,
+          "unsupported_transport": 0
+        }
+      },
+      "work": {
+        "type": "feature_work",
+        "state_bytes": 229376,
+        "size_moments": 250000,
+        "gap_moments": 234000,
+        "gap_min": 0,
+        "gap_max": 0,
+        "direction_bytes": 0,
+        "flag_counters": 250000,
+        "syn_without_ack": 0
+      },
+      "feature_state_bytes": 229376,
+      "command": [
+        "/workspace/sentinel-revised/build-release-on/sentinel-inspect",
+        "--offline",
+        "/tmp/sentinel-benchmark-rx58cxf6/mixed.pcap",
+        "--quiet",
+        "--features",
+        "protocol,packets,mean_ip_bytes,ip_bytes_stddev,mean_gap_ms,gap_stddev_ms,syn_count,rst_count"
+      ],
+      "wall_packets_per_second": 2180437.8425593222,
+      "cpu_ns_per_packet": 458.504
+    },
+    {
+      "repetition": 2,
+      "profile": "historical10",
+      "metrics": {
+        "type": "inspection_metrics",
+        "input": "offline",
+        "mode": "features",
+        "records": null,
+        "decoded": 250000,
+        "wall_seconds": 0.115959546,
+        "cpu_seconds": 0.115951,
+        "cpu_percent_one_core": 99.9926302,
+        "peak_rss_kib": 2336,
+        "peak_flows": null,
+        "peak_reorder": null,
+        "stop": "offline_eof",
+        "pcap_stats_available": false,
+        "pcap_received": 0,
+        "pcap_dropped": 0,
+        "pcap_interface_dropped": 0,
+        "upstream_loss_known": false,
+        "training_eligible": false
+      },
+      "summary": {
+        "type": "summary",
+        "records": 250000,
+        "decoded": 250000,
+        "capture_truncated": 0,
+        "aggregated": 250000,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 16000,
+        "incomplete_rows": 128,
+        "corrections": 0,
+        "peak_flows": 64,
+        "peak_reorder": 100,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 0,
+          "unsupported_transport": 0
+        }
+      },
+      "work": null,
+      "feature_state_bytes": 0,
+      "command": [
+        "/workspace/work/selective-validation/baseline-inspect",
+        "--offline",
+        "/tmp/sentinel-benchmark-rx58cxf6/mixed.pcap",
+        "--quiet"
+      ],
+      "wall_packets_per_second": 2155924.2737980364,
+      "cpu_ns_per_packet": 463.804
+    },
+    {
+      "repetition": 2,
+      "profile": "legacy10",
+      "metrics": {
+        "type": "inspection_metrics",
+        "input": "offline",
+        "mode": "features",
+        "records": null,
+        "decoded": 250000,
+        "wall_seconds": 0.124983513,
+        "cpu_seconds": 0.124953,
+        "cpu_percent_one_core": 99.9755864,
+        "peak_rss_kib": 2384,
+        "peak_flows": null,
+        "peak_reorder": null,
+        "stop": "offline_eof",
+        "pcap_stats_available": false,
+        "pcap_received": 0,
+        "pcap_dropped": 0,
+        "pcap_interface_dropped": 0,
+        "upstream_loss_known": false,
+        "training_eligible": false
+      },
+      "summary": {
+        "type": "summary",
+        "records": 250000,
+        "decoded": 250000,
+        "capture_truncated": 0,
+        "aggregated": 250000,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 16000,
+        "incomplete_rows": 128,
+        "corrections": 0,
+        "peak_flows": 64,
+        "peak_reorder": 100,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 0,
+          "unsupported_transport": 0
+        }
+      },
+      "work": null,
+      "feature_state_bytes": 0,
+      "command": [
+        "/workspace/sentinel-revised/build-release-on/sentinel-inspect",
+        "--offline",
+        "/tmp/sentinel-benchmark-rx58cxf6/mixed.pcap",
+        "--quiet"
+      ],
+      "wall_packets_per_second": 2000263.8267976993,
+      "cpu_ns_per_packet": 499.812
+    },
+    {
+      "repetition": 3,
+      "profile": "subset4",
+      "metrics": {
+        "type": "inspection_metrics",
+        "input": "offline",
+        "mode": "features",
+        "records": null,
+        "decoded": 250000,
+        "wall_seconds": 0.100809498,
+        "cpu_seconds": 0.100195,
+        "cpu_percent_one_core": 99.3904364,
+        "peak_rss_kib": 2432,
+        "peak_flows": null,
+        "peak_reorder": null,
+        "stop": "offline_eof",
+        "pcap_stats_available": false,
+        "pcap_received": 0,
+        "pcap_dropped": 0,
+        "pcap_interface_dropped": 0,
+        "upstream_loss_known": false,
+        "training_eligible": false
+      },
+      "summary": {
+        "type": "summary",
+        "records": 250000,
+        "decoded": 250000,
+        "capture_truncated": 0,
+        "aggregated": 250000,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 16000,
+        "incomplete_rows": 128,
+        "corrections": 0,
+        "peak_flows": 64,
+        "peak_reorder": 100,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 0,
+          "unsupported_transport": 0
+        }
+      },
+      "work": {
+        "type": "feature_work",
+        "state_bytes": 65536,
+        "size_moments": 0,
+        "gap_moments": 0,
+        "gap_min": 0,
+        "gap_max": 0,
+        "direction_bytes": 0,
+        "flag_counters": 125000,
+        "syn_without_ack": 0
+      },
+      "feature_state_bytes": 65536,
+      "command": [
+        "/workspace/sentinel-revised/build-release-on/sentinel-inspect",
+        "--offline",
+        "/tmp/sentinel-benchmark-rx58cxf6/mixed.pcap",
+        "--quiet",
+        "--features",
+        "protocol,packets,mean_ip_bytes,syn_count"
+      ],
+      "wall_packets_per_second": 2479925.0562680117,
+      "cpu_ns_per_packet": 400.78
+    },
+    {
+      "repetition": 3,
+      "profile": "subset8",
+      "metrics": {
+        "type": "inspection_metrics",
+        "input": "offline",
+        "mode": "features",
+        "records": null,
+        "decoded": 250000,
+        "wall_seconds": 0.124612141,
+        "cpu_seconds": 0.124587,
+        "cpu_percent_one_core": 99.9798246,
+        "peak_rss_kib": 2600,
+        "peak_flows": null,
+        "peak_reorder": null,
+        "stop": "offline_eof",
+        "pcap_stats_available": false,
+        "pcap_received": 0,
+        "pcap_dropped": 0,
+        "pcap_interface_dropped": 0,
+        "upstream_loss_known": false,
+        "training_eligible": false
+      },
+      "summary": {
+        "type": "summary",
+        "records": 250000,
+        "decoded": 250000,
+        "capture_truncated": 0,
+        "aggregated": 250000,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 16000,
+        "incomplete_rows": 128,
+        "corrections": 0,
+        "peak_flows": 64,
+        "peak_reorder": 100,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 0,
+          "unsupported_transport": 0
+        }
+      },
+      "work": {
+        "type": "feature_work",
+        "state_bytes": 229376,
+        "size_moments": 250000,
+        "gap_moments": 234000,
+        "gap_min": 0,
+        "gap_max": 0,
+        "direction_bytes": 0,
+        "flag_counters": 250000,
+        "syn_without_ack": 0
+      },
+      "feature_state_bytes": 229376,
+      "command": [
+        "/workspace/sentinel-revised/build-release-on/sentinel-inspect",
+        "--offline",
+        "/tmp/sentinel-benchmark-rx58cxf6/mixed.pcap",
+        "--quiet",
+        "--features",
+        "protocol,packets,mean_ip_bytes,ip_bytes_stddev,mean_gap_ms,gap_stddev_ms,syn_count,rst_count"
+      ],
+      "wall_packets_per_second": 2006225.0595630165,
+      "cpu_ns_per_packet": 498.348
+    },
+    {
+      "repetition": 3,
+      "profile": "historical10",
+      "metrics": {
+        "type": "inspection_metrics",
+        "input": "offline",
+        "mode": "features",
+        "records": null,
+        "decoded": 250000,
+        "wall_seconds": 0.109851407,
+        "cpu_seconds": 0.109839,
+        "cpu_percent_one_core": 99.9887057,
+        "peak_rss_kib": 2352,
+        "peak_flows": null,
+        "peak_reorder": null,
+        "stop": "offline_eof",
+        "pcap_stats_available": false,
+        "pcap_received": 0,
+        "pcap_dropped": 0,
+        "pcap_interface_dropped": 0,
+        "upstream_loss_known": false,
+        "training_eligible": false
+      },
+      "summary": {
+        "type": "summary",
+        "records": 250000,
+        "decoded": 250000,
+        "capture_truncated": 0,
+        "aggregated": 250000,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 16000,
+        "incomplete_rows": 128,
+        "corrections": 0,
+        "peak_flows": 64,
+        "peak_reorder": 100,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 0,
+          "unsupported_transport": 0
+        }
+      },
+      "work": null,
+      "feature_state_bytes": 0,
+      "command": [
+        "/workspace/work/selective-validation/baseline-inspect",
+        "--offline",
+        "/tmp/sentinel-benchmark-rx58cxf6/mixed.pcap",
+        "--quiet"
+      ],
+      "wall_packets_per_second": 2275801.528878005,
+      "cpu_ns_per_packet": 439.356
+    },
+    {
+      "repetition": 3,
+      "profile": "legacy10",
+      "metrics": {
+        "type": "inspection_metrics",
+        "input": "offline",
+        "mode": "features",
+        "records": null,
+        "decoded": 250000,
+        "wall_seconds": 0.132403585,
+        "cpu_seconds": 0.132342,
+        "cpu_percent_one_core": 99.9534869,
+        "peak_rss_kib": 2380,
+        "peak_flows": null,
+        "peak_reorder": null,
+        "stop": "offline_eof",
+        "pcap_stats_available": false,
+        "pcap_received": 0,
+        "pcap_dropped": 0,
+        "pcap_interface_dropped": 0,
+        "upstream_loss_known": false,
+        "training_eligible": false
+      },
+      "summary": {
+        "type": "summary",
+        "records": 250000,
+        "decoded": 250000,
+        "capture_truncated": 0,
+        "aggregated": 250000,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 16000,
+        "incomplete_rows": 128,
+        "corrections": 0,
+        "peak_flows": 64,
+        "peak_reorder": 100,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 0,
+          "unsupported_transport": 0
+        }
+      },
+      "work": null,
+      "feature_state_bytes": 0,
+      "command": [
+        "/workspace/sentinel-revised/build-release-on/sentinel-inspect",
+        "--offline",
+        "/tmp/sentinel-benchmark-rx58cxf6/mixed.pcap",
+        "--quiet"
+      ],
+      "wall_packets_per_second": 1888166.3967029294,
+      "cpu_ns_per_packet": 529.3679999999999
+    },
+    {
+      "repetition": 3,
+      "profile": "full28",
+      "metrics": {
+        "type": "inspection_metrics",
+        "input": "offline",
+        "mode": "features",
+        "records": null,
+        "decoded": 250000,
+        "wall_seconds": 0.175586128,
+        "cpu_seconds": 0.175555,
+        "cpu_percent_one_core": 99.9822719,
+        "peak_rss_kib": 2980,
+        "peak_flows": null,
+        "peak_reorder": null,
+        "stop": "offline_eof",
+        "pcap_stats_available": false,
+        "pcap_received": 0,
+        "pcap_dropped": 0,
+        "pcap_interface_dropped": 0,
+        "upstream_loss_known": false,
+        "training_eligible": false
+      },
+      "summary": {
+        "type": "summary",
+        "records": 250000,
+        "decoded": 250000,
+        "capture_truncated": 0,
+        "aggregated": 250000,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 16000,
+        "incomplete_rows": 128,
+        "corrections": 0,
+        "peak_flows": 64,
+        "peak_reorder": 100,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 0,
+          "unsupported_transport": 0
+        }
+      },
+      "work": {
+        "type": "feature_work",
+        "state_bytes": 589824,
+        "size_moments": 250000,
+        "gap_moments": 234000,
+        "gap_min": 234000,
+        "gap_max": 234000,
+        "direction_bytes": 250000,
+        "flag_counters": 1000000,
+        "syn_without_ack": 125000
+      },
+      "feature_state_bytes": 589824,
+      "command": [
+        "/workspace/sentinel-revised/build-release-on/sentinel-inspect",
+        "--offline",
+        "/tmp/sentinel-benchmark-rx58cxf6/mixed.pcap",
+        "--quiet",
+        "--features",
+        "all"
+      ],
+      "wall_packets_per_second": 1423802.6821799953,
+      "cpu_ns_per_packet": 702.22
+    },
+    {
+      "repetition": 4,
+      "profile": "subset8",
+      "metrics": {
+        "type": "inspection_metrics",
+        "input": "offline",
+        "mode": "features",
+        "records": null,
+        "decoded": 250000,
+        "wall_seconds": 0.129947747,
+        "cpu_seconds": 0.126383,
+        "cpu_percent_one_core": 97.2567843,
+        "peak_rss_kib": 2604,
+        "peak_flows": null,
+        "peak_reorder": null,
+        "stop": "offline_eof",
+        "pcap_stats_available": false,
+        "pcap_received": 0,
+        "pcap_dropped": 0,
+        "pcap_interface_dropped": 0,
+        "upstream_loss_known": false,
+        "training_eligible": false
+      },
+      "summary": {
+        "type": "summary",
+        "records": 250000,
+        "decoded": 250000,
+        "capture_truncated": 0,
+        "aggregated": 250000,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 16000,
+        "incomplete_rows": 128,
+        "corrections": 0,
+        "peak_flows": 64,
+        "peak_reorder": 100,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 0,
+          "unsupported_transport": 0
+        }
+      },
+      "work": {
+        "type": "feature_work",
+        "state_bytes": 229376,
+        "size_moments": 250000,
+        "gap_moments": 234000,
+        "gap_min": 0,
+        "gap_max": 0,
+        "direction_bytes": 0,
+        "flag_counters": 250000,
+        "syn_without_ack": 0
+      },
+      "feature_state_bytes": 229376,
+      "command": [
+        "/workspace/sentinel-revised/build-release-on/sentinel-inspect",
+        "--offline",
+        "/tmp/sentinel-benchmark-rx58cxf6/mixed.pcap",
+        "--quiet",
+        "--features",
+        "protocol,packets,mean_ip_bytes,ip_bytes_stddev,mean_gap_ms,gap_stddev_ms,syn_count,rst_count"
+      ],
+      "wall_packets_per_second": 1923850.2072683107,
+      "cpu_ns_per_packet": 505.532
+    },
+    {
+      "repetition": 4,
+      "profile": "historical10",
+      "metrics": {
+        "type": "inspection_metrics",
+        "input": "offline",
+        "mode": "features",
+        "records": null,
+        "decoded": 250000,
+        "wall_seconds": 0.122157581,
+        "cpu_seconds": 0.122151,
+        "cpu_percent_one_core": 99.9946127,
+        "peak_rss_kib": 2352,
+        "peak_flows": null,
+        "peak_reorder": null,
+        "stop": "offline_eof",
+        "pcap_stats_available": false,
+        "pcap_received": 0,
+        "pcap_dropped": 0,
+        "pcap_interface_dropped": 0,
+        "upstream_loss_known": false,
+        "training_eligible": false
+      },
+      "summary": {
+        "type": "summary",
+        "records": 250000,
+        "decoded": 250000,
+        "capture_truncated": 0,
+        "aggregated": 250000,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 16000,
+        "incomplete_rows": 128,
+        "corrections": 0,
+        "peak_flows": 64,
+        "peak_reorder": 100,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 0,
+          "unsupported_transport": 0
+        }
+      },
+      "work": null,
+      "feature_state_bytes": 0,
+      "command": [
+        "/workspace/work/selective-validation/baseline-inspect",
+        "--offline",
+        "/tmp/sentinel-benchmark-rx58cxf6/mixed.pcap",
+        "--quiet"
+      ],
+      "wall_packets_per_second": 2046536.9234841021,
+      "cpu_ns_per_packet": 488.604
+    },
+    {
+      "repetition": 4,
+      "profile": "legacy10",
+      "metrics": {
+        "type": "inspection_metrics",
+        "input": "offline",
+        "mode": "features",
+        "records": null,
+        "decoded": 250000,
+        "wall_seconds": 0.127762775,
+        "cpu_seconds": 0.127761,
+        "cpu_percent_one_core": 99.9986107,
+        "peak_rss_kib": 2408,
+        "peak_flows": null,
+        "peak_reorder": null,
+        "stop": "offline_eof",
+        "pcap_stats_available": false,
+        "pcap_received": 0,
+        "pcap_dropped": 0,
+        "pcap_interface_dropped": 0,
+        "upstream_loss_known": false,
+        "training_eligible": false
+      },
+      "summary": {
+        "type": "summary",
+        "records": 250000,
+        "decoded": 250000,
+        "capture_truncated": 0,
+        "aggregated": 250000,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 16000,
+        "incomplete_rows": 128,
+        "corrections": 0,
+        "peak_flows": 64,
+        "peak_reorder": 100,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 0,
+          "unsupported_transport": 0
+        }
+      },
+      "work": null,
+      "feature_state_bytes": 0,
+      "command": [
+        "/workspace/sentinel-revised/build-release-on/sentinel-inspect",
+        "--offline",
+        "/tmp/sentinel-benchmark-rx58cxf6/mixed.pcap",
+        "--quiet"
+      ],
+      "wall_packets_per_second": 1956751.4872778868,
+      "cpu_ns_per_packet": 511.04400000000004
+    },
+    {
+      "repetition": 4,
+      "profile": "full28",
+      "metrics": {
+        "type": "inspection_metrics",
+        "input": "offline",
+        "mode": "features",
+        "records": null,
+        "decoded": 250000,
+        "wall_seconds": 0.171215565,
+        "cpu_seconds": 0.171069,
+        "cpu_percent_one_core": 99.9143974,
+        "peak_rss_kib": 2936,
+        "peak_flows": null,
+        "peak_reorder": null,
+        "stop": "offline_eof",
+        "pcap_stats_available": false,
+        "pcap_received": 0,
+        "pcap_dropped": 0,
+        "pcap_interface_dropped": 0,
+        "upstream_loss_known": false,
+        "training_eligible": false
+      },
+      "summary": {
+        "type": "summary",
+        "records": 250000,
+        "decoded": 250000,
+        "capture_truncated": 0,
+        "aggregated": 250000,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 16000,
+        "incomplete_rows": 128,
+        "corrections": 0,
+        "peak_flows": 64,
+        "peak_reorder": 100,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 0,
+          "unsupported_transport": 0
+        }
+      },
+      "work": {
+        "type": "feature_work",
+        "state_bytes": 589824,
+        "size_moments": 250000,
+        "gap_moments": 234000,
+        "gap_min": 234000,
+        "gap_max": 234000,
+        "direction_bytes": 250000,
+        "flag_counters": 1000000,
+        "syn_without_ack": 125000
+      },
+      "feature_state_bytes": 589824,
+      "command": [
+        "/workspace/sentinel-revised/build-release-on/sentinel-inspect",
+        "--offline",
+        "/tmp/sentinel-benchmark-rx58cxf6/mixed.pcap",
+        "--quiet",
+        "--features",
+        "all"
+      ],
+      "wall_packets_per_second": 1460147.6215085937,
+      "cpu_ns_per_packet": 684.276
+    },
+    {
+      "repetition": 4,
+      "profile": "subset4",
+      "metrics": {
+        "type": "inspection_metrics",
+        "input": "offline",
+        "mode": "features",
+        "records": null,
+        "decoded": 250000,
+        "wall_seconds": 0.107299469,
+        "cpu_seconds": 0.107298,
+        "cpu_percent_one_core": 99.9986309,
+        "peak_rss_kib": 2468,
+        "peak_flows": null,
+        "peak_reorder": null,
+        "stop": "offline_eof",
+        "pcap_stats_available": false,
+        "pcap_received": 0,
+        "pcap_dropped": 0,
+        "pcap_interface_dropped": 0,
+        "upstream_loss_known": false,
+        "training_eligible": false
+      },
+      "summary": {
+        "type": "summary",
+        "records": 250000,
+        "decoded": 250000,
+        "capture_truncated": 0,
+        "aggregated": 250000,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 16000,
+        "incomplete_rows": 128,
+        "corrections": 0,
+        "peak_flows": 64,
+        "peak_reorder": 100,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 0,
+          "unsupported_transport": 0
+        }
+      },
+      "work": {
+        "type": "feature_work",
+        "state_bytes": 65536,
+        "size_moments": 0,
+        "gap_moments": 0,
+        "gap_min": 0,
+        "gap_max": 0,
+        "direction_bytes": 0,
+        "flag_counters": 125000,
+        "syn_without_ack": 0
+      },
+      "feature_state_bytes": 65536,
+      "command": [
+        "/workspace/sentinel-revised/build-release-on/sentinel-inspect",
+        "--offline",
+        "/tmp/sentinel-benchmark-rx58cxf6/mixed.pcap",
+        "--quiet",
+        "--features",
+        "protocol,packets,mean_ip_bytes,syn_count"
+      ],
+      "wall_packets_per_second": 2329927.6532300455,
+      "cpu_ns_per_packet": 429.192
+    }
+  ],
+  "summary": {
+    "historical10": {
+      "cpu_seconds": {
+        "median": 0.115951,
+        "min": 0.109839,
+        "max": 0.122151
+      },
+      "wall_seconds": {
+        "median": 0.115959546,
+        "min": 0.109851407,
+        "max": 0.122157581
+      },
+      "cpu_percent_one_core": {
+        "median": 99.9926302,
+        "min": 99.9283847,
+        "max": 99.9984246
+      },
+      "peak_rss_kib": {
+        "median": 2344,
+        "min": 2328,
+        "max": 2352
+      },
+      "wall_packets_per_second": {
+        "median": 2155924.2737980364,
+        "min": 2046536.9234841021,
+        "max": 2275801.528878005
+      },
+      "cpu_ns_per_packet": {
+        "median": 463.804,
+        "min": 439.356,
+        "max": 488.604
+      },
+      "feature_state_bytes": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "legacy10": {
+      "cpu_seconds": {
+        "median": 0.127761,
+        "min": 0.124387,
+        "max": 0.144353
+      },
+      "wall_seconds": {
+        "median": 0.127762775,
+        "min": 0.124597769,
+        "max": 0.144499813
+      },
+      "cpu_percent_one_core": {
+        "median": 99.9534869,
+        "min": 99.8308405,
+        "max": 99.9986107
+      },
+      "peak_rss_kib": {
+        "median": 2384,
+        "min": 2356,
+        "max": 2408
+      },
+      "wall_packets_per_second": {
+        "median": 1956751.4872778868,
+        "min": 1730106.045189138,
+        "max": 2006456.4719453363
+      },
+      "cpu_ns_per_packet": {
+        "median": 511.04400000000004,
+        "min": 497.548,
+        "max": 577.412
+      },
+      "feature_state_bytes": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "full28": {
+      "cpu_seconds": {
+        "median": 0.171341,
+        "min": 0.170444,
+        "max": 0.175555
+      },
+      "wall_seconds": {
+        "median": 0.171419711,
+        "min": 0.170484088,
+        "max": 0.175834917
+      },
+      "cpu_percent_one_core": {
+        "median": 99.9540829,
+        "min": 99.6758795,
+        "max": 99.9822719
+      },
+      "peak_rss_kib": {
+        "median": 2980,
+        "min": 2928,
+        "max": 2988
+      },
+      "wall_packets_per_second": {
+        "median": 1458408.7124029745,
+        "min": 1421788.142340352,
+        "max": 1466412.5135244292
+      },
+      "cpu_ns_per_packet": {
+        "median": 685.364,
+        "min": 681.776,
+        "max": 702.22
+      },
+      "feature_state_bytes": {
+        "median": 589824,
+        "min": 589824,
+        "max": 589824
+      }
+    },
+    "subset4": {
+      "cpu_seconds": {
+        "median": 0.106489,
+        "min": 0.100195,
+        "max": 0.113034
+      },
+      "wall_seconds": {
+        "median": 0.106491148,
+        "min": 0.100809498,
+        "max": 0.113079297
+      },
+      "cpu_percent_one_core": {
+        "median": 99.9599423,
+        "min": 99.3904364,
+        "max": 99.9986309
+      },
+      "peak_rss_kib": {
+        "median": 2432,
+        "min": 2428,
+        "max": 2468
+      },
+      "wall_packets_per_second": {
+        "median": 2347612.967793342,
+        "min": 2210837.939680506,
+        "max": 2479925.0562680117
+      },
+      "cpu_ns_per_packet": {
+        "median": 425.956,
+        "min": 400.78,
+        "max": 452.136
+      },
+      "feature_state_bytes": {
+        "median": 65536,
+        "min": 65536,
+        "max": 65536
+      }
+    },
+    "subset8": {
+      "cpu_seconds": {
+        "median": 0.118273,
+        "min": 0.114626,
+        "max": 0.126383
+      },
+      "wall_seconds": {
+        "median": 0.118311984,
+        "min": 0.114655871,
+        "max": 0.129947747
+      },
+      "cpu_percent_one_core": {
+        "median": 99.9739473,
+        "min": 97.2567843,
+        "max": 99.9952942
+      },
+      "peak_rss_kib": {
+        "median": 2604,
+        "min": 2600,
+        "max": 2624
+      },
+      "wall_packets_per_second": {
+        "median": 2113057.2875863533,
+        "min": 1923850.2072683107,
+        "max": 2180437.8425593222
+      },
+      "cpu_ns_per_packet": {
+        "median": 473.092,
+        "min": 458.504,
+        "max": 505.532
+      },
+      "feature_state_bytes": {
+        "median": 229376,
+        "min": 229376,
+        "max": 229376
+      }
+    }
+  },
+  "scope": "Whole-process offline PCAP read/decode/reorder/aggregation/finalization/CSV formatting to discard; no network collection or ML",
+  "memory_method": "Linux VmHWM KiB for entire process; feature_state_bytes is optional-vector capacity payload, excludes aggregate/map/reorder/allocator/libpcap/kernel buffers",
+  "cpu_method": "std::clock process CPU; steady-clock wall time; percentage of one logical core",
+  "limitations": [
+    "Synthetic workload only; no laptop/live/accuracy evidence",
+    "Warm page cache; cloud scheduling and RSS noise",
+    "Common legacy aggregate has fixed size even for subsets; optional blocks shrink",
+    "Historical comparison is valid only when supplied binary provenance is independently known"
+  ],
+  "baseline_commit": "3cb648afee9f51d71adfb9b972057ed29675936b",
+  "date_Asia_Kolkata": "2026-11-28"
+}

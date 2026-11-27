@@ -31,6 +31,7 @@ struct DecodeResult {
 
 // Ethernet link type is 1. wire_bytes is the original frame size, excluding FCS.
 DecodeResult decode(std::span<const std::uint8_t> bytes, std::uint32_t wire_bytes,
-                    int link_type, std::int64_t timestamp_ns, std::uint64_t sequence);
+                    int link_type, std::int64_t timestamp_ns, std::uint64_t sequence,
+                    bool retain_tcp_flags = false);
 
 }  // namespace sentinel::capture

@@ -2,35 +2,37 @@
 
 The revised project goal is to compress an intrusion-detection ML model so it uses less storage, RAM and CPU, with minimal loss of detection quality. Development starts on a Linux laptop. Current work is **revised Phase 1: Network Traffic Analysis**. Dataset suitability is now researched at the user’s request; acquisition and model selection/training remain future work.
 
-The existing C++20 decoder, strict offline reader, bounded flow/window engine and feature formulas are reused. The new Linux sentinel-inspect tool inspects features from an existing PCAP or an explicitly authorized live interface, and measures a synthetic extraction workload. It is passive and does not implement a trained detector.
+The C++20 engine now supports28 selectable features for recorded PCAP and passive live inspection. Omit --features to preserve the original ten-feature output, or use --features all / an ordered name list. No model is trained. The strict reader, bounded flow/window engine and original feature formulas are reused. The new Linux sentinel-inspect tool inspects features from an existing PCAP or an explicitly authorized live interface, and measures a synthetic extraction workload. It is passive and does not implement a trained detector.
 
 Previous code, branches, datasets outside Git and experimental reports are preserved. The new branch is revised/phase-1-traffic-analysis; phase-3/dataset-pipeline and PR#2 are historical work and remain unchanged. [Earlier specification](docs/LEGACY_PROJECT_SPEC.md) and [earlier roadmap](docs/LEGACY_IMPLEMENTATION_PLAN.md) retain the former scope.
 
 ## One local test block for Omarchy
 
-Run from your Sentinel checkout. Package installation and the capture command use sudo on your own laptop. Only name an interface you own or are explicitly authorized to monitor. Normal browsing during the ten-second capture is sufficient; no attack traffic is needed.
+Run from your Sentinel checkout. Package installation and the capture command use sudo on your own laptop. Only name an interface you own or are explicitly authorized to monitor. Normal browsing during an optional ten-second capture is sufficient; no attack traffic is needed. Set RUN_AUTHORIZED_LIVE=1 only when you intend to run that optional test.
 
 ```bash
 set -euo pipefail
 sudo pacman -S --needed base-devel cmake pkgconf libpcap python
-git fetch origin
-git switch revised/phase-1-traffic-analysis
 cmake -S . -B build-inspection -DCMAKE_BUILD_TYPE=Release -DSENTINEL_ENABLE_PCAP=ON -DSENTINEL_ENABLE_LEGACY_DATASET_TESTS=OFF
 cmake --build build-inspection --parallel 2
-ctest --test-dir build-inspection --output-on-failure
+timeout 90s ctest --test-dir build-inspection --output-on-failure
 mkdir -p artifacts
-RUN_DIR=$(mktemp -d artifacts/revised-phase1-XXXXXX)
-timeout 180 python tools/inspection/benchmark.py --binary ./build-inspection/sentinel-inspect --output "$RUN_DIR/overhead.json"
-ip -brief address
-read -r -p 'Interface you are authorized to monitor: ' IFACE
-sudo timeout 20s ./build-inspection/sentinel-inspect --authorized-interface "$IFACE" --seconds 10 --packets 100000 --samples 4 > "$RUN_DIR/flows.csv" 2> "$RUN_DIR/inspection.jsonl"
-tail -n 3 "$RUN_DIR/inspection.jsonl"
-printf 'Saved local results in %s\n' "$RUN_DIR"
+RUN_DIR=$(mktemp -d artifacts/selective-XXXXXX)
+./build-inspection/sentinel --list-features
+timeout 180s python tools/inspection/benchmark_selective.py --binary ./build-inspection/sentinel-inspect --output "$RUN_DIR/benchmark.json"
+# Set RUN_AUTHORIZED_LIVE=1 only when you want the optional passive test.
+if [ "${RUN_AUTHORIZED_LIVE:-0}" = 1 ]; then
+  ip -brief address
+  read -r -p 'Interface you are authorized to monitor: ' IFACE
+  sudo timeout 20s ./build-inspection/sentinel-inspect --authorized-interface "$IFACE" --seconds 10 --packets 100000 --features protocol,packets,mean_ip_bytes,syn_count > "$RUN_DIR/flows.csv" 2> "$RUN_DIR/live.jsonl"
+  tail -n 3 "$RUN_DIR/live.jsonl"
+fi
+printf 'Results saved in %s\n' "$RUN_DIR"
 ```
 
 The tool never enables promiscuous/monitor mode, injects traffic or attaches kernel programs. It refuses any-device capture and currently requires Ethernet link type, including Ethernet-style managed Wi-Fi. The duration/packet limits stop a busy or idle capture. No persistent capture capabilities are installed. Input/output errors return nonzero. A timeout or interrupted command is not a successful measurement.
 
-flows.csv contains the existing one-second flow features. inspection.jsonl contains quality counters, bounded packet samples and CPU/time/RAM measurements. Samples use the existing hexadecimal IP-address representation. Direction remains unknown per packet even though both capture directions are requested. Payload is never exported. Keep these files local and outside Git.
+flows.csv contains the selected one-second flow features plus audit metadata. Explicit selections use schema v2 and plan_id; omit --features for the legacy ten-column contract. inspection.jsonl contains quality counters, bounded packet samples and CPU/time/RAM measurements. Samples use the existing hexadecimal IP-address representation. Direction remains unknown per packet even though both capture directions are requested. Payload is never exported. Keep these files local and outside Git.
 
 ## Offline-only testing
 
@@ -44,9 +46,15 @@ GCC/Clang sanitizer builds use SENTINEL_ENABLE_SANITIZERS=ON and CMAKE_BUILD_TYP
 
 The [complete four-dataset comparison](docs/revised/DATASET_FEATURE_COMPARISON.md) includes419 non-label fields, original-method/reference-code caveats and a proposed48-feature engineering ceiling. CIC IoT-DIAD2024’s AD flow track is the conditional best fit; N-BaIoT’s native115-feature release is the weakest primary fit for this live pipeline. No native CSV vector has passed paired replay, and no new feature or model is implemented. The user’s537-packet TShark observation is documented separately from C++ parity/resource measurements.
 
-The [DIAD validation decision](docs/revised/DIAD_VALIDATION_DECISION.md) now places native DIAD CSV adoption on hold: the official download is registration-gated and original producer/pair provenance remains unavailable. A cached raw-to-labelled-feature smoke check regenerated8,541 windows reproducibly, with no training. The practical own-schema implementation catalogue is28 features (10 existing,18 new), with20 earlier candidates deferred. [Selective C++ design](docs/revised/SELECTIVE_FEATURE_ENGINE.md) calculates only a future model’s requested outputs/dependencies; this selection is not implemented yet. Six independent IPv4/IPv6 cases passed for the existing ten features.
+The preserved [DIAD validation decision](docs/revised/DIAD_VALIDATION_DECISION.md) now places native DIAD CSV adoption on hold: the official download is registration-gated and original producer/pair provenance remains unavailable. A cached raw-to-labelled-feature smoke check regenerated8,541 windows reproducibly, with no training. Its28-feature implementation catalogue is now implemented;20 earlier candidates remain deferred. [Selective C++ design](docs/revised/SELECTIVE_FEATURE_ENGINE.md) is preserved, and the implementation now calculates only requested outputs/dependencies. Six independent IPv4/IPv6 cases passed for the existing ten features.
 
-## Results and next step
+## Selective engine implementation
+
+[Implementation, exact formulas and usage](docs/revised/SELECTIVE_FEATURE_IMPLEMENTATION.md) · [Actual performance and validation](docs/revised/SELECTIVE_FEATURE_RESULTS.md)
+
+The28-feature catalogue includes the original ten, IP version, directional counts/bytes, IP-size dispersion, gap statistics and nine TCP flag counters. Users select only the inputs they require. Optional statistics are bounded and allocated only when needed; disabled calculations are verified by instrumentation. The old v1 output remains byte-compatible, and explicit selections use v2. The archived dataset builder intentionally rejects v2 until its feature whitelist/schema handling is explicitly adapted. The next task is sufficient independent, reliably labelled raw captures—not training on the small cached smoke data.
+
+## Historical results and next step
 
 The cloud synthetic benchmark measured median CPU0.271637s for one million decoded/aggregated packets versus0.024934s for decoding alone, with feature-mode median peak RSS2244KiB. These numbers include synthetic generation and feature CSV formatting to a discard stream. They exclude network collection and are not laptop measurements or detection-quality results.
 

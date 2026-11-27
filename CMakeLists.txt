@@ -11,6 +11,7 @@ add_library(sentinel_core
     src/capture/packet.cpp
     src/capture/decoder.cpp
     src/offline/engine.cpp
+    src/offline/features.cpp
     src/offline/reader.cpp)
 target_include_directories(sentinel_core PUBLIC src)
 target_compile_features(sentinel_core PUBLIC cxx_std_20)
@@ -62,6 +63,10 @@ if(BUILD_TESTING)
                 "-DVERSION=${PROJECT_VERSION}"
                 -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_cli.cmake")
     endforeach()
+    add_executable(selective_tests tests/selective_tests.cpp)
+    target_link_libraries(selective_tests PRIVATE sentinel_core)
+    add_test(NAME features.selective COMMAND selective_tests)
+    set_tests_properties(features.selective PROPERTIES TIMEOUT 60)
     add_executable(core_tests tests/core_tests.cpp)
     target_link_libraries(core_tests PRIVATE sentinel_core)
     add_test(NAME offline.core COMMAND core_tests)
@@ -95,5 +100,9 @@ if(BUILD_TESTING)
             "${CMAKE_CURRENT_SOURCE_DIR}/tests/inspection.py" "$<TARGET_FILE:sentinel-inspect>"
             "$<TARGET_FILE:sentinel>" "${SENTINEL_ENABLE_PCAP}" "${INSPECTION_FIXTURE}")
         set_tests_properties(inspection.contracts PROPERTIES TIMEOUT 60)
+        add_test(NAME features.adapters COMMAND "${Python3_EXECUTABLE}"
+            "${CMAKE_CURRENT_SOURCE_DIR}/tests/selective_integration.py" "$<TARGET_FILE:sentinel>"
+            "$<TARGET_FILE:sentinel-inspect>" "${SENTINEL_ENABLE_PCAP}" "${INSPECTION_FIXTURE}")
+        set_tests_properties(features.adapters PROPERTIES TIMEOUT 60)
     endif()
 endif()

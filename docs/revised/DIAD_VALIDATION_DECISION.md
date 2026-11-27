@@ -1,5 +1,7 @@
 # DIAD compatibility gate and practical implementation decision
 
+Implementation follow-up,28 November2026: [the28-feature engine is implemented](SELECTIVE_FEATURE_IMPLEMENTATION.md); [actual validation and measurements](SELECTIVE_FEATURE_RESULTS.md). The dated design/decision below is preserved as historical context. Native DIAD compatibility and training-data adequacy remain unverified.
+
 27 November2026. Continues the tree published at `9b5e1204d343369fb0d99aa5b7b43cc85d9658a5`. This document updates, rather than replaces, the [earlier comparison](DATASET_FEATURE_COMPARISON.md). No model was trained and no production feature calculation was added.
 
 ## Decision

@@ -1,0 +1,35 @@
+{
+  "schema": "sentinel.legacy-compatibility.v1",
+  "date_Asia_Kolkata": "2026-11-28",
+  "baseline_commit": "3cb648afee9f51d71adfb9b972057ed29675936b",
+  "baseline_binary_sha256": "c75e9dab8d90565aae4640c36ff9381fc4828420e7f90f6592696b3444e22b8f",
+  "current_binary_sha256": "d752d5d468984cb1b9f42a61ead78bc1018ad3b6a9a9b12579d903318068a626",
+  "cases": [
+    {
+      "capture_sha256": "db351c57d66cd64ae6bc32ddb7a7c98ddc746677fe849718359ef3eaf9b53a22",
+      "records": 10000,
+      "feature_csv_sha256": "087ee1714a577a818b0bc368131beaa706adc1564058eece745c779d8b3931a1",
+      "diagnostics_sha256": "830f68e12f59ef30707574bb4ac2a1148ed9e8a05ad6ce7336ed755033425338",
+      "packet_sidecar_sha256": "6ca32b95ea92f723839af4e4b026c49bbb50a24a969e4d1b682ead754f55c8d3",
+      "csv_diagnostics_sidecar_byte_identical": true
+    },
+    {
+      "capture_sha256": "3fb775c0391b6ad313a3f7845e634a277b07c3f6377346c2486ba63e1c22e90c",
+      "records": 21664,
+      "feature_csv_sha256": "be3b9aaab4a754dce5727368a0eb67cd98e76e6705d4ad829b4bc1b1173c2fba",
+      "diagnostics_sha256": "1bf8b2456e571752f46c9711740eb631988e44208c01ca1cae27272dc41aa9a7",
+      "packet_sidecar_sha256": "5a405eb2ac48b040b8b0620e927831cc498c6aa959b5c552ce19a3847c544b5b",
+      "csv_diagnostics_sidecar_byte_identical": true
+    },
+    {
+      "capture_sha256": "4d0a00c33a4bf11228158baddd47c38f702731ea8d75ef1201061fc8bbd878b9",
+      "records": 50156,
+      "feature_csv_sha256": "3766f9d182216cf5e1a8b28e938fe53d7baeef5002dffe229b603200a9b46336",
+      "diagnostics_sha256": "81cfd72185af0fb33ef352d1e4bd59fa72ba951343226edbf4b1606098570e76",
+      "packet_sidecar_sha256": "a30d5199e5f2d8e7e84ff2ccc6a76ccd25dbec41f2775cfc9e4ce28c438a0376",
+      "csv_diagnostics_sidecar_byte_identical": true
+    }
+  ],
+  "models_trained": false,
+  "purpose": "default ten-feature byte compatibility; cached data read only, no new training or label processing"
+}
