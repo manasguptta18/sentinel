@@ -1,0 +1,31 @@
+{
+  "schema": "sentinel.ml-first-research-validation.v1",
+  "frozen_blob_count": 25,
+  "frozen_source_build_tests_workflow_unchanged": true,
+  "local_existing_regressions": [
+    {
+      "build": "build-release-on",
+      "passed": 14,
+      "total": 14
+    },
+    {
+      "build": "build-release-off",
+      "passed": 14,
+      "total": 14
+    },
+    {
+      "build": "build-sanitized-on",
+      "passed": 14,
+      "total": 14
+    },
+    {
+      "build": "build-sanitized-off",
+      "passed": 14,
+      "total": 14
+    }
+  ],
+  "new_tests_added": 0,
+  "model_fits": 0,
+  "dataset_rows_audited": 0,
+  "ci_note": "Frozen workflow filters do not auto-trigger on research/ml-first-compression. No new remote run claimed; parent a53714c passed its four-job CI."
+}

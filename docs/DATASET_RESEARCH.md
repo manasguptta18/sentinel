@@ -1,3 +1,5 @@
+Current strategy has changed to ML first: [prepared dataset recommendation](ml-research/DATASET_RECOMMENDATION.md). The raw-PCAP/C++ compatibility investigations below are preserved historical work and no longer restrict dataset eligibility for this research phase. No model is trained.
+
 # Dataset research
 
 Current revised source decision: [raw dataset selection and authentic all28 pilot](revised/RAW_DATASET_SELECTION.md),28 November2026. IoT-23v1 is the immediate construction source; no sufficient training/evaluation corpus is approved. Historical counts/results below remain unchanged.

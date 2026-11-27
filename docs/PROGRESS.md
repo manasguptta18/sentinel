@@ -1,6 +1,6 @@
 # Progress
 
-Current milestone: revised Phase2 raw dataset selection on revised/phase-2-dataset-selection. See revised/RAW_DATASET_SELECTION.md and revised/LAPTOP_LIVE_RESULTS.md. Earlier entries and phase numbers below are preserved historical work.
+Current milestone: ML-first dataset/model-compression research on research/ml-first-compression. C++ is frozen at GitHub a53714c. Read ml-research/DATASET_RECOMMENDATION.md; all earlier entries below are preserved historical work.
 
 ## 2026-11-25 · Phase 1
 
@@ -214,3 +214,7 @@ Published source-code-level investigation of CNS2022 corrected CIC2017 and new A
 ## 2026-11-28 · Final focused public-data attempt and exact lab requirements
 
 Corrected CIC index still503 and raw access registration-gated. New bounded AIT ZIP64 range inspection retrieved the2,298,832B central directory and three small complete metadata members with CRC checks, without a7.13GB archive download. Inspected partial headers only: smaller webserver rotation is not a verified class pair; attacker PCAP uses unsupported SLL113; victim Ethernet member is larger and still requires exact label alignment. No complete PCAP/training pair obtained, no prefix admitted. Stop the public acquisition loop. Finalized x86_64/KVM three-guest laptop requirements, isolated IPv4 topology, target-NIC capture, package/resource budgets, source logs and five-minute pilot gates. No lab, features or models executed. See revised/FINAL_PUBLIC_DATA_ATTEMPT.md and LAPTOP_LAB_SETUP.md.
+
+## 2026-11-28 · ML first, C++ later
+
+Created separate research/ml-first-compression branch from the exact frozen a53714c tree. Existing C++28 source/build/tests/workflow, old branches, datasets, source caches, consumed tests/results and Git bundle remain unchanged. Compared prepared UNSW official subsets, NF-UNSW-v2, corrected CIC2017, CICIoT2023, N-BaIoT and merged NF-UQ using source/reference metadata. Recommended UNSW prepared pair for the first manageable binary compression benchmark, subject to a no-training file/leakage audit; N-BaIoT is now admissible as a secondary neural/device study because C++ feature compatibility is deferred. Proposed baselines, pruning/distillation/quantization and quality/resource targets without fitting anything. Raw acquisition/lab setup paused. No prepared dataset table downloaded, new package/dependency or trained model produced. Sources, freeze inventory, limitations and next audit are in docs/ml-research.

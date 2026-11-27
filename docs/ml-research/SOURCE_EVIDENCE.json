@@ -1,0 +1,57 @@
+{
+  "compression": {
+    "deep_compression": "https://arxiv.org/abs/1510.00149",
+    "distillation": "https://arxiv.org/abs/1503.02531",
+    "quantization": "https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html",
+    "tree_pruning": "https://scikit-learn.org/stable/auto_examples/tree/plot_cost_complexity_pruning.html"
+  },
+  "datasets": {
+    "CICIDS2017_corrected": {
+      "note": "2021 count table not2022 count; attempted policy changes binary distribution. Prior access findings retained, not repeated.",
+      "policy": "https://intrusion-detection.distrinet-research.be/CNS2022/Dataset_Download.html",
+      "table": "https://intrusion-detection.distrinet-research.be/WTMC2021/tools_datasets.html"
+    },
+    "CICIoT2023": {
+      "count_evidence": "Table3 category sum46686579; BenignTraffic1098195; malicious residual45588384",
+      "feature_evidence": "46 rows in publisher non-label feature table",
+      "paper": "https://www.mdpi.com/1424-8220/23/13/5941",
+      "publisher": "https://www.unb.ca/cic/datasets/iotdataset-2023.html"
+    },
+    "N-BaIoT": {
+      "benign_count_derivation": "Original paper TableIII:49548+39100+13113+175240+62154+98514+46585+19528+52150=555932; UCI total7062606; attack residual6506674",
+      "doi": "10.24432/C5RC8J",
+      "feature_count_evidence": "UCI catalog summary incomplete; original paper and variable listing give115, not zero usable features",
+      "license": "CC-BY-4.0",
+      "metadata_api": "https://archive.ics.uci.edu/api/dataset?id=442",
+      "metadata_sha256": "f061e84bd35d6999cabac14697ef6867a98e4c5870030659560635db66047d1f",
+      "paper": "https://arxiv.org/html/1805.03409",
+      "publisher": "https://archive.ics.uci.edu/dataset/442/detection+of+iot+botnet+attacks+n+baiot",
+      "uci_num_features_field": 0
+    },
+    "NF-v2": {
+      "HEAD_result": "HTTP200 text/html, Content-Length1925; not proof of direct CSV availability",
+      "license_before_use": "Exact file terms require verification",
+      "paper": "https://arxiv.org/html/2101.11315v2",
+      "publisher": "https://staff.itee.uq.edu.au/marius/NIDS_datasets/",
+      "same_source_as_UNSW": true,
+      "v2_download_link": "https://rdm.uq.edu.au/files/8c6e2a00-ef9c-11ed-827d-e762de186848"
+    },
+    "UNSW-NB15": {
+      "count_reference": "https://www.mdpi.com/1999-4893/17/2/64",
+      "license_evidence": "Publisher academic use granted in perpetuity, citation requested; commercial use by agreement. No mirror license treated as authoritative.",
+      "prepared_file_downloads": 0,
+      "publisher": "https://research.unsw.edu.au/projects/unsw-nb15-dataset",
+      "reference_counts_not_measured": true
+    }
+  },
+  "executed": {
+    "compression_experiments": 0,
+    "dataset_rows_audited": 0,
+    "model_fits": 0,
+    "new_dependencies_installed": 0,
+    "preprocessing_fits": 0
+  },
+  "frozen_parent_github": "a53714c1f7e9339a73f3999f6ae57fab267b6414",
+  "review_date_Asia_Kolkata": "2026-11-28",
+  "schema": "sentinel.ml-first-sources.v1"
+}

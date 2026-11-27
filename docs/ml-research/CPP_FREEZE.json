@@ -1,0 +1,142 @@
+{
+  "entries": [
+    {
+      "git_blob": "f849fcca40ba39d8ea1fcbcff58613424da9a990",
+      "mode": "100644",
+      "path": ".github/workflows/offline.yml"
+    },
+    {
+      "git_blob": "7f4364ea12a02041d46bddcea4ad56c8f766d62f",
+      "mode": "100644",
+      "path": "CMakeLists.txt"
+    },
+    {
+      "git_blob": "2de9bc9a487eea45bfa2a0a62b101d81a58b36e2",
+      "mode": "100644",
+      "path": "src/capture/decoder.cpp"
+    },
+    {
+      "git_blob": "3266daff3146f4813c13a91ffdc947846082ef79",
+      "mode": "100644",
+      "path": "src/capture/decoder.hpp"
+    },
+    {
+      "git_blob": "087419f854f87e828fbd51b57ee6b17c578d55d8",
+      "mode": "100644",
+      "path": "src/capture/packet.cpp"
+    },
+    {
+      "git_blob": "ccefd9195245d6157a001d8093ca311cae3abbbd",
+      "mode": "100644",
+      "path": "src/capture/packet.hpp"
+    },
+    {
+      "git_blob": "fa28e0817dfb297ec11522844d95b72f997ff70e",
+      "mode": "100644",
+      "path": "src/inspection/main.cpp"
+    },
+    {
+      "git_blob": "22addbfca0a6a9bf1505f062c2d7ce6572614da6",
+      "mode": "100644",
+      "path": "src/main.cpp"
+    },
+    {
+      "git_blob": "9a71858468cbaae56f0237b553ebabb37b8a071f",
+      "mode": "100644",
+      "path": "src/offline/engine.cpp"
+    },
+    {
+      "git_blob": "c86461235ac6770df0625219b9cbe3a5ae492753",
+      "mode": "100644",
+      "path": "src/offline/engine.hpp"
+    },
+    {
+      "git_blob": "8b5003aa5fa9d6f4d90d4c8fa20ee008bc577881",
+      "mode": "100644",
+      "path": "src/offline/features.cpp"
+    },
+    {
+      "git_blob": "6659662582b58259dc4ac50bf5082a4efc385f8d",
+      "mode": "100644",
+      "path": "src/offline/features.hpp"
+    },
+    {
+      "git_blob": "7d3e8c3ee36d1d80f51d736d3cf309534c96eb4a",
+      "mode": "100644",
+      "path": "src/offline/reader.cpp"
+    },
+    {
+      "git_blob": "29578c8bc214294b31f448ccf17675226cc9b8c0",
+      "mode": "100644",
+      "path": "tests/acceptance_integration.py"
+    },
+    {
+      "git_blob": "5f140344b8f67ef70191160748669ece1190aa97",
+      "mode": "100644",
+      "path": "tests/acceptance_tests.cpp"
+    },
+    {
+      "git_blob": "1d48194552c32e9b5d817ed1baf615b84520b007",
+      "mode": "100644",
+      "path": "tests/check_cli.cmake"
+    },
+    {
+      "git_blob": "afeebb6e50665afb6e3e8b1fbb80ae1f7a85bdc3",
+      "mode": "100644",
+      "path": "tests/core_tests.cpp"
+    },
+    {
+      "git_blob": "980d94e1b17e81c992c4ed77bee7df850f22edd5",
+      "mode": "100644",
+      "path": "tests/dataset/test_collection.py"
+    },
+    {
+      "git_blob": "897d58bac729eaa23f5975c0ed088f7a398477ba",
+      "mode": "100644",
+      "path": "tests/dataset/test_pipeline.py"
+    },
+    {
+      "git_blob": "469dcde2f184bd7a2ae1f10353dd606780123af9",
+      "mode": "100644",
+      "path": "tests/dataset/test_v2_pilot.py"
+    },
+    {
+      "git_blob": "858c1ee323d4e25e6b41a556532a09197c7454c2",
+      "mode": "100644",
+      "path": "tests/inspection.py"
+    },
+    {
+      "git_blob": "aa75fc1e532efa03c6f61c75e03526467869713b",
+      "mode": "100644",
+      "path": "tests/inspection_pcap_stub.cpp"
+    },
+    {
+      "git_blob": "f5ce5d0f19ca679e4f2ab1a0e84b7d1957c6da69",
+      "mode": "100644",
+      "path": "tests/offline_integration.py"
+    },
+    {
+      "git_blob": "62caff73122d0740a9277eaa98c6ea124b256f1c",
+      "mode": "100644",
+      "path": "tests/selective_integration.py"
+    },
+    {
+      "git_blob": "f75265d2705e971d2beb754755dda6ee9a5c46e0",
+      "mode": "100644",
+      "path": "tests/selective_tests.cpp"
+    }
+  ],
+  "frozen_paths": [
+    "src/",
+    "tests/",
+    "CMakeLists.txt",
+    ".github/workflows/offline.yml"
+  ],
+  "github_branch": "revised/phase-2-dataset-selection",
+  "github_commit": "a53714c1f7e9339a73f3999f6ae57fab267b6414",
+  "github_tree": "6cb9e2e8bc8014f0967f3ec79ade6c440dd1f287",
+  "note": "Research branch is documentation/metadata only. Prior branches/raw caches/results/Git bundle remain preserved. No source-level tag or history rewrite needed.",
+  "research_branch": "research/ml-first-compression",
+  "schema": "sentinel.cpp-freeze.v1",
+  "src_tree": "4150d8e25893d2b5dddf5e37a366759bbeb99a64"
+}

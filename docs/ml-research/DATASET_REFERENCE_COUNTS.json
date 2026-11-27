@@ -1,0 +1,88 @@
+{
+  "datasets": [
+    {
+      "attack_families": 9,
+      "class_count_reference": "https://www.mdpi.com/1999-4893/17/2/64",
+      "dataset": "UNSW-NB15 official prepared training subset",
+      "evidence": "Publisher total; secondary published normal count; malicious count arithmetic. Header and class counts not locally verified.",
+      "malicious": 119341,
+      "native_input_candidates_expected": 42,
+      "normal": 56000,
+      "rows": 175341,
+      "source": "https://research.unsw.edu.au/projects/unsw-nb15-dataset"
+    },
+    {
+      "attack_families": 9,
+      "class_count_reference": "https://www.mdpi.com/1999-4893/17/2/64",
+      "dataset": "UNSW-NB15 official prepared testing subset",
+      "evidence": "Publisher total; secondary published normal count; malicious count arithmetic. Published split is not proven session-independent.",
+      "malicious": 45332,
+      "native_input_candidates_expected": 42,
+      "normal": 37000,
+      "rows": 82332,
+      "source": "https://research.unsw.edu.au/projects/unsw-nb15-dataset"
+    },
+    {
+      "dataset": "UNSW-NB15 full original CSV collection",
+      "evidence": "Reference paper describing original full dataset; not the official257673-row prepared subset.",
+      "malicious": 321283,
+      "normal": 2218761,
+      "rows": 2540044,
+      "source": "https://arxiv.org/html/2101.11315v2"
+    },
+    {
+      "attack_families": 9,
+      "dataset": "NF-UNSW-NB15-v2",
+      "evidence": "Publisher V2 table; IP/port identifiers and labels not automatically model inputs. Same source captures as original UNSW, not independent external test.",
+      "malicious": 95053,
+      "native_feature_count_reported": 43,
+      "normal": 2295222,
+      "rows": 2390275,
+      "source": "https://staff.itee.uq.edu.au/marius/NIDS_datasets/"
+    },
+    {
+      "botnet_families": 2,
+      "dataset": "N-BaIoT",
+      "devices": 9,
+      "evidence": "UCI total; original paper TableIII nine benign counts summed; malicious inferred as residual. File-by-file counts not measured here.",
+      "malicious": 6506674,
+      "native_input_candidates_expected": 115,
+      "normal": 555932,
+      "paper": "https://arxiv.org/html/1805.03409",
+      "rows": 7062606,
+      "source": "https://archive.ics.uci.edu/dataset/442/detection+of+iot+botnet+attacks+n+baiot"
+    },
+    {
+      "attack_categories": 7,
+      "attack_scenarios": 33,
+      "dataset": "CICIoT2023 published table3",
+      "evidence": "Paper category counts summed; malicious arithmetic. Do not substitute count for a mirrored/subsampled release.",
+      "malicious": 45588384,
+      "native_input_candidates_expected": 46,
+      "normal": 1098195,
+      "rows": 46686579,
+      "source": "https://www.mdpi.com/1424-8220/23/13/5941"
+    },
+    {
+      "dataset": "CICIDS2017 improved WTMC2021 reference table",
+      "evidence": "Published corrected2021 table sum. Not a CNS2022 count; final binary distribution depends on attempted-label policy and exact release.",
+      "malicious_including_attempted": 442952,
+      "normal": 1657069,
+      "rows": 2100021,
+      "source": "https://intrusion-detection.distrinet-research.be/WTMC2021/tools_datasets.html"
+    },
+    {
+      "dataset": "NF-UQ-NIDS-v2 merged",
+      "evidence": "Publisher total; merged source-dataset label must be metadata only. Parent tables overlap this corpus.",
+      "malicious": 50822681,
+      "native_feature_count_reported": 43,
+      "normal": 25165295,
+      "rows": 75987976,
+      "source": "https://staff.itee.uq.edu.au/marius/NIDS_datasets/"
+    }
+  ],
+  "local_dataset_rows_audited": 0,
+  "models_trained": false,
+  "schema": "sentinel.prepared-dataset-references.v1",
+  "statistics_are_reference_not_project_measurements": true
+}

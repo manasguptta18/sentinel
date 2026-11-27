@@ -1,15 +1,25 @@
-# Working on SENTINEL
+# Working on SENTINEL: ML first
 
-Active scope is revised Phase2, IPv4 normal-versus-malicious data readiness, on revised/phase-2-dataset-selection. The final focused CICIDS2017/AIT attempt is complete: read docs/revised/FINAL_PUBLIC_DATA_ATTEMPT.md and LAPTOP_LAB_SETUP.md. Do not repeat broad dataset searches or IoT-23 expansion by default. Public AIT members are reachable but no validated complete binary-labelled pair was admitted; SLL113 capture framing, observation period/probe and label-lineage gates remain. Next practical task is read-only laptop capacity preflight, followed only on authorization by isolated guest setup and a five-minute ground-truth pilot. The current user task finalizes requirements; do not install packages, provision VMs/network, run workloads, implement features or train models. Preserve all28 C++ formulas, datasets/quarantines, consumed tests/group policies, source caches, branches and Git bundle. Behavioral features remain proposals with unmeasured costs. IPv6 attack validation is a separate later gate, not a reason to fabricate IPv4 readiness. Earlier phase numbers/gates below refer to preserved historical work.
+Active branch: `research/ml-first-compression`. The user changed the project strategy to ML first and C++ later. The objective is a significantly smaller/cheaper binary network intrusion classifier with minimal quality degradation. Read docs/PROJECT_SPEC.md, docs/ml-research/DATASET_RECOMMENDATION.md, BASELINES_AND_COMPRESSION.md and EVALUATION_PLAN.md.
 
-- Check the current milestone in [progress](docs/PROGRESS.md) before expanding scope. Update progress and the feature matrix when a milestone changes. Record changes to architectural decisions in [decisions](docs/DECISIONS.md).
-- Maintain one C++ implementation for flow aggregation, windows, feature ordering, units, and numeric conversion. Treat changes to model inputs or capture semantics as versioned compatibility changes. Run offline and live adapter parity tests before accepting a new input.
-- Keep label sources, capture digests, join evidence, exclusions, and session assignments. Fit transformations using training sessions only. Keep ambiguous, unmatched, and incomplete data outside supervised training.
-- Give queues, per-shard flow slots, reorder buffers, and export buffers explicit hard limits. Expose overflows, unknown loss, and degraded coverage. Keep detection passive.
-- Use synthetic fixtures or pre-existing captures for parser and replay tests. Perform security testing only in authorized, isolated environments. Obtain explicit approval for privileged system changes, kernel attachments, or unnecessarily large dataset downloads in Phase 1.
-- Keep raw captures, generated datasets, models, and local builds out of Git. Record benchmark commands, environment, input digests, and observed results. Leave unmeasured items marked pending.
-- Configure, build, and run CTest using the commands in [README.md](README.md). Update fixtures and acceptance criteria when behavior changes.
+Current authorization is research/documentation and publication only. **Do not train, fit preprocessing, run compression, acquire large tables, install ML dependencies, modify C++ or provision a lab.** Next work is a separately authorized prepared-data acquisition/audit. The UNSW prepared pair is recommended subject to that audit; no current dataset or split is certified as training-ready.
 
-- Phase 3 dataset generation must consume C++ feature and packet-event exports. Maintain the feature whitelist and frozen grouping policy. Treat synthetic estimator results solely as software tests. Check the real-data feasibility gate in docs/DATASET_QUALITY.md before advancing networking milestones.
+## Preserve the frozen engine and historical evidence
 
-- The v2 real-data test is consumed. Read docs/ML_FEASIBILITY.md before changing models or features. Preserve the frozen protocol and reports, require new untouched groups for subsequent selection, and keep Phase4 closed.
+- The C++ engine is frozen at GitHub commit a53714c1f7e9339a73f3999f6ae57fab267b6414 on revised/phase-2-dataset-selection. docs/ml-research/CPP_FREEZE.json inventories src/, tests/, CMakeLists.txt and the existing workflow. Do not change those frozen files in this research task.
+- Preserve older branches, original checkout, raw caches, Git bundle, all source hashes, exclusions and actual experimental results. Do not rewrite history, repair old evidence or repurpose consumed tests.
+- Previous C++-first phase plans/AGENTS rules are archived on their branches. Their requirement to use own C++ packet features does **not** constrain prepared ML dataset choice now. Native features need not match C++28; do not claim live deployment compatibility from table results.
+- Raw collection and the isolated lab are paused. No packet injection, privileged changes or kernel attachments are authorized here.
+
+## ML evidence and evaluation
+
+- Prefer authoritative prepared releases; pin exact files, schema, labels, source/rights and observed hashes. Distinguish published counts from actual file audits. Unknown labels never default to either class.
+- Keep attack categories, record/source/dataset IDs and label-derived annotations outside model inputs. Preserve them as provenance/evaluation metadata. Fit all learned preprocessing, sampling/selection and calibration on training only.
+- Audit duplicated/contradictory feature patterns and source/time/device/episode leakage. Feature equality is not automatically duplicate packets or bad labels. Do not majority-relabel or delete difficult test observations to improve scores.
+- Distinguish official-split compression benchmarking from independent session/device/source generalization. Use real groups where available; never invent missing identity metadata or call a random row split independent evidence.
+- Select teacher/student/compression/thresholds on training/validation and keep the final test out of selection. A test becomes consumed after performance-driven decisions; retain a test-use ledger.
+- Measure model/pipeline bytes, process RSS, CPU/latency and quality on identical inputs and declared runtime/thread settings. Proposed targets and literature results are not actual SENTINEL results. Compare one deployed model at a time; no dual-model runtime is needed.
+
+Update progress, feature matrix and decisions when scope changes. Keep research reports, model/data artifacts and raw logs distinct: no raw datasets/models/builds in Git. Existing no-ML CTest regressions can be rerun with archived estimator tests disabled. The frozen workflow does not auto-trigger for this new research branch; do not modify it just to imply remote validation.
+
+Use the authenticated manasguptta18 GitHub plugin connection for authorized publication. Preserve main and all older branches; publish only this separate research branch.
