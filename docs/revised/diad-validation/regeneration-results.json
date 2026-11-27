@@ -1,0 +1,191 @@
+{
+  "schema": "sentinel.regeneration-proof.v1",
+  "date": "2026-11-27",
+  "kind": "cached real-data software/reproducibility smoke check; not new training/evaluation data",
+  "feature_schema": "sentinel.flow-window.v1",
+  "engine_sha256": "c75e9dab8d90565aae4640c36ff9381fc4828420e7f90f6592696b3444e22b8f",
+  "source_manifest_sha256": "f114604033f5f5045167dffdc999f178103f2cc633e1b9fa2a3d02f776eda5d9",
+  "subset_manifest_sha256": "d2f188d7915cc2e35886ec1ac127c6db37305ca5966151eab99a47021c76957c",
+  "sessions": [
+    {
+      "id": "CTU-Honeypot-Capture-4-1",
+      "artifacts": {
+        "pcap": {
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-Honeypot-Capture-4-1/2018-10-25-14-06-32-192.168.1.132.pcap.xz",
+          "bytes": 4594492,
+          "sha256": "3fb775c0391b6ad313a3f7845e634a277b07c3f6377346c2486ba63e1c22e90c"
+        },
+        "labels": {
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-Honeypot-Capture-4-1/bro/conn.log.labeled",
+          "bytes": 61653,
+          "sha256": "aebe40ea0e03b120265a5c7bc140dd9b0d3fe2fce65559e84776b7dd5360e71e"
+        }
+      },
+      "accepted_classes": {
+        "0": 4886
+      },
+      "windows": {
+        "accepted": 4886,
+        "incomplete": 1,
+        "source_incomplete": 1,
+        "unmatched": 140
+      },
+      "packet_matching": {
+        "coverage_incomplete": 6,
+        "matched": 16679,
+        "source_incomplete": 94,
+        "unmatched": 142
+      },
+      "packet_match_rate": 0.9856982447845872,
+      "window_quarantine_rate": 0.028241845664280008,
+      "decoded_ip_versions": {
+        "4": 16921
+      },
+      "diagnostic_summary": {
+        "type": "summary",
+        "records": 21664,
+        "decoded": 16921,
+        "capture_truncated": 0,
+        "aggregated": 16921,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 5028,
+        "incomplete_rows": 1,
+        "corrections": 0,
+        "peak_flows": 10,
+        "peak_reorder": 22,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 4743,
+          "unsupported_transport": 0
+        }
+      },
+      "feature_csv_sha256": "be3b9aaab4a754dce5727368a0eb67cd98e76e6705d4ad829b4bc1b1173c2fba",
+      "packet_csv_sha256": "5a405eb2ac48b040b8b0620e927831cc498c6aa959b5c552ce19a3847c544b5b",
+      "audited_windows": {
+        "0": 30,
+        "1": 0
+      },
+      "source_label_digest": "aebe40ea0e03b120265a5c7bc140dd9b0d3fe2fce65559e84776b7dd5360e71e",
+      "tolerance_ns": 0,
+      "clock_offset_ns": 0
+    },
+    {
+      "id": "CTU-IoT-Malware-Capture-20-1",
+      "artifacts": {
+        "pcap": {
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-IoT-Malware-Capture-20-1/2018-10-02-13-12-30-192.168.100.103.pcap",
+          "bytes": 4057401,
+          "sha256": "4d0a00c33a4bf11228158baddd47c38f702731ea8d75ef1201061fc8bbd878b9"
+        },
+        "labels": {
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-IoT-Malware-Capture-20-1/bro/conn.log.labeled",
+          "bytes": 419604,
+          "sha256": "ef48ad72f65efd13d517223e61e4d877ba53a082ddb8159324b18d3f310d0711"
+        }
+      },
+      "accepted_classes": {
+        "0": 3632,
+        "1": 23
+      },
+      "windows": {
+        "accepted": 3655,
+        "incomplete": 2,
+        "source_incomplete": 17288,
+        "unmatched": 1
+      },
+      "packet_matching": {
+        "coverage_incomplete": 4,
+        "matched": 6021,
+        "source_incomplete": 35181,
+        "unmatched": 1
+      },
+      "packet_match_rate": 0.14611595117334433,
+      "window_quarantine_rate": 0.8255036761195456,
+      "decoded_ip_versions": {
+        "4": 41207
+      },
+      "diagnostic_summary": {
+        "type": "summary",
+        "records": 50156,
+        "decoded": 41207,
+        "capture_truncated": 0,
+        "aggregated": 41207,
+        "late": 0,
+        "reorder_dropped": 0,
+        "flow_dropped": 0,
+        "overflow": 0,
+        "rows": 20946,
+        "incomplete_rows": 2,
+        "corrections": 0,
+        "peak_flows": 6,
+        "peak_reorder": 7,
+        "source_packet_loss": null,
+        "source_event_loss": null,
+        "read_complete": true,
+        "output_complete": true,
+        "capture_degraded": false,
+        "rejected": {
+          "unsupported_link": 0,
+          "truncated_header": 0,
+          "malformed_length": 0,
+          "fragmented": 0,
+          "unsupported_protocol": 0,
+          "invalid_timestamp": 0
+        },
+        "excluded": {
+          "unsupported_ethertype": 8949,
+          "unsupported_transport": 0
+        }
+      },
+      "feature_csv_sha256": "3766f9d182216cf5e1a8b28e938fe53d7baeef5002dffe229b603200a9b46336",
+      "packet_csv_sha256": "a30d5199e5f2d8e7e84ff2ccc6a76ccd25dbec41f2775cfc9e4ce28c438a0376",
+      "audited_windows": {
+        "0": 30,
+        "1": 23
+      },
+      "source_label_digest": "ef48ad72f65efd13d517223e61e4d877ba53a082ddb8159324b18d3f310d0711",
+      "tolerance_ns": 0,
+      "clock_offset_ns": 0
+    }
+  ],
+  "accepted_classes": {
+    "0": 8518,
+    "1": 23
+  },
+  "accepted_windows": 8541,
+  "candidate_windows": 25974,
+  "dataset_sha256": "6ba20a4c5d639ee0c56a4d1e0918c41f4514070dbff22abb7ab2f4995df9eb40",
+  "deterministic_runs": 2,
+  "dataset_bytes_equal": true,
+  "all_rows_equal_to_preserved_historical_subset": true,
+  "historical_dataset_sha256": "d81610e80d17676aaf79497c5e5c4cf646bc1400f53a89a2fde5e0b67faaaa6d",
+  "historical_test_consumed": true,
+  "real_labelled_ipv6_verified": false,
+  "training_performed": false,
+  "downloads_repeated": false,
+  "commands": [
+    "timeout 150s python tools/dataset/build.py --manifest /workspace/work/diad-verification/cached-two-session.manifest.json --engine ./build-release-on/sentinel --output /workspace/work/diad-verification/regenerated-01 --session-timeout 60",
+    "Repeat with a new regenerated-02 output directory and compare dataset.csv SHA-256."
+  ],
+  "limitations": [
+    "Only23 eligible malicious windows; extensive source_incomplete exclusions retained.",
+    "All decoded observations in these two captures are IPv4.",
+    "No native DIAD feature comparison or new independent test evidence.",
+    "Unknown upstream loss remains unknown."
+  ]
+}

@@ -44,6 +44,8 @@ GCC/Clang sanitizer builds use SENTINEL_ENABLE_SANITIZERS=ON and CMAKE_BUILD_TYP
 
 The [complete four-dataset comparison](docs/revised/DATASET_FEATURE_COMPARISON.md) includes419 non-label fields, original-method/reference-code caveats and a proposed48-feature engineering ceiling. CIC IoT-DIAD2024’s AD flow track is the conditional best fit; N-BaIoT’s native115-feature release is the weakest primary fit for this live pipeline. No native CSV vector has passed paired replay, and no new feature or model is implemented. The user’s537-packet TShark observation is documented separately from C++ parity/resource measurements.
 
+The [DIAD validation decision](docs/revised/DIAD_VALIDATION_DECISION.md) now places native DIAD CSV adoption on hold: the official download is registration-gated and original producer/pair provenance remains unavailable. A cached raw-to-labelled-feature smoke check regenerated8,541 windows reproducibly, with no training. The practical own-schema implementation catalogue is28 features (10 existing,18 new), with20 earlier candidates deferred. [Selective C++ design](docs/revised/SELECTIVE_FEATURE_ENGINE.md) calculates only a future model’s requested outputs/dependencies; this selection is not implemented yet. Six independent IPv4/IPv6 cases passed for the existing ten features.
+
 ## Results and next step
 
 The cloud synthetic benchmark measured median CPU0.271637s for one million decoded/aggregated packets versus0.024934s for decoding alone, with feature-mode median peak RSS2244KiB. These numbers include synthetic generation and feature CSV formatting to a discard stream. They exclude network collection and are not laptop measurements or detection-quality results.

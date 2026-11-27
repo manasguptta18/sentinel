@@ -17,3 +17,9 @@ Phase 1 is implemented and offline-tested as recorded in [measurements](revised/
 At the user’s request, compare CICIoT2023, N-BaIoT, NF-ToN-IoT-v2 and CIC IoT-DIAD2024 without implementing features or training. [The audit](revised/DATASET_FEATURE_COMPARISON.md) enumerates419 non-label columns and proposes48 bounded candidates. Next gate: recover the original DIAD AD flow producer/configuration and small paired raw/row/label evidence, or explicitly adopt a new shared C++ schema on adequately labelled raw data. Then approve/version the feature contract and independently validate it before acquisition/ML. Do not treat the recommendation as completed parity validation.
 
 The user reported successful TShark field inspection (537 packets, predominantly IPv6). This establishes field observation only. Actual SENTINEL laptop live parity, CPU/RAM and sparse/busy behavior remain pending.
+
+## DIAD checkpoint outcome and next implementation
+
+[Compatibility decision](revised/DIAD_VALIDATION_DECISION.md): native DIAD paired verification remains blocked; bounded searches stop rather than reconstruct an undocumented writer. Official documentation/reference source were inspected, but no corresponding DIAD raw/labelled CSV sample was obtained. Cached IoT-23 regeneration is byte-identical across two runs and equals preserved historical rows; it is plumbing evidence, not a new training/evaluation partition.
+
+Next implement the [selective28-feature own-schema contract](revised/SELECTIVE_FEATURE_ENGINE.md): preserve the current default; add18 bounded outputs behind an explicit version; validate requested-order/projection equality, disabled-work instrumentation, block allocation, losses and IPv4/IPv6 parity. Defer20 other candidates. Then measure extraction on the laptop and audit adequate independent raw-labelled data before any model training. The current task supplies design/evidence only, with no production feature implementation or later-phase networking.

@@ -29,3 +29,18 @@
 | Model training/compression | Not performed in revised Phase1 |
 
 See [full audit](revised/DATASET_FEATURE_COMPARISON.md), which distinguishes field ingredients, calculability and verified native equality.
+
+## DIAD paired-validation checkpoint
+
+| Item | Current evidence |
+| --- | --- |
+| Official DIAD documentation | Retrieved;84-column AD flow table, generic CIC license FAQ and registration gate recorded |
+| Original generating revision/configuration and paired sample | Not established/obtained; native adoption on hold |
+| Native empirically verified feature columns |0/77 nonidentifier candidates; Protocol6/17 is a static primitive only |
+| Existing own-schema IPv4/IPv6 | Six synthetic TCP/UDP/extension cases pass for all10 features; real smoke captures are IPv4 only |
+| Own-schema raw-labelled fallback | Two cached sessions,8,541 accepted windows; repeated bytes and historical subset identical;23 malicious windows, not new ML evidence |
+| Initial practical catalogue |28 own-schema features:10 existing,18 pending;20 of earlier48 deferred |
+| Model-specific selective computation | Design complete; runtime implementation pending |
+| Model training / new production features | Not performed |
+
+[Decision/evidence](revised/DIAD_VALIDATION_DECISION.md), [C++ design](revised/SELECTIVE_FEATURE_ENGINE.md).

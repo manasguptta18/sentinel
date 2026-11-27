@@ -1,0 +1,188 @@
+{
+  "schema": "sentinel.feature-plan.design.v1",
+  "status": "design only; not implemented or accepted by current CLI",
+  "feature_contract": "proposed sentinel.flow-window.v2",
+  "native_diad_compatible": false,
+  "feature_ids": "stable IDs0..47 follow the preserved48-feature proposal; gaps are reserved, never renumber",
+  "available_initial_features": [
+    {
+      "id": 0,
+      "name": "protocol",
+      "formula": "final IP protocol6/17",
+      "units": "IANA number"
+    },
+    {
+      "id": 1,
+      "name": "packets",
+      "formula": "N",
+      "units": "packets"
+    },
+    {
+      "id": 2,
+      "name": "ip_bytes",
+      "formula": "sum L_i",
+      "units": "IP bytes"
+    },
+    {
+      "id": 3,
+      "name": "min_ip_bytes",
+      "formula": "min L_i",
+      "units": "IP bytes"
+    },
+    {
+      "id": 4,
+      "name": "max_ip_bytes",
+      "formula": "max L_i",
+      "units": "IP bytes"
+    },
+    {
+      "id": 5,
+      "name": "mean_ip_bytes",
+      "formula": "sum L_i/N",
+      "units": "IP bytes"
+    },
+    {
+      "id": 6,
+      "name": "span_ms",
+      "formula": "(t_last-t_first)/1e6",
+      "units": "ms"
+    },
+    {
+      "id": 7,
+      "name": "mean_gap_ms",
+      "formula": "span_ms/(N-1) if N>1 else0",
+      "units": "ms"
+    },
+    {
+      "id": 8,
+      "name": "minor_direction_fraction",
+      "formula": "min(N_A,N_B)/N",
+      "units": "fraction"
+    },
+    {
+      "id": 9,
+      "name": "is_bidirectional",
+      "formula": "1 if min(N_A,N_B)>0 else0",
+      "units": "Boolean"
+    },
+    {
+      "id": 10,
+      "name": "ip_version",
+      "formula": "4 or6 from validated IP header",
+      "units": "integer"
+    },
+    {
+      "id": 11,
+      "name": "packets_a",
+      "formula": "N_A",
+      "units": "packets"
+    },
+    {
+      "id": 12,
+      "name": "packets_b",
+      "formula": "N_B",
+      "units": "packets"
+    },
+    {
+      "id": 13,
+      "name": "ip_bytes_a",
+      "formula": "sum L_i for direction A",
+      "units": "IP bytes"
+    },
+    {
+      "id": 14,
+      "name": "ip_bytes_b",
+      "formula": "sum L_i for direction B",
+      "units": "IP bytes"
+    },
+    {
+      "id": 15,
+      "name": "ip_bytes_stddev",
+      "formula": "sqrt(M2_length/N); population variance",
+      "units": "IP bytes"
+    },
+    {
+      "id": 20,
+      "name": "gap_stddev_ms",
+      "formula": "sqrt(M2_g/G); g=adjacent sorted timestamp delta/1e6; G=N-1;0 if G=0",
+      "units": "ms"
+    },
+    {
+      "id": 21,
+      "name": "gap_min_ms",
+      "formula": "min(g); g=adjacent sorted timestamp delta/1e6; G=N-1;0 if G=0",
+      "units": "ms"
+    },
+    {
+      "id": 22,
+      "name": "gap_max_ms",
+      "formula": "max(g); g=adjacent sorted timestamp delta/1e6; G=N-1;0 if G=0",
+      "units": "ms"
+    },
+    {
+      "id": 34,
+      "name": "syn_count",
+      "formula": "sum 1[(tcp_flags & 2)!=0];0 on UDP",
+      "units": "packets"
+    },
+    {
+      "id": 35,
+      "name": "ack_count",
+      "formula": "sum 1[(tcp_flags & 16)!=0];0 on UDP",
+      "units": "packets"
+    },
+    {
+      "id": 36,
+      "name": "fin_count",
+      "formula": "sum 1[(tcp_flags & 1)!=0];0 on UDP",
+      "units": "packets"
+    },
+    {
+      "id": 37,
+      "name": "rst_count",
+      "formula": "sum 1[(tcp_flags & 4)!=0];0 on UDP",
+      "units": "packets"
+    },
+    {
+      "id": 38,
+      "name": "psh_count",
+      "formula": "sum 1[(tcp_flags & 8)!=0];0 on UDP",
+      "units": "packets"
+    },
+    {
+      "id": 39,
+      "name": "urg_count",
+      "formula": "sum 1[(tcp_flags & 32)!=0];0 on UDP",
+      "units": "packets"
+    },
+    {
+      "id": 40,
+      "name": "ece_count",
+      "formula": "sum 1[(tcp_flags & 64)!=0];0 on UDP",
+      "units": "packets"
+    },
+    {
+      "id": 41,
+      "name": "cwr_count",
+      "formula": "sum 1[(tcp_flags & 128)!=0];0 on UDP",
+      "units": "packets"
+    },
+    {
+      "id": 42,
+      "name": "syn_without_ack_count",
+      "formula": "sum 1[SYN=1 and ACK=0];0 on UDP",
+      "units": "packets"
+    }
+  ],
+  "default": "legacy sentinel.flow-window.v1 ten-feature behavior remains unchanged",
+  "example_model_selection": [
+    "protocol",
+    "packets",
+    "mean_ip_bytes",
+    "syn_count"
+  ],
+  "quality_policy": "membership/windows/parsing/loss/completeness remain independent of selected model outputs",
+  "selection_rule": "ordered unique feature names from one validated model manifest; unknown/duplicate/empty requests fail before capture; no trained model is present",
+  "deferred_features": 20,
+  "initial_features": 28
+}

@@ -54,3 +54,9 @@ jobs:
         run: cmake --build build --parallel 2
       - name: Test
         run: ctest --test-dir build --output-on-failure
+      - name: Verify IPv4 and IPv6 own-feature contract
+        if: matrix.pcap == 'ON'
+        run: >-
+          python3 tools/inspection/verify_ip_contract.py
+          --engine ./build/sentinel
+          --output "$RUNNER_TEMP/sentinel-ip-contract.json"

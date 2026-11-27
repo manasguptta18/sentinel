@@ -2,6 +2,8 @@
 
 Research date: 27 November 2026. Scope: documentation only on `revised/phase-1-traffic-analysis`. The objective remains reducing the size and resource use of **one** intrusion-detection model with minimal quality loss. No new feature extractor, dataset processing, model fitting or compression was performed.
 
+Latest follow-up: [DIAD validation and implementation decision](DIAD_VALIDATION_DECISION.md) records the blocked native pair/producer gate, cached regeneration proof and reduction to28 initial own-schema features. The original48-candidate research below remains preserved.
+
 ## Recommendation in simple English
 
 **Best fit to investigate next: CIC IoT-DIAD 2024, specifically its AD flow-based track.** Its packet counts, sizes, timing and TCP flags offer a broad attack benchmark using mostly bounded header statistics. Its flow table is a better starting vocabulary for our C++ engine than the other candidates' native feature contracts. This is a conditional engineering recommendation, not a measured accuracy ranking or permission to use its CSV unchanged. Exact producer version, raw-to-row mapping, labels, independent sessions and IPv6 behavior must pass the gates below first. If those artifacts cannot be obtained, use suitable CICIoT2023 raw captures with a newly specified shared C++ feature contract; do not pretend that new dataset equals its published 46-feature CSV.

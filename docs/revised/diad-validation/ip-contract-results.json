@@ -1,0 +1,141 @@
+{
+  "schema": "sentinel.ip-contract-probe.v1",
+  "evidence_kind": "synthetic software contract only",
+  "engine_sha256": "c75e9dab8d90565aae4640c36ff9381fc4828420e7f90f6592696b3444e22b8f",
+  "native_diad_parity": false,
+  "labelled_ipv6_detection_verified": false,
+  "cases": [
+    {
+      "ip_version": 4,
+      "protocol": 17,
+      "ipv6_destination_extension": false,
+      "records": 6,
+      "pcap_sha256": "18fd17432bcd7f006b8ba7b33cb1c42703451e1f6fd5ae88a3c0d1fd7f09812f",
+      "feature_csv_sha256": "471d98fdad5b043df7bc8c4ab29dd41b90849e69c86d79c274930c01157a265d",
+      "expected_main_window": {
+        "protocol": 17.0,
+        "packets": 3.0,
+        "ip_bytes": 114.0,
+        "min_ip_bytes": 28.0,
+        "max_ip_bytes": 48.0,
+        "mean_ip_bytes": 38.0,
+        "span_ms": 200.0,
+        "mean_gap_ms": 100.0,
+        "minor_direction_fraction": 0.3333333432674408,
+        "is_bidirectional": 1.0
+      },
+      "deterministic_repeats": 2,
+      "result": "pass"
+    },
+    {
+      "ip_version": 4,
+      "protocol": 6,
+      "ipv6_destination_extension": false,
+      "records": 6,
+      "pcap_sha256": "3e1ac14fe4dafa00e726f194703c9bf5102e6eec15c9295e8bae6c11cd984748",
+      "feature_csv_sha256": "2106edc59cf3ae0f81ee25e17c6ed53846037400eb374010657446687525fe80",
+      "expected_main_window": {
+        "protocol": 6.0,
+        "packets": 3.0,
+        "ip_bytes": 150.0,
+        "min_ip_bytes": 40.0,
+        "max_ip_bytes": 60.0,
+        "mean_ip_bytes": 50.0,
+        "span_ms": 200.0,
+        "mean_gap_ms": 100.0,
+        "minor_direction_fraction": 0.3333333432674408,
+        "is_bidirectional": 1.0
+      },
+      "deterministic_repeats": 2,
+      "result": "pass"
+    },
+    {
+      "ip_version": 6,
+      "protocol": 17,
+      "ipv6_destination_extension": false,
+      "records": 6,
+      "pcap_sha256": "09997b14d5bf0059cc526794ebb10c8b17172d370b08753f854c25d83956acb3",
+      "feature_csv_sha256": "bf53d72083738cf36ed0f8852a734b4049ffe6183fada7ec6cafd02fb7d5a79c",
+      "expected_main_window": {
+        "protocol": 17.0,
+        "packets": 3.0,
+        "ip_bytes": 174.0,
+        "min_ip_bytes": 48.0,
+        "max_ip_bytes": 68.0,
+        "mean_ip_bytes": 58.0,
+        "span_ms": 200.0,
+        "mean_gap_ms": 100.0,
+        "minor_direction_fraction": 0.3333333432674408,
+        "is_bidirectional": 1.0
+      },
+      "deterministic_repeats": 2,
+      "result": "pass"
+    },
+    {
+      "ip_version": 6,
+      "protocol": 6,
+      "ipv6_destination_extension": false,
+      "records": 6,
+      "pcap_sha256": "99df5dc8453b3e061a50122e8d267e5a5697aa2784201cbb592af1dfb1dd586a",
+      "feature_csv_sha256": "84fda6524a174673ed714903ad7ed757bfe7aeb1fc6e26aa7d42c6de18f6581e",
+      "expected_main_window": {
+        "protocol": 6.0,
+        "packets": 3.0,
+        "ip_bytes": 210.0,
+        "min_ip_bytes": 60.0,
+        "max_ip_bytes": 80.0,
+        "mean_ip_bytes": 70.0,
+        "span_ms": 200.0,
+        "mean_gap_ms": 100.0,
+        "minor_direction_fraction": 0.3333333432674408,
+        "is_bidirectional": 1.0
+      },
+      "deterministic_repeats": 2,
+      "result": "pass"
+    },
+    {
+      "ip_version": 6,
+      "protocol": 17,
+      "ipv6_destination_extension": true,
+      "records": 6,
+      "pcap_sha256": "2fead1a2b2f2ad3a0ea1f93aca3b201b9d3e1327e972fac42f992f154b5623db",
+      "feature_csv_sha256": "7482ba11f97df63c5a815ec6d2ef2986e85813dc9b91becf6d0c5f21c2562583",
+      "expected_main_window": {
+        "protocol": 17.0,
+        "packets": 3.0,
+        "ip_bytes": 198.0,
+        "min_ip_bytes": 56.0,
+        "max_ip_bytes": 76.0,
+        "mean_ip_bytes": 66.0,
+        "span_ms": 200.0,
+        "mean_gap_ms": 100.0,
+        "minor_direction_fraction": 0.3333333432674408,
+        "is_bidirectional": 1.0
+      },
+      "deterministic_repeats": 2,
+      "result": "pass"
+    },
+    {
+      "ip_version": 6,
+      "protocol": 6,
+      "ipv6_destination_extension": true,
+      "records": 6,
+      "pcap_sha256": "4f7141c5a2169dd4b514ad567a3813181c0fa4cdc2536b0b91a7df51dd23feac",
+      "feature_csv_sha256": "158a868f2a270b01addd9298e3a2dfd376d895cbc00d5cdbaa2df01843eacdf0",
+      "expected_main_window": {
+        "protocol": 6.0,
+        "packets": 3.0,
+        "ip_bytes": 234.0,
+        "min_ip_bytes": 68.0,
+        "max_ip_bytes": 88.0,
+        "mean_ip_bytes": 78.0,
+        "span_ms": 200.0,
+        "mean_gap_ms": 100.0,
+        "minor_direction_fraction": 0.3333333432674408,
+        "is_bidirectional": 1.0
+      },
+      "deterministic_repeats": 2,
+      "result": "pass"
+    }
+  ]
+}

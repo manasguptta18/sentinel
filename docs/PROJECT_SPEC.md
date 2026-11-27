@@ -26,3 +26,7 @@ Compare the same model before and after compression on fixed independently group
 See [roadmap](IMPLEMENTATION_PLAN.md), [traffic analysis](revised/NETWORK_TRAFFIC_ANALYSIS.md) and [measurements](revised/MEASUREMENTS.md). The previous specification is preserved in [the legacy document](LEGACY_PROJECT_SPEC.md) and its original branches.
 
 See the [dataset compatibility audit](revised/DATASET_FEATURE_COMPARISON.md) for the researched recommendation, all419 non-label definitions and unresolved original-extractor/parity gates.
+
+## DIAD compatibility checkpoint
+
+The latest user authorization permits obtaining official small paired data/code and validating native formulas, with fallback own-schema regeneration. [The decision](revised/DIAD_VALIDATION_DECISION.md) leaves native DIAD CSV on hold because its paired PCAP/CSV and producing revision/configuration are not established. The practical initial own-schema catalogue is28 inputs (10 existing,18 pending), available selectively to a future single model. [The selective-engine design](revised/SELECTIVE_FEATURE_ENGINE.md) is approved for implementation; runtime functionality is not claimed. No model is trained and no original source capture/experimental result is changed.

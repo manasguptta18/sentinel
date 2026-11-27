@@ -1,0 +1,45 @@
+{
+  "schema": "sentinel.diad-validation-checks.v1",
+  "date": "2026-11-27",
+  "current_engine_unchanged": true,
+  "training_performed": false,
+  "local_matrix": {
+    "Release/libpcap ON": "10/10 pass",
+    "Release/libpcap OFF": "10/10 pass",
+    "ASan+UBSan/libpcap ON": "10/10 pass",
+    "ASan+UBSan/libpcap OFF": "10/10 pass"
+  },
+  "ctest_path": "/workspace/work/sentinel-build-tools/lib/python3.12/site-packages/cmake/data/bin/ctest",
+  "ctest_note": "Existing cached package found outside PATH; no new package installed. Tests used existing unchanged C++ build artifacts.",
+  "probe": {
+    "Release/libpcap ON": "6/6 pass,2 repeats/case",
+    "ASan+UBSan/libpcap ON": "6/6 pass,2 repeats/case",
+    "vectors_and_hashes_equal_between_builds": true,
+    "sanitized_engine_sha256": "13d455051014ab8ab5971c33f9f09f23e168ff9bf10e4a9c152f7cec6b4674d1"
+  },
+  "regeneration": {
+    "runs": 2,
+    "rows": 8541,
+    "byte_identical": true,
+    "equal_to_preserved_historical_subset": true,
+    "new_downloads": 0,
+    "not_native_diad_parity": true
+  },
+  "native_diad_verification": "blocked by missing paired artifacts and original generating revision/configuration",
+  "implementation_plan": {
+    "available_features": 28,
+    "new_outputs_to_implement": 18,
+    "deferred_candidates": 20,
+    "runtime_selection_implemented": false
+  },
+  "scope": "Documentation, aggregate evidence,synthetic software probe and CI probe step; no new production feature or model code",
+  "documentation_checks": {
+    "all_json": "pass",
+    "feature_ledger": "48 unique IDs,28 retain,20 defer,18 additions",
+    "record_and_window_reconciliation": "pass",
+    "local_document_links": "pass",
+    "python_compile": "pass",
+    "git_diff_check": "pass",
+    "production_cpp_and_historical_reports_unchanged": true
+  }
+}

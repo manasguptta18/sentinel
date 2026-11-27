@@ -63,3 +63,7 @@ The generated dataset has row/session/group/digest/label metadata followed by th
 
 
 The publisher det_label spelling is an explicitly supported alias for detailed-label. Original source-row hashes are unchanged by field-name normalization. Dataset packet outcomes include coverage_incomplete for windows already excluded by authoritative C++ completeness/corrections. Those observations are retained without attempting a supervised label join. This exclusion precedes matching and does not create usable rows. Evidence sampling and clock anchors apply to qualified joins.
+
+## Revised selective contract design (not implemented)
+
+The existing v1 ten-feature order, formulas and units above remain authoritative. [The DIAD checkpoint](revised/DIAD_VALIDATION_DECISION.md) does not certify native DIAD feature equivalence. A separate proposed v2 supports an initial28-feature catalogue selectively:10 preserved features, IP version, four directional totals, IP-size population standard deviation, three overall gap statistics and nine TCP flag counters.18 additions remain unimplemented. See [48-candidate retain/defer ledger](revised/diad-validation/feature-decisions.csv), [exact proposed28 definitions](revised/diad-validation/feature-plan-design.json) and [dependency/storage/version design](revised/SELECTIVE_FEATURE_ENGINE.md). Unknown plans must not be accepted by the existing dataset builder or silently labelled v1.

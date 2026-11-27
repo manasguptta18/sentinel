@@ -1,0 +1,71 @@
+{
+  "schema": "sentinel.diad-access-evidence.v1",
+  "date": "2026-11-27",
+  "starting_remote_commit": "9b5e1204d343369fb0d99aa5b7b43cc85d9658a5",
+  "artifacts": [
+    {
+      "name": "diad-publisher.html",
+      "url": "https://www.unb.ca/cic/datasets/iot-diad-2024.html",
+      "final_url": "https://www.unb.ca/cic/datasets/iot-diad-2024.html",
+      "http_status": 200,
+      "bytes": 112151,
+      "sha256": "95b50940d3b6cacf031ecab38b36c2cf8bcf1c56c9e77465d64de0123b8250bb",
+      "seconds": 0.496
+    },
+    {
+      "name": "cic-faq.html",
+      "url": "https://www.unb.ca/cic/datasets/",
+      "final_url": "https://www.unb.ca/cic/datasets/",
+      "http_status": 200,
+      "bytes": 98436,
+      "sha256": "bd12c3335e3a9cdb96e7fb3b61edb3172cc3436dbb69d1dddcd786f677ea4dc7",
+      "seconds": 0.197
+    },
+    {
+      "name": "registration.html",
+      "url": "https://cicresearch.ca/IOTDataset/CIC-IoT-IDAD-Dataset-2024/",
+      "final_url": "https://cicresearch.ca/IOTDataset/CIC-IoT-IDAD-Dataset-2024/",
+      "http_status": 200,
+      "bytes": 10535,
+      "sha256": "6df6a49b408a057ac2e43fcb76d8745e92ce40ab7500d66d5fcbf6d95c35a67e",
+      "seconds": 0.313
+    },
+    {
+      "name": "cfm-ReadMe.txt",
+      "url": "https://raw.githubusercontent.com/UNBCIC/CICFlowMeter/acaf8bea8611fb4b996b4d33964dfd9155d9efdf/ReadMe.txt",
+      "final_url": "https://raw.githubusercontent.com/UNBCIC/CICFlowMeter/acaf8bea8611fb4b996b4d33964dfd9155d9efdf/ReadMe.txt",
+      "http_status": 200,
+      "bytes": 8800,
+      "sha256": "50d55d5e7927809afd6cbff276f51aa0c1cfe7c6b10bafab8222e959699f6ba7",
+      "seconds": 0.248
+    },
+    {
+      "name": "cfm-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/UNBCIC/CICFlowMeter/acaf8bea8611fb4b996b4d33964dfd9155d9efdf/LICENSE.txt",
+      "final_url": "https://raw.githubusercontent.com/UNBCIC/CICFlowMeter/acaf8bea8611fb4b996b4d33964dfd9155d9efdf/LICENSE.txt",
+      "http_status": 200,
+      "bytes": 2020,
+      "sha256": "77edbd0249343cb3c32ffe0041481969f0aae56a6af4e7c455fabc6c56f4ecee",
+      "seconds": 0.249
+    }
+  ],
+  "diad_native_extractor_identified": false,
+  "diad_paired_pcap_obtained": false,
+  "diad_labelled_csv_obtained": false,
+  "registration_submitted": false,
+  "required_registration_fields": [
+    "first_name",
+    "last_name",
+    "email",
+    "institution",
+    "job_title",
+    "country"
+  ],
+  "paper_full_text_error": "IEEE web fetch returned HTTP418",
+  "native_feature_row_parity_verified": 0,
+  "native_nonidentifier_feature_candidates": 77,
+  "static_primitive_equivalence": [
+    "Protocol on TCP/UDP only"
+  ],
+  "stop_rule": "Bounded official-page/paper/author-repository and sample searches; no speculative file mapping or undocumented-feature reverse engineering."
+}
