@@ -1,0 +1,59 @@
+{
+  "ait": {
+    "findings": [
+      "Eight configured enterprise simulations with raw captures and line-referenced host-log attack labels",
+      "NDS derivative uses Tstat and timestamp/roles/port heuristics, including unmatched UDP=>data exfiltration; not direct packet ground truth",
+      "Multiple observation points require probe selection, no double-counted concatenation",
+      "Raw PCAP containers not downloaded; no exact packet-label alignment established"
+    ],
+    "labeller_sha256": "76f1d3e51ed4732bcaf9eec49c9f01c81e1410a1f7b1dc37fbd7cf60e00f9d5d",
+    "lds_license": "cc-by-nc-sa-4.0",
+    "lds_record": 5789064,
+    "nds_license": "cc-by-4.0",
+    "nds_record": 6610489,
+    "readme_sha256": "b66b99710695e907ebb74032bbff1a469d5ee845cf581ed1206cf1fd9012e55e",
+    "smallest_lds_archive": {
+      "bytes": 7132670599,
+      "key": "russellmitchell.zip"
+    }
+  },
+  "base_github_commit": "ca020a5eaf88b68a5136e292dbd167b67e57b8b7",
+  "cicids2017_corrected": {
+    "dataset_index": "https://intrusion-detection.distrinet-research.be/CNS2022/Datasets/",
+    "documentation": "https://intrusion-detection.distrinet-research.be/CNS2022/CICIDS2017.html",
+    "findings": [
+      "UTC timestamps; 120000000 flow and5000000 activity timeout arguments in README; reference formulas not imported into model inputs",
+      "Flow-start timestamp based rules include IP/port and payload/packet-count conditions; residual NeedManualLabel set BENIGN",
+      "PCAP fixes/reordering prerequisite; original_version scripts intended for paper comparison, not corrected admission",
+      "No paired raw/corrected CSV replay performed"
+    ],
+    "labeller_path": "Labelling/CICIDS2017_labelling_fixed_CICFlowMeter.ipynb",
+    "labeller_repository": "https://github.com/GintsEngelen/CNS2022_Code",
+    "labeller_revision": "f0ce502818e59e6cd062720ab2286c5ff6f2bdec",
+    "labeller_sha256": "dd015b0a87b6beedcceef0ae06c42999d31a895c4723e724522aa80686841910",
+    "not_executed": true,
+    "reference_extractor_revision": "4dd5319ad36457010d7a406505790b17a5828108"
+  },
+  "cidds": {
+    "finding": "Advertised flow-based CIDDS001/002 release, public-IP anonymization and on-site restrictions for non-anonymized data. No approved public PCAP+label pair verified.",
+    "official_url": "https://www.hs-coburg.de/forschen/cidds-coburg-intrusion-detection-data-sets/"
+  },
+  "iscx2012": {
+    "catalog": "https://www.impactcybertrust.org/dataset_view?idDataset=916",
+    "catalog_advertised_size_GB": 78.6,
+    "download_observation": "registration form",
+    "download_url": "https://cicresearch.ca/CICDataset/ISCX-IDS-2012/",
+    "official_daily_size_sum_advertised_GB": 84.42,
+    "official_url": "https://www.unb.ca/cic/datasets/ids.html",
+    "paired_annotation_schema_verified": false,
+    "size_discrepancy_unresolved": true
+  },
+  "review_date_Asia_Kolkata": "2026-11-28",
+  "schema": "sentinel.acquisition-strategy-evidence.v1",
+  "scope": {
+    "models_trained": 0,
+    "new_dataset_body_downloads": 0,
+    "new_feature_implementations": 0,
+    "new_project_dependencies": 0
+  }
+}

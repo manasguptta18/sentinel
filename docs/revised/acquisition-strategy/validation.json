@@ -1,0 +1,31 @@
+{
+  "scope": "documentation/source-witness analysis only; no feature/code/data/label changes",
+  "existing_regressions": [
+    {
+      "build": "build-release-on",
+      "ctest_passed": 14,
+      "ctest_total": 14
+    },
+    {
+      "build": "build-release-off",
+      "ctest_passed": 14,
+      "ctest_total": 14
+    },
+    {
+      "build": "build-sanitized-on",
+      "ctest_passed": 14,
+      "ctest_total": 14
+    },
+    {
+      "build": "build-sanitized-off",
+      "ctest_passed": 14,
+      "ctest_total": 14
+    }
+  ],
+  "new_tests_added": 0,
+  "new_dataset_body_downloads": 0,
+  "models_trained": false,
+  "lab_executed": false,
+  "behavioral_costs_measured": false,
+  "note": "Existing builds are unchanged from verified parent. CPU/RAM budgets in proposal are design arithmetic, not benchmark results."
+}

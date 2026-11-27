@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://intrusion-detection.distrinet-research.be/CNS2022/Datasets/",
+    "error": "HTTP Error 503: Service Unavailable"
+  },
+  {
+    "url": "https://cicresearch.ca/CICDataset/CIC-IDS-2017/",
+    "status": 200,
+    "bytes_read_limit": 65536,
+    "bytes_retained": 10535,
+    "body_sha256": "6df6a49b408a057ac2e43fcb76d8745e92ce40ab7500d66d5fcbf6d95c35a67e",
+    "registration_form": true
+  }
+]

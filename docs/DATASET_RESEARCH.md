@@ -46,3 +46,7 @@ New complete Mirai/RPi02 and Somfy captures join cached Hue, Torii/RPi01 and Tor
 ## Current expansion evidence
 
 See revised/DATASET_EXPANSION.md for measured six-capture all28 data, original benign IPv6 evidence, two newly acquired but unlabelled normal sources, source registration/annotation blockers and exact-feature/group bias audit. Training readiness remains blocked; prior results below remain historical.
+
+## New current strategy: independent behaviors
+
+The latest strategy is revised/ACQUISITION_STRATEGY.md: corrected CICIDS2017 first public pilot, AIT raw configured testbeds for new source/group diversity, older ISCX2012 fallback, public CIDDS flow tables not admitted as raw. Original code/metadata/access evidence and collision witnesses are recorded without new dataset body downloads. Earlier IoT-23 research/results remain preserved; do not restart those searches by default.

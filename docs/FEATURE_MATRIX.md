@@ -87,3 +87,19 @@ See [full audit](revised/DATASET_FEATURE_COMPARISON.md), which distinguishes fie
 | Training | Not authorized or performed; source/diversity/holdout gates remain |
 
 Full evidence and next source requirements: revised/DATASET_EXPANSION.md.
+
+## Acquisition strategy/proposed behavioral context
+
+| Item | Status |
+| --- | --- |
+| Corrected CIC2017 | Code/provenance inspected; complete paired raw/label validation pending; index503/raw registration observed |
+| AIT enterprise raw data | New authoritative metadata/labelling inspection; eight configured testbeds; large archives/heuristics/license gates |
+| Existing28 features and data | Unchanged, previous readiness remains blocked |
+| Collision mechanism | Two original same-capture witnesses verify lost context across one-second boundaries; no universal label verdict |
+| Three host-history candidates | Proposal only: SYN count, distinct destination IPs/services over10s |
+| Refusal/no-response ratios | Conditional later proposal; sequence/ACK normalization and mature-cohort semantics required |
+| Proposed cost |416KiB first-stage logical state,928KiB with outcomes under stated layout assumptions; no measured CPU/RSS |
+| IPv4-first baseline | Credible in principle with fresh independently grouped labels and narrow scope; no training now |
+| Isolated lab | Proposed only, no network or workload executed |
+
+Evidence and limitations: revised/ACQUISITION_STRATEGY.md.

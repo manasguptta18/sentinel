@@ -46,3 +46,7 @@ The user authorizes compact authentic raw PCAP plus original labels, processed u
 ## Expanded data quality checkpoint
 
 The latest authorized expansion preserves the28-feature C++ schema and generates344,852 labelled construction windows across six captures. New raw normal sources with missing label fields are retained only for inspection. Feature-pattern conflicts, class/source imbalance, physical-device uncertainty, historical test consumption and lack of malicious IPv6 remain explicit gates. No model is trained; no independent untouched split is claimed. See revised/DATASET_EXPANSION.md.
+
+## Acquisition strategy and IPv4-first scope
+
+Current strategy prioritizes corrected CICIDS2017 and AIT enterprise raw captures with original source-specific label witnesses. Do not keep expanding one IoT botnet by row count. A credible baseline may target IPv4 TCP/UDP first, with frozen fresh grouped evaluation and explicit exclusion/coverage of out-of-scope IPv6. This does not certify the current dataset or claim IPv6 detection. Proposed lightweight host context and an isolated lab fallback remain unimplemented/unmeasured. No feature catalogue, source data or labels change in this strategy task. See revised/ACQUISITION_STRATEGY.md, BEHAVIORAL_FEATURE_PROPOSAL.md and ISOLATED_LAB_PLAN.md.
