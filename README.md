@@ -2,7 +2,7 @@
 
 SENTINEL now follows **ML first, C++ later**. The objective is to reduce the size and CPU/RAM requirements of a network intrusion-detection model while minimizing detection-quality loss. The initial ML task is binary classification: normal versus malicious.
 
-Current branch: **research/ml-first-compression**. Current work is a bounded baseline comparison using frozen data and preprocessing. **Four baselines have been trained and evaluated on validation only; the final test remains reserved. No compression has been performed.**
+Current branch: **research/ml-first-compression**. Current work is a small, predefined LR/Decision Tree tuning comparison using frozen data and preprocessing. **11 new fits and 112 operating points evaluated on validation only; the final test remains reserved. No RF retraining/compression, dataset download or C++ changes.**
 
 ## Research recommendation
 
@@ -10,7 +10,8 @@ The UNSW publisher download returned403. We acquired **corroborated alternative 
 
 N-BaIoT is a useful secondary neural/device benchmark. NF-UNSW-NB15-v2, corrected CICIDS2017 and CICIoT2023 have different representation, balance, size and leakage tradeoffs. None guarantees independent real-world detection quality. Published/reference counts are not locally measured data-quality results.
 
-- [Actual baseline quality/resources, selection and local commands](docs/ml-research/BASELINE_RESULTS.md)
+- [Latest small-model tuning, trade-offs and local commands](docs/ml-research/TUNING_RESULTS.md)
+- [Original baseline quality/resources, selection and local commands](docs/ml-research/BASELINE_RESULTS.md)
 - [Measured acquisition, quality audit, actual rows and local commands](docs/ml-research/UNSW_DATA_AUDIT.md)
 - [All42 input features in simple English](docs/ml-research/UNSW_FEATURE_GUIDE.md)
 - [Prepared-dataset comparison, recommendation and sources](docs/ml-research/DATASET_RECOMMENDATION.md)
@@ -33,3 +34,9 @@ A new label-blind input-group split contains156,357 training,50,623 validation a
 The separate Python pipeline validates pinned sources and fits preprocessing only on training, producing196 sparse columns. Nine new tests and56 existing CTest cases across four configurations passed; the 25 frozen source/build/test/workflow blobs are unchanged. That data-audit checkpoint is preserved. The subsequent baseline comparison trained Dummy, Logistic Regression, Decision Tree and a bounded 64-tree Random Forest with one fixed configuration each. The forest is selected by the predeclared validation rule:93.81% accuracy,93.31% macro-F1,95.66% malicious recall and 9.38% false-positive rate. It is a limited research reference, not a deployment-ready IDS.
 
 The forest model is 9,365,321 bytes and uses 148.09 MiB peak inference-process RAM on the cloud machine; batch-one preprocessing+model median latency was 6.20 ms. The naturally compact tree is 222,217 bytes and has lower false alarms, but recall drops 1.76 percentage points. Both remain important comparisons. These are measured Python/cloud results, not laptop/live-C++ measurements or compression savings. Twenty tests pass, the 25 frozen files are unchanged, and final-test predictions remain zero. See the baseline report for full metrics, per-family misses, timing caveats and one local command block. Next: review the false-alarm/Fuzzers limitations before authorizing a new validation or compression task. C++ compatibility remains a later gate.
+
+## Latest compact-model finding
+
+A 179-node pruned tree occupies 15,657 model bytes (22,649 including the shared preprocessor), versus9,365,321 model bytes for the unchanged RF. The predeclared recall>=90%/FPR<=5% rule selects threshold 0.6:91.90% malicious recall,4.51% FPR,93.22% accuracy. Its fresh cloud pipeline median latency is3.92ms and inference-process peak RAM130.61MiB, compared with7.26ms/148.14MiB for the original RF in the same round. Common Python/preprocessing costs limit practical savings.
+
+The same tree at 0.5 achieves95.45% recall versus RF 95.66%, but 9.98% FPR versus 9.38%; it is a useful high-recall alternative, not a pass of the earlier equivalence policy. No tested point achieved 95% recall with<=5% FPR. LR's best point has 91.36% recall/10.46% FPR and does not meet the new gate. Detailed family/source/group harms and all 112 results are published. 29 tests pass and all 25 frozen C++/build/test/workflow hashes match. See the latest report before choosing an operating budget or considering RF compression.

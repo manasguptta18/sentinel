@@ -117,3 +117,12 @@ The user changes strategy to ML first/C++ later. Freeze engine source/build/test
 - Measure identical fixed workloads, one thread/CPU affinity, separate inference processes; report full preprocessing/model pipeline and model-only costs. Fix batch-one coverage to span the whole workload, not a source/scenario prefix. Preserve original timings rather than cherry-pick the fastest round.
 - Use Linux VmHWM for current-executable peak inference RSS. ru_maxrss can carry fork-parent history across exec; retain original fit values only as labelled upper bounds and mark executable-only training peak unavailable. No quality refits were done for measurement corrections.
 - Full reproducible code/evidence: [baseline report](ml-research/BASELINE_RESULTS.md). Final-test performance stays reserved; no automatic move to compression.
+
+## 2026-11-28 · Small-model optimization before RF compression
+
+- Freeze six LR and seven explicit Tree configurations, eight thresholds and a resource/quality rule before fitting; reuse three existing models. No adaptive follow-up fits or final-test inspection. Evaluate identical thresholds on the unchanged RF for fairness, preserving its historical0.5 reference.
+- The new recall>=90%/FPR<=5% research gate is intentionally stricter on false alarms than the earlier baseline policy. It is not an operational guarantee. Select the smallest model inside the full near-anchor envelope:179-node ccp_alpha1e-4 Tree@0.6.
+- Preserve/disclose Tree@0.5 as an already evaluated high-recall alternative. It is not the formal low-FPR selection or a pass of previous RF-equivalence criteria. Threshold choice must include per-family/source harms, not aggregate accuracy alone.
+- LR optimization improves macro-F1 modestly but fails the new gate; deeper trees are not automatically better. Requested native Tree pruning is model regularization, not a claim that the existing RF was compressed.
+- Measure representatives afresh using same cached raw/encoded validation workload, preprocessor, single CPU/thread and separate processes. State model/preprocessor bytes, Python RAM floor and selected thresholds explicitly. No whole-IDS or laptop savings claim.
+- Full results and limitations: [tuning report](ml-research/TUNING_RESULTS.md). Existing protocols, baseline artifacts, source caches and consumed-test history remain preserved; no RF/C++/test changes.

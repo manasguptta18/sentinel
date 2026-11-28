@@ -42,3 +42,9 @@ Measured scope is offline read/decode/reorder/aggregation/finalization plus CSV 
 RF model9,365,321 bytes, shared preprocessor6992 bytes; inference current-executable peak148.09MiB; model-only batch1 p502.875ms, pipeline p506.199/p957.126ms; pipeline batch256 CPU35.15us/row. Natural Tree is222,217 bytes,130.76MiB peak, model-only batch1 p500.0744ms. Forest's validation FPR9.38%, macro-F1 .93311 and Fuzzers recall75.19% limit the detection claim.
 
 See the report for all models, confusion matrices, family/source/group sensitivity, five timing repetitions, benchmark prefix correction and inherited-rusage RAM correction. Original timing rounds/models remain outside Git; only summaries/code/protocol are published. Python preprocessing/runtime overhead is included and can dominate a small model. Short busy-loop CPU% is not laptop idle-inclusive utilization or a model-compression saving.
+
+## 2026-11-28 · Compact LR/Tree tuning
+
+[Fresh identical-workload comparison](ml-research/TUNING_RESULTS.md) evaluates optimized compact models against saved RF@0.5 andRF@0.7. Native179-node pruned Tree@0.6:15,657 bytes (+6992 preprocessor),130.61MiB peak inference RSS,model-only batch1 p500.0763ms,pipeline p503.924/p955.341ms,CPU4.026ms/row,batch256 CPU17.58us/row. Fresh RF@0.5:148.14MiB,pipeline p507.260ms,CPU7.467ms/row,batch25639.06us/row. These are cloud Python measurements with same2048-row sample, five repetitions, one CPU/thread, VmHWM memory and uncompressed joblib bytes.
+
+Quality differs: Tree@0.6 recall91.90%/FPR4.51% versus RF@0.5 recall95.66%/FPR9.38%. Same Tree@0.5 has95.45% recall/9.98% FPR; no separate0.5 latency was measured. Do not advertise598x model-size reduction as598x RAM/latency improvement or equivalent-quality RF compression. Original benchmarks and models remain preserved; no test data, new capture or C++ benchmark change.

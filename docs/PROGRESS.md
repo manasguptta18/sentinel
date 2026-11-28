@@ -1,6 +1,6 @@
 # Progress
 
-Current milestone: four bounded baseline fits and validation/resource comparison complete on research/ml-first-compression; final test reserved, no compression. C++ is frozen at GitHub a53714c. Read ml-research/DATASET_RECOMMENDATION.md; all earlier entries below are preserved historical work.
+Current milestone: predefined compact LR/Tree tuning complete on research/ml-first-compression; final test reserved and RF unchanged. C++ is frozen at GitHub a53714c. Read ml-research/DATASET_RECOMMENDATION.md; all earlier entries below are preserved historical work.
 
 ## 2026-11-25 · Phase 1
 
@@ -236,3 +236,13 @@ RF selected: validation accuracy .93809, precision .94622, recall .95656, F1 .95
 Actual cloud RF model9,365,321 bytes, preprocessor6992 bytes, inference peak148.09MiB, pipeline batch1 median6.199ms, p957.126ms, pipeline batch256 median CPU35.15us/row; Python/runtime/preprocessing included as declared. Training all four used about51.4 CPU seconds. Fixed batch-one prefix coverage and inherited ru_maxrss measurement defects, added independent regressions and remeasured timing/RAM only for all unchanged models. Original rounds preserved locally. Executable-only training peak unavailable for original fits; raw inherited maxima retained as upper bounds only.
 
 Twenty tests pass and25 frozen blobs match. Full quality/resources/family/source/group evidence: [baseline report](ml-research/BASELINE_RESULTS.md), machine-readable results in ml-research/baselines/. No compression or C++/main changes. Next: review false-alarm/Fuzzers weaknesses and quality requirements before separately authorized validation/compression work.
+
+## 2026-11-28 · Compact-model tuning, no final-test use
+
+Continues GitHub8415612. Predeclared6 LR settings,7 Tree settings,8 thresholds plus the unchanged RF threshold sensitivity:112 points. Reused original LR/Tree/RF;11 new fits cost58.68 CPU seconds, no warnings/nonconvergence. No new data/preprocessing/splits, no raw CSV or final-test feature/label access. Protocol SHA08b70dd3f6b46b594418f6629c2b411f03616f9b89b1a2b5b5db3843b39f40fe matches pre-fit receipt.
+
+With recall>=90% andFPR<=5% declared before fitting, eligible quality anchor is leaf16 Tree@0.6; smallest close model is native ccp_alpha1e-4 Tree@0.6:179 nodes,realized depth15,15,657 model bytes,93.22% accuracy,macro-F1 .92837,recall .91905,FPR .04511. Fresh inference peak130.61MiB,pipeline batch1 p503.924/p955.341ms,CPU4.026ms/row,batch256 CPU17.58us/row. RF@0.5 remeasured7.260ms/148.14MiB under same inputs/threads. No claim of equivalent-quality RF compression.
+
+Same tree@0.5 is a high-recall diagnostic:95.45% recall vs RF95.66%,9.98% FPR vs9.38%; fails previous FPR-equivalence allowance. Low-FPR selected tree loses Fuzzers recall (55.85% vs75.19% original RF), and stratum FPR differs3.11%/6.62%. LR best macro-F1 .90071 but10.46% FPR at91.36% recall; no LR point meets new gate. No grid point reaches95% recall/5% FPR.
+
+29 tests pass;25 frozen C++/build/test/workflow blobs and historical result/model hashes verified. [Latest report](ml-research/TUNING_RESULTS.md), all112 metric rows and resource/fit/diagnostic evidence under ml-research/tuning/. Models/scores remain cached outside Git; prior results preserved. No RF retraining/compression, C++ change or new dataset. Next: settle quality/false-alarm trade-off and repeat resource validation locally before further model work.

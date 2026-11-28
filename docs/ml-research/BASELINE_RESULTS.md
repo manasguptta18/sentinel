@@ -1,5 +1,7 @@
 # UNSW-NB15 baseline training and validation results
 
+**Later experiment:** [Compact-model tuning](TUNING_RESULTS.md) uses a separately predeclared grid and low-FPR policy. The fixed-threshold baseline evidence and selection below remain the original checkpoint; no historical model/result is overwritten.
+
 28 November 2026 (Asia/Kolkata), research/ml-first-compression, continuing GitHub 65a2b77. **Four bounded baselines were trained; the final test was not evaluated. No compression or C++ changes.**
 
 ## Decision in simple English

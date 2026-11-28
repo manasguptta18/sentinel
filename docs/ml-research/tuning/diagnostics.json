@@ -1,0 +1,212 @@
+{
+  "final_test_access": false,
+  "high_recall_alternative": {
+    "candidate": "tree_prune1e-4",
+    "converged": true,
+    "family": "tree",
+    "family_detection": {
+      "Analysis": {
+        "flagged_malicious": 455,
+        "malicious_recall": 0.8568738229755178,
+        "missed_attacks": 76,
+        "normal_fpr": null,
+        "support": 531
+      },
+      "Backdoor": {
+        "flagged_malicious": 485,
+        "malicious_recall": 0.9958932238193019,
+        "missed_attacks": 2,
+        "normal_fpr": null,
+        "support": 487
+      },
+      "DoS": {
+        "flagged_malicious": 3151,
+        "malicious_recall": 0.9955766192733018,
+        "missed_attacks": 14,
+        "normal_fpr": null,
+        "support": 3165
+      },
+      "Exploits": {
+        "flagged_malicious": 8627,
+        "malicious_recall": 0.9862810106322167,
+        "missed_attacks": 120,
+        "normal_fpr": null,
+        "support": 8747
+      },
+      "Fuzzers": {
+        "flagged_malicious": 3719,
+        "malicious_recall": 0.7531389226407452,
+        "missed_attacks": 1219,
+        "normal_fpr": null,
+        "support": 4938
+      },
+      "Generic": {
+        "flagged_malicious": 11293,
+        "malicious_recall": 0.9994689795557129,
+        "missed_attacks": 6,
+        "normal_fpr": null,
+        "support": 11299
+      },
+      "Normal": {
+        "flagged_malicious": 1855,
+        "malicious_recall": null,
+        "missed_attacks": null,
+        "normal_fpr": 0.09984390979062382,
+        "support": 18579
+      },
+      "Reconnaissance": {
+        "flagged_malicious": 2548,
+        "malicious_recall": 0.9953125,
+        "missed_attacks": 12,
+        "normal_fpr": null,
+        "support": 2560
+      },
+      "Shellcode": {
+        "flagged_malicious": 274,
+        "malicious_recall": 0.9681978798586572,
+        "missed_attacks": 9,
+        "normal_fpr": null,
+        "support": 283
+      },
+      "Worms": {
+        "flagged_malicious": 34,
+        "malicious_recall": 1.0,
+        "missed_attacks": 0,
+        "normal_fpr": null,
+        "support": 34
+      }
+    },
+    "id": "tree_prune1e-4@0.5",
+    "inverse_pattern_frequency": {
+      "accuracy": 0.9042388034187312,
+      "confusion_matrix": [
+        [
+          15526.553571428514,
+          1610.1993811743782
+        ],
+        [
+          1332.4464285714284,
+          12259.800618826685
+        ]
+      ],
+      "f1": 0.8928475952945172,
+      "fpr": 0.09396175492684604,
+      "macro_f1": 0.9031441883700584,
+      "normal_precision": 0.9209652750120764,
+      "normal_recall": 0.9060382450731557,
+      "pr_auc_average_precision": 0.9606889014498572,
+      "pr_auc_trapezoidal": 0.9602986674569253,
+      "precision": 0.8839077591078853,
+      "recall": 0.9019701139977309
+    },
+    "metrics": {
+      "accuracy": 0.9345554392272287,
+      "confusion_matrix": [
+        [
+          16724,
+          1855
+        ],
+        [
+          1458,
+          30586
+        ]
+      ],
+      "f1": 0.9486237109405288,
+      "fpr": 0.09984390979062382,
+      "macro_f1": 0.9292505132869724,
+      "normal_precision": 0.9198108018919811,
+      "normal_recall": 0.9001560902093761,
+      "pr_auc_average_precision": 0.990623029294342,
+      "pr_auc_trapezoidal": 0.9808480568367579,
+      "precision": 0.942819271909004,
+      "recall": 0.9545000624141805
+    },
+    "model_bytes": 15657,
+    "pipeline_bytes": 22649,
+    "source_strata": {
+      "UNSW_NB15_testing-set.csv": {
+        "accuracy": 0.9410514052715887,
+        "confusion_matrix": [
+          [
+            10412,
+            761
+          ],
+          [
+            1263,
+            21899
+          ]
+        ],
+        "f1": 0.9558290777355856,
+        "fpr": 0.06811062382529312,
+        "macro_f1": 0.933621821780958,
+        "normal_precision": 0.8918201284796574,
+        "normal_recall": 0.9318893761747069,
+        "pr_auc_average_precision": 0.9935402117016746,
+        "pr_auc_trapezoidal": 0.9868457745071572,
+        "precision": 0.9664165931156222,
+        "recall": 0.9454710301355669
+      },
+      "UNSW_NB15_training-set.csv": {
+        "accuracy": 0.9208619842829077,
+        "confusion_matrix": [
+          [
+            6312,
+            1094
+          ],
+          [
+            195,
+            8687
+          ]
+        ],
+        "f1": 0.9309328618121416,
+        "fpr": 0.1477180664326222,
+        "macro_f1": 0.9191428486448763,
+        "normal_precision": 0.9700322729368372,
+        "normal_recall": 0.8522819335673778,
+        "pr_auc_average_precision": 0.9877908189582045,
+        "pr_auc_trapezoidal": 0.9693333975725298,
+        "precision": 0.888150495859319,
+        "recall": 0.9780454852510696
+      }
+    },
+    "threshold": 0.5
+  },
+  "high_recall_alternative_resource_note": "Same saved tree as recommendation; timings are measured at selected0.6 only, not separately measured at0.5. Bytes and computational graph unchanged.",
+  "lowest_LR_fpr_at_90_recall": {
+    "candidate": "lr_C10_balanced",
+    "converged": true,
+    "family": "logistic",
+    "id": "lr_C10_balanced@0.5",
+    "metrics": {
+      "accuracy": 0.9069000256800268,
+      "confusion_matrix": [
+        [
+          16635,
+          1944
+        ],
+        [
+          2769,
+          29275
+        ]
+      ],
+      "f1": 0.9255014779570997,
+      "fpr": 0.10463426449216857,
+      "macro_f1": 0.9007098259385056,
+      "normal_precision": 0.8572974644403216,
+      "normal_recall": 0.8953657355078314,
+      "pr_auc_average_precision": 0.9858584857767432,
+      "pr_auc_trapezoidal": 0.9858550210352588,
+      "precision": 0.9377302283865595,
+      "recall": 0.913587567095244
+    },
+    "model_bytes": 2415,
+    "pipeline_bytes": 9407,
+    "threshold": 0.5
+  },
+  "points_inside_historical_RF_quality_envelope": [
+    "forest_existing@0.5"
+  ],
+  "points_meeting_95_recall_and_5_percent_fpr": 0,
+  "protocol_description_note": "The inherited baseline benchmark.score_call text mentions>=0.5. For this tuning experiment, the predefined threshold grid and each benchmark record threshold override that legacy description; helper code used the recorded selected threshold. Protocol bytes were not edited after fitting.",
+  "purpose": "Diagnostics of already evaluated fixed grid; no extra fits, thresholds or changes to formal selection"
+}

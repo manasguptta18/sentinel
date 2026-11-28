@@ -1,0 +1,259 @@
+{
+  "baseline_protocol_sha256": "026cd1c6ab9c45d3f81efe13cb338c4181522b96b3cb92c292a704c771ce7271",
+  "benchmark": {
+    "affinity": "lowest permitted CPU if Linux affinity available",
+    "batch_one_rows": 256,
+    "batch_size": 256,
+    "benchmark_rows": 2048,
+    "csv_and_load_time_in_latency": false,
+    "repetitions": 5,
+    "row_selection": "numpy.linspace(0, validation_rows-1,2048,dtype=int)",
+    "rss_scope": "separate clean process per candidate; imports/data included, instantaneous RSS and process high-water mark",
+    "scopes": [
+      "model only on frozen CSR",
+      "preprocessing plus model on raw42-column DataFrame"
+    ],
+    "score_call": "predict_proba positive class then >=0.5",
+    "serialization": "joblib compress=0; model and existing preprocessor bytes separately",
+    "threads": 1,
+    "warmup_batches": 2
+  },
+  "cached_benchmark_raw_sha256": "3a2500ab705473a48d6a5c1b60924fa8ebf6900bae817f5cc3af3c84e4418956",
+  "cached_validation_metadata_sha256": "8a4b3661a66a11173d8a90b67e14063991e0439ada683766d8e9a2ddb479c84f",
+  "candidates": {
+    "forest_existing": {
+      "family": "forest",
+      "params": {
+        "bootstrap": true,
+        "class_weight": null,
+        "max_depth": 16,
+        "max_features": "sqrt",
+        "max_leaf_nodes": 1024,
+        "min_samples_leaf": 2,
+        "n_estimators": 64,
+        "n_jobs": 1,
+        "random_state": 20261128
+      },
+      "reuse": "forest"
+    },
+    "lr_C0.1_balanced": {
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": "balanced",
+        "max_iter": 1000,
+        "random_state": 20261128,
+        "solver": "lbfgs",
+        "tol": 0.0001
+      },
+      "reuse": null
+    },
+    "lr_C0.1_none": {
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "max_iter": 1000,
+        "random_state": 20261128,
+        "solver": "lbfgs",
+        "tol": 0.0001
+      },
+      "reuse": null
+    },
+    "lr_C10_balanced": {
+      "family": "logistic",
+      "params": {
+        "C": 10.0,
+        "class_weight": "balanced",
+        "max_iter": 1000,
+        "random_state": 20261128,
+        "solver": "lbfgs",
+        "tol": 0.0001
+      },
+      "reuse": null
+    },
+    "lr_C10_none": {
+      "family": "logistic",
+      "params": {
+        "C": 10.0,
+        "class_weight": null,
+        "max_iter": 1000,
+        "random_state": 20261128,
+        "solver": "lbfgs",
+        "tol": 0.0001
+      },
+      "reuse": null
+    },
+    "lr_C1_balanced": {
+      "family": "logistic",
+      "params": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "max_iter": 1000,
+        "random_state": 20261128,
+        "solver": "lbfgs",
+        "tol": 0.0001
+      },
+      "reuse": null
+    },
+    "lr_C1_none": {
+      "family": "logistic",
+      "params": {
+        "C": 1.0,
+        "class_weight": null,
+        "max_iter": 1000,
+        "random_state": 20261128,
+        "solver": "lbfgs",
+        "tol": 0.0001
+      },
+      "reuse": "logistic"
+    },
+    "tree_depth12": {
+      "family": "tree",
+      "params": {
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "max_depth": 12,
+        "max_leaf_nodes": 2048,
+        "min_samples_leaf": 4,
+        "random_state": 20261128
+      },
+      "reuse": null
+    },
+    "tree_depth20": {
+      "family": "tree",
+      "params": {
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "max_depth": 20,
+        "max_leaf_nodes": 2048,
+        "min_samples_leaf": 2,
+        "random_state": 20261128
+      },
+      "reuse": null
+    },
+    "tree_depth8": {
+      "family": "tree",
+      "params": {
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "max_depth": 8,
+        "max_leaf_nodes": 2048,
+        "min_samples_leaf": 8,
+        "random_state": 20261128
+      },
+      "reuse": null
+    },
+    "tree_leaf16": {
+      "family": "tree",
+      "params": {
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "max_depth": 16,
+        "max_leaf_nodes": 2048,
+        "min_samples_leaf": 16,
+        "random_state": 20261128
+      },
+      "reuse": null
+    },
+    "tree_original": {
+      "family": "tree",
+      "params": {
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "max_depth": 16,
+        "max_leaf_nodes": 2048,
+        "min_samples_leaf": 4,
+        "random_state": 20261128
+      },
+      "reuse": "tree"
+    },
+    "tree_prune1e-4": {
+      "family": "tree",
+      "params": {
+        "ccp_alpha": 0.0001,
+        "class_weight": null,
+        "max_depth": 16,
+        "max_leaf_nodes": 2048,
+        "min_samples_leaf": 4,
+        "random_state": 20261128
+      },
+      "reuse": null
+    },
+    "tree_prune5e-4": {
+      "family": "tree",
+      "params": {
+        "ccp_alpha": 0.0005,
+        "class_weight": null,
+        "max_depth": 16,
+        "max_leaf_nodes": 2048,
+        "min_samples_leaf": 4,
+        "random_state": 20261128
+      },
+      "reuse": null
+    }
+  },
+  "comparison": "Keep published RF threshold0.5 as historical reference, also evaluate same fixed threshold grid on its unchanged cached probabilities for fair operating-point comparison; no RF retraining/compression",
+  "created_before_new_fits_utc": "2026-11-28T10:37:39.117403+00:00",
+  "dataset_protocol_sha256": "5ca0c725f034ad848edb921f3b902819525eee728d9e610adb80b62f2ed11a1f",
+  "fit_budgets": {
+    "all_training_rows": 156357,
+    "encoded_columns": 196,
+    "one_fit_per_candidate": true,
+    "preprocessing_refitted": false,
+    "resampling": false,
+    "sample_weight": null,
+    "thread_limit": 1,
+    "worker_cpu_seconds": 180,
+    "worker_rss_limit_MiB": 1536,
+    "worker_wall_seconds": 240
+  },
+  "frozen_inputs": {
+    "assignments.csv": "c0b2451296c3b85d09696ae103a81ea0c3564c123e639ff669816ff4ec335154",
+    "preprocessor.joblib": "58a04ee2db6163e3002a0383002791b15d98d48597baa5fccc56794548247e6c",
+    "train-labels.npy": "c574f9e6f33329984d6a7c924dd3bba56a4fca2781e9ddd11097f5c49f8e3a24",
+    "train.npz": "228b1c247771f0a823cadb3752683c5d9e118d3e1e79e768576fa709300f48cc",
+    "validation-labels.npy": "e4260adb5a734e70d8c97ed198f9ada991b2690cc002455c52247ea3eed8cf9a",
+    "validation.npz": "f74d9b5292f4dbdc0792721e5c6cd498bcaff7ad77db149903cfd3cfab9e15b5"
+  },
+  "github_parent": "841561291fb86b87380abd0d6ebd48baa1a0fda9",
+  "maximum_new_fits": 11,
+  "previous_model_hashes": {
+    "dummy": "05e842d88c3f2c01860af30a4fd800e347325fb26924011e800f2324e9f65982",
+    "forest": "03df3033dd2c7a8555fd42a2984175ba06ead97d33b546269726320a3655ae66",
+    "logistic": "87f70097b1b9ec4c088a108c2486bdae990276831e67c16b6e9d96f16f92406c",
+    "tree": "7c664fb283901c5171523cd51122f6b1d2c86ad28814aec25ddf5ff100b207cc"
+  },
+  "schema": "sentinel.small-model-tuning.v1",
+  "scope": "limited prepared-table validation research; one seed, no independent session/device claims, preprocessing/splits unchanged; Decision Tree native ccp_alpha regularization authorized, no RF compression",
+  "seed": 20261128,
+  "selection": {
+    "anchor": "highest validation macro-F1 among converged gate-passing points",
+    "choose": "smallest model+unchanged-preprocessor bytes inside complete envelope, then highest macro-F1, highest recall, lowest FPR, candidate ID and threshold",
+    "family_champion": "highest macro-F1 gate-passing point; if none, report highest macro-F1 point explicitly ineligible",
+    "if_none": "report no qualifying model; no adaptive extra fits/thresholds",
+    "maximum_fpr": 0.05,
+    "minimum_recall": 0.9,
+    "quality_envelope": {
+      "fpr_increase": 0.005,
+      "macro_f1_loss": 0.005,
+      "recall_loss": 0.01
+    }
+  },
+  "test": {
+    "feature_or_label_access": false,
+    "performance_consumed": false,
+    "predictions": 0
+  },
+  "threshold_comparison": ">=",
+  "thresholds": [
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    0.95
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "baseline_cache_model_hashes": {
+    "dummy": "05e842d88c3f2c01860af30a4fd800e347325fb26924011e800f2324e9f65982",
+    "forest": "03df3033dd2c7a8555fd42a2984175ba06ead97d33b546269726320a3655ae66",
+    "logistic": "87f70097b1b9ec4c088a108c2486bdae990276831e67c16b6e9d96f16f92406c",
+    "tree": "7c664fb283901c5171523cd51122f6b1d2c86ad28814aec25ddf5ff100b207cc"
+  },
+  "baseline_helpers_sha256": "f78b9a27bb51e8cf6fe8335e91f7cbf8f93c04c9d32ae5eb74435e08e81b705d",
+  "code_sha256": "1e18a8939e7f52702714873c983ec3b0262dadea2a9110fba3f87341a860145a",
+  "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "cpu_quota": "200000 100000",
+  "memory_limit_bytes": "8589934592",
+  "packages": {
+    "joblib": "1.5.3",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0"
+  },
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "protocol_sha256": "08b70dd3f6b46b594418f6629c2b411f03616f9b89b1a2b5b5db3843b39f40fe",
+  "python": "3.12.14",
+  "test_access": false,
+  "utc": "2026-11-28T10:40:50.142930+00:00"
+}

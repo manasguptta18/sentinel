@@ -62,12 +62,14 @@ def probabilities(model, matrix):
     return model.predict_proba(matrix)[:, index]
 
 
-def metrics(y, scores, weights=None):
+def metrics(y, scores, weights=None, threshold=0.5):
     y = np.asarray(y)
     scores = np.asarray(scores)
     if not np.isfinite(scores).all() or np.any((scores < 0) | (scores > 1)):
         raise ValueError('invalid probabilities')
-    prediction = (scores >= 0.5).astype(np.int8)
+    if not np.isfinite(threshold) or not 0 <= threshold <= 1:
+        raise ValueError('invalid classification threshold')
+    prediction = (scores >= threshold).astype(np.int8)
     cm = confusion_matrix(y, prediction, labels=[0, 1], sample_weight=weights)
     tn, fp, fn, tp = cm.ravel()
     precision, recall, _ = precision_recall_curve(y, scores, sample_weight=weights)
@@ -86,8 +88,8 @@ def metrics(y, scores, weights=None):
     }
 
 
-def family_results(metadata, scores):
-    prediction = np.asarray(scores) >= 0.5
+def family_results(metadata, scores, threshold=0.5):
+    prediction = np.asarray(scores) >= threshold
     results = {}
     for family in sorted(metadata.attack_cat.unique()):
         chosen = metadata.attack_cat.eq(family).to_numpy()
@@ -254,7 +256,7 @@ def benchmark_batches(values, scope, size, batch_one_count):
             for i in range(0, values.shape[0], size)]
 
 
-def benchmark(name, prepared, output, protocol):
+def benchmark(name, prepared, output, protocol, threshold=0.5):
     baseline = rss_mib()
     model = joblib.load(output / (name + '.joblib'))
     preprocessor = joblib.load(prepared / 'preprocessor.joblib')
@@ -265,8 +267,8 @@ def benchmark(name, prepared, output, protocol):
     batch_size = protocol['benchmark']['batch_size']
     repetitions = protocol['benchmark']['repetitions']
     operations = {
-        'model': lambda batch: probabilities(model, batch) >= 0.5,
-        'pipeline': lambda batch: probabilities(model, preprocessor.transform(batch)) >= 0.5,
+        'model': lambda batch: probabilities(model, batch) >= threshold,
+        'pipeline': lambda batch: probabilities(model, preprocessor.transform(batch)) >= threshold,
     }
     scopes = {}
     for scope, values in (('model', encoded), ('pipeline', raw)):
@@ -274,7 +276,7 @@ def benchmark(name, prepared, output, protocol):
             batches = benchmark_batches(values, scope, size, batch_one_count)
             scopes[f'{scope}_batch_{size}'] = timed_workload(operations[scope], batches, repetitions)
     write_json(output / (name + '-benchmark.json'), {
-        'name': name, 'rss_after_imports_MiB': baseline, 'rss_after_model_preprocessor_load_MiB': loaded,
+        'name': name, 'threshold': threshold, 'rss_after_imports_MiB': baseline, 'rss_after_model_preprocessor_load_MiB': loaded,
         'process_peak_RSS_MiB': peak_mib(), 'scopes': scopes,
         'cpu_affinity': sorted(os.sched_getaffinity(0)) if hasattr(os, 'sched_getaffinity') else None,
         'threadpools': threadpool_info(), 'test_arrays_opened': False,
@@ -299,9 +301,9 @@ def select_baseline(reports, selection):
             'within_quality_envelope': [r['name'] for r in close], 'eligible': [r['name'] for r in eligible]}
 
 
-def run_worker(action, name, prepared, output):
-    command = [sys.executable, '-m', 'ml.baselines', action, '--model', name,
-               '--prepared', str(prepared), '--output', str(output)]
+def run_worker(action, name, prepared, output, module='ml.baselines', extra_args=()):
+    command = [sys.executable, '-m', module, action, '--model', name,
+               '--prepared', str(prepared), '--output', str(output), *extra_args]
     with (output / f'{name}-{action}.log').open('w') as log:
         start = time.monotonic()
         process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT)
