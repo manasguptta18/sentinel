@@ -1,5 +1,7 @@
 # Bounded direct MLP and RF-distillation experiment
 
+**Final checkpoint:** [FINAL_RESULTS.md](FINAL_RESULTS.md) now records the preregistered held-out evaluation. The test is permanently consumed; earlier statements below about untouched/test-unused status describe their historical checkpoint only. Models and previous machine-readable results are preserved.
+
 28 November 2026 (Asia/Kolkata). Continues GitHub 700737b on research/ml-first-compression. **Two real-data neural training runs, one fixed architecture, no additional variants. Final test untouched; C++, data/splits/preprocessing, forest and pruned tree remain unchanged.**
 
 ## Final research recommendation

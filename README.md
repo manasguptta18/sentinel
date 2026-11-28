@@ -2,7 +2,7 @@
 
 SENTINEL now follows **ML first, C++ later**. The objective is to reduce the size and CPU/RAM requirements of a network intrusion-detection model while minimizing detection-quality loss. The initial ML task is binary classification: normal versus malicious.
 
-Current branch: **research/ml-first-compression**. Current work is a completed bounded direct-MLP/RF-distillation comparison using frozen data and preprocessing. **Two equal-size neural runs did not replace the leading pruned Decision Tree. The final test remains untouched; no C++, split, preprocessing or dataset changes.**
+Current branch: **research/ml-first-compression**. **Model selection is complete:** 179-node pruned Decision Tree at probability>=0.6. The preregistered final 50,693-row evaluation achieved 91.81% malicious recall and 4.73% FPR, passing both frozen research targets. **The final test is now permanently consumed.** No models/thresholds, C++, splits or preprocessing changed after inspection.
 
 ## Research recommendation
 
@@ -10,7 +10,9 @@ The UNSW publisher download returned403. We acquired **corroborated alternative 
 
 N-BaIoT is a useful secondary neural/device benchmark. NF-UNSW-NB15-v2, corrected CICIDS2017 and CICIoT2023 have different representation, balance, size and leakage tradeoffs. None guarantees independent real-world detection quality. Published/reference counts are not locally measured data-quality results.
 
-- [Latest bounded neural comparison, Fuzzers diagnosis and final recommendation](docs/ml-research/NEURAL_RESULTS.md)
+- [Final held-out results, all failures, frozen model and laptop benchmark commands](docs/ml-research/FINAL_RESULTS.md)
+- [Pre-test freeze and trusted artifact kit](docs/ml-research/FINAL_FREEZE.md)
+- [Earlier bounded neural comparison, Fuzzers diagnosis and recommendation](docs/ml-research/NEURAL_RESULTS.md)
 - [Small-model tuning, trade-offs and local commands](docs/ml-research/TUNING_RESULTS.md)
 - [Original baseline quality/resources, selection and local commands](docs/ml-research/BASELINE_RESULTS.md)
 - [Measured acquisition, quality audit, actual rows and local commands](docs/ml-research/UNSW_DATA_AUDIT.md)
@@ -28,7 +30,7 @@ The 28-feature engine, tests/build/workflow and all historical branches/data/res
 
 The [previous README and local C++ commands](https://github.com/manasguptta18/sentinel/blob/a53714c1f7e9339a73f3999f6ae57fab267b6414/README.md), older raw-data investigations, actual laptop measurements and experimental results remain available. The proposed isolated lab and raw-PCAP acquisition path are paused. Historical consumed tests stay consumed.
 
-## Current data checkpoint and next task
+## Earlier data and baseline checkpoints
 
 A new label-blind input-group split contains156,357 training,50,623 validation and50,693 final-test rows. Exact raw and encoded input overlap is zero across partitions. The files have no session/device/time metadata, so contextual dependence and lab shortcuts remain possible.414 input patterns carry both binary labels; their original labels and all rows are preserved together. This is a limited prepared-table benchmark, not the official split or independent-network evidence.
 
@@ -36,14 +38,22 @@ The separate Python pipeline validates pinned sources and fits preprocessing onl
 
 The forest model is 9,365,321 bytes and uses 148.09 MiB peak inference-process RAM on the cloud machine; batch-one preprocessing+model median latency was 6.20 ms. The naturally compact tree is 222,217 bytes and has lower false alarms, but recall drops 1.76 percentage points. Both remain important comparisons. These are measured Python/cloud results, not laptop/live-C++ measurements or compression savings. Twenty tests pass, the 25 frozen files are unchanged, and final-test predictions remain zero. See the baseline report for full metrics, per-family misses, timing caveats and one local command block. Next: review the false-alarm/Fuzzers limitations before authorizing a new validation or compression task. C++ compatibility remains a later gate.
 
-## Latest compact-model finding
+## Earlier compact-model finding before final evaluation
 
 A 179-node pruned tree occupies 15,657 model bytes (22,649 including the shared preprocessor), versus9,365,321 model bytes for the unchanged RF. The predeclared recall>=90%/FPR<=5% rule selects threshold 0.6:91.90% malicious recall,4.51% FPR,93.22% accuracy. Its fresh cloud pipeline median latency is3.92ms and inference-process peak RAM130.61MiB, compared with7.26ms/148.14MiB for the original RF in the same round. Common Python/preprocessing costs limit practical savings.
 
 The same tree at 0.5 achieves95.45% recall versus RF 95.66%, but 9.98% FPR versus 9.38%; it is a useful high-recall alternative, not a pass of the earlier equivalence policy. No tested point achieved 95% recall with<=5% FPR. LR's best point has 91.36% recall/10.46% FPR and does not meet the new gate. Detailed family/source/group harms and all 112 results are published. 29 tests pass and all 25 frozen C++/build/test/workflow hashes match. See the latest report before choosing an operating budget or considering RF compression.
 
-## Bounded neural result: keep the pruned tree
+## Earlier bounded neural result: keep the pruned tree
 
 Both MLPs use 196→32→1 layers and 6337 active parameters, same seed/training weights and a 30-epoch maximum. Direct selected epoch 16 after 21 epochs; distilled selected epoch 28 after 30. KD uses equal hard-label/teacher-probability targets on training rows only. Direct/KD accuracy92.57%/92.85%,recall92.99%/93.20%,FPR 8.15%/7.77% at 0.5. At 0.6, recalls 89.26%/89.86% miss the 90% target despite lower FPR. No tested neural threshold passed both recall>=90% andFPR<=5%.
 
 Tree@0.6 remains the final research recommendation: 15,657 model bytes versus 108,587 for either MLP, 91.90% recall/4.51% FPR. Fresh pipeline p50 is3.41ms for Tree,3.34/3.35ms for MLPs; peak RSS about130.9MiB for all, so no meaningful compact-pipeline speed/RAM advantage is established. Distillation improves aggregate results modestly but Fuzzers recall at 0.5 is63.69% versus direct63.75%; it did not solve that weakness. These are cloud validation results, not production/laptop or final-test evidence. 38 tests pass; preserved models/history/frozen C++ and data hashes verified.
+
+## Final frozen-model checkpoint
+
+Held-out selected-tree metrics:accuracy93.07%,precision97.13%,recall91.81%,F194.40%,macro-F192.66%,FPR4.73%. Confusion matrix[[17595,874],[2639,29585]]. Test support:18,469 Normal,32,224 malicious. Selection was published before test access in e21b54b; no retuning or replacement followed. Test is permanently consumed.
+
+The pass is limited: Fuzzers recall54.06%, source-stratum FPR3.18%/7.10%, missing independent session/device identities and related native histories still constrain generalization. No production/whole-IDS/C++/IPv6 certification is implied. Selected15,657-byte model plus6992-byte preprocessor is frozen. Fresh cloud pipeline batch1 median4.08ms and130.85MiB peak process RAM reflect Python/preprocessing overhead; they are not laptop measurements.
+
+A 1.67 MB trusted kit now ships in repro/sentinel-final-benchmark-kit.tar.xz with all nine pretrained models, preprocessor and 2048-row validation-only workload. No dataset download/retraining/test access is needed for laptop resource reproduction. See the final report's simple commands and SHA256 verification. 47 tests pass; 25 C++/build/test/workflow blobs and earlier source/artifacts remain unchanged. The next task is laptop resource validation, not further selection on this test.

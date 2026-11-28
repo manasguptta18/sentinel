@@ -90,5 +90,12 @@ class FrozenFinalContracts(unittest.TestCase):
                for node in ast.walk(tree) if isinstance(node,ast.Call)]
         self.assertFalse(set(calls)&forbidden)
 
+    def test_laptop_metadata_tolerates_missing_container_quota_files(self):
+        from ml import laptop_benchmark as laptop
+        with tempfile.TemporaryDirectory() as directory:
+            self.assertIsNone(laptop.optional_text(Path(directory)/'not-exposed'))
+            path=Path(directory)/'quota';path.write_text('max 100000\n')
+            self.assertEqual(laptop.optional_text(path),'max 100000')
+
 
 if __name__=='__main__':unittest.main()

@@ -1,0 +1,24 @@
+{
+  "class_counts": {
+    "0": 18469,
+    "1": 32224
+  },
+  "family_counts": {
+    "Analysis": 544,
+    "Backdoor": 469,
+    "DoS": 3299,
+    "Exploits": 9140,
+    "Fuzzers": 4756,
+    "Generic": 11017,
+    "Normal": 18469,
+    "Reconnaissance": 2674,
+    "Shellcode": 286,
+    "Worms": 39
+  },
+  "feature_matrix_sha256": "4b065cc1c06607d0219d066c0b25066466dc62a7663ae002addea6d5334a66a6",
+  "groups": 30761,
+  "labels_sha256_observed_after_freeze": "44696827a4ab5fc3c504b616204d1858260a6603203e6eb8bcd8321bdb1f52ef",
+  "raw_transform_matches_frozen_matrix_exactly": true,
+  "rows": 50693,
+  "source_label_alignment": true
+}

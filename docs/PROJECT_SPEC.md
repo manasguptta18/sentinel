@@ -2,11 +2,13 @@
 
 The objective is to significantly reduce the storage and computational requirements of a network intrusion-detection ML model with minimal loss of detection quality. Begin with **binary classification: normal versus malicious**, using prepared labelled feature tables and a reproducible Python research workflow. C++ integration is deferred.
 
-## Current scope: bounded neural feasibility comparison
+## Current scope: frozen research model and final evaluation complete
 
-One small MLP is trained directly and one equal-size MLP is distilled from the existing frozen RF, using existing splits/preprocessing. Teacher training targets use training rows only; validation selects checkpoints/thresholds. Preserve the pruned tree and all historical results. No final-test data, C++/preprocessing/split changes, new datasets or unplanned variants. [Neural results](ml-research/NEURAL_RESULTS.md) retain tree@0.6 as the current final research model recommendation: neither bounded MLP passes the declared recall/FPR target. Tree@0.5 remains a different high-recall alternative; neither is a deployment guarantee.
+Selected model is the179-node pruned Tree at threshold0.6. Models, thresholds and criteria were preregistered before one held-out evaluation:91.81% malicious recall and4.73% FPR on50693 rows pass the frozen90%/5% research gate. [Final report](ml-research/FINAL_RESULTS.md) publishes all comparisons/failures, per-family/source/group limitations and actual resources. **Test performance is now permanently consumed; no future training, model selection or threshold tuning may use it as fresh evidence.** C++ remains frozen; no post-test model or preprocessing changes occurred.
 
-The original [audit](ml-research/UNSW_DATA_AUDIT.md), [baseline](ml-research/BASELINE_RESULTS.md) and [compact tuning](ml-research/TUNING_RESULTS.md) evidence remains preserved. Publisher403 required corroborated alternative tables;257,673 total rows,42 inputs and196 unchanged encoded columns. Exact input-group separation is verified but original session/device/time independence is not established.
+A small trusted benchmark archive with pre-trained artifacts and a validation-only workload is the explicit delivery exception to previous no-model-binary Git exclusions. Laptop reproduction requires no data acquisition/training/test access. The exact pre-test evaluator/model/protocol remain pinned; a separate portable benchmark-only driver handles laptop metadata.
+
+Earlier [audit](ml-research/UNSW_DATA_AUDIT.md), [baseline](ml-research/BASELINE_RESULTS.md), [tuning](ml-research/TUNING_RESULTS.md) and [bounded neural](ml-research/NEURAL_RESULTS.md) evidence remains preserved. The final heldout pass does not establish independent-session/source/device or live input compatibility, and weak Fuzzers detection remains.
 
 [Current recommendation](ml-research/DATASET_RECOMMENDATION.md): the official UNSW-NB15 prepared training/testing pair is the most practical first benchmark, subject to source/file/label/leakage audit. N-BaIoT is a useful secondary neural/device study. Native features are not restricted to the frozen C++28 catalogue, raw-PCAP pairing or labelled IPv6 availability. Do not require an unnecessary packet-extraction project before studying compression.
 

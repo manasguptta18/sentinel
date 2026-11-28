@@ -1,0 +1,1669 @@
+{
+  "artifact_manifest_sha256": "877668c14b8adae0cab5814369f31d46b678e93ef3db7ddfc78e9e5b18e73bd1",
+  "records": {
+    "direct_mlp@0.5": {
+      "cpu_affinity": [
+        0
+      ],
+      "name": "point9",
+      "process_peak_RSS_MiB": 130.9375,
+      "rss_after_imports_MiB": 124.31640625,
+      "rss_after_model_preprocessor_load_MiB": 124.40234375,
+      "scopes": {
+        "model_batch_1": {
+          "aggregate_cpu_percent_one_core": 97.96371379363933,
+          "calls": 1280,
+          "latency_ms_max": 2.83724,
+          "latency_ms_min": 0.048056,
+          "latency_ms_p50": 0.052586999999999995,
+          "latency_ms_p95": 0.16773824999999995,
+          "median_cpu_us_per_row": 78.0836367187494,
+          "median_rows_per_second": 13641.156690506588,
+          "process_peak_RSS_MiB": 129.65234375,
+          "repeat_cpu_seconds": [
+            0.022335781,
+            0.019989410999999846,
+            0.016000337000000142,
+            0.020001576999999937,
+            0.015998305999999962
+          ],
+          "repeat_wall_seconds": [
+            0.02366286300093634,
+            0.018766737000987632,
+            0.017141811000328744,
+            0.01895730199976242,
+            0.01775735900082509
+          ],
+          "rows_per_repetition": 256,
+          "rss_after_workload_MiB": 129.65234375
+        },
+        "model_batch_256": {
+          "aggregate_cpu_percent_one_core": 94.71495960447675,
+          "calls": 40,
+          "latency_ms_max": 0.52977,
+          "latency_ms_min": 0.153297,
+          "latency_ms_p50": 0.192774,
+          "latency_ms_p95": 0.32383455,
+          "median_cpu_us_per_row": 0.0,
+          "median_rows_per_second": 1306997.6699843612,
+          "process_peak_RSS_MiB": 129.6796875,
+          "repeat_cpu_seconds": [
+            0.0,
+            0.003999368000000114,
+            0.0,
+            0.0,
+            0.003998043999999812
+          ],
+          "repeat_wall_seconds": [
+            0.001759675998982857,
+            0.002155612999558798,
+            0.0015234220009006094,
+            0.0015669500007788884,
+            0.0014380020002136007
+          ],
+          "rows_per_repetition": 2048,
+          "rss_after_workload_MiB": 129.6796875
+        },
+        "pipeline_batch_1": {
+          "aggregate_cpu_percent_one_core": 99.93937996996291,
+          "calls": 1280,
+          "latency_ms_max": 15.632118,
+          "latency_ms_min": 3.104171,
+          "latency_ms_p50": 4.3614235,
+          "latency_ms_p95": 7.640266949999999,
+          "median_cpu_us_per_row": 4668.310863281249,
+          "median_rows_per_second": 214.10246038154443,
+          "process_peak_RSS_MiB": 130.91796875,
+          "repeat_cpu_seconds": [
+            1.1950875809999997,
+            1.1159159989999998,
+            1.3390983360000002,
+            1.2999626310000005,
+            1.1190933870000004
+          ],
+          "repeat_wall_seconds": [
+            1.1956892020007217,
+            1.1185597750009038,
+            1.340190763999999,
+            1.2999124100006156,
+            1.1184871400000702
+          ],
+          "rows_per_repetition": 256,
+          "rss_after_workload_MiB": 130.91796875
+        },
+        "pipeline_batch_256": {
+          "aggregate_cpu_percent_one_core": 100.0189241701156,
+          "calls": 40,
+          "latency_ms_max": 16.230983,
+          "latency_ms_min": 4.471749,
+          "latency_ms_p50": 7.232593,
+          "latency_ms_p95": 12.6748146,
+          "median_cpu_us_per_row": 33.297291015625504,
+          "median_rows_per_second": 30831.14875795887,
+          "process_peak_RSS_MiB": 130.9375,
+          "repeat_cpu_seconds": [
+            0.051998891000000214,
+            0.056000744000000324,
+            0.06819285200000103,
+            0.07580660199999834,
+            0.07200244000000033
+          ],
+          "repeat_wall_seconds": [
+            0.05017119299918704,
+            0.05743295200045395,
+            0.06642632799957937,
+            0.07723726800031727,
+            0.07267248500102141
+          ],
+          "rows_per_repetition": 2048,
+          "rss_after_workload_MiB": 130.9375
+        }
+      },
+      "test_arrays_opened": false,
+      "threadpools": [
+        {
+          "architecture": "SkylakeX",
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "threading_layer": "pthreads",
+          "user_api": "blas",
+          "version": "0.3.30"
+        },
+        {
+          "architecture": "SkylakeX",
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "threading_layer": "pthreads",
+          "user_api": "blas",
+          "version": "0.3.30"
+        },
+        {
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libgomp",
+          "user_api": "openmp",
+          "version": null
+        }
+      ],
+      "threshold": 0.5
+    },
+    "distilled_mlp@0.5": {
+      "cpu_affinity": [
+        0
+      ],
+      "name": "point10",
+      "process_peak_RSS_MiB": 130.9375,
+      "rss_after_imports_MiB": 124.30078125,
+      "rss_after_model_preprocessor_load_MiB": 124.38671875,
+      "scopes": {
+        "model_batch_1": {
+          "aggregate_cpu_percent_one_core": 98.34299967758757,
+          "calls": 1280,
+          "latency_ms_max": 0.465137,
+          "latency_ms_min": 0.046481,
+          "latency_ms_p50": 0.0515705,
+          "latency_ms_p95": 0.15586249999999996,
+          "median_cpu_us_per_row": 62.628136718750376,
+          "median_rows_per_second": 13876.412765078385,
+          "process_peak_RSS_MiB": 129.64453125,
+          "repeat_cpu_seconds": [
+            0.016032803000000095,
+            0.019961898000000033,
+            0.01999880300000001,
+            0.0160009539999999,
+            0.016001559
+          ],
+          "repeat_wall_seconds": [
+            0.01962239199929172,
+            0.01844857200012484,
+            0.019118353000521893,
+            0.015371182000308181,
+            0.016918179999265703
+          ],
+          "rows_per_repetition": 256,
+          "rss_after_workload_MiB": 129.64453125
+        },
+        "model_batch_256": {
+          "aggregate_cpu_percent_one_core": 96.76052813259125,
+          "calls": 40,
+          "latency_ms_max": 0.495319,
+          "latency_ms_min": 0.152047,
+          "latency_ms_p50": 0.17474800000000001,
+          "latency_ms_p95": 0.3565209999999999,
+          "median_cpu_us_per_row": 0.0,
+          "median_rows_per_second": 1336472.652152927,
+          "process_peak_RSS_MiB": 129.6796875,
+          "repeat_cpu_seconds": [
+            0.0,
+            0.0,
+            0.003998852999999913,
+            0.0,
+            0.004002097999999954
+          ],
+          "repeat_wall_seconds": [
+            0.0015323919997172197,
+            0.0023160159998951713,
+            0.0016050209997047205,
+            0.0013386970003921306,
+            0.0014766910007892875
+          ],
+          "rows_per_repetition": 2048,
+          "rss_after_workload_MiB": 129.6796875
+        },
+        "pipeline_batch_1": {
+          "aggregate_cpu_percent_one_core": 100.00650033951706,
+          "calls": 1280,
+          "latency_ms_max": 14.683336,
+          "latency_ms_min": 3.084117,
+          "latency_ms_p50": 4.36337,
+          "latency_ms_p95": 10.094416099999997,
+          "median_cpu_us_per_row": 4374.847605468753,
+          "median_rows_per_second": 228.44278244635453,
+          "process_peak_RSS_MiB": 130.91796875,
+          "repeat_cpu_seconds": [
+            1.1271445940000002,
+            1.0959853009999998,
+            1.1119146769999997,
+            1.1199609870000007,
+            2.0039076899999992
+          ],
+          "repeat_wall_seconds": [
+            1.1269380829999136,
+            1.0944930149998982,
+            1.111950620999778,
+            1.120630720999543,
+            2.004480985000555
+          ],
+          "rows_per_repetition": 256,
+          "rss_after_workload_MiB": 130.91796875
+        },
+        "pipeline_batch_256": {
+          "aggregate_cpu_percent_one_core": 100.64547063350726,
+          "calls": 40,
+          "latency_ms_max": 13.413528,
+          "latency_ms_min": 3.820616,
+          "latency_ms_p50": 5.6604785,
+          "latency_ms_p95": 10.388115699999998,
+          "median_cpu_us_per_row": 21.484777832031856,
+          "median_rows_per_second": 44661.05053889669,
+          "process_peak_RSS_MiB": 130.9375,
+          "repeat_cpu_seconds": [
+            0.07199834699999919,
+            0.04799912200000023,
+            0.03601019400000105,
+            0.043992335999998744,
+            0.04400082500000124
+          ],
+          "repeat_wall_seconds": [
+            0.06956097900001623,
+            0.04756652800097072,
+            0.03833834599936381,
+            0.041113606001090375,
+            0.045856512000682415
+          ],
+          "rows_per_repetition": 2048,
+          "rss_after_workload_MiB": 130.9375
+        }
+      },
+      "test_arrays_opened": false,
+      "threadpools": [
+        {
+          "architecture": "SkylakeX",
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "threading_layer": "pthreads",
+          "user_api": "blas",
+          "version": "0.3.30"
+        },
+        {
+          "architecture": "SkylakeX",
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "threading_layer": "pthreads",
+          "user_api": "blas",
+          "version": "0.3.30"
+        },
+        {
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libgomp",
+          "user_api": "openmp",
+          "version": null
+        }
+      ],
+      "threshold": 0.5
+    },
+    "dummy@0.5": {
+      "cpu_affinity": [
+        0
+      ],
+      "name": "point5",
+      "process_peak_RSS_MiB": 130.80859375,
+      "rss_after_imports_MiB": 124.30078125,
+      "rss_after_model_preprocessor_load_MiB": 124.36328125,
+      "scopes": {
+        "model_batch_1": {
+          "aggregate_cpu_percent_one_core": 100.51060368551464,
+          "calls": 1280,
+          "latency_ms_max": 2.317504,
+          "latency_ms_min": 0.118713,
+          "latency_ms_p50": 0.134571,
+          "latency_ms_p95": 0.3426084,
+          "median_cpu_us_per_row": 171.8851992187501,
+          "median_rows_per_second": 5711.44121255906,
+          "process_peak_RSS_MiB": 129.5234375,
+          "repeat_cpu_seconds": [
+            0.043999724999999934,
+            0.043998583000000036,
+            0.044002611000000025,
+            0.04799152800000006,
+            0.048001790999999905
+          ],
+          "repeat_wall_seconds": [
+            0.046159298999555176,
+            0.044319958999039955,
+            0.0435124329997052,
+            0.048022001999925124,
+            0.0448223120001785
+          ],
+          "rows_per_repetition": 256,
+          "rss_after_workload_MiB": 129.5234375
+        },
+        "model_batch_256": {
+          "aggregate_cpu_percent_one_core": 95.31228617477446,
+          "calls": 40,
+          "latency_ms_max": 0.714444,
+          "latency_ms_min": 0.125595,
+          "latency_ms_p50": 0.1522615,
+          "latency_ms_p95": 0.38862964999999927,
+          "median_cpu_us_per_row": 0.0,
+          "median_rows_per_second": 1304878.3209124133,
+          "process_peak_RSS_MiB": 129.54296875,
+          "repeat_cpu_seconds": [
+            0.004029822000000127,
+            0.0,
+            0.0,
+            0.004021813000000041,
+            0.0
+          ],
+          "repeat_wall_seconds": [
+            0.0015694949997850927,
+            0.0013978110000607558,
+            0.0014188940003805328,
+            0.0020629270002245903,
+            0.0019985090002592187
+          ],
+          "rows_per_repetition": 2048,
+          "rss_after_workload_MiB": 129.54296875
+        },
+        "pipeline_batch_1": {
+          "aggregate_cpu_percent_one_core": 99.325997884259,
+          "calls": 1280,
+          "latency_ms_max": 91.307767,
+          "latency_ms_min": 3.120977,
+          "latency_ms_p50": 4.1545000000000005,
+          "latency_ms_p95": 6.791345049999997,
+          "median_cpu_us_per_row": 4705.471726562502,
+          "median_rows_per_second": 211.71009452407066,
+          "process_peak_RSS_MiB": 130.7890625,
+          "repeat_cpu_seconds": [
+            1.2158966719999997,
+            1.2046007620000005,
+            1.2196316549999997,
+            1.091978064,
+            1.0905417019999994
+          ],
+          "repeat_wall_seconds": [
+            1.2132438340013323,
+            1.2092007259998354,
+            1.2545942120013933,
+            1.0912632450017554,
+            1.0938579199992091
+          ],
+          "rows_per_repetition": 256,
+          "rss_after_workload_MiB": 130.7890625
+        },
+        "pipeline_batch_256": {
+          "aggregate_cpu_percent_one_core": 100.22958056516525,
+          "calls": 40,
+          "latency_ms_max": 7.784423,
+          "latency_ms_min": 3.611241,
+          "latency_ms_p50": 4.767735,
+          "latency_ms_p95": 7.43900945,
+          "median_cpu_us_per_row": 17.581037597656344,
+          "median_rows_per_second": 54171.110722138736,
+          "process_peak_RSS_MiB": 130.80859375,
+          "repeat_cpu_seconds": [
+            0.04798806099999986,
+            0.04400323499999992,
+            0.036005965000000195,
+            0.03599929000000035,
+            0.03599716299999933
+          ],
+          "repeat_wall_seconds": [
+            0.04624563399920589,
+            0.0443469539986836,
+            0.03562954000153695,
+            0.035507361999407294,
+            0.037806128999363864
+          ],
+          "rows_per_repetition": 2048,
+          "rss_after_workload_MiB": 130.80859375
+        }
+      },
+      "test_arrays_opened": false,
+      "threadpools": [
+        {
+          "architecture": "SkylakeX",
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "threading_layer": "pthreads",
+          "user_api": "blas",
+          "version": "0.3.30"
+        },
+        {
+          "architecture": "SkylakeX",
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "threading_layer": "pthreads",
+          "user_api": "blas",
+          "version": "0.3.30"
+        },
+        {
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libgomp",
+          "user_api": "openmp",
+          "version": null
+        }
+      ],
+      "threshold": 0.5
+    },
+    "forest@0.5": {
+      "cpu_affinity": [
+        0
+      ],
+      "name": "point3",
+      "process_peak_RSS_MiB": 148.37890625,
+      "rss_after_imports_MiB": 124.28125,
+      "rss_after_model_preprocessor_load_MiB": 141.9375,
+      "scopes": {
+        "model_batch_1": {
+          "aggregate_cpu_percent_one_core": 99.9336579218615,
+          "calls": 1280,
+          "latency_ms_max": 78.404121,
+          "latency_ms_min": 2.622693,
+          "latency_ms_p50": 3.5525634999999998,
+          "latency_ms_p95": 5.739128099999999,
+          "median_cpu_us_per_row": 3918.876851562501,
+          "median_rows_per_second": 254.5306548530428,
+          "process_peak_RSS_MiB": 147.3828125,
+          "repeat_cpu_seconds": [
+            0.9771446179999999,
+            0.9239921280000001,
+            1.0032324740000003,
+            1.0278675709999998,
+            1.0639928440000004
+          ],
+          "repeat_wall_seconds": [
+            0.9797454000017751,
+            0.9235347490011918,
+            1.005772763001005,
+            1.0286463060001552,
+            1.0618472200003453
+          ],
+          "rows_per_repetition": 256,
+          "rss_after_workload_MiB": 147.3828125
+        },
+        "model_batch_256": {
+          "aggregate_cpu_percent_one_core": 101.01963407174136,
+          "calls": 40,
+          "latency_ms_max": 10.786357,
+          "latency_ms_min": 4.900914,
+          "latency_ms_p50": 6.1498975,
+          "latency_ms_p95": 7.885656549999998,
+          "median_cpu_us_per_row": 25.38523730468735,
+          "median_rows_per_second": 40732.52108960575,
+          "process_peak_RSS_MiB": 147.38671875,
+          "repeat_cpu_seconds": [
+            0.048018621999999844,
+            0.04798241900000022,
+            0.05200448300000016,
+            0.05198896599999969,
+            0.05600038499999993
+          ],
+          "repeat_wall_seconds": [
+            0.04855508900072891,
+            0.04822173699903942,
+            0.05193321200022183,
+            0.05027923499983444,
+            0.054421737000666326
+          ],
+          "rows_per_repetition": 2048,
+          "rss_after_workload_MiB": 147.38671875
+        },
+        "pipeline_batch_1": {
+          "aggregate_cpu_percent_one_core": 99.97139156544318,
+          "calls": 1280,
+          "latency_ms_max": 51.894457,
+          "latency_ms_min": 5.796639,
+          "latency_ms_p50": 7.3040035,
+          "latency_ms_p95": 10.344863499999999,
+          "median_cpu_us_per_row": 7733.983312499998,
+          "median_rows_per_second": 129.21456333597754,
+          "process_peak_RSS_MiB": 148.359375,
+          "repeat_cpu_seconds": [
+            2.0035256230000007,
+            1.9798997279999995,
+            1.9839056900000003,
+            1.9506911749999993,
+            1.9671489530000006
+          ],
+          "repeat_wall_seconds": [
+            2.000841778000904,
+            1.9830765780006914,
+            1.9812008289991354,
+            1.9525660170002084,
+            1.9703147689997422
+          ],
+          "rows_per_repetition": 256,
+          "rss_after_workload_MiB": 148.359375
+        },
+        "pipeline_batch_256": {
+          "aggregate_cpu_percent_one_core": 100.10260304959593,
+          "calls": 40,
+          "latency_ms_max": 25.790953,
+          "latency_ms_min": 8.408644,
+          "latency_ms_p50": 10.345216,
+          "latency_ms_p95": 16.938546399999975,
+          "median_cpu_us_per_row": 42.58054931640526,
+          "median_rows_per_second": 23722.85936340524,
+          "process_peak_RSS_MiB": 148.37890625,
+          "repeat_cpu_seconds": [
+            0.08799213400000028,
+            0.08400179500000249,
+            0.12079709600000044,
+            0.08720496499999797,
+            0.08399993100000103
+          ],
+          "repeat_wall_seconds": [
+            0.08885917000043264,
+            0.08407884900043427,
+            0.12202297499970882,
+            0.0863302340003429,
+            0.08222910699987551
+          ],
+          "rows_per_repetition": 2048,
+          "rss_after_workload_MiB": 148.37890625
+        }
+      },
+      "test_arrays_opened": false,
+      "threadpools": [
+        {
+          "architecture": "SkylakeX",
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "threading_layer": "pthreads",
+          "user_api": "blas",
+          "version": "0.3.30"
+        },
+        {
+          "architecture": "SkylakeX",
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "threading_layer": "pthreads",
+          "user_api": "blas",
+          "version": "0.3.30"
+        },
+        {
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libgomp",
+          "user_api": "openmp",
+          "version": null
+        }
+      ],
+      "threshold": 0.5
+    },
+    "forest@0.7": {
+      "cpu_affinity": [
+        0
+      ],
+      "name": "point4",
+      "process_peak_RSS_MiB": 148.37109375,
+      "rss_after_imports_MiB": 124.28515625,
+      "rss_after_model_preprocessor_load_MiB": 141.9375,
+      "scopes": {
+        "model_batch_1": {
+          "aggregate_cpu_percent_one_core": 99.97666044340642,
+          "calls": 1280,
+          "latency_ms_max": 15.374122,
+          "latency_ms_min": 2.603216,
+          "latency_ms_p50": 3.5074449999999997,
+          "latency_ms_p95": 8.74712435,
+          "median_cpu_us_per_row": 3749.7941875000024,
+          "median_rows_per_second": 266.0824059683288,
+          "process_peak_RSS_MiB": 147.37890625,
+          "repeat_cpu_seconds": [
+            0.9069789489999998,
+            1.5319842769999998,
+            1.079969179,
+            0.9599473120000006,
+            0.9599153869999997
+          ],
+          "repeat_wall_seconds": [
+            0.9083817979990272,
+            1.5311819830003515,
+            1.0805494060005003,
+            0.9578436470001179,
+            0.9621079570006259
+          ],
+          "rows_per_repetition": 256,
+          "rss_after_workload_MiB": 147.37890625
+        },
+        "model_batch_256": {
+          "aggregate_cpu_percent_one_core": 100.19870470142112,
+          "calls": 40,
+          "latency_ms_max": 9.490355,
+          "latency_ms_min": 4.481739,
+          "latency_ms_p50": 6.5566885,
+          "latency_ms_p95": 8.9639425,
+          "median_cpu_us_per_row": 25.38552343749967,
+          "median_rows_per_second": 38292.941073261776,
+          "process_peak_RSS_MiB": 147.38671875,
+          "repeat_cpu_seconds": [
+            0.05180092900000055,
+            0.05198955199999933,
+            0.044001860000000725,
+            0.05602888899999936,
+            0.06397124600000037
+          ],
+          "repeat_wall_seconds": [
+            0.05195976499999233,
+            0.05348244200104091,
+            0.04475063400059298,
+            0.05441274000077101,
+            0.06265583400090691
+          ],
+          "rows_per_repetition": 2048,
+          "rss_after_workload_MiB": 147.38671875
+        },
+        "pipeline_batch_1": {
+          "aggregate_cpu_percent_one_core": 99.535643676777,
+          "calls": 1280,
+          "latency_ms_max": 43.764997,
+          "latency_ms_min": 5.859393,
+          "latency_ms_p50": 7.8046555,
+          "latency_ms_p95": 13.92629685,
+          "median_cpu_us_per_row": 8495.617554687502,
+          "median_rows_per_second": 117.51789871389055,
+          "process_peak_RSS_MiB": 148.3515625,
+          "repeat_cpu_seconds": [
+            2.07109393,
+            2.0461150010000004,
+            2.421072755999999,
+            2.3352868330000014,
+            2.1748780940000003
+          ],
+          "repeat_wall_seconds": [
+            2.0699028330000147,
+            2.047846113999185,
+            2.460428504999072,
+            2.343421097000828,
+            2.1783915710002475
+          ],
+          "rows_per_repetition": 256,
+          "rss_after_workload_MiB": 148.3515625
+        },
+        "pipeline_batch_256": {
+          "aggregate_cpu_percent_one_core": 99.4760924571886,
+          "calls": 40,
+          "latency_ms_max": 18.765359,
+          "latency_ms_min": 8.52675,
+          "latency_ms_p50": 11.5162625,
+          "latency_ms_p95": 17.8705887,
+          "median_cpu_us_per_row": 48.82943164062452,
+          "median_rows_per_second": 20077.64952513715,
+          "process_peak_RSS_MiB": 148.37109375,
+          "repeat_cpu_seconds": [
+            0.09432041800000235,
+            0.10398473100000061,
+            0.10000267599999901,
+            0.08800259199999871,
+            0.10800041699999952
+          ],
+          "repeat_wall_seconds": [
+            0.09641054199892096,
+            0.10200397200060252,
+            0.10309239300113404,
+            0.08636616500007221,
+            0.10904113300057361
+          ],
+          "rows_per_repetition": 2048,
+          "rss_after_workload_MiB": 148.37109375
+        }
+      },
+      "test_arrays_opened": false,
+      "threadpools": [
+        {
+          "architecture": "SkylakeX",
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "threading_layer": "pthreads",
+          "user_api": "blas",
+          "version": "0.3.30"
+        },
+        {
+          "architecture": "SkylakeX",
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "threading_layer": "pthreads",
+          "user_api": "blas",
+          "version": "0.3.30"
+        },
+        {
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libgomp",
+          "user_api": "openmp",
+          "version": null
+        }
+      ],
+      "threshold": 0.7
+    },
+    "leaf16_tree@0.6": {
+      "cpu_affinity": [
+        0
+      ],
+      "name": "point8",
+      "process_peak_RSS_MiB": 131.33984375,
+      "rss_after_imports_MiB": 124.27734375,
+      "rss_after_model_preprocessor_load_MiB": 124.39453125,
+      "scopes": {
+        "model_batch_1": {
+          "aggregate_cpu_percent_one_core": 99.50621744870298,
+          "calls": 1280,
+          "latency_ms_max": 0.865482,
+          "latency_ms_min": 0.070786,
+          "latency_ms_p50": 0.0780615,
+          "latency_ms_p95": 0.24793889999999996,
+          "median_cpu_us_per_row": 109.38083203124953,
+          "median_rows_per_second": 8861.009629409982,
+          "process_peak_RSS_MiB": 130.1953125,
+          "repeat_cpu_seconds": [
+            0.02800273100000017,
+            0.032001565999999926,
+            0.023984632999999977,
+            0.028001112000000106,
+            0.028001492999999877
+          ],
+          "repeat_wall_seconds": [
+            0.02889061300083995,
+            0.03065525400052138,
+            0.025473923999015824,
+            0.02605875400149671,
+            0.029607673999635153
+          ],
+          "rows_per_repetition": 256,
+          "rss_after_workload_MiB": 130.1953125
+        },
+        "model_batch_256": {
+          "aggregate_cpu_percent_one_core": 88.2687009415799,
+          "calls": 40,
+          "latency_ms_max": 0.693524,
+          "latency_ms_min": 0.106186,
+          "latency_ms_p50": 0.155867,
+          "latency_ms_p95": 0.5574449499999998,
+          "median_cpu_us_per_row": 0.0,
+          "median_rows_per_second": 1164611.0638468014,
+          "process_peak_RSS_MiB": 130.20703125,
+          "repeat_cpu_seconds": [
+            0.0,
+            0.003997681999999836,
+            0.0,
+            0.004002384000000081,
+            0.0
+          ],
+          "repeat_wall_seconds": [
+            0.0013092820008751005,
+            0.002182325999456225,
+            0.0017585269997653086,
+            0.0022935190008865902,
+            0.0015196559998003067
+          ],
+          "rows_per_repetition": 2048,
+          "rss_after_workload_MiB": 130.20703125
+        },
+        "pipeline_batch_1": {
+          "aggregate_cpu_percent_one_core": 94.48178882856078,
+          "calls": 1280,
+          "latency_ms_max": 52.150285,
+          "latency_ms_min": 3.054361,
+          "latency_ms_p50": 4.4449905,
+          "latency_ms_p95": 9.3169635,
+          "median_cpu_us_per_row": 4499.95705859375,
+          "median_rows_per_second": 222.12966433891185,
+          "process_peak_RSS_MiB": 131.32421875,
+          "repeat_cpu_seconds": [
+            1.102916127,
+            1.1519698430000003,
+            1.151989007,
+            1.3911008519999992,
+            1.545224204000001
+          ],
+          "repeat_wall_seconds": [
+            1.1037648900000931,
+            1.1524800200004393,
+            1.150639900999522,
+            1.758854550000251,
+            1.547935423999661
+          ],
+          "rows_per_repetition": 256,
+          "rss_after_workload_MiB": 131.32421875
+        },
+        "pipeline_batch_256": {
+          "aggregate_cpu_percent_one_core": 100.96578680308224,
+          "calls": 40,
+          "latency_ms_max": 7.253937,
+          "latency_ms_min": 3.795521,
+          "latency_ms_p50": 4.7813045,
+          "latency_ms_p95": 6.0136399,
+          "median_cpu_us_per_row": 19.565223632812824,
+          "median_rows_per_second": 50059.33424326108,
+          "process_peak_RSS_MiB": 131.33984375,
+          "repeat_cpu_seconds": [
+            0.043923939999999106,
+            0.035998398000000265,
+            0.03600020800000081,
+            0.043961127999999405,
+            0.04006957800000066
+          ],
+          "repeat_wall_seconds": [
+            0.04338965499846381,
+            0.034639736000826815,
+            0.03802712000106112,
+            0.041072640000493266,
+            0.040911451000283705
+          ],
+          "rows_per_repetition": 2048,
+          "rss_after_workload_MiB": 131.33984375
+        }
+      },
+      "test_arrays_opened": false,
+      "threadpools": [
+        {
+          "architecture": "SkylakeX",
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "threading_layer": "pthreads",
+          "user_api": "blas",
+          "version": "0.3.30"
+        },
+        {
+          "architecture": "SkylakeX",
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "threading_layer": "pthreads",
+          "user_api": "blas",
+          "version": "0.3.30"
+        },
+        {
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libgomp",
+          "user_api": "openmp",
+          "version": null
+        }
+      ],
+      "threshold": 0.6
+    },
+    "optimized_logistic@0.5": {
+      "cpu_affinity": [
+        0
+      ],
+      "name": "point7",
+      "process_peak_RSS_MiB": 130.78515625,
+      "rss_after_imports_MiB": 124.29296875,
+      "rss_after_model_preprocessor_load_MiB": 124.36328125,
+      "scopes": {
+        "model_batch_1": {
+          "aggregate_cpu_percent_one_core": 100.51107557563576,
+          "calls": 1280,
+          "latency_ms_max": 2.928523,
+          "latency_ms_min": 0.04742,
+          "latency_ms_p50": 0.055622000000000005,
+          "latency_ms_p95": 0.8550624999999992,
+          "median_cpu_us_per_row": 177.52888671875021,
+          "median_rows_per_second": 5721.228834156755,
+          "process_peak_RSS_MiB": 129.5,
+          "repeat_cpu_seconds": [
+            0.043525598,
+            0.043995191000000045,
+            0.048006344000000034,
+            0.04799085100000022,
+            0.04544739500000006
+          ],
+          "repeat_wall_seconds": [
+            0.042736594999951194,
+            0.04474563199983095,
+            0.049018816998795955,
+            0.04667839899957471,
+            0.044621699998970143
+          ],
+          "rows_per_repetition": 256,
+          "rss_after_workload_MiB": 129.5
+        },
+        "model_batch_256": {
+          "aggregate_cpu_percent_one_core": 106.74070640210341,
+          "calls": 40,
+          "latency_ms_max": 1.184092,
+          "latency_ms_min": 0.061496,
+          "latency_ms_p50": 0.0757105,
+          "latency_ms_p95": 0.7744224999999991,
+          "median_cpu_us_per_row": 0.0,
+          "median_rows_per_second": 1310824.027725913,
+          "process_peak_RSS_MiB": 129.51953125,
+          "repeat_cpu_seconds": [
+            0.003996440000000323,
+            0.0,
+            0.004002414999999981,
+            0.0,
+            0.0
+          ],
+          "repeat_wall_seconds": [
+            0.002790159000142012,
+            0.0017806680007197428,
+            0.0008164039991243044,
+            0.0015623759991285624,
+            0.0005441180001071189
+          ],
+          "rows_per_repetition": 2048,
+          "rss_after_workload_MiB": 129.51953125
+        },
+        "pipeline_batch_1": {
+          "aggregate_cpu_percent_one_core": 99.93647404841239,
+          "calls": 1280,
+          "latency_ms_max": 18.219087,
+          "latency_ms_min": 3.063293,
+          "latency_ms_p50": 4.7647615,
+          "latency_ms_p95": 10.76379935,
+          "median_cpu_us_per_row": 4998.585636718751,
+          "median_rows_per_second": 199.77884668981622,
+          "process_peak_RSS_MiB": 130.76171875,
+          "repeat_cpu_seconds": [
+            1.950071349,
+            1.2796379230000001,
+            1.740809349,
+            1.1868523129999993,
+            1.1080505590000005
+          ],
+          "repeat_wall_seconds": [
+            1.9502117629999702,
+            1.2814169479988777,
+            1.7425281420000829,
+            1.1876605699999345,
+            1.1082224319998204
+          ],
+          "rows_per_repetition": 256,
+          "rss_after_workload_MiB": 130.76171875
+        },
+        "pipeline_batch_256": {
+          "aggregate_cpu_percent_one_core": 99.50917254943808,
+          "calls": 40,
+          "latency_ms_max": 7.475395,
+          "latency_ms_min": 3.777255,
+          "latency_ms_p50": 4.9517695,
+          "latency_ms_p95": 7.3228289,
+          "median_cpu_us_per_row": 19.55777099609413,
+          "median_rows_per_second": 51477.67702301848,
+          "process_peak_RSS_MiB": 130.78515625,
+          "repeat_cpu_seconds": [
+            0.04799608399999933,
+            0.040054315000000784,
+            0.03994642299999995,
+            0.044007820999999225,
+            0.03597999499999993
+          ],
+          "repeat_wall_seconds": [
+            0.04912641200098733,
+            0.03978423500120698,
+            0.037747910000689444,
+            0.04311747499923513,
+            0.03923448699970322
+          ],
+          "rows_per_repetition": 2048,
+          "rss_after_workload_MiB": 130.78515625
+        }
+      },
+      "test_arrays_opened": false,
+      "threadpools": [
+        {
+          "architecture": "SkylakeX",
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "threading_layer": "pthreads",
+          "user_api": "blas",
+          "version": "0.3.30"
+        },
+        {
+          "architecture": "SkylakeX",
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "threading_layer": "pthreads",
+          "user_api": "blas",
+          "version": "0.3.30"
+        },
+        {
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libgomp",
+          "user_api": "openmp",
+          "version": null
+        }
+      ],
+      "threshold": 0.5
+    },
+    "original_logistic@0.5": {
+      "cpu_affinity": [
+        0
+      ],
+      "name": "point6",
+      "process_peak_RSS_MiB": 130.796875,
+      "rss_after_imports_MiB": 124.3125,
+      "rss_after_model_preprocessor_load_MiB": 124.37890625,
+      "scopes": {
+        "model_batch_1": {
+          "aggregate_cpu_percent_one_core": 98.82700142006598,
+          "calls": 1280,
+          "latency_ms_max": 1.308136,
+          "latency_ms_min": 0.04784,
+          "latency_ms_p50": 0.0519195,
+          "latency_ms_p95": 0.14906044999999996,
+          "median_cpu_us_per_row": 62.504374999999484,
+          "median_rows_per_second": 13868.691553277291,
+          "process_peak_RSS_MiB": 129.515625,
+          "repeat_cpu_seconds": [
+            0.02400391600000007,
+            0.011996545999999997,
+            0.01600111999999987,
+            0.02000257400000005,
+            0.016000258000000045
+          ],
+          "repeat_wall_seconds": [
+            0.02279994600030477,
+            0.01395879700066871,
+            0.014441310999245616,
+            0.019390060000660014,
+            0.018458843000189518
+          ],
+          "rows_per_repetition": 256,
+          "rss_after_workload_MiB": 129.515625
+        },
+        "model_batch_256": {
+          "aggregate_cpu_percent_one_core": 137.24174347042344,
+          "calls": 40,
+          "latency_ms_max": 0.170549,
+          "latency_ms_min": 0.05842,
+          "latency_ms_p50": 0.06439,
+          "latency_ms_p95": 0.10659364999999998,
+          "median_cpu_us_per_row": 0.0,
+          "median_rows_per_second": 3457444.5590708028,
+          "process_peak_RSS_MiB": 129.53515625,
+          "repeat_cpu_seconds": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0039989760000000985
+          ],
+          "repeat_wall_seconds": [
+            0.0006601450004382059,
+            0.0006303469999693334,
+            0.0005441640005301451,
+            0.0004868180003541056,
+            0.000592345000768546
+          ],
+          "rows_per_repetition": 2048,
+          "rss_after_workload_MiB": 129.53515625
+        },
+        "pipeline_batch_1": {
+          "aggregate_cpu_percent_one_core": 99.3717453800069,
+          "calls": 1280,
+          "latency_ms_max": 107.742804,
+          "latency_ms_min": 3.00063,
+          "latency_ms_p50": 5.069248999999999,
+          "latency_ms_p95": 11.752333649999999,
+          "median_cpu_us_per_row": 6796.747312500001,
+          "median_rows_per_second": 147.0807068540371,
+          "process_peak_RSS_MiB": 130.7734375,
+          "repeat_cpu_seconds": [
+            1.090105363,
+            1.1930831060000004,
+            1.7998756399999998,
+            1.739967312,
+            2.0438574419999993
+          ],
+          "repeat_wall_seconds": [
+            1.09231536399966,
+            1.239191506001589,
+            1.798042597998574,
+            1.740540995999254,
+            2.046534963999875
+          ],
+          "rows_per_repetition": 256,
+          "rss_after_workload_MiB": 130.7734375
+        },
+        "pipeline_batch_256": {
+          "aggregate_cpu_percent_one_core": 99.46603560141804,
+          "calls": 40,
+          "latency_ms_max": 19.275446,
+          "latency_ms_min": 5.129888,
+          "latency_ms_p50": 9.2025995,
+          "latency_ms_p95": 13.885794499999987,
+          "median_cpu_us_per_row": 36.068722167968865,
+          "median_rows_per_second": 27002.990673887864,
+          "process_peak_RSS_MiB": 130.796875,
+          "repeat_cpu_seconds": [
+            0.07200392800000088,
+            0.09031164099999955,
+            0.07386874300000024,
+            0.07190403200000084,
+            0.07992174600000013
+          ],
+          "repeat_wall_seconds": [
+            0.0735175049994723,
+            0.08941352799956803,
+            0.07584345099894563,
+            0.07201309499941999,
+            0.07930546900024638
+          ],
+          "rows_per_repetition": 2048,
+          "rss_after_workload_MiB": 130.796875
+        }
+      },
+      "test_arrays_opened": false,
+      "threadpools": [
+        {
+          "architecture": "SkylakeX",
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "threading_layer": "pthreads",
+          "user_api": "blas",
+          "version": "0.3.30"
+        },
+        {
+          "architecture": "SkylakeX",
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "threading_layer": "pthreads",
+          "user_api": "blas",
+          "version": "0.3.30"
+        },
+        {
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libgomp",
+          "user_api": "openmp",
+          "version": null
+        }
+      ],
+      "threshold": 0.5
+    },
+    "original_tree@0.5": {
+      "cpu_affinity": [
+        0
+      ],
+      "name": "point2",
+      "process_peak_RSS_MiB": 131.0625,
+      "rss_after_imports_MiB": 124.30859375,
+      "rss_after_model_preprocessor_load_MiB": 124.43359375,
+      "scopes": {
+        "model_batch_1": {
+          "aggregate_cpu_percent_one_core": 99.17099598620644,
+          "calls": 1280,
+          "latency_ms_max": 0.875154,
+          "latency_ms_min": 0.071214,
+          "latency_ms_p50": 0.0765305,
+          "latency_ms_p95": 0.21990919999999997,
+          "median_cpu_us_per_row": 103.74471093750007,
+          "median_rows_per_second": 9600.71885376192,
+          "process_peak_RSS_MiB": 129.94140625,
+          "repeat_cpu_seconds": [
+            0.02655864600000002,
+            0.023997838000000105,
+            0.024001755999999874,
+            0.02836452700000014,
+            0.02735283799999988
+          ],
+          "repeat_wall_seconds": [
+            0.027904364998903475,
+            0.02286788799938222,
+            0.025218525999662234,
+            0.028709173999232007,
+            0.02666467000017292
+          ],
+          "rows_per_repetition": 256,
+          "rss_after_workload_MiB": 129.94140625
+        },
+        "model_batch_256": {
+          "aggregate_cpu_percent_one_core": 71.10112704273281,
+          "calls": 40,
+          "latency_ms_max": 0.390692,
+          "latency_ms_min": 0.100796,
+          "latency_ms_p50": 0.11893200000000001,
+          "latency_ms_p95": 0.24849954999999999,
+          "median_cpu_us_per_row": 0.0,
+          "median_rows_per_second": 1938668.7745048688,
+          "process_peak_RSS_MiB": 129.94921875,
+          "repeat_cpu_seconds": [
+            0.0,
+            0.0,
+            0.003996887999999865,
+            0.0,
+            0.0
+          ],
+          "repeat_wall_seconds": [
+            0.0010616370000207098,
+            0.0015349460009019822,
+            0.0010298630004399456,
+            0.0010563949999777833,
+            0.0009385720004502218
+          ],
+          "rows_per_repetition": 2048,
+          "rss_after_workload_MiB": 129.94921875
+        },
+        "pipeline_batch_1": {
+          "aggregate_cpu_percent_one_core": 99.8154896994672,
+          "calls": 1280,
+          "latency_ms_max": 18.029631,
+          "latency_ms_min": 3.002179,
+          "latency_ms_p50": 4.100007,
+          "latency_ms_p95": 6.17286,
+          "median_cpu_us_per_row": 4335.825019531251,
+          "median_rows_per_second": 230.1746945818504,
+          "process_peak_RSS_MiB": 131.046875,
+          "repeat_cpu_seconds": [
+            1.1001486359999997,
+            1.0930303440000002,
+            1.1099712050000003,
+            1.139906301,
+            1.1277017850000002
+          ],
+          "repeat_wall_seconds": [
+            1.1043517830003111,
+            1.0971111290000408,
+            1.1121987170008651,
+            1.1419338700015942,
+            1.1254603950001183
+          ],
+          "rows_per_repetition": 256,
+          "rss_after_workload_MiB": 131.046875
+        },
+        "pipeline_batch_256": {
+          "aggregate_cpu_percent_one_core": 100.583835191171,
+          "calls": 40,
+          "latency_ms_max": 9.522833,
+          "latency_ms_min": 3.948937,
+          "latency_ms_p50": 5.844169,
+          "latency_ms_p95": 8.4495833,
+          "median_cpu_us_per_row": 23.480998046874948,
+          "median_rows_per_second": 44540.20007422042,
+          "process_peak_RSS_MiB": 131.0625,
+          "repeat_cpu_seconds": [
+            0.06060393300000033,
+            0.05124898799999933,
+            0.04400140700000055,
+            0.039989041000000114,
+            0.04808908399999989
+          ],
+          "repeat_wall_seconds": [
+            0.06014127799971902,
+            0.05178218600121909,
+            0.04396600899963232,
+            0.0406461490001675,
+            0.045980934000908746
+          ],
+          "rows_per_repetition": 2048,
+          "rss_after_workload_MiB": 131.0625
+        }
+      },
+      "test_arrays_opened": false,
+      "threadpools": [
+        {
+          "architecture": "SkylakeX",
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "threading_layer": "pthreads",
+          "user_api": "blas",
+          "version": "0.3.30"
+        },
+        {
+          "architecture": "SkylakeX",
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "threading_layer": "pthreads",
+          "user_api": "blas",
+          "version": "0.3.30"
+        },
+        {
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libgomp",
+          "user_api": "openmp",
+          "version": null
+        }
+      ],
+      "threshold": 0.5
+    },
+    "selected_tree@0.5": {
+      "cpu_affinity": [
+        0
+      ],
+      "name": "point1",
+      "process_peak_RSS_MiB": 130.8671875,
+      "rss_after_imports_MiB": 124.296875,
+      "rss_after_model_preprocessor_load_MiB": 124.421875,
+      "scopes": {
+        "model_batch_1": {
+          "aggregate_cpu_percent_one_core": 99.38212590095945,
+          "calls": 1280,
+          "latency_ms_max": 3.902239,
+          "latency_ms_min": 0.070294,
+          "latency_ms_p50": 0.07882449999999999,
+          "latency_ms_p95": 0.33717804999999984,
+          "median_cpu_us_per_row": 124.87858203124972,
+          "median_rows_per_second": 7789.818998761697,
+          "process_peak_RSS_MiB": 129.73046875,
+          "repeat_cpu_seconds": [
+            0.040000570999999985,
+            0.031657955000000015,
+            0.03196891699999993,
+            0.028001779000000004,
+            0.04794133199999995
+          ],
+          "repeat_wall_seconds": [
+            0.03974415899938322,
+            0.03286340799968457,
+            0.028981198000110453,
+            0.02939451900056156,
+            0.04970368800059077
+          ],
+          "rows_per_repetition": 256,
+          "rss_after_workload_MiB": 129.73046875
+        },
+        "model_batch_256": {
+          "aggregate_cpu_percent_one_core": 100.08574234208174,
+          "calls": 40,
+          "latency_ms_max": 2.49269,
+          "latency_ms_min": 0.111444,
+          "latency_ms_p50": 0.16428700000000002,
+          "latency_ms_p95": 1.67345565,
+          "median_cpu_us_per_row": 2.3331152343749726,
+          "median_rows_per_second": 641224.5387279361,
+          "process_peak_RSS_MiB": 129.73828125,
+          "repeat_cpu_seconds": [
+            0.004896778999999851,
+            0.0031003150000001867,
+            0.004778219999999944,
+            0.007226114999999922,
+            0.0
+          ],
+          "repeat_wall_seconds": [
+            0.0027151949998369673,
+            0.0031938889987941366,
+            0.003970607000155724,
+            0.007421872000122676,
+            0.0026827309993677773
+          ],
+          "rows_per_repetition": 2048,
+          "rss_after_workload_MiB": 129.73828125
+        },
+        "pipeline_batch_1": {
+          "aggregate_cpu_percent_one_core": 99.57157635850048,
+          "calls": 1280,
+          "latency_ms_max": 38.598555,
+          "latency_ms_min": 3.008975,
+          "latency_ms_p50": 4.096114,
+          "latency_ms_p95": 5.714719049999999,
+          "median_cpu_us_per_row": 4228.91336328125,
+          "median_rows_per_second": 235.0687131100331,
+          "process_peak_RSS_MiB": 130.85546875,
+          "repeat_cpu_seconds": [
+            1.122878632,
+            1.073117614,
+            1.102637487,
+            1.082601821,
+            1.077300567
+          ],
+          "repeat_wall_seconds": [
+            1.1296944189998612,
+            1.0747356899992155,
+            1.1074283479993028,
+            1.08904326999982,
+            1.0811206739999761
+          ],
+          "rows_per_repetition": 256,
+          "rss_after_workload_MiB": 130.85546875
+        },
+        "pipeline_batch_256": {
+          "aggregate_cpu_percent_one_core": 99.79880129589394,
+          "calls": 40,
+          "latency_ms_max": 8.551833,
+          "latency_ms_min": 3.602946,
+          "latency_ms_p50": 4.6734225,
+          "latency_ms_p95": 8.0415573,
+          "median_cpu_us_per_row": 17.57794970703129,
+          "median_rows_per_second": 54789.921982057815,
+          "process_peak_RSS_MiB": 130.8671875,
+          "repeat_cpu_seconds": [
+            0.05198705500000056,
+            0.035782123999999804,
+            0.040003194999999714,
+            0.03599964100000008,
+            0.03569840400000057
+          ],
+          "repeat_wall_seconds": [
+            0.05255528799898457,
+            0.03798671100048523,
+            0.03697477700006857,
+            0.037379137000243645,
+            0.034976647000803496
+          ],
+          "rows_per_repetition": 2048,
+          "rss_after_workload_MiB": 130.8671875
+        }
+      },
+      "test_arrays_opened": false,
+      "threadpools": [
+        {
+          "architecture": "SkylakeX",
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "threading_layer": "pthreads",
+          "user_api": "blas",
+          "version": "0.3.30"
+        },
+        {
+          "architecture": "SkylakeX",
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "threading_layer": "pthreads",
+          "user_api": "blas",
+          "version": "0.3.30"
+        },
+        {
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libgomp",
+          "user_api": "openmp",
+          "version": null
+        }
+      ],
+      "threshold": 0.5
+    },
+    "selected_tree@0.6": {
+      "cpu_affinity": [
+        0
+      ],
+      "name": "point0",
+      "process_peak_RSS_MiB": 130.8515625,
+      "rss_after_imports_MiB": 124.28515625,
+      "rss_after_model_preprocessor_load_MiB": 124.40625,
+      "scopes": {
+        "model_batch_1": {
+          "aggregate_cpu_percent_one_core": 100.9751030393905,
+          "calls": 1280,
+          "latency_ms_max": 1.214178,
+          "latency_ms_min": 0.07049,
+          "latency_ms_p50": 0.076546,
+          "latency_ms_p95": 0.22771954999999994,
+          "median_cpu_us_per_row": 108.77114062500006,
+          "median_rows_per_second": 9545.801089724773,
+          "process_peak_RSS_MiB": 129.70703125,
+          "repeat_cpu_seconds": [
+            0.02787379599999995,
+            0.027845412000000014,
+            0.02400069199999999,
+            0.024000036000000113,
+            0.03416817399999994
+          ],
+          "repeat_wall_seconds": [
+            0.029137910998542793,
+            0.026818073998583714,
+            0.022651994000625564,
+            0.026169579999987036,
+            0.03177898400099366
+          ],
+          "rows_per_repetition": 256,
+          "rss_after_workload_MiB": 129.70703125
+        },
+        "model_batch_256": {
+          "aggregate_cpu_percent_one_core": 96.22135768871023,
+          "calls": 40,
+          "latency_ms_max": 0.595898,
+          "latency_ms_min": 0.110715,
+          "latency_ms_p50": 0.155491,
+          "latency_ms_p95": 0.3799710499999995,
+          "median_cpu_us_per_row": 0.0,
+          "median_rows_per_second": 1255778.39000268,
+          "process_peak_RSS_MiB": 129.72265625,
+          "repeat_cpu_seconds": [
+            0.0,
+            0.004015031000000002,
+            0.0,
+            0.0039610969999999135,
+            0.0
+          ],
+          "repeat_wall_seconds": [
+            0.001377266000417876,
+            0.001868720000857138,
+            0.0018031470008281758,
+            0.0016308609992847778,
+            0.0016093589983938728
+          ],
+          "rows_per_repetition": 2048,
+          "rss_after_workload_MiB": 129.72265625
+        },
+        "pipeline_batch_1": {
+          "aggregate_cpu_percent_one_core": 99.76385423447331,
+          "calls": 1280,
+          "latency_ms_max": 12.660087,
+          "latency_ms_min": 2.979913,
+          "latency_ms_p50": 4.0812935,
+          "latency_ms_p95": 5.994724749999999,
+          "median_cpu_us_per_row": 4284.169500000001,
+          "median_rows_per_second": 232.6574302358054,
+          "process_peak_RSS_MiB": 130.8359375,
+          "repeat_cpu_seconds": [
+            1.0967473920000002,
+            1.1240374959999997,
+            1.1215305860000004,
+            1.0773938239999996,
+            1.081217445
+          ],
+          "repeat_wall_seconds": [
+            1.1003302139997686,
+            1.1252904089997173,
+            1.1230891449995397,
+            1.0802911089995177,
+            1.084946820001278
+          ],
+          "rows_per_repetition": 256,
+          "rss_after_workload_MiB": 130.8359375
+        },
+        "pipeline_batch_256": {
+          "aggregate_cpu_percent_one_core": 99.83751223543585,
+          "calls": 40,
+          "latency_ms_max": 6.781182,
+          "latency_ms_min": 3.628317,
+          "latency_ms_p50": 4.753094,
+          "latency_ms_p95": 5.956564549999999,
+          "median_cpu_us_per_row": 19.417691894531558,
+          "median_rows_per_second": 53220.52937411618,
+          "process_peak_RSS_MiB": 130.8515625,
+          "repeat_cpu_seconds": [
+            0.03581537200000007,
+            0.040297854999999494,
+            0.035433650999999955,
+            0.040005969000000086,
+            0.03976743300000063
+          ],
+          "repeat_wall_seconds": [
+            0.03848139099864056,
+            0.03722978200130456,
+            0.03841997000017727,
+            0.03877218499837909,
+            0.038728329998775735
+          ],
+          "rows_per_repetition": 2048,
+          "rss_after_workload_MiB": 130.8515625
+        }
+      },
+      "test_arrays_opened": false,
+      "threadpools": [
+        {
+          "architecture": "SkylakeX",
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "threading_layer": "pthreads",
+          "user_api": "blas",
+          "version": "0.3.30"
+        },
+        {
+          "architecture": "SkylakeX",
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "threading_layer": "pthreads",
+          "user_api": "blas",
+          "version": "0.3.30"
+        },
+        {
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libgomp",
+          "user_api": "openmp",
+          "version": null
+        }
+      ],
+      "threshold": 0.6
+    }
+  },
+  "schema": "sentinel.frozen-benchmark-results.v1",
+  "test_access": false,
+  "workload_partition": "validation only"
+}

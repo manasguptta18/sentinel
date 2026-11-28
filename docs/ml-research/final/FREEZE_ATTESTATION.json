@@ -1,0 +1,12 @@
+{
+  "archive_sha256": "0f5703a80bb6a17f37a89e0f4e538738ee2569dd0c34164c9b4ff6e463814f51",
+  "artifact_manifest_sha256": "877668c14b8adae0cab5814369f31d46b678e93ef3db7ddfc78e9e5b18e73bd1",
+  "evaluation_code_sha256": "8ba86ae2344e8c82ab4c445302ef124bd62c11a820a2401280594483d21e5d99",
+  "freeze_commit": "e21b54b1777cc773a368d0b33f0567cacad7688a",
+  "freeze_tree": "db44f6a393a7a8178b7c3b9df4652e43bfcb55d0",
+  "protocol_sha256": "aee567d8d638dd0f5b118053b0be694692201ae5387e53d720cae7f9f0966c15",
+  "remote_parent": "bc293b08a4c582cc0b78552d484266d874fd3838",
+  "test_arrays_opened_at_attestation": false,
+  "verified_remote_commit_and_branch": true,
+  "verified_utc": "2026-11-28T12:13:28.099648+00:00"
+}

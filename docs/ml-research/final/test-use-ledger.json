@@ -1,0 +1,24 @@
+{
+  "completed_utc": "2026-11-28T12:13:34.679657+00:00",
+  "freeze_commit": "e21b54b1777cc773a368d0b33f0567cacad7688a",
+  "model_selection_changed": false,
+  "no_training_or_post_test_selection": true,
+  "operating_points": 11,
+  "permanently_consumed": true,
+  "protocol_sha256": "aee567d8d638dd0f5b118053b0be694692201ae5387e53d720cae7f9f0966c15",
+  "rows": 50693,
+  "score_hashes": {
+    "direct_mlp": "b1b2169ecdba21c3e51e3f24fd92c4260214fad3b637b4be99d67a52c475cfbb",
+    "distilled_mlp": "378e24931cff58264aae0371451a536b305cab7b52fe9ee3126d602c41d6821f",
+    "dummy": "445ff568cb289954de6c7d35b10b6d4b79943aec34b6dfd9acb7433d93ac4135",
+    "forest": "a72497c5e954212fcf9812c463dcebdf4d09ac073ac1b69454d8fd611bc13704",
+    "leaf16_tree": "e3c7abe4b7668d95e633aeadf5dc843ad5e64fc0c4f017354b59d865bc3b8e97",
+    "optimized_logistic": "99842fc0abd5832575506aa55d6042d57ab16d334571fa38f7e9dc36090afc8b",
+    "original_logistic": "234da1913392faa64c76b1c63724a4ef9d7f6704211a9b60798a39d6053c4a5f",
+    "original_tree": "12e9efc951ed88b5bbba6d74599f7a7bc6258cfc8a54fb6bdb9d9814d08d7f51",
+    "selected_tree": "69761da0c24d654cae7e1ac1cb3e139f9cc3ce3502687512ae85ef4b1f42dbda"
+  },
+  "started_utc": "2026-11-28T12:13:30.172784+00:00",
+  "status": "completed",
+  "unique_model_test_predictions": 9
+}

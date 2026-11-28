@@ -1,0 +1,45 @@
+{
+  "acceptance": {
+    "FPR_pass": true,
+    "joint_pass": true,
+    "recall_pass": true
+  },
+  "claim": "passes predefined numeric heldout point-estimate gate only; not session-independent real-world or deployment certification",
+  "freeze_commit": "e21b54b1777cc773a368d0b33f0567cacad7688a",
+  "metrics": {
+    "MCC": 0.8557012253829546,
+    "accuracy": 0.9307004911920778,
+    "balanced_accuracy": 0.9353909889490875,
+    "confusion_matrix": [
+      [
+        17595,
+        874
+      ],
+      [
+        2639,
+        29585
+      ]
+    ],
+    "f1": 0.9439560965493037,
+    "fnr": 0.08189548162859983,
+    "fpr": 0.047322540473225407,
+    "macro_f1": 0.9265939695210669,
+    "normal_f1": 0.9092318424928301,
+    "normal_precision": 0.8695759612533359,
+    "normal_recall": 0.9526774595267746,
+    "pr_auc_average_precision": 0.9906972183390794,
+    "pr_auc_trapezoidal": 0.9916945509638776,
+    "precision": 0.9713056896155488,
+    "recall": 0.9181045183714002,
+    "roc_auc": 0.9859604739789689,
+    "specificity": 0.9526774595267746,
+    "weighted_f1": 0.9313049958417304
+  },
+  "model_sha256": "031f4dd389fe6d3ec7bc7055f001cf5168e7058a98b90a38ddde2c2f46c81bd2",
+  "node_count": 179,
+  "selected": "selected_tree@0.6",
+  "selection_changed_after_test": false,
+  "test_is_permanently_consumed": true,
+  "test_rows": 50693,
+  "threshold": 0.6
+}

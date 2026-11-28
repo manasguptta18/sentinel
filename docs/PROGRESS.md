@@ -1,6 +1,6 @@
 # Progress
 
-Current milestone: bounded direct/distilled neural comparison complete on research/ml-first-compression; neither promoted, pruned tree retained; final test reserved. C++ is frozen at GitHub a53714c. Read ml-research/DATASET_RECOMMENDATION.md; all earlier entries below are preserved historical work.
+Current milestone: final179-node Tree@0.6 freeze and held-out evaluation complete; recall91.81%/FPR4.73% PASS. Test permanently consumed; C++ unchanged. C++ is frozen at GitHub a53714c. Read ml-research/DATASET_RECOMMENDATION.md; all earlier entries below are preserved historical work.
 
 ## 2026-11-25 · Phase 1
 
@@ -256,3 +256,15 @@ At0.5 direct/KD recall92.99%/93.20%,FPR8.15%/7.77%,macro-F1 .92073/.92362. At0.6
 Seven fresh cold-process benchmarks:each MLP108,587 serialized bytes vsTree15,657; pipeline p503.344/3.351ms vsTree3.412ms; all compact process peaks~130.9MiB. Shared Python/preprocessing floor prevents meaningful end-to-end neural advantage. Native backups/metadata included; optimizer/loss-history removal preserves exact predictions. Active weight bytes50,696 each, not a claim of minimal export.
 
 Fuzzers4938 rows:196 share exact input groups with Normal, insufficient to explain1793 KD misses. Direct/KD Fuzzers recall63.75%/63.69% at0.5, shared misses1531; KD gains259 but loses262 cases. Probability fidelity improves without Fuzzers-detection gain. No labels/features changed and no targeted tuning.38 tests and independent artifact/numeric/partition checks pass;25 C++/build/test/workflow hashes unchanged. [Full neural report](ml-research/NEURAL_RESULTS.md) and all40 point metrics/resource/history/teacher/diagnostic receipts published. No raw data, model binaries or row scores committed. Final test, C++, original artifacts and Git bundle remain preserved.
+
+## 2026-11-28 · Preregistered final held-out evaluation
+
+Continues bc293b0. Published immutable freeze e21b54b1777cc773a368d0b33f0567cacad7688a with exact selected Tree179@0.6,9 model artifacts/11 fixed points,metric/gate/label-integrity criteria,code and1.67MB trusted kit before test-array access. Protocol aee567d8d638dd0f5b118053b0be694692201ae5387e53d720cae7f9f0966c15. Remote commit/tree verified; attestation precedes test-access ledger.
+
+Final50693 rows (18469 Normal,32224 malicious),30761 input groups; matrix matches old preparation hash and labels/features independently match pinned source rows/unchanged preprocessor. No exclusions, rebalance, training, threshold/model changes. Selected recall .9181045183714002,FPR .047322540473225407 both PASS;accuracy .93070049,precision .97130569,F1 .94395610,macro-F1 .92659397,AP .99069722. Matrix[[17595,874],[2639,29585]].
+
+Fuzzers54.06% recall accounts2185/2639 misses; smaller source-stratum FPR7.10% exceeds aggregate5% target. Equal-pattern-weight macro-F189.61% vsrow92.66%. All comparator failures published; passing larger-leaf Tree/RF0.7 remain diagnostic, never substituted based on test. Ledger permanently consumed,9 model prediction vectors/11 operating points,selected unchanged.
+
+All11 fresh resource measurements use validation-only kit sample. Selected model15,657 bytes +6992 preprocessor,130.85MiB peak process,model-only batch1 p500.0765ms,pipeline p504.081/p955.995ms,CPU4.284ms/row,batch25619.42us/row. No meaningful Python pipeline gain over original Tree despite14.2x model-size reduction;RF9,365,321 bytes,148.38MiB,pipeline7.304ms. Cloud numbers,not laptop/live IDS.
+
+Trusted kit SHA2560f5703a80bb6a17f37a89e0f4e538738ee2569dd0c34164c9b4ff6e463814f51 published in GitHub repro/ and preserved in shared/downloads;no full datasets or test rows. Portable benchmark-only launcher smoke-tested;root quota files optional,models/evaluator unaffected.47 tests pass;25 C++/build/test/workflow blobs and old artifacts unchanged. [Final report](ml-research/FINAL_RESULTS.md),freeze,complete JSON/CSV/resource/ledger/verification receipts under ml-research/final/. Next:laptop resource receipt;no retuning on consumed test or C++ changes.
