@@ -1,0 +1,8 @@
+{
+  "classifier_refits": 0,
+  "final_test_access": false,
+  "model_hashes_unchanged": true,
+  "prediction_quality_changed": false,
+  "reason": "ru_maxrss can inherit pre-exec fork-parent high-water. Correct benchmark peak via current executable /proc/self/status VmHWM; rerecord every model under identical corrected measurement. Original fit ru_maxrss retained only as upper bound. All raw original rounds preserved outside Git.",
+  "training_executable_only_peak": "unavailable for original fits; do not claim the inherited maximum is model RAM"
+}

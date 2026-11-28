@@ -1,6 +1,6 @@
 # ML-first dataset recommendation
 
-**Checkpoint update:** The text below preserves the earlier research proposal. Acquisition, actual counts and a new pooled group protocol are now measured in [UNSW_DATA_AUDIT.md](UNSW_DATA_AUDIT.md); that report and its protocol.json supersede unexecuted acquisition/split proposals here. No classifier has been trained.
+**Checkpoint update:** The text below preserves the earlier research proposal. Acquisition, actual counts and a new pooled group protocol are now measured in [UNSW_DATA_AUDIT.md](UNSW_DATA_AUDIT.md); that report and its protocol.json supersede unexecuted acquisition/split proposals here. Subsequent authorized baseline training is recorded in [BASELINE_RESULTS.md](BASELINE_RESULTS.md); the final test remains reserved.
 
 28 November 2026 (Asia/Kolkata). Branch: `research/ml-first-compression`. **Research only: no dataset table was downloaded/audited locally, no model was trained and no C++ code changed.** Counts below are source/reference statistics, not new SENTINEL measurements.
 

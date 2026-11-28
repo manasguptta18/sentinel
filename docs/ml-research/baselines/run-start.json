@@ -1,0 +1,18 @@
+{
+  "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "cpu_quota": "200000 100000",
+  "fit_hardware": "cloud CPU; not laptop measurements",
+  "memory_limit_bytes": "8589934592",
+  "packages": {
+    "joblib": "1.5.3",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0"
+  },
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "protocol_sha256": "026cd1c6ab9c45d3f81efe13cb338c4181522b96b3cb92c292a704c771ce7271",
+  "python": "3.12.14",
+  "utc": "2026-11-28T10:01:51.298107+00:00"
+}

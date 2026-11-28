@@ -108,3 +108,12 @@ The user changes strategy to ML first/C++ later. Freeze engine source/build/test
 - Whitelist42 inputs; exclude id,attack_cat,label and source/split/group metadata. Fit only preprocessing on training. Native39 numeric/3 nominal inputs become196 float64 sparse columns; no silent dimension reduction.
 - Exact raw/encoded group disjointness is verified, but session/device/temporal independence is not reconstructible from these tables. ct_* context, lab TTL/sequence/service shortcuts and26 unexplained nonbinary FTP-login values remain limitations.
 - Preserve the C++ freeze and prior evidence. Keep a separate small ml/ module and tests; no workflow/source changes or classifier training. Four requested example rows are the sole new raw-record documentation exception. See [measured audit](ml-research/UNSW_DATA_AUDIT.md).
+
+## 2026-11-28 · Bounded baseline reference and measurements
+
+- Freeze four configurations, seed20261128, threshold>=.5 and selection envelope before fitting. Reuse original train-only preprocessing and all training rows; do not retune thresholds or inspect final-test performance.
+- Select64-tree RF as prepared-table reference by the frozen rule. Tree is a serious naturally small alternative but recall loss1.76 points exceeds one-point allowance. Neither9.38% RF nor7.38% Tree FPR is a deployment-quality guarantee. No artificial teacher enlargement or compression.
+- Publish per-family/source and inverse-pattern-frequency validation sensitivity, not aggregate accuracy alone. Explicitly retain ambiguous rows; group separation cannot establish session independence.
+- Measure identical fixed workloads, one thread/CPU affinity, separate inference processes; report full preprocessing/model pipeline and model-only costs. Fix batch-one coverage to span the whole workload, not a source/scenario prefix. Preserve original timings rather than cherry-pick the fastest round.
+- Use Linux VmHWM for current-executable peak inference RSS. ru_maxrss can carry fork-parent history across exec; retain original fit values only as labelled upper bounds and mark executable-only training peak unavailable. No quality refits were done for measurement corrections.
+- Full reproducible code/evidence: [baseline report](ml-research/BASELINE_RESULTS.md). Final-test performance stays reserved; no automatic move to compression.

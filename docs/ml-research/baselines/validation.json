@@ -1,0 +1,30 @@
+{
+  "all_four_model_hashes_unchanged_after_measurement_corrections": true,
+  "all_frozen_train_validation_and_preprocessor_hashes_match": true,
+  "final_test": {
+    "feature_or_label_arrays_opened_by_baseline_code": false,
+    "performance_consumed": false,
+    "predictions": 0,
+    "prior_history": "data audit QC only; preserved"
+  },
+  "frozen_cpp_build_test_workflow_blobs_unchanged": 25,
+  "independent_numpy_confusion_macroF1_and_average_precision_reconciliation": true,
+  "predeclared_selection_recomputed": {
+    "eligible": [
+      "forest",
+      "tree"
+    ],
+    "quality_anchor": "forest",
+    "selected": "forest",
+    "within_quality_envelope": [
+      "forest"
+    ]
+  },
+  "protocol_hash_matches_pre_fit_receipt": true,
+  "report_links_and_JSON_valid": true,
+  "unit_tests": {
+    "output": "test_cached_corruption_never_silently_overwrites_or_downloads (ml.test_unsw.PreparedData.test_cached_corruption_never_silently_overwrites_or_downloads) ... ok\ntest_existing_output_is_preserved (ml.test_unsw.PreparedData.test_existing_output_is_preserved) ... ok\ntest_groups_ignore_labels_ids_and_normalize_signed_zero (ml.test_unsw.PreparedData.test_groups_ignore_labels_ids_and_normalize_signed_zero) ... ok\ntest_loader_rejects_missing_unknown_and_inconsistent_labels (ml.test_unsw.PreparedData.test_loader_rejects_missing_unknown_and_inconsistent_labels) ... ok\ntest_preprocessor_serialization_preserves_names_and_values (ml.test_unsw.PreparedData.test_preprocessor_serialization_preserves_names_and_values) ... ok\ntest_source_normalization_is_only_bom_and_newlines (ml.test_unsw.PreparedData.test_source_normalization_is_only_bom_and_newlines) ... ok\ntest_split_is_deterministic_and_conflicting_duplicates_never_cross (ml.test_unsw.PreparedData.test_split_is_deterministic_and_conflicting_duplicates_never_cross) ... ok\ntest_train_only_statistics_and_unknown_categories (ml.test_unsw.PreparedData.test_train_only_statistics_and_unknown_categories) ... ok\ntest_whitelist_is42_and_forbidden_metadata_never_changes_transform (ml.test_unsw.PreparedData.test_whitelist_is42_and_forbidden_metadata_never_changes_transform) ... ok\ntest_attack_family_rate_is_recall_not_multiclass_accuracy (ml.test_baselines.BaselineContracts.test_attack_family_rate_is_recall_not_multiclass_accuracy) ... ok\ntest_average_precision_not_trapezoid_and_dummy_prevalence (ml.test_baselines.BaselineContracts.test_average_precision_not_trapezoid_and_dummy_prevalence) ... ok\ntest_bad_probabilities_rejected (ml.test_baselines.BaselineContracts.test_bad_probabilities_rejected) ... ok\ntest_batch_one_spans_full_workload_not_scenario_sorted_prefix (ml.test_baselines.BaselineContracts.test_batch_one_spans_full_workload_not_scenario_sorted_prefix) ... ok\ntest_confusion_rates_and_declared_threshold (ml.test_baselines.BaselineContracts.test_confusion_rates_and_declared_threshold) ... ok\ntest_input_corruption_is_rejected_before_training (ml.test_baselines.BaselineContracts.test_input_corruption_is_rejected_before_training) ... ok\ntest_memory_peak_uses_current_executable_not_inherited_rusage (ml.test_baselines.BaselineContracts.test_memory_peak_uses_current_executable_not_inherited_rusage) ... ok\ntest_no_test_artifact_can_enter_input_allowlist (ml.test_baselines.BaselineContracts.test_no_test_artifact_can_enter_input_allowlist) ... ok\ntest_predeclared_models_have_bounded_capacity (ml.test_baselines.BaselineContracts.test_predeclared_models_have_bounded_capacity) ... ok\ntest_selection_prefers_size_only_inside_quality_envelope (ml.test_baselines.BaselineContracts.test_selection_prefers_size_only_inside_quality_envelope) ... ok\ntest_weighted_metrics_use_inverse_pattern_multiplicity (ml.test_baselines.BaselineContracts.test_weighted_metrics_use_inverse_pattern_multiplicity) ... ok\n\n----------------------------------------------------------------------\nRan 20 tests in 0.158s\n\nOK\n",
+    "returncode": 0,
+    "tests_passed": 20
+  }
+}

@@ -1,5 +1,7 @@
 # Baselines and compression experiments to propose
 
+**Later checkpoint:** [BASELINE_RESULTS.md](BASELINE_RESULTS.md) now records authorized validation-only baseline training. Statements below about no models/training describe this earlier audit/proposal checkpoint. Source/split/preprocessing evidence remains frozen; final-test performance remains unused and no compression has been performed.
+
 28 November 2026. **No model fitting, pruning, distillation, quantization or performance benchmark was run.** These are proposed experiments for the prepared binary dataset recommended in [DATASET_RECOMMENDATION.md](DATASET_RECOMMENDATION.md). C++ remains frozen.
 
 ## Objective and comparison

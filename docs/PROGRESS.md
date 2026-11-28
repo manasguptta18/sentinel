@@ -1,6 +1,6 @@
 # Progress
 
-Current milestone: prepared UNSW acquisition/audit and train-only preprocessing complete on research/ml-first-compression. C++ is frozen at GitHub a53714c. Read ml-research/DATASET_RECOMMENDATION.md; all earlier entries below are preserved historical work.
+Current milestone: four bounded baseline fits and validation/resource comparison complete on research/ml-first-compression; final test reserved, no compression. C++ is frozen at GitHub a53714c. Read ml-research/DATASET_RECOMMENDATION.md; all earlier entries below are preserved historical work.
 
 ## 2026-11-25 · Phase 1
 
@@ -226,3 +226,13 @@ Continues remote b40620a. Publisher-linked SharePoint returned403; acquired revi
 A new frozen label-blind input-group split has156,357/50,623/50,693 training/validation/test rows and zero raw/encoded input overlap. It does not establish independent recordings: no session/device/time metadata, native contextual dependencies remain. All rows/labels retained. Train-only preprocessing produces196 CSR float64 columns. Two complete preprocessing runs yield identical assignment and matrix bytes. No classifier trained, test used for QC only. Nine new tests pass;56 CTest passes across four existing configurations,25 frozen blobs unchanged. No GitHub CI auto-trigger claimed.
 
 [Measured report, actual rows and local commands](ml-research/UNSW_DATA_AUDIT.md), [42-feature guide](ml-research/UNSW_FEATURE_GUIDE.md) and machine-readable evidence under ml-research/unsw-audit/. Next: separately authorized bounded baseline experiment with declared validation selection, then compression. C++/previous work preserved.
+
+## 2026-11-28 · Validation-only baseline experiment
+
+Continues GitHub65a2b77. Reused frozen split/preprocessor/caches; no downloads or preprocessing refit. Trained Dummy(prior), Logistic Regression(C1,lbfgs), depth/leaf-bounded Tree and64-tree bounded RF once each, one thread, seed20261128. Predeclared parameters/threshold/selection in ml-research/baselines/protocol.json before fitting. No test.npz/test-labels.npy access, test transformation or model predictions.
+
+RF selected: validation accuracy .93809, precision .94622, recall .95656, F1 .95136, macro-F1 .93311, AP .99362, FPR .09376; matrix[[16837,1742],[1392,30652]]. Source/Fuzzers/duplicate dependence remains material. Compact Tree is about42x smaller but recall .93899 exceeds allowed one-point loss. RF is an initial prepared-table research reference, not production-ready detection.
+
+Actual cloud RF model9,365,321 bytes, preprocessor6992 bytes, inference peak148.09MiB, pipeline batch1 median6.199ms, p957.126ms, pipeline batch256 median CPU35.15us/row; Python/runtime/preprocessing included as declared. Training all four used about51.4 CPU seconds. Fixed batch-one prefix coverage and inherited ru_maxrss measurement defects, added independent regressions and remeasured timing/RAM only for all unchanged models. Original rounds preserved locally. Executable-only training peak unavailable for original fits; raw inherited maxima retained as upper bounds only.
+
+Twenty tests pass and25 frozen blobs match. Full quality/resources/family/source/group evidence: [baseline report](ml-research/BASELINE_RESULTS.md), machine-readable results in ml-research/baselines/. No compression or C++/main changes. Next: review false-alarm/Fuzzers weaknesses and quality requirements before separately authorized validation/compression work.

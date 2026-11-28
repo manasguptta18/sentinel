@@ -1,0 +1,43 @@
+{
+  "batch256_families": {
+    "Analysis": 20,
+    "Backdoor": 23,
+    "DoS": 117,
+    "Exploits": 345,
+    "Fuzzers": 203,
+    "Generic": 454,
+    "Normal": 756,
+    "Reconnaissance": 120,
+    "Shellcode": 8,
+    "Worms": 2
+  },
+  "corrected_batch_one_families": {
+    "Backdoor": 3,
+    "DoS": 11,
+    "Exploits": 40,
+    "Fuzzers": 30,
+    "Generic": 57,
+    "Normal": 91,
+    "Reconnaissance": 23,
+    "Shellcode": 1
+  },
+  "initial_batch_one_families": {
+    "Analysis": 1,
+    "DoS": 22,
+    "Exploits": 53,
+    "Fuzzers": 4,
+    "Generic": 80,
+    "Normal": 81,
+    "Reconnaissance": 14,
+    "Worms": 1
+  },
+  "initial_results_sha256": "a5e6565539fe3edb8ffd97f68cda4be9e66d4e2c487f812cc0438678efc53543",
+  "model_hashes_before": {
+    "dummy": "05e842d88c3f2c01860af30a4fd800e347325fb26924011e800f2324e9f65982",
+    "forest": "03df3033dd2c7a8555fd42a2984175ba06ead97d33b546269726320a3655ae66",
+    "logistic": "87f70097b1b9ec4c088a108c2486bdae990276831e67c16b6e9d96f16f92406c",
+    "tree": "7c664fb283901c5171523cd51122f6b1d2c86ad28814aec25ddf5ff100b207cc"
+  },
+  "protocol_sha256_unchanged": "026cd1c6ab9c45d3f81efe13cb338c4181522b96b3cb92c292a704c771ce7271",
+  "reason": "Batch-one prefix overrepresented the first source/scenario; fixed deterministic uniform positions across the entire frozen2048-row workload. Repeated timing only, no refits/threshold/quality/selection-rule changes. All initial results retained outside Git."
+}

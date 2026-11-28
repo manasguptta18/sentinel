@@ -1,5 +1,7 @@
 # UNSW-NB15 acquisition, audit and preprocessing
 
+**Later checkpoint:** [BASELINE_RESULTS.md](BASELINE_RESULTS.md) now records authorized validation-only baseline training. Statements below about no models/training describe this earlier audit/proposal checkpoint. Source/split/preprocessing evidence remains frozen; final-test performance remains unused and no compression has been performed.
+
 28 November 2026 (Asia/Kolkata). Continues GitHub b40620a on research/ml-first-compression. **Decision: ready for a limited prepared-table binary compression benchmark. No classifier has been trained.** We have not established independent recording-session/device generalization, publisher-authenticated file bytes or C++ deployment compatibility.
 
 ## What we obtained and how we checked it

@@ -1,5 +1,7 @@
 # All 42 prepared UNSW input features, in simple English
 
+**Later checkpoint:** [BASELINE_RESULTS.md](BASELINE_RESULTS.md) now records authorized validation-only baseline training. Statements below about no models/training describe this earlier audit/proposal checkpoint. Source/split/preprocessing evidence remains frozen; final-test performance remains unused and no compression has been performed.
+
 These are the **actual 42 input columns** in the downloaded 45-column prepared tables, in their original order. They are independent of the frozen C++28 catalogue. Definitions use the UNSW feature dictionary (a pinned 4,007-byte witness is listed in ml/unsw_sources.json) and publisher documentation. Some older dictionary names differ from the prepared headers; aliases are explained below. We preserve the supplied numbers, not recomputed formulas.
 
 “Source” and “destination” are the original flow's recorded orientation. They do not automatically mean local/outgoing and remote/incoming. A zero can mean no corresponding activity or protocol applicability; zero is not automatically missing. This explanation does not certify that every field is live-reproducible or causally available in C++.

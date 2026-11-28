@@ -1,0 +1,106 @@
+{
+  "benchmark": {
+    "affinity": "lowest permitted CPU if Linux affinity available",
+    "batch_one_rows": 256,
+    "batch_size": 256,
+    "benchmark_rows": 2048,
+    "csv_and_load_time_in_latency": false,
+    "repetitions": 5,
+    "row_selection": "numpy.linspace(0, validation_rows-1,2048,dtype=int)",
+    "rss_scope": "separate clean process per candidate; imports/data included, instantaneous RSS and process high-water mark",
+    "scopes": [
+      "model only on frozen CSR",
+      "preprocessing plus model on raw42-column DataFrame"
+    ],
+    "score_call": "predict_proba positive class then >=0.5",
+    "serialization": "joblib compress=0; model and existing preprocessor bytes separately",
+    "threads": 1,
+    "warmup_batches": 2
+  },
+  "created_before_training_utc": "2026-11-28T09:58:53.824883+00:00",
+  "dataset_protocol_sha256": "5ca0c725f034ad848edb921f3b902819525eee728d9e610adb80b62f2ed11a1f",
+  "final_test": {
+    "assignments_metadata_only": "existing file includes test group identifiers; never load test features/labels or evaluate them",
+    "labels_open_allowed": false,
+    "npz_open_allowed": false,
+    "performance_consumed": false,
+    "predictions": 0
+  },
+  "fit": {
+    "all_training_rows": 156357,
+    "encoded_columns": 196,
+    "one_fit_per_candidate": true,
+    "preprocessing_refitted": false,
+    "resampling": false,
+    "sample_weight": null,
+    "thread_limit": 1,
+    "worker_cpu_seconds": 180,
+    "worker_rss_limit_MiB": 1536,
+    "worker_wall_seconds": 240
+  },
+  "github_parent": "65a2b7708357fcc909332b00374bdda4a4d9fb85",
+  "inputs": {
+    "assignments.csv": "c0b2451296c3b85d09696ae103a81ea0c3564c123e639ff669816ff4ec335154",
+    "preprocessor.joblib": "58a04ee2db6163e3002a0383002791b15d98d48597baa5fccc56794548247e6c",
+    "train-labels.npy": "c574f9e6f33329984d6a7c924dd3bba56a4fca2781e9ddd11097f5c49f8e3a24",
+    "train.npz": "228b1c247771f0a823cadb3752683c5d9e118d3e1e79e768576fa709300f48cc",
+    "validation-labels.npy": "e4260adb5a734e70d8c97ed198f9ada991b2690cc002455c52247ea3eed8cf9a",
+    "validation.npz": "f74d9b5292f4dbdc0792721e5c6cd498bcaff7ad77db149903cfd3cfab9e15b5"
+  },
+  "models": {
+    "dummy": {
+      "random_state": 20261128,
+      "strategy": "prior"
+    },
+    "forest": {
+      "bootstrap": true,
+      "class_weight": null,
+      "max_depth": 16,
+      "max_features": "sqrt",
+      "max_leaf_nodes": 1024,
+      "min_samples_leaf": 2,
+      "n_estimators": 64,
+      "n_jobs": 1,
+      "random_state": 20261128
+    },
+    "logistic": {
+      "C": 1.0,
+      "class_weight": null,
+      "max_iter": 1000,
+      "random_state": 20261128,
+      "solver": "lbfgs",
+      "tol": 0.0001
+    },
+    "tree": {
+      "class_weight": null,
+      "max_depth": 16,
+      "max_leaf_nodes": 2048,
+      "min_samples_leaf": 4,
+      "random_state": 20261128
+    }
+  },
+  "schema": "sentinel.baselines.v1",
+  "scope": "prepared-table validation compression reference; no independent session/device claims; no compression or C++ modifications",
+  "seed": 20261128,
+  "selection": {
+    "choose": "smallest model+preprocessor bytes in quality envelope; tie by pipeline batch-one CPU time",
+    "exclude": "dummy; failed/nonconverged candidates",
+    "if_no_eligible": "report blocked, no credible baseline; do not retune on test",
+    "maximum_fpr": 0.1,
+    "minimum_malicious_recall": 0.9,
+    "quality_anchor": "highest row-weighted validation macro-F1 among eligible candidates",
+    "within_anchor": {
+      "fpr_absolute_increase": 0.005,
+      "macro_f1_absolute_loss": 0.005,
+      "recall_absolute_loss": 0.01
+    }
+  },
+  "validation": {
+    "also_report": "trapezoidal PR area, both-class and macro-F1, per-family recall, source-stratum and inverse-pattern-frequency sensitivity",
+    "positive_class": 1,
+    "pr_auc_primary": "average_precision (step integral)",
+    "rows": 50623,
+    "threshold": 0.5,
+    "threshold_comparison": ">="
+  }
+}
