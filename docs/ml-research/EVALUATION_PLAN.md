@@ -1,5 +1,7 @@
 # Prepared-table audit and evaluation plan
 
+**Checkpoint update:** The text below preserves the earlier research proposal. Acquisition, actual counts and a new pooled group protocol are now measured in [UNSW_DATA_AUDIT.md](UNSW_DATA_AUDIT.md); that report and its protocol.json supersede unexecuted acquisition/split proposals here. No classifier has been trained.
+
 28 November 2026. **Proposal only: no new dataset imported, no split assigned, no preprocessing fitted and no model trained.** This plan is for the ML-first branch. It does not modify historical IoT/C++ grouping policies or declare a new test untouched merely by renaming it.
 
 ## 1. Acquire and audit before fitting

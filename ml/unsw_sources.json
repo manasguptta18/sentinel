@@ -1,0 +1,46 @@
+[
+  {
+    "file": "UNSW_NB15_training-set.csv",
+    "url": "https://raw.githubusercontent.com/ushukkla/nospammers/361cb1e10f2044df1a3dd068ba4069f9e486f62e/UNSW_NB15_training-set.csv",
+    "repo": "ushukkla/nospammers",
+    "revision": "361cb1e10f2044df1a3dd068ba4069f9e486f62e",
+    "bytes": 15298467,
+    "sha256": "7ec02e7e44d72bd265716b33fda0c7f2188b658e3a4ae1aa2c4b306134cd818c",
+    "git_blob": "928975eafe38c3c236df957ef7cf75dcd01831a1"
+  },
+  {
+    "file": "UNSW_NB15_testing-set.csv",
+    "url": "https://raw.githubusercontent.com/ushukkla/nospammers/361cb1e10f2044df1a3dd068ba4069f9e486f62e/UNSW_NB15_testing-set.csv",
+    "repo": "ushukkla/nospammers",
+    "revision": "361cb1e10f2044df1a3dd068ba4069f9e486f62e",
+    "bytes": 32117676,
+    "sha256": "0ebd9eb06d53ae223fbe7948737985e851e00e9c20140508d653de4b1655fdd6",
+    "git_blob": "35b624e416c02f8ab5baa649b317ad9c8f9961fe"
+  },
+  {
+    "file": "witness-UNSW_NB15.csv",
+    "url": "https://raw.githubusercontent.com/notsodubeyous/IoT-Network-Intrusion-Detection-System-UNSW-NB15/1a5f864d62f16bc74ceb8bcfc5cf4f710a431946/datasets/UNSW_NB15.csv",
+    "repo": "notsodubeyous/IoT-Network-Intrusion-Detection-System-UNSW-NB15",
+    "revision": "1a5f864d62f16bc74ceb8bcfc5cf4f710a431946",
+    "bytes": 32293018,
+    "sha256": "bec7dd5ec88dc2a0ccc7a07879d338395ed7421750f675fd0339e07dfe0648fa",
+    "git_blob": "c8226c710f99228ee3ac60d3ef5a610677e3c36d"
+  },
+  {
+    "file": "witness-UNSW_NB15_features.csv",
+    "url": "https://raw.githubusercontent.com/notsodubeyous/IoT-Network-Intrusion-Detection-System-UNSW-NB15/1a5f864d62f16bc74ceb8bcfc5cf4f710a431946/datasets/UNSW_NB15_features.csv",
+    "repo": "notsodubeyous/IoT-Network-Intrusion-Detection-System-UNSW-NB15",
+    "revision": "1a5f864d62f16bc74ceb8bcfc5cf4f710a431946",
+    "bytes": 4007,
+    "sha256": "c36d353d2f850ea03ea1f7a88b36a89f0cc70202c5af79326da19cc45041166e",
+    "git_blob": "2f7072898904b93901730ed2b7f9af32e063c517"
+  },
+  {
+    "file": "figshare-training.csv",
+    "url": "https://ndownloader.figshare.com/files/54850502",
+    "figshare_article": 29149946,
+    "bytes": 15380800,
+    "sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+    "md5": "e0beea40262e46168cdb81476dbc27b4"
+  }
+]

@@ -2,9 +2,9 @@
 
 The objective is to significantly reduce the storage and computational requirements of a network intrusion-detection ML model with minimal loss of detection quality. Begin with **binary classification: normal versus malicious**, using prepared labelled feature tables and a reproducible Python research workflow. C++ integration is deferred.
 
-## Current scope: research only
+## Current scope: prepared-data audit and preprocessing
 
-Compare prepared datasets on label provenance, normal/attack support, attack diversity, feature availability, class imbalance, source quality, access and leakage risk. Recommend an initial dataset and suitable baseline/compression experiments. No model, preprocessing, selector, calibration or compression method is fitted in this task. No new feature or C++ engine change, package installation or lab execution is authorized.
+Acquire and validate prepared UNSW data, inspect labels/features/duplicates/leakage, freeze a limited benchmark protocol and implement train-only preprocessing. No classifier, feature selector, calibration or compression method is trained in this task. No C++ engine changes or lab execution are authorized. [Measured audit and preprocessing](ml-research/UNSW_DATA_AUDIT.md) supersede the earlier proposal: publisher download403; independently corroborated alternative tables,257,673 rows,42 inputs. A new input-pattern-group split controls exact duplicate overlap but cannot establish session/device/time independence. Only the preprocessing is fitted, exclusively on training;196 sparse output columns.
 
 [Current recommendation](ml-research/DATASET_RECOMMENDATION.md): the official UNSW-NB15 prepared training/testing pair is the most practical first benchmark, subject to source/file/label/leakage audit. N-BaIoT is a useful secondary neural/device study. Native features are not restricted to the frozen C++28 catalogue, raw-PCAP pairing or labelled IPv6 availability. Do not require an unnecessary packet-extraction project before studying compression.
 

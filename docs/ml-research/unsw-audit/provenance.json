@@ -1,0 +1,70 @@
+{
+  "academic_rights_basis": "Original publisher grants academic use in perpetuity and requests citations; mirror license is not substituted for original rights.",
+  "download_bytes_total": 95093968,
+  "figshare_evidence": {
+    "article": "https://api.figshare.com/v2/articles/29149946",
+    "doi": "10.6084/m9.figshare.29149946.v1",
+    "download_md5_matches": true,
+    "not_an_original_UNSW_author_claim": true,
+    "server_computed_md5": "e0beea40262e46168cdb81476dbc27b4",
+    "uploader": "Rajathi C"
+  },
+  "mode": "user-authorized verified alternative redistribution; not official direct download",
+  "new_dataset_rows_in_git": 4,
+  "official_download_attempt": {
+    "no_credentials_changed": true,
+    "observed_error": "HTTP403 Forbidden",
+    "url": "https://unsw-my.sharepoint.com/:f:/g/personal/z5025758_ad_unsw_edu_au/EnuQZZn3XuNBjgfcUu4DIVMBLCHyoLHqOswirpOQifr1ag?e=gKWkLS"
+  },
+  "official_publisher": "https://research.unsw.edu.au/projects/unsw-nb15-dataset",
+  "receipts": [
+    {
+      "bytes": 15298467,
+      "file": "UNSW_NB15_training-set.csv",
+      "git_blob": "928975eafe38c3c236df957ef7cf75dcd01831a1",
+      "repo": "ushukkla/nospammers",
+      "revision": "361cb1e10f2044df1a3dd068ba4069f9e486f62e",
+      "sha256": "7ec02e7e44d72bd265716b33fda0c7f2188b658e3a4ae1aa2c4b306134cd818c",
+      "url": "https://raw.githubusercontent.com/ushukkla/nospammers/361cb1e10f2044df1a3dd068ba4069f9e486f62e/UNSW_NB15_training-set.csv"
+    },
+    {
+      "bytes": 32117676,
+      "file": "UNSW_NB15_testing-set.csv",
+      "git_blob": "35b624e416c02f8ab5baa649b317ad9c8f9961fe",
+      "repo": "ushukkla/nospammers",
+      "revision": "361cb1e10f2044df1a3dd068ba4069f9e486f62e",
+      "sha256": "0ebd9eb06d53ae223fbe7948737985e851e00e9c20140508d653de4b1655fdd6",
+      "url": "https://raw.githubusercontent.com/ushukkla/nospammers/361cb1e10f2044df1a3dd068ba4069f9e486f62e/UNSW_NB15_testing-set.csv"
+    },
+    {
+      "bytes": 32293018,
+      "file": "witness-UNSW_NB15.csv",
+      "git_blob": "c8226c710f99228ee3ac60d3ef5a610677e3c36d",
+      "repo": "notsodubeyous/IoT-Network-Intrusion-Detection-System-UNSW-NB15",
+      "revision": "1a5f864d62f16bc74ceb8bcfc5cf4f710a431946",
+      "sha256": "bec7dd5ec88dc2a0ccc7a07879d338395ed7421750f675fd0339e07dfe0648fa",
+      "url": "https://raw.githubusercontent.com/notsodubeyous/IoT-Network-Intrusion-Detection-System-UNSW-NB15/1a5f864d62f16bc74ceb8bcfc5cf4f710a431946/datasets/UNSW_NB15.csv"
+    },
+    {
+      "bytes": 4007,
+      "file": "witness-UNSW_NB15_features.csv",
+      "git_blob": "2f7072898904b93901730ed2b7f9af32e063c517",
+      "repo": "notsodubeyous/IoT-Network-Intrusion-Detection-System-UNSW-NB15",
+      "revision": "1a5f864d62f16bc74ceb8bcfc5cf4f710a431946",
+      "sha256": "c36d353d2f850ea03ea1f7a88b36a89f0cc70202c5af79326da19cc45041166e",
+      "url": "https://raw.githubusercontent.com/notsodubeyous/IoT-Network-Intrusion-Detection-System-UNSW-NB15/1a5f864d62f16bc74ceb8bcfc5cf4f710a431946/datasets/UNSW_NB15_features.csv"
+    },
+    {
+      "bytes": 15380800,
+      "figshare_article": 29149946,
+      "file": "figshare-training.csv",
+      "md5": "e0beea40262e46168cdb81476dbc27b4",
+      "sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+      "url": "https://ndownloader.figshare.com/files/54850502"
+    }
+  ],
+  "sample_exception": "Four requested illustrative training-partition rows only; full raw tables, assignments, transformed matrices and fitted preprocessor outside Git.",
+  "schema": "sentinel.unsw-alternative-provenance.v1",
+  "usable_pair_bytes": 47416143,
+  "verification": "Both primary CSVs match separate witnesses exactly after UTF-8 BOM/line-ending normalization and also as parsed data; row/header/family/label counts corroborated. No publisher-authenticated per-file checksum available."
+}

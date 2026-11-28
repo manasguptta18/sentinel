@@ -1,0 +1,14 @@
+{
+  "scope": "exact encoded float64 CSR rows with zero entries removed and sorted indices",
+  "distinct_encoded_rows": {
+    "train": 92194,
+    "validation": 30729,
+    "test": 30761
+  },
+  "cross_partition_pattern_intersections": {
+    "train / validation": 0,
+    "train / test": 0,
+    "validation / test": 0
+  },
+  "does_not_establish_temporal_or_session_independence": true
+}

@@ -1,0 +1,9 @@
+{
+  "assignments_byte_identical": true,
+  "all_three_encoded_matrices_byte_identical": true,
+  "two_complete_preprocessing_runs": true,
+  "classifiers_trained": 0,
+  "preprocessor_fitted_on": "train only",
+  "test_used_only_for": "data integrity, split support and fixed transform audit; no predictions, performance selection or tuning",
+  "test_performance_consumed": false
+}

@@ -1,0 +1,102 @@
+{
+  "assignments_sha256": "c0b2451296c3b85d09696ae103a81ea0c3564c123e639ff669816ff4ec335154",
+  "conflicting_pattern_policy": "Retain original labels and all rows; entire feature group kept in one partition; report ambiguity, no majority relabelling",
+  "duplicates_policy": "Retain observed multiplicity within partition; no exact raw input group crosses partitions. No claim of session/temporal independence.",
+  "features": [
+    "dur",
+    "proto",
+    "service",
+    "state",
+    "spkts",
+    "dpkts",
+    "sbytes",
+    "dbytes",
+    "rate",
+    "sttl",
+    "dttl",
+    "sload",
+    "dload",
+    "sloss",
+    "dloss",
+    "sinpkt",
+    "dinpkt",
+    "sjit",
+    "djit",
+    "swin",
+    "stcpb",
+    "dtcpb",
+    "dwin",
+    "tcprtt",
+    "synack",
+    "ackdat",
+    "smean",
+    "dmean",
+    "trans_depth",
+    "response_body_len",
+    "ct_srv_src",
+    "ct_state_ttl",
+    "ct_dst_ltm",
+    "ct_src_dport_ltm",
+    "ct_dst_sport_ltm",
+    "ct_dst_src_ltm",
+    "is_ftp_login",
+    "ct_ftp_cmd",
+    "ct_flw_http_mthd",
+    "ct_src_ltm",
+    "ct_srv_dst",
+    "is_sm_ips_ports"
+  ],
+  "filename_caveat": "Distributed filenames are opposite the publisher-stated partition sizes; no official partition/role claim. Both are pooled into a new explicit protocol.",
+  "frozen_date_Asia_Kolkata": "2026-11-28",
+  "group_definition": "SHA256 ordered JSON raw inputs; numeric float64 hex with signed-zero normalization, categorical native strings; metadata/labels excluded",
+  "models_trained": false,
+  "next_training_rules": "Train classifiers on train only; choose hyperparameters/threshold/compressed variant on validation; final test once with frozen reference/selected variant; no calibration/selection/SMOTE on validation/test",
+  "partition_definition": "int(SHA256(\"20261128:\"+group)[:8],16) modulo5;0test,1validation,2..4train",
+  "preprocessor": "numeric median+StandardScaler; nominal OneHotEncoder(handle_unknown=ignore); float64 sparse CSR on this corpus",
+  "preprocessor_fit": "train only",
+  "rows": 257673,
+  "schema": "sentinel.unsw-prepared-protocol.v1",
+  "scope": "within-prepared-table binary compression benchmark; not independent capture/device evaluation",
+  "seed_search_performed": false,
+  "source_manifest_sha256": "d82a883166e598b79e4f957ae4d228a08b965d1d8473cb469acfcae80a607c0e",
+  "source_order": [
+    "UNSW_NB15_training-set.csv",
+    "UNSW_NB15_testing-set.csv"
+  ],
+  "split_counts": {
+    "test": {
+      "class_counts": {
+        "0": 18469,
+        "1": 32224
+      },
+      "groups": 30761,
+      "rows": 50693
+    },
+    "train": {
+      "class_counts": {
+        "0": 55952,
+        "1": 100405
+      },
+      "groups": 92194,
+      "rows": 156357
+    },
+    "validation": {
+      "class_counts": {
+        "0": 18579,
+        "1": 32044
+      },
+      "groups": 30729,
+      "rows": 50623
+    }
+  },
+  "target": "label:0 normal,1 malicious; cross-check attack_cat; attack_cat/id/source IDs never inputs",
+  "test_access_ledger": [
+    {
+      "allowed": "integrity/label-support and frozen-transform checks",
+      "classifier_predictions": 0,
+      "model_selection": false,
+      "stage": "data audit/preprocessing"
+    }
+  ],
+  "transformed_feature_count": 196
+}

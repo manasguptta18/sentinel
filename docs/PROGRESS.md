@@ -1,6 +1,6 @@
 # Progress
 
-Current milestone: ML-first dataset/model-compression research on research/ml-first-compression. C++ is frozen at GitHub a53714c. Read ml-research/DATASET_RECOMMENDATION.md; all earlier entries below are preserved historical work.
+Current milestone: prepared UNSW acquisition/audit and train-only preprocessing complete on research/ml-first-compression. C++ is frozen at GitHub a53714c. Read ml-research/DATASET_RECOMMENDATION.md; all earlier entries below are preserved historical work.
 
 ## 2026-11-25 · Phase 1
 
@@ -218,3 +218,11 @@ Corrected CIC index still503 and raw access registration-gated. New bounded AIT 
 ## 2026-11-28 · ML first, C++ later
 
 Created separate research/ml-first-compression branch from the exact frozen a53714c tree. Existing C++28 source/build/tests/workflow, old branches, datasets, source caches, consumed tests/results and Git bundle remain unchanged. Compared prepared UNSW official subsets, NF-UNSW-v2, corrected CIC2017, CICIoT2023, N-BaIoT and merged NF-UQ using source/reference metadata. Recommended UNSW prepared pair for the first manageable binary compression benchmark, subject to a no-training file/leakage audit; N-BaIoT is now admissible as a secondary neural/device study because C++ feature compatibility is deferred. Proposed baselines, pruning/distillation/quantization and quality/resource targets without fitting anything. Raw acquisition/lab setup paused. No prepared dataset table downloaded, new package/dependency or trained model produced. Sources, freeze inventory, limitations and next audit are in docs/ml-research.
+
+## 2026-11-28 · Prepared UNSW audit, no classifier training
+
+Continues remote b40620a. Publisher-linked SharePoint returned403; acquired revision/hash-pinned alternative prepared tables, each corroborated against another distribution after exact BOM/newline normalization. Total257,673 rows (93,000 normal,164,673 malicious),42 inputs. Full pair47,416,143 bytes; downloads incl witnesses95,093,968 bytes, cached outside Git. No missing/blank/nonfinite values or category/target disagreements.414 input patterns (1,758 rows) have both binary labels;1,302 patterns span original files. Source filenames have sizes opposite publisher-stated roles. No silent relabelling, discarding or official-split claim.
+
+A new frozen label-blind input-group split has156,357/50,623/50,693 training/validation/test rows and zero raw/encoded input overlap. It does not establish independent recordings: no session/device/time metadata, native contextual dependencies remain. All rows/labels retained. Train-only preprocessing produces196 CSR float64 columns. Two complete preprocessing runs yield identical assignment and matrix bytes. No classifier trained, test used for QC only. Nine new tests pass;56 CTest passes across four existing configurations,25 frozen blobs unchanged. No GitHub CI auto-trigger claimed.
+
+[Measured report, actual rows and local commands](ml-research/UNSW_DATA_AUDIT.md), [42-feature guide](ml-research/UNSW_FEATURE_GUIDE.md) and machine-readable evidence under ml-research/unsw-audit/. Next: separately authorized bounded baseline experiment with declared validation selection, then compression. C++/previous work preserved.
