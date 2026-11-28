@@ -1,0 +1,12 @@
+{
+  "Cpp_frozen_blobs_verified": 25,
+  "encoded_inputs": 196,
+  "no_joblib_loaded_during_archive_verification": true,
+  "selected_model_depth": 15,
+  "selected_model_hash_verified_before_inspection": true,
+  "selected_model_nodes": 179,
+  "stage": "before test-performance access",
+  "test_feature_label_arrays_opened_this_task": false,
+  "tests_passed": 46,
+  "trusted_archive_verified": true
+}

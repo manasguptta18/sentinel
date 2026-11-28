@@ -1,0 +1,205 @@
+{
+  "benchmark": {
+    "affinity": "lowest permitted CPU if Linux affinity available",
+    "batch_one_rows": 256,
+    "batch_size": 256,
+    "benchmark_rows": 2048,
+    "csv_and_load_time_in_latency": false,
+    "repetitions": 5,
+    "row_selection": "numpy.linspace(0, validation_rows-1,2048,dtype=int)",
+    "rss_scope": "separate clean process per candidate; imports/data included, instantaneous RSS and process high-water mark",
+    "scopes": [
+      "model only on frozen CSR",
+      "preprocessing plus model on raw42-column DataFrame"
+    ],
+    "score_call": "predict_proba positive class >= frozen point threshold",
+    "serialization": "joblib compress=0; model and existing preprocessor bytes separately",
+    "threads": 1,
+    "warmup_batches": 2
+  },
+  "files": {
+    "benchmark-raw.joblib": {
+      "bytes": 654135,
+      "sha256": "3a2500ab705473a48d6a5c1b60924fa8ebf6900bae817f5cc3af3c84e4418956"
+    },
+    "direct_mlp.joblib": {
+      "bytes": 108587,
+      "sha256": "dd05826c5c3943f72652fd0f44eb2fadb782cf3c03ec5ed3574525d837246655"
+    },
+    "distilled_mlp.joblib": {
+      "bytes": 108587,
+      "sha256": "63f068c9455d0a074fd25b827fb634737a37b21291c8587fc3314d326577f02a"
+    },
+    "dummy.joblib": {
+      "bytes": 583,
+      "sha256": "05e842d88c3f2c01860af30a4fd800e347325fb26924011e800f2324e9f65982"
+    },
+    "forest.joblib": {
+      "bytes": 9365321,
+      "sha256": "03df3033dd2c7a8555fd42a2984175ba06ead97d33b546269726320a3655ae66"
+    },
+    "leaf16_tree.joblib": {
+      "bytes": 138057,
+      "sha256": "4b11571c55da862a2dd68d1e5f799d7170b397d67c37002e5edc6833e5e0ab6f"
+    },
+    "optimized_logistic.joblib": {
+      "bytes": 2415,
+      "sha256": "1961633587c5417b792f434c99ff4bdcb34437669e200919bd3a1b3dce2620dc"
+    },
+    "original_logistic.joblib": {
+      "bytes": 2415,
+      "sha256": "87f70097b1b9ec4c088a108c2486bdae990276831e67c16b6e9d96f16f92406c"
+    },
+    "original_tree.joblib": {
+      "bytes": 222217,
+      "sha256": "7c664fb283901c5171523cd51122f6b1d2c86ad28814aec25ddf5ff100b207cc"
+    },
+    "preprocessor.joblib": {
+      "bytes": 6992,
+      "sha256": "58a04ee2db6163e3002a0383002791b15d98d48597baa5fccc56794548247e6c"
+    },
+    "selected_tree.joblib": {
+      "bytes": 15657,
+      "sha256": "031f4dd389fe6d3ec7bc7055f001cf5168e7058a98b90a38ddde2c2f46c81bd2"
+    }
+  },
+  "models": {
+    "direct_mlp": {
+      "bytes": 108587,
+      "description": "direct196x32x1 MLP",
+      "file": "direct_mlp.joblib",
+      "sha256": "dd05826c5c3943f72652fd0f44eb2fadb782cf3c03ec5ed3574525d837246655"
+    },
+    "distilled_mlp": {
+      "bytes": 108587,
+      "description": "RF-distilled196x32x1 MLP",
+      "file": "distilled_mlp.joblib",
+      "sha256": "63f068c9455d0a074fd25b827fb634737a37b21291c8587fc3314d326577f02a"
+    },
+    "dummy": {
+      "bytes": 583,
+      "description": "prior Dummy classifier",
+      "file": "dummy.joblib",
+      "sha256": "05e842d88c3f2c01860af30a4fd800e347325fb26924011e800f2324e9f65982"
+    },
+    "forest": {
+      "bytes": 9365321,
+      "description": "original bounded64-tree Random Forest",
+      "file": "forest.joblib",
+      "sha256": "03df3033dd2c7a8555fd42a2984175ba06ead97d33b546269726320a3655ae66"
+    },
+    "leaf16_tree": {
+      "bytes": 138057,
+      "description": "larger-leaf validation quality anchor",
+      "file": "leaf16_tree.joblib",
+      "sha256": "4b11571c55da862a2dd68d1e5f799d7170b397d67c37002e5edc6833e5e0ab6f"
+    },
+    "optimized_logistic": {
+      "bytes": 2415,
+      "description": "C10 balanced Logistic Regression",
+      "file": "optimized_logistic.joblib",
+      "sha256": "1961633587c5417b792f434c99ff4bdcb34437669e200919bd3a1b3dce2620dc"
+    },
+    "original_logistic": {
+      "bytes": 2415,
+      "description": "original C1 unweighted Logistic Regression",
+      "file": "original_logistic.joblib",
+      "sha256": "87f70097b1b9ec4c088a108c2486bdae990276831e67c16b6e9d96f16f92406c"
+    },
+    "original_tree": {
+      "bytes": 222217,
+      "description": "original depth16 leaf4 Decision Tree",
+      "file": "original_tree.joblib",
+      "sha256": "7c664fb283901c5171523cd51122f6b1d2c86ad28814aec25ddf5ff100b207cc"
+    },
+    "selected_tree": {
+      "bytes": 15657,
+      "description": "179-node pruned Decision Tree",
+      "file": "selected_tree.joblib",
+      "sha256": "031f4dd389fe6d3ec7bc7055f001cf5168e7058a98b90a38ddde2c2f46c81bd2"
+    }
+  },
+  "points": [
+    {
+      "id": "selected_tree@0.6",
+      "model": "selected_tree",
+      "threshold": 0.6
+    },
+    {
+      "id": "selected_tree@0.5",
+      "model": "selected_tree",
+      "threshold": 0.5
+    },
+    {
+      "id": "original_tree@0.5",
+      "model": "original_tree",
+      "threshold": 0.5
+    },
+    {
+      "id": "forest@0.5",
+      "model": "forest",
+      "threshold": 0.5
+    },
+    {
+      "id": "forest@0.7",
+      "model": "forest",
+      "threshold": 0.7
+    },
+    {
+      "id": "dummy@0.5",
+      "model": "dummy",
+      "threshold": 0.5
+    },
+    {
+      "id": "original_logistic@0.5",
+      "model": "original_logistic",
+      "threshold": 0.5
+    },
+    {
+      "id": "optimized_logistic@0.5",
+      "model": "optimized_logistic",
+      "threshold": 0.5
+    },
+    {
+      "id": "leaf16_tree@0.6",
+      "model": "leaf16_tree",
+      "threshold": 0.6
+    },
+    {
+      "id": "direct_mlp@0.5",
+      "model": "direct_mlp",
+      "threshold": 0.5
+    },
+    {
+      "id": "distilled_mlp@0.5",
+      "model": "distilled_mlp",
+      "threshold": 0.5
+    }
+  ],
+  "schema": "sentinel.frozen-benchmark-kit.v1",
+  "selected": {
+    "comparison": ">=",
+    "expected_features": 196,
+    "model": "selected_tree",
+    "node_count": 179,
+    "threshold": 0.6
+  },
+  "selection_parent": "bc293b08a4c582cc0b78552d484266d874fd3838",
+  "trust": "Verify archive/payload SHA256 against this versioned repository manifest before deserializing joblib. These hashes pin trusted own artifacts, not a digital signature or protection against a compromised checkout.",
+  "versions": {
+    "joblib": "1.5.3",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "python": "3.12.14",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0"
+  },
+  "workload": {
+    "contains_labels_or_IDs": false,
+    "partition": "validation only",
+    "raw_columns": 42,
+    "raw_rows": 2048,
+    "test_rows": 0
+  }
+}

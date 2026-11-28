@@ -1,0 +1,8 @@
+{
+  "bytes": 1674552,
+  "contains": "9 frozen classifier joblibs, preprocessor,2048-row validation-only workload,manifest; no final-test data/full dataset",
+  "file": "repro/sentinel-final-benchmark-kit.tar.xz",
+  "format": "tar.xz",
+  "sha256": "0f5703a80bb6a17f37a89e0f4e538738ee2569dd0c34164c9b4ff6e463814f51",
+  "small_delivery_exception": "Single bounded archive published for requested trusted laptop reproduction; earlier raw-dataset/model-no-Git rule otherwise preserved"
+}

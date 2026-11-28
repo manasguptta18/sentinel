@@ -1,0 +1,169 @@
+{
+  "acceptance": {
+    "decision": "both unrounded point estimates must pass; report each and joint outcome; no changing model/threshold if unsuccessful",
+    "maximum_false_positive_rate": 0.05,
+    "minimum_malicious_recall": 0.9,
+    "model": "selected_tree",
+    "threshold": 0.6
+  },
+  "archive_sha256": "0f5703a80bb6a17f37a89e0f4e538738ee2569dd0c34164c9b4ff6e463814f51",
+  "artifact_manifest_sha256": "877668c14b8adae0cab5814369f31d46b678e93ef3db7ddfc78e9e5b18e73bd1",
+  "assignments_sha256": "c0b2451296c3b85d09696ae103a81ea0c3564c123e639ff669816ff4ec335154",
+  "benchmark_partition": "unchanged validation-only workload, never held-out rows; fixed workloads/threads/repetitions/parameters in artifact manifest",
+  "created_before_test_performance_utc": "2026-11-28T12:01:27.668250+00:00",
+  "dataset_protocol_sha256": "5ca0c725f034ad848edb921f3b902819525eee728d9e610adb80b62f2ed11a1f",
+  "expected_test": {
+    "class_counts_from_prior_QC": {
+      "0": 18469,
+      "1": 32224
+    },
+    "encoded_columns": 196,
+    "labels_sha256": "to be observed in first-access ledger after freeze; independently reconcile all labels against pinned source CSV test-row assignments",
+    "matrix_sha256": "4b065cc1c06607d0219d066c0b25066466dc62a7663ae002addea6d5334a66a6",
+    "prior_use": "data quality/preprocessing QC only; zero prior classifier test predictions or performance-selection access",
+    "rows": 50693
+  },
+  "failure_policy": "record partial errors/loss of completeness, stop rather than silently skip; do not create a fresh untouched test or tune based on this result",
+  "frozen_preprocessor_sha256": "58a04ee2db6163e3002a0383002791b15d98d48597baa5fccc56794548247e6c",
+  "github_parent": "bc293b08a4c582cc0b78552d484266d874fd3838",
+  "metrics": [
+    "accuracy",
+    "balanced accuracy",
+    "malicious and normal precision/recall/F1",
+    "macro/weighted F1",
+    "FPR/FNR/specificity",
+    "average precision and trapezoidal PR-AUC",
+    "ROC-AUC",
+    "MCC",
+    "confusion matrix and supports",
+    "per-family malicious recall/misses",
+    "source-stratum metrics",
+    "inverse-pattern-frequency sensitivity"
+  ],
+  "models": {
+    "direct_mlp": {
+      "bytes": 108587,
+      "description": "direct196x32x1 MLP",
+      "file": "direct_mlp.joblib",
+      "sha256": "dd05826c5c3943f72652fd0f44eb2fadb782cf3c03ec5ed3574525d837246655"
+    },
+    "distilled_mlp": {
+      "bytes": 108587,
+      "description": "RF-distilled196x32x1 MLP",
+      "file": "distilled_mlp.joblib",
+      "sha256": "63f068c9455d0a074fd25b827fb634737a37b21291c8587fc3314d326577f02a"
+    },
+    "dummy": {
+      "bytes": 583,
+      "description": "prior Dummy classifier",
+      "file": "dummy.joblib",
+      "sha256": "05e842d88c3f2c01860af30a4fd800e347325fb26924011e800f2324e9f65982"
+    },
+    "forest": {
+      "bytes": 9365321,
+      "description": "original bounded64-tree Random Forest",
+      "file": "forest.joblib",
+      "sha256": "03df3033dd2c7a8555fd42a2984175ba06ead97d33b546269726320a3655ae66"
+    },
+    "leaf16_tree": {
+      "bytes": 138057,
+      "description": "larger-leaf validation quality anchor",
+      "file": "leaf16_tree.joblib",
+      "sha256": "4b11571c55da862a2dd68d1e5f799d7170b397d67c37002e5edc6833e5e0ab6f"
+    },
+    "optimized_logistic": {
+      "bytes": 2415,
+      "description": "C10 balanced Logistic Regression",
+      "file": "optimized_logistic.joblib",
+      "sha256": "1961633587c5417b792f434c99ff4bdcb34437669e200919bd3a1b3dce2620dc"
+    },
+    "original_logistic": {
+      "bytes": 2415,
+      "description": "original C1 unweighted Logistic Regression",
+      "file": "original_logistic.joblib",
+      "sha256": "87f70097b1b9ec4c088a108c2486bdae990276831e67c16b6e9d96f16f92406c"
+    },
+    "original_tree": {
+      "bytes": 222217,
+      "description": "original depth16 leaf4 Decision Tree",
+      "file": "original_tree.joblib",
+      "sha256": "7c664fb283901c5171523cd51122f6b1d2c86ad28814aec25ddf5ff100b207cc"
+    },
+    "selected_tree": {
+      "bytes": 15657,
+      "description": "179-node pruned Decision Tree",
+      "file": "selected_tree.joblib",
+      "sha256": "031f4dd389fe6d3ec7bc7055f001cf5168e7058a98b90a38ddde2c2f46c81bd2"
+    }
+  },
+  "no_post_test_selection": true,
+  "no_training_or_threshold_search": true,
+  "points": [
+    {
+      "id": "selected_tree@0.6",
+      "model": "selected_tree",
+      "threshold": 0.6
+    },
+    {
+      "id": "selected_tree@0.5",
+      "model": "selected_tree",
+      "threshold": 0.5
+    },
+    {
+      "id": "original_tree@0.5",
+      "model": "original_tree",
+      "threshold": 0.5
+    },
+    {
+      "id": "forest@0.5",
+      "model": "forest",
+      "threshold": 0.5
+    },
+    {
+      "id": "forest@0.7",
+      "model": "forest",
+      "threshold": 0.7
+    },
+    {
+      "id": "dummy@0.5",
+      "model": "dummy",
+      "threshold": 0.5
+    },
+    {
+      "id": "original_logistic@0.5",
+      "model": "original_logistic",
+      "threshold": 0.5
+    },
+    {
+      "id": "optimized_logistic@0.5",
+      "model": "optimized_logistic",
+      "threshold": 0.5
+    },
+    {
+      "id": "leaf16_tree@0.6",
+      "model": "leaf16_tree",
+      "threshold": 0.6
+    },
+    {
+      "id": "direct_mlp@0.5",
+      "model": "direct_mlp",
+      "threshold": 0.5
+    },
+    {
+      "id": "distilled_mlp@0.5",
+      "model": "distilled_mlp",
+      "threshold": 0.5
+    }
+  ],
+  "prediction_policy": ">= frozen threshold on positive-class probability, ties malicious; model inputs only frozen196 columns",
+  "schema": "sentinel.final-heldout-protocol.v1",
+  "scope": "one final predictive evaluation on frozen prepared input-group holdout, not independent session/device/source capture validation",
+  "selected_model": {
+    "comparison": ">=",
+    "expected_features": 196,
+    "model": "selected_tree",
+    "node_count": 179,
+    "threshold": 0.6
+  },
+  "test_use_ledger": "Mark consumed before first model test prediction; all comparators diagnostic only, chosen tree remains selected regardless of scores"
+}

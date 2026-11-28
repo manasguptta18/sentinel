@@ -1,0 +1,24 @@
+{
+  "artifact": {
+    "bytes": 15657,
+    "description": "179-node pruned Decision Tree",
+    "file": "selected_tree.joblib",
+    "sha256": "031f4dd389fe6d3ec7bc7055f001cf5168e7058a98b90a38ddde2c2f46c81bd2"
+  },
+  "comparison": ">=",
+  "encoded_columns": 196,
+  "freeze_protocol_sha256": "aee567d8d638dd0f5b118053b0be694692201ae5387e53d720cae7f9f0966c15",
+  "input_features": 42,
+  "model": "179-node pruned Decision Tree",
+  "nodes": 179,
+  "preprocessor": {
+    "bytes": 6992,
+    "sha256": "58a04ee2db6163e3002a0383002791b15d98d48597baa5fccc56794548247e6c"
+  },
+  "realized_depth": 15,
+  "schema": "sentinel.selected-research-model.v1",
+  "selected_before_final_test": true,
+  "selection_is_not_deployment_certification": true,
+  "selection_parent": "bc293b08a4c582cc0b78552d484266d874fd3838",
+  "threshold": 0.6
+}
