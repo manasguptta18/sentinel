@@ -1,0 +1,188 @@
+{
+  "Fuzzers_rows": 4938,
+  "Fuzzers_rows_in_exact_input_groups_also_Normal": 196,
+  "Normal_rows": 18579,
+  "direct_detected_distilled_missed": 262,
+  "direct_missed_distilled_detected": 259,
+  "missed_by_both_MLPs": 1531,
+  "models": {
+    "direct": {
+      "Fuzzers_recall_at_fixed_threshold": {
+        "0.5": 0.6375050627784529,
+        "0.6": 0.48724179829890646
+      },
+      "Fuzzers_score_mass_0.5_to_0.6": 742,
+      "Normal_FPR_at_fixed_threshold": {
+        "0.5": 0.08148985413639055,
+        "0.6": 0.04833414069648528
+      },
+      "missed_Fuzzers": 1790,
+      "score_quantiles_Fuzzers": [
+        0.005468893763290143,
+        0.29088973570452326,
+        0.4242013413794843,
+        0.5903601240544067,
+        0.7860948143972583,
+        0.9998380845808655,
+        0.9999985709035186
+      ],
+      "score_quantiles_Normal": [
+        3.9715221814631956e-18,
+        3.3206101758034814e-08,
+        1.0923522968519318e-06,
+        0.0001783590346258057,
+        0.2082610520046332,
+        0.4641315801061711,
+        0.9993839956546315
+      ],
+      "selected_threshold": 0.5,
+      "validation_teacher_probability_MAE": {
+        "Fuzzers": 0.1101456565595072,
+        "Normal": 0.03344385972529919
+      }
+    },
+    "distilled": {
+      "Fuzzers_recall_at_fixed_threshold": {
+        "0.5": 0.636897529364115,
+        "0.6": 0.4827865532604293
+      },
+      "Fuzzers_score_mass_0.5_to_0.6": 761,
+      "Normal_FPR_at_fixed_threshold": {
+        "0.5": 0.07766833521718068,
+        "0.6": 0.04381290704558911
+      },
+      "missed_Fuzzers": 1793,
+      "score_quantiles_Fuzzers": [
+        0.05588133039651808,
+        0.3082821628968107,
+        0.41489171583819473,
+        0.5934166361159774,
+        0.7914481082975313,
+        0.996045261719259,
+        0.9998404532247951
+      ],
+      "score_quantiles_Normal": [
+        5.420902560110024e-09,
+        6.889158798143832e-06,
+        7.783238926841458e-05,
+        0.000726723499458247,
+        0.24017850154454226,
+        0.44105806190853863,
+        0.9973971163386831
+      ],
+      "selected_threshold": 0.5,
+      "validation_teacher_probability_MAE": {
+        "Fuzzers": 0.09193821343042638,
+        "Normal": 0.02685531748848578
+      }
+    },
+    "forest": {
+      "Fuzzers_recall_at_fixed_threshold": {
+        "0.5": 0.7519238558120697,
+        "0.6": 0.5970028351559336
+      },
+      "Fuzzers_score_mass_0.5_to_0.6": 765,
+      "Normal_FPR_at_fixed_threshold": {
+        "0.5": 0.09376177404596588,
+        "0.6": 0.052209483825824854
+      },
+      "missed_Fuzzers": 2676,
+      "score_quantiles_Fuzzers": [
+        0.16243746274564227,
+        0.3937371849861982,
+        0.5020099080216379,
+        0.6707295570023946,
+        0.817661107028784,
+        0.9905636874214614,
+        0.9993945299902854
+      ],
+      "score_quantiles_Normal": [
+        6.777400836259102e-05,
+        0.00012254937024057936,
+        0.00013258870190332994,
+        0.0012693552733313866,
+        0.2866032121782472,
+        0.4807436613869675,
+        0.9990699839493306
+      ],
+      "selected_threshold": 0.7,
+      "validation_teacher_probability_MAE": {
+        "Fuzzers": 0.0,
+        "Normal": 0.0
+      }
+    },
+    "logistic": {
+      "Fuzzers_recall_at_fixed_threshold": {
+        "0.5": 0.6421628189550426,
+        "0.6": 0.43357634669906847
+      },
+      "Fuzzers_score_mass_0.5_to_0.6": 1030,
+      "Normal_FPR_at_fixed_threshold": {
+        "0.5": 0.10463426449216857,
+        "0.6": 0.0503794606814145
+      },
+      "missed_Fuzzers": 1767,
+      "score_quantiles_Fuzzers": [
+        0.0014905419299253032,
+        0.31588958716943716,
+        0.4374782059390261,
+        0.5693090196737283,
+        0.6862372444270735,
+        0.9996240177166915,
+        0.9999999996593316
+      ],
+      "score_quantiles_Normal": [
+        2.444109231364587e-80,
+        2.3437453457825364e-37,
+        5.85186310864228e-20,
+        1.4940255723933894e-11,
+        0.2625557051243795,
+        0.507306702150125,
+        0.9999999928907732
+      ],
+      "selected_threshold": 0.5,
+      "validation_teacher_probability_MAE": {
+        "Fuzzers": 0.1334408025147183,
+        "Normal": 0.04206877351204953
+      }
+    },
+    "tree": {
+      "Fuzzers_recall_at_fixed_threshold": {
+        "0.5": 0.7531389226407452,
+        "0.6": 0.5585257189145403
+      },
+      "Fuzzers_score_mass_0.5_to_0.6": 961,
+      "Normal_FPR_at_fixed_threshold": {
+        "0.5": 0.09984390979062382,
+        "0.6": 0.0451046880887023
+      },
+      "missed_Fuzzers": 2180,
+      "score_quantiles_Fuzzers": [
+        0.004651162790697674,
+        0.24904214559386972,
+        0.5,
+        0.7331378299120235,
+        0.9408229311141932,
+        0.9983746169344598,
+        1.0
+      ],
+      "score_quantiles_Normal": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.19515151515151516,
+        0.48,
+        1.0
+      ],
+      "selected_threshold": 0.6,
+      "validation_teacher_probability_MAE": {
+        "Fuzzers": 0.10571636819961398,
+        "Normal": 0.03324970990507795
+      }
+    }
+  },
+  "note": "descriptive validation-only diagnostics; paired selected thresholds can differ; fixed0.5/0.6 rows separate threshold effect; no feature/weight retuning or causal claim",
+  "shared_Fuzzers_Normal_input_groups": 92,
+  "test_access": false
+}

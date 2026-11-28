@@ -2,7 +2,7 @@
 
 SENTINEL now follows **ML first, C++ later**. The objective is to reduce the size and CPU/RAM requirements of a network intrusion-detection model while minimizing detection-quality loss. The initial ML task is binary classification: normal versus malicious.
 
-Current branch: **research/ml-first-compression**. Current work is a small, predefined LR/Decision Tree tuning comparison using frozen data and preprocessing. **11 new fits and 112 operating points evaluated on validation only; the final test remains reserved. No RF retraining/compression, dataset download or C++ changes.**
+Current branch: **research/ml-first-compression**. Current work is a completed bounded direct-MLP/RF-distillation comparison using frozen data and preprocessing. **Two equal-size neural runs did not replace the leading pruned Decision Tree. The final test remains untouched; no C++, split, preprocessing or dataset changes.**
 
 ## Research recommendation
 
@@ -10,7 +10,8 @@ The UNSW publisher download returned403. We acquired **corroborated alternative 
 
 N-BaIoT is a useful secondary neural/device benchmark. NF-UNSW-NB15-v2, corrected CICIDS2017 and CICIoT2023 have different representation, balance, size and leakage tradeoffs. None guarantees independent real-world detection quality. Published/reference counts are not locally measured data-quality results.
 
-- [Latest small-model tuning, trade-offs and local commands](docs/ml-research/TUNING_RESULTS.md)
+- [Latest bounded neural comparison, Fuzzers diagnosis and final recommendation](docs/ml-research/NEURAL_RESULTS.md)
+- [Small-model tuning, trade-offs and local commands](docs/ml-research/TUNING_RESULTS.md)
 - [Original baseline quality/resources, selection and local commands](docs/ml-research/BASELINE_RESULTS.md)
 - [Measured acquisition, quality audit, actual rows and local commands](docs/ml-research/UNSW_DATA_AUDIT.md)
 - [All42 input features in simple English](docs/ml-research/UNSW_FEATURE_GUIDE.md)
@@ -40,3 +41,9 @@ The forest model is 9,365,321 bytes and uses 148.09 MiB peak inference-process R
 A 179-node pruned tree occupies 15,657 model bytes (22,649 including the shared preprocessor), versus9,365,321 model bytes for the unchanged RF. The predeclared recall>=90%/FPR<=5% rule selects threshold 0.6:91.90% malicious recall,4.51% FPR,93.22% accuracy. Its fresh cloud pipeline median latency is3.92ms and inference-process peak RAM130.61MiB, compared with7.26ms/148.14MiB for the original RF in the same round. Common Python/preprocessing costs limit practical savings.
 
 The same tree at 0.5 achieves95.45% recall versus RF 95.66%, but 9.98% FPR versus 9.38%; it is a useful high-recall alternative, not a pass of the earlier equivalence policy. No tested point achieved 95% recall with<=5% FPR. LR's best point has 91.36% recall/10.46% FPR and does not meet the new gate. Detailed family/source/group harms and all 112 results are published. 29 tests pass and all 25 frozen C++/build/test/workflow hashes match. See the latest report before choosing an operating budget or considering RF compression.
+
+## Bounded neural result: keep the pruned tree
+
+Both MLPs use 196→32→1 layers and 6337 active parameters, same seed/training weights and a 30-epoch maximum. Direct selected epoch 16 after 21 epochs; distilled selected epoch 28 after 30. KD uses equal hard-label/teacher-probability targets on training rows only. Direct/KD accuracy92.57%/92.85%,recall92.99%/93.20%,FPR 8.15%/7.77% at 0.5. At 0.6, recalls 89.26%/89.86% miss the 90% target despite lower FPR. No tested neural threshold passed both recall>=90% andFPR<=5%.
+
+Tree@0.6 remains the final research recommendation: 15,657 model bytes versus 108,587 for either MLP, 91.90% recall/4.51% FPR. Fresh pipeline p50 is3.41ms for Tree,3.34/3.35ms for MLPs; peak RSS about130.9MiB for all, so no meaningful compact-pipeline speed/RAM advantage is established. Distillation improves aggregate results modestly but Fuzzers recall at 0.5 is63.69% versus direct63.75%; it did not solve that weakness. These are cloud validation results, not production/laptop or final-test evidence. 38 tests pass; preserved models/history/frozen C++ and data hashes verified.

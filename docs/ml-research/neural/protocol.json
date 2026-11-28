@@ -1,0 +1,157 @@
+{
+  "Fuzzers_diagnostics": [
+    "per-family thresholds and score quantiles",
+    "exact validation input groups shared by Fuzzers and Normal",
+    "Fuzzers score mass crossing0.5..0.6",
+    "shared missed Fuzzers and paired direct/distilled outcomes",
+    "student-teacher probability error by family"
+  ],
+  "baseline_protocol_sha256": "026cd1c6ab9c45d3f81efe13cb338c4181522b96b3cb92c292a704c771ce7271",
+  "benchmark": {
+    "affinity": "lowest permitted CPU if Linux affinity available",
+    "batch_one_rows": 256,
+    "batch_size": 256,
+    "benchmark_rows": 2048,
+    "csv_and_load_time_in_latency": false,
+    "extra_points": "one best operating point per variant/direct/distilled/logistic; same workloads/scopes as previous round",
+    "repetitions": 5,
+    "required_fixed_points": [
+      "tree@0.5",
+      "tree@0.6",
+      "forest@0.5",
+      "forest@0.7"
+    ],
+    "row_selection": "numpy.linspace(0, validation_rows-1,2048,dtype=int)",
+    "rss_scope": "separate clean process per candidate; imports/data included, instantaneous RSS and process high-water mark",
+    "scopes": [
+      "model only on frozen CSR",
+      "preprocessing plus model on raw42-column DataFrame"
+    ],
+    "score_call": "positive-class predict_proba >= recorded point threshold",
+    "serialization": "joblib compress=0; model and existing preprocessor bytes separately",
+    "threads": 1,
+    "warmup_batches": 2
+  },
+  "benchmark_raw_sha256": "3a2500ab705473a48d6a5c1b60924fa8ebf6900bae817f5cc3af3c84e4418956",
+  "created_before_training_utc": "2026-11-28T11:18:46.645998+00:00",
+  "deployment_serialization": "joblib compress=0; remove optimizer/loss-history state only, preserve all weights, verify full vs deployment probability parity; report training artifact separately",
+  "final_test": {
+    "feature_label_arrays_opened": false,
+    "performance_consumed": false,
+    "predictions": 0
+  },
+  "frozen_inputs": {
+    "assignments.csv": "c0b2451296c3b85d09696ae103a81ea0c3564c123e639ff669816ff4ec335154",
+    "preprocessor.joblib": "58a04ee2db6163e3002a0383002791b15d98d48597baa5fccc56794548247e6c",
+    "train-labels.npy": "c574f9e6f33329984d6a7c924dd3bba56a4fca2781e9ddd11097f5c49f8e3a24",
+    "train.npz": "228b1c247771f0a823cadb3752683c5d9e118d3e1e79e768576fa709300f48cc",
+    "validation-labels.npy": "e4260adb5a734e70d8c97ed198f9ada991b2690cc002455c52247ea3eed8cf9a",
+    "validation.npz": "f74d9b5292f4dbdc0792721e5c6cd498bcaff7ad77db149903cfd3cfab9e15b5"
+  },
+  "github_parent": "700737b2257751e89a6bd529555e5a3da00bb191",
+  "network": {
+    "activation": "relu",
+    "alpha": 0.0001,
+    "early_stopping": false,
+    "hidden_layer_sizes": [
+      32
+    ],
+    "learning_rate_init": 0.001,
+    "max_iter": 1,
+    "n_iter_no_change": 100000,
+    "random_state": 20261128,
+    "shuffle": false,
+    "solver": "adam",
+    "tol": 0.0
+  },
+  "new_fits": 2,
+  "no_adaptive_followup": true,
+  "parameter_count": 6337,
+  "prior_models": {
+    "forest": {
+      "file": "forest.joblib",
+      "model_sha256": "03df3033dd2c7a8555fd42a2984175ba06ead97d33b546269726320a3655ae66",
+      "scores": "forest-validation-scores.npy",
+      "scores_sha256": "398e90c0da569db26af2aa45527b1ad64e2fce91784480271d0ac28a3c735de2",
+      "source": "baseline"
+    },
+    "logistic": {
+      "file": "lr_C10_balanced.joblib",
+      "model_sha256": "1961633587c5417b792f434c99ff4bdcb34437669e200919bd3a1b3dce2620dc",
+      "scores": "lr_C10_balanced-scores.npy",
+      "scores_sha256": "28fe72a276cef0923a513ab2ca667bb7d6e9ec9358c7cbb343b251d329a99182",
+      "source": "tuning"
+    },
+    "tree": {
+      "file": "tree_prune1e-4.joblib",
+      "model_sha256": "031f4dd389fe6d3ec7bc7055f001cf5168e7058a98b90a38ddde2c2f46c81bd2",
+      "scores": "tree_prune1e-4-scores.npy",
+      "scores_sha256": "7322ab0b15efdde5c944f1c62cf7525df1bd1c2a114e8c9252d2b475d06c548f",
+      "source": "tuning"
+    }
+  },
+  "schema": "sentinel.bounded-neural.v1",
+  "scope": "prepared-table validation, no session/device-independence claim, no new datasets/preprocessing/C++ changes; preserve leading tree and all history",
+  "selection": {
+    "if_no_promotion": "retain pruned tree@0.6 and preserve its0.5 high-recall alternative",
+    "leading_candidate": "tree@0.6",
+    "maximum_fpr": 0.05,
+    "minimum_recall": 0.9,
+    "neural_promotion": {
+      "Fuzzers_recall_non_degradation": true,
+      "fpr_non_degradation": true,
+      "malicious_recall_non_degradation": true,
+      "maximum_inference_peak_rss_ratio": 1.1,
+      "maximum_model_plus_preprocessor_bytes": 262144,
+      "maximum_pipeline_batch1_cpu_ratio": 1.25,
+      "maximum_source_fpr_increase": 0.005,
+      "min_macro_f1_gain": 0.002
+    },
+    "point_choice": "highest macro-F1 gate-passing point for each candidate; if none show unconstrained best explicitly ineligible",
+    "tie": "lowest FPR, highest recall, highest macro-F1, smallest pipeline bytes, stable name"
+  },
+  "teacher": {
+    "in_sample_limitation": "teacher fitted on same training rows; not out-of-fold; this is ordinary in-sample distillation, not independent teacher evidence",
+    "model": "existing forest; frozen weights",
+    "target_rows": "training only; no validation/test targets in training loss",
+    "temperature": 1.0
+  },
+  "thresholds": [
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    0.95
+  ],
+  "training": {
+    "checkpoint": "minimum unweighted validation binary log loss; no internal random row split",
+    "epoch_order": "RandomState(seed).permutation(N) once per epoch, identical seeds/order in both runs",
+    "max_epochs": 30,
+    "min_delta": 0.0001,
+    "min_epochs": 10,
+    "original_rows_per_batch": 512,
+    "patience": 5,
+    "representation": "unchanged float64 sparse196 inputs",
+    "row_weights": "N/(2*training_class_count[y]); same in both runs",
+    "seed": 20261128,
+    "soft_label_method": "two copies of each original batch with hard labels0/1, weights base*(1-q)/base*q; one full-batch Adam update, loss normalized by total original-row weight",
+    "worker_cpu_seconds": 180,
+    "worker_rss_limit_MiB": 1536,
+    "worker_wall_seconds": 240
+  },
+  "tuning_protocol_sha256": "08b70dd3f6b46b594418f6629c2b411f03616f9b89b1a2b5b5db3843b39f40fe",
+  "validation_metadata_sha256": "8a4b3661a66a11173d8a90b67e14063991e0439ada683766d8e9a2ddb479c84f",
+  "variants": {
+    "direct": {
+      "hard_target_fraction": 1.0,
+      "teacher_fraction": 0.0
+    },
+    "distilled": {
+      "hard_target_fraction": 0.5,
+      "teacher_fraction": 0.5
+    }
+  }
+}

@@ -1,0 +1,2670 @@
+{
+  "RF_retrained": false,
+  "champions": {
+    "direct": "direct@0.5",
+    "distilled": "distilled@0.5",
+    "forest": "forest@0.7",
+    "logistic": "logistic@0.5",
+    "tree": "tree@0.6"
+  },
+  "final_test": {
+    "arrays_opened": false,
+    "performance_consumed": false,
+    "predictions": 0
+  },
+  "fits": {
+    "direct": {
+      "best_epoch": 16,
+      "best_validation_log_loss": 0.15093573421368972,
+      "deployment_probability_parity": true,
+      "epochs": 21,
+      "fit_and_epoch_selection_cpu_seconds": 23.047467724,
+      "fit_and_epoch_selection_wall_seconds": 23.079464815000392,
+      "fit_process_peak_RSS_MiB": 249.9140625,
+      "history": [
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 1.0811466939999999,
+          "epoch": 1,
+          "online_minibatch_objective": 0.32923617194853505,
+          "validation_log_loss": 0.22858948920065272
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 2.3701267139999995,
+          "epoch": 2,
+          "online_minibatch_objective": 0.20128091601985446,
+          "validation_log_loss": 0.1922275427030844
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 3.5150302589999995,
+          "epoch": 3,
+          "online_minibatch_objective": 0.18394948090423172,
+          "validation_log_loss": 0.178472274566923
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 4.697638101,
+          "epoch": 4,
+          "online_minibatch_objective": 0.17704748285480545,
+          "validation_log_loss": 0.1787735043037283
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 5.7655060659999995,
+          "epoch": 5,
+          "online_minibatch_objective": 0.17221083674096732,
+          "validation_log_loss": 0.17427870085932584
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 6.9800095440000005,
+          "epoch": 6,
+          "online_minibatch_objective": 0.16832824214336056,
+          "validation_log_loss": 0.1648656974715275
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 8.015800329000001,
+          "epoch": 7,
+          "online_minibatch_objective": 0.16538916701402037,
+          "validation_log_loss": 0.172486357314795
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 9.059505255000001,
+          "epoch": 8,
+          "online_minibatch_objective": 0.16297467727737536,
+          "validation_log_loss": 0.16784562955481014
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 10.113589193000001,
+          "epoch": 9,
+          "online_minibatch_objective": 0.16094141342337265,
+          "validation_log_loss": 0.17134283139936152
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 11.336990579,
+          "epoch": 10,
+          "online_minibatch_objective": 0.15935775317174306,
+          "validation_log_loss": 0.16113249992539108
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 12.416816175000001,
+          "epoch": 11,
+          "online_minibatch_objective": 0.1574818628025402,
+          "validation_log_loss": 0.15942014138021407
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 13.460664039000001,
+          "epoch": 12,
+          "online_minibatch_objective": 0.1562321005366844,
+          "validation_log_loss": 0.16561689612720512
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 14.588433191,
+          "epoch": 13,
+          "online_minibatch_objective": 0.15483537908918277,
+          "validation_log_loss": 0.1540913576800467
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 15.627809121000002,
+          "epoch": 14,
+          "online_minibatch_objective": 0.15403924945817282,
+          "validation_log_loss": 0.16125936077168948
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 16.651329751000002,
+          "epoch": 15,
+          "online_minibatch_objective": 0.1529058105691334,
+          "validation_log_loss": 0.15911840875447902
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 17.770823146,
+          "epoch": 16,
+          "online_minibatch_objective": 0.15164203653509747,
+          "validation_log_loss": 0.15093573421368972
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 18.834008183,
+          "epoch": 17,
+          "online_minibatch_objective": 0.1512954458154185,
+          "validation_log_loss": 0.15934885962669199
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 19.853535889,
+          "epoch": 18,
+          "online_minibatch_objective": 0.15030631403852923,
+          "validation_log_loss": 0.15806473743173013
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 20.877058416,
+          "epoch": 19,
+          "online_minibatch_objective": 0.14965549697061367,
+          "validation_log_loss": 0.15621007881736484
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 21.896403371,
+          "epoch": 20,
+          "online_minibatch_objective": 0.14872538097519805,
+          "validation_log_loss": 0.15327862677230475
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 23.047467724,
+          "epoch": 21,
+          "online_minibatch_objective": 0.1480249619738786,
+          "validation_log_loss": 0.15108354762108878
+        }
+      ],
+      "layer_shapes": [
+        [
+          196,
+          32
+        ],
+        [
+          32,
+          1
+        ]
+      ],
+      "model_bytes": 108587,
+      "model_sha256": "dd05826c5c3943f72652fd0f44eb2fadb782cf3c03ec5ed3574525d837246655",
+      "name": "direct",
+      "optimization_convergence_claim": false,
+      "parameter_count": 6337,
+      "preprocessing_refitted": false,
+      "scores_sha256": "5e4bf15be0e466a66830050ae8f98be4d0c5eb8c0ad54943c386a72a9b50d8ec",
+      "stopping_reason": "validation patience",
+      "teacher_target_partition": null,
+      "test_access": false,
+      "training_artifact_bytes": 303608,
+      "training_completed": true,
+      "weight_dtype": "float64"
+    },
+    "distilled": {
+      "best_epoch": 28,
+      "best_validation_log_loss": 0.1459317477024791,
+      "deployment_probability_parity": true,
+      "epochs": 30,
+      "fit_and_epoch_selection_cpu_seconds": 35.920500769,
+      "fit_and_epoch_selection_wall_seconds": 36.027391542999794,
+      "fit_process_peak_RSS_MiB": 252.4609375,
+      "history": [
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 1.33091939,
+          "epoch": 1,
+          "online_minibatch_objective": 0.3285717069220571,
+          "validation_log_loss": 0.22306799520761506
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 2.565692246,
+          "epoch": 2,
+          "online_minibatch_objective": 0.20744787984337137,
+          "validation_log_loss": 0.18670346370471455
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 3.820774542,
+          "epoch": 3,
+          "online_minibatch_objective": 0.19290815416362825,
+          "validation_log_loss": 0.17575172232039663
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 5.896483205000001,
+          "epoch": 4,
+          "online_minibatch_objective": 0.18727517906653285,
+          "validation_log_loss": 0.1727830900361464
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 7.496006637000001,
+          "epoch": 5,
+          "online_minibatch_objective": 0.18367499014989358,
+          "validation_log_loss": 0.16862056415217871
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 9.277964092000001,
+          "epoch": 6,
+          "online_minibatch_objective": 0.180739239811593,
+          "validation_log_loss": 0.16339323751855853
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 10.573880915,
+          "epoch": 7,
+          "online_minibatch_objective": 0.17846034379708725,
+          "validation_log_loss": 0.164253129870549
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 11.669787498,
+          "epoch": 8,
+          "online_minibatch_objective": 0.17667748530658772,
+          "validation_log_loss": 0.16178952017128653
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 12.737683946,
+          "epoch": 9,
+          "online_minibatch_objective": 0.1750543687491176,
+          "validation_log_loss": 0.16097697207685835
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 13.78957227,
+          "epoch": 10,
+          "online_minibatch_objective": 0.17395186343328634,
+          "validation_log_loss": 0.15879337610948707
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 14.849466592999999,
+          "epoch": 11,
+          "online_minibatch_objective": 0.17239257817273065,
+          "validation_log_loss": 0.15627571913191188
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 15.885398074000001,
+          "epoch": 12,
+          "online_minibatch_objective": 0.17130048478002627,
+          "validation_log_loss": 0.1576943551402046
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 16.977338604,
+          "epoch": 13,
+          "online_minibatch_objective": 0.17038336189918996,
+          "validation_log_loss": 0.15302071848074536
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 18.065265409000002,
+          "epoch": 14,
+          "online_minibatch_objective": 0.1698241257503308,
+          "validation_log_loss": 0.1524432323258369
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 19.093188666,
+          "epoch": 15,
+          "online_minibatch_objective": 0.16903291160461176,
+          "validation_log_loss": 0.15443652875890074
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 20.161110846,
+          "epoch": 16,
+          "online_minibatch_objective": 0.16831863597757346,
+          "validation_log_loss": 0.15154162155705814
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 21.209042254,
+          "epoch": 17,
+          "online_minibatch_objective": 0.16781416352164555,
+          "validation_log_loss": 0.15162532920115696
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 22.240947127000002,
+          "epoch": 18,
+          "online_minibatch_objective": 0.16729011274306851,
+          "validation_log_loss": 0.15166534025416523
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 23.364857903,
+          "epoch": 19,
+          "online_minibatch_objective": 0.16686907788003622,
+          "validation_log_loss": 0.15006658947089874
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 24.460547562000002,
+          "epoch": 20,
+          "online_minibatch_objective": 0.16646030131742784,
+          "validation_log_loss": 0.14981893207401767
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 25.548355886,
+          "epoch": 21,
+          "online_minibatch_objective": 0.16604213426848702,
+          "validation_log_loss": 0.14896526073609737
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 26.600096772,
+          "epoch": 22,
+          "online_minibatch_objective": 0.16577067786961208,
+          "validation_log_loss": 0.14982421818995473
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 27.848014559,
+          "epoch": 23,
+          "online_minibatch_objective": 0.1651752058192799,
+          "validation_log_loss": 0.14954355970547736
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 29.425000387,
+          "epoch": 24,
+          "online_minibatch_objective": 0.16507351008674187,
+          "validation_log_loss": 0.14655552539165667
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 30.616872682,
+          "epoch": 25,
+          "online_minibatch_objective": 0.16469178176212013,
+          "validation_log_loss": 0.1464925949772882
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 31.668774901,
+          "epoch": 26,
+          "online_minibatch_objective": 0.16447661817144396,
+          "validation_log_loss": 0.14710985969117663
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 32.712719133,
+          "epoch": 27,
+          "online_minibatch_objective": 0.16418111698124402,
+          "validation_log_loss": 0.14725688327684816
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 33.828668394,
+          "epoch": 28,
+          "online_minibatch_objective": 0.16409535147217097,
+          "validation_log_loss": 0.1459317477024791
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 34.884578549000004,
+          "epoch": 29,
+          "online_minibatch_objective": 0.16383621715607935,
+          "validation_log_loss": 0.14611015452369613
+        },
+        {
+          "cumulative_fit_and_selection_cpu_seconds": 35.920500769,
+          "epoch": 30,
+          "online_minibatch_objective": 0.16360365483902328,
+          "validation_log_loss": 0.14598286603576918
+        }
+      ],
+      "layer_shapes": [
+        [
+          196,
+          32
+        ],
+        [
+          32,
+          1
+        ]
+      ],
+      "model_bytes": 108587,
+      "model_sha256": "63f068c9455d0a074fd25b827fb634737a37b21291c8587fc3314d326577f02a",
+      "name": "distilled",
+      "optimization_convergence_claim": false,
+      "parameter_count": 6337,
+      "preprocessing_refitted": false,
+      "scores_sha256": "3e140f392931ab40bee3ad2a6feedc2632fa92f64451af24e29fd3e2a3cc013a",
+      "stopping_reason": "epoch cap",
+      "teacher_target_partition": "training only",
+      "test_access": false,
+      "training_artifact_bytes": 373400,
+      "training_completed": true,
+      "weight_dtype": "float64"
+    }
+  },
+  "leading_tree_preserved": true,
+  "measured_points": {
+    "direct@0.5": {
+      "benchmark": {
+        "cpu_affinity": [
+          0
+        ],
+        "name": "measured0",
+        "process_peak_RSS_MiB": 130.96875,
+        "rss_after_imports_MiB": 123.83984375,
+        "rss_after_model_preprocessor_load_MiB": 123.94921875,
+        "scopes": {
+          "model_batch_1": {
+            "aggregate_cpu_percent_one_core": 104.94035025990395,
+            "calls": 1280,
+            "latency_ms_max": 0.379006,
+            "latency_ms_min": 0.047161,
+            "latency_ms_p50": 0.0508075,
+            "latency_ms_p95": 0.0804295,
+            "median_cpu_us_per_row": 62.49305468750046,
+            "median_rows_per_second": 18152.799488805464,
+            "process_peak_RSS_MiB": 129.69140625,
+            "repeat_cpu_seconds": [
+              0.016000323999999955,
+              0.015998222000000117,
+              0.01600058999999998,
+              0.012001441000000002,
+              0.01599767799999996
+            ],
+            "repeat_wall_seconds": [
+              0.015771024000059697,
+              0.01410250799926871,
+              0.014981454000007943,
+              0.0137893350001832,
+              0.013776110999970115
+            ],
+            "rows_per_repetition": 256,
+            "rss_after_workload_MiB": 129.69140625
+          },
+          "model_batch_256": {
+            "aggregate_cpu_percent_one_core": 110.55603565995582,
+            "calls": 40,
+            "latency_ms_max": 0.378446,
+            "latency_ms_min": 0.152928,
+            "latency_ms_p50": 0.16485,
+            "latency_ms_p95": 0.2759481499999999,
+            "median_cpu_us_per_row": 0.0,
+            "median_rows_per_second": 1459935.187304162,
+            "process_peak_RSS_MiB": 129.7265625,
+            "repeat_cpu_seconds": [
+              0.0,
+              0.00400801499999992,
+              0.0,
+              0.003996703000000101,
+              0.0
+            ],
+            "repeat_wall_seconds": [
+              0.0013679250005225185,
+              0.0014028019995748764,
+              0.0014501819996439735,
+              0.001702691999525996,
+              0.001316816000326071
+            ],
+            "rows_per_repetition": 2048,
+            "rss_after_workload_MiB": 129.7265625
+          },
+          "pipeline_batch_1": {
+            "aggregate_cpu_percent_one_core": 99.99295058799935,
+            "calls": 1280,
+            "latency_ms_max": 6.913835,
+            "latency_ms_min": 2.991445,
+            "latency_ms_p50": 3.343521,
+            "latency_ms_p95": 4.10604195,
+            "median_cpu_us_per_row": 3437.292472656249,
+            "median_rows_per_second": 291.5282113592986,
+            "process_peak_RSS_MiB": 130.94921875,
+            "repeat_cpu_seconds": [
+              0.902460424,
+              0.870991799,
+              0.8759845079999997,
+              0.8799468729999997,
+              0.887992562
+            ],
+            "repeat_wall_seconds": [
+              0.9042859369992584,
+              0.8704409550000491,
+              0.8770390780000525,
+              0.8781311379998442,
+              0.8877904789997046
+            ],
+            "rows_per_repetition": 256,
+            "rss_after_workload_MiB": 130.94921875
+          },
+          "pipeline_batch_256": {
+            "aggregate_cpu_percent_one_core": 100.60501978443841,
+            "calls": 40,
+            "latency_ms_max": 5.964968,
+            "latency_ms_min": 3.592885,
+            "latency_ms_p50": 4.0436185,
+            "latency_ms_p95": 5.34450895,
+            "median_cpu_us_per_row": 15.628132324218592,
+            "median_rows_per_second": 62186.607434143574,
+            "process_peak_RSS_MiB": 130.96875,
+            "repeat_cpu_seconds": [
+              0.03600030400000076,
+              0.027991324999999456,
+              0.03999310100000031,
+              0.03200641499999968,
+              0.03200393300000037
+            ],
+            "repeat_wall_seconds": [
+              0.03315512200060766,
+              0.03154423600062728,
+              0.03778158700060885,
+              0.032933135999883234,
+              0.0315707059999113
+            ],
+            "rows_per_repetition": 2048,
+            "rss_after_workload_MiB": 130.96875
+          }
+        },
+        "test_arrays_opened": false,
+        "threadpools": [
+          {
+            "architecture": "SkylakeX",
+            "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "threading_layer": "pthreads",
+            "user_api": "blas",
+            "version": "0.3.30"
+          },
+          {
+            "architecture": "SkylakeX",
+            "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "threading_layer": "pthreads",
+            "user_api": "blas",
+            "version": "0.3.30"
+          },
+          {
+            "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+            "internal_api": "openmp",
+            "num_threads": 1,
+            "prefix": "libgomp",
+            "user_api": "openmp",
+            "version": null
+          }
+        ],
+        "threshold": 0.5
+      },
+      "candidate": "direct",
+      "family_detection": {
+        "Analysis": {
+          "flagged_malicious": 448,
+          "malicious_recall": 0.8436911487758946,
+          "missed_attacks": 83,
+          "normal_fpr": null,
+          "support": 531
+        },
+        "Backdoor": {
+          "flagged_malicious": 482,
+          "malicious_recall": 0.9897330595482546,
+          "missed_attacks": 5,
+          "normal_fpr": null,
+          "support": 487
+        },
+        "DoS": {
+          "flagged_malicious": 3097,
+          "malicious_recall": 0.9785150078988941,
+          "missed_attacks": 68,
+          "normal_fpr": null,
+          "support": 3165
+        },
+        "Exploits": {
+          "flagged_malicious": 8557,
+          "malicious_recall": 0.9782782668343432,
+          "missed_attacks": 190,
+          "normal_fpr": null,
+          "support": 8747
+        },
+        "Fuzzers": {
+          "flagged_malicious": 3148,
+          "malicious_recall": 0.6375050627784529,
+          "missed_attacks": 1790,
+          "normal_fpr": null,
+          "support": 4938
+        },
+        "Generic": {
+          "flagged_malicious": 11291,
+          "malicious_recall": 0.9992919727409505,
+          "missed_attacks": 8,
+          "normal_fpr": null,
+          "support": 11299
+        },
+        "Normal": {
+          "flagged_malicious": 1514,
+          "malicious_recall": null,
+          "missed_attacks": null,
+          "normal_fpr": 0.08148985413639055,
+          "support": 18579
+        },
+        "Reconnaissance": {
+          "flagged_malicious": 2474,
+          "malicious_recall": 0.96640625,
+          "missed_attacks": 86,
+          "normal_fpr": null,
+          "support": 2560
+        },
+        "Shellcode": {
+          "flagged_malicious": 269,
+          "malicious_recall": 0.950530035335689,
+          "missed_attacks": 14,
+          "normal_fpr": null,
+          "support": 283
+        },
+        "Worms": {
+          "flagged_malicious": 33,
+          "malicious_recall": 0.9705882352941176,
+          "missed_attacks": 1,
+          "normal_fpr": null,
+          "support": 34
+        }
+      },
+      "id": "direct@0.5",
+      "inverse_pattern_frequency": {
+        "accuracy": 0.8905139832163166,
+        "confusion_matrix": [
+          [
+            15797.678571428527,
+            1339.074381174381
+          ],
+          [
+            2025.3214285714291,
+            11566.92561882686
+          ]
+        ],
+        "f1": 0.8730332688148494,
+        "fpr": 0.07814049632844759,
+        "macro_f1": 0.8883985053361602,
+        "normal_precision": 0.8863647293625428,
+        "normal_recall": 0.921859503671555,
+        "pr_auc_average_precision": 0.9591109963787802,
+        "pr_auc_trapezoidal": 0.9591094776393488,
+        "precision": 0.89624404298979,
+        "recall": 0.850994363072686
+      },
+      "metrics": {
+        "accuracy": 0.925745214625763,
+        "confusion_matrix": [
+          [
+            17065,
+            1514
+          ],
+          [
+            2245,
+            29799
+          ]
+        ],
+        "f1": 0.9406695392774279,
+        "fpr": 0.08148985413639055,
+        "macro_f1": 0.9207293432616652,
+        "normal_precision": 0.8837389953392025,
+        "normal_recall": 0.9185101458636095,
+        "pr_auc_average_precision": 0.9909152733478294,
+        "pr_auc_trapezoidal": 0.9909154716780426,
+        "precision": 0.9516494746590873,
+        "recall": 0.9299400823867182
+      },
+      "model_bytes": 108587,
+      "pipeline_bytes": 115579,
+      "source_strata": {
+        "UNSW_NB15_testing-set.csv": {
+          "accuracy": 0.9287607397699141,
+          "confusion_matrix": [
+            [
+              10640,
+              533
+            ],
+            [
+              1913,
+              21249
+            ]
+          ],
+          "f1": 0.9455767176931292,
+          "fpr": 0.047704287120737494,
+          "macro_f1": 0.9212415325800216,
+          "normal_precision": 0.8476061499243209,
+          "normal_recall": 0.9522957128792625,
+          "pr_auc_average_precision": 0.9942469097627367,
+          "pr_auc_trapezoidal": 0.9942471105379762,
+          "precision": 0.9755302543384445,
+          "recall": 0.9174078231586219
+        },
+        "UNSW_NB15_training-set.csv": {
+          "accuracy": 0.9193885068762279,
+          "confusion_matrix": [
+            [
+              6425,
+              981
+            ],
+            [
+              332,
+              8550
+            ]
+          ],
+          "f1": 0.9286916852223972,
+          "fpr": 0.13246016743181205,
+          "macro_f1": 0.9179926688485777,
+          "normal_precision": 0.950865768832322,
+          "normal_recall": 0.867539832568188,
+          "pr_auc_average_precision": 0.9878743161238754,
+          "pr_auc_trapezoidal": 0.9878733983671482,
+          "precision": 0.8970727101038716,
+          "recall": 0.9626210312992569
+        }
+      },
+      "threshold": 0.5
+    },
+    "distilled@0.5": {
+      "benchmark": {
+        "cpu_affinity": [
+          0
+        ],
+        "name": "measured1",
+        "process_peak_RSS_MiB": 130.953125,
+        "rss_after_imports_MiB": 123.83203125,
+        "rss_after_model_preprocessor_load_MiB": 123.9375,
+        "scopes": {
+          "model_batch_1": {
+            "aggregate_cpu_percent_one_core": 103.88554152349788,
+            "calls": 1280,
+            "latency_ms_max": 0.293005,
+            "latency_ms_min": 0.047191,
+            "latency_ms_p50": 0.050501,
+            "latency_ms_p95": 0.08672225,
+            "median_cpu_us_per_row": 62.50189453124982,
+            "median_rows_per_second": 17835.492937655086,
+            "process_peak_RSS_MiB": 129.68359375,
+            "repeat_cpu_seconds": [
+              0.016002611,
+              0.01599987200000008,
+              0.01600058999999998,
+              0.011999446999999996,
+              0.016000484999999953
+            ],
+            "repeat_wall_seconds": [
+              0.015844819999983883,
+              0.014061812999898393,
+              0.014748696999959066,
+              0.014353401999869675,
+              0.014151597999443766
+            ],
+            "rows_per_repetition": 256,
+            "rss_after_workload_MiB": 129.68359375
+          },
+          "model_batch_256": {
+            "aggregate_cpu_percent_one_core": 117.26405909922016,
+            "calls": 40,
+            "latency_ms_max": 0.275831,
+            "latency_ms_min": 0.149675,
+            "latency_ms_p50": 0.161606,
+            "latency_ms_p95": 0.1963777,
+            "median_cpu_us_per_row": 0.0,
+            "median_rows_per_second": 1530519.2109354117,
+            "process_peak_RSS_MiB": 129.71875,
+            "repeat_cpu_seconds": [
+              0.0040022520000000394,
+              0.0,
+              0.0,
+              0.003999966999999938,
+              0.0
+            ],
+            "repeat_wall_seconds": [
+              0.0015225309998641023,
+              0.0013381079997998313,
+              0.0013188650000302005,
+              0.0013383399991653278,
+              0.0013062579992038081
+            ],
+            "rows_per_repetition": 2048,
+            "rss_after_workload_MiB": 129.71875
+          },
+          "pipeline_batch_1": {
+            "aggregate_cpu_percent_one_core": 99.97336119529292,
+            "calls": 1280,
+            "latency_ms_max": 8.119445,
+            "latency_ms_min": 3.016092,
+            "latency_ms_p50": 3.3506095,
+            "latency_ms_p95": 4.23681815,
+            "median_cpu_us_per_row": 3421.8225312500003,
+            "median_rows_per_second": 292.7468903514532,
+            "process_peak_RSS_MiB": 130.93359375,
+            "repeat_cpu_seconds": [
+              0.9472709969999997,
+              0.8879459500000002,
+              0.8679774589999996,
+              0.8759865680000001,
+              0.871957374
+            ],
+            "repeat_wall_seconds": [
+              0.9481388340000194,
+              0.8886924839998755,
+              0.8696738770004231,
+              0.8744755569996414,
+              0.8713436420002836
+            ],
+            "rows_per_repetition": 256,
+            "rss_after_workload_MiB": 130.93359375
+          },
+          "pipeline_batch_256": {
+            "aggregate_cpu_percent_one_core": 100.59769893070032,
+            "calls": 40,
+            "latency_ms_max": 6.681924,
+            "latency_ms_min": 3.625304,
+            "latency_ms_p50": 4.040398,
+            "latency_ms_p95": 5.34675305,
+            "median_cpu_us_per_row": 15.6273461914061,
+            "median_rows_per_second": 64623.49148462025,
+            "process_peak_RSS_MiB": 130.953125,
+            "repeat_cpu_seconds": [
+              0.03200480499999969,
+              0.03599822699999944,
+              0.03200163900000064,
+              0.03200137699999939,
+              0.036352253000000445
+            ],
+            "repeat_wall_seconds": [
+              0.031691262000094866,
+              0.03731993600013084,
+              0.03142401799959771,
+              0.03144732300006581,
+              0.03547546499976306
+            ],
+            "rows_per_repetition": 2048,
+            "rss_after_workload_MiB": 130.953125
+          }
+        },
+        "test_arrays_opened": false,
+        "threadpools": [
+          {
+            "architecture": "SkylakeX",
+            "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "threading_layer": "pthreads",
+            "user_api": "blas",
+            "version": "0.3.30"
+          },
+          {
+            "architecture": "SkylakeX",
+            "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "threading_layer": "pthreads",
+            "user_api": "blas",
+            "version": "0.3.30"
+          },
+          {
+            "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+            "internal_api": "openmp",
+            "num_threads": 1,
+            "prefix": "libgomp",
+            "user_api": "openmp",
+            "version": null
+          }
+        ],
+        "threshold": 0.5
+      },
+      "candidate": "distilled",
+      "family_detection": {
+        "Analysis": {
+          "flagged_malicious": 453,
+          "malicious_recall": 0.8531073446327684,
+          "missed_attacks": 78,
+          "normal_fpr": null,
+          "support": 531
+        },
+        "Backdoor": {
+          "flagged_malicious": 482,
+          "malicious_recall": 0.9897330595482546,
+          "missed_attacks": 5,
+          "normal_fpr": null,
+          "support": 487
+        },
+        "DoS": {
+          "flagged_malicious": 3115,
+          "malicious_recall": 0.9842022116903634,
+          "missed_attacks": 50,
+          "normal_fpr": null,
+          "support": 3165
+        },
+        "Exploits": {
+          "flagged_malicious": 8595,
+          "malicious_recall": 0.9826226134674746,
+          "missed_attacks": 152,
+          "normal_fpr": null,
+          "support": 8747
+        },
+        "Fuzzers": {
+          "flagged_malicious": 3145,
+          "malicious_recall": 0.636897529364115,
+          "missed_attacks": 1793,
+          "normal_fpr": null,
+          "support": 4938
+        },
+        "Generic": {
+          "flagged_malicious": 11289,
+          "malicious_recall": 0.9991149659261882,
+          "missed_attacks": 10,
+          "normal_fpr": null,
+          "support": 11299
+        },
+        "Normal": {
+          "flagged_malicious": 1443,
+          "malicious_recall": null,
+          "missed_attacks": null,
+          "normal_fpr": 0.07766833521718068,
+          "support": 18579
+        },
+        "Reconnaissance": {
+          "flagged_malicious": 2487,
+          "malicious_recall": 0.971484375,
+          "missed_attacks": 73,
+          "normal_fpr": null,
+          "support": 2560
+        },
+        "Shellcode": {
+          "flagged_malicious": 266,
+          "malicious_recall": 0.9399293286219081,
+          "missed_attacks": 17,
+          "normal_fpr": null,
+          "support": 283
+        },
+        "Worms": {
+          "flagged_malicious": 33,
+          "malicious_recall": 0.9705882352941176,
+          "missed_attacks": 1,
+          "normal_fpr": null,
+          "support": 34
+        }
+      },
+      "id": "distilled@0.5",
+      "inverse_pattern_frequency": {
+        "accuracy": 0.895088561699906,
+        "confusion_matrix": [
+          [
+            15843.964682539632,
+            1292.7882700632695
+          ],
+          [
+            1931.0353174603185,
+            11661.211729937922
+          ]
+        ],
+        "f1": 0.878558216467796,
+        "fpr": 0.07543951141963028,
+        "macro_f1": 0.8931080724812637,
+        "normal_precision": 0.8913622887504752,
+        "normal_recall": 0.924560488580372,
+        "pr_auc_average_precision": 0.9625840212550596,
+        "pr_auc_trapezoidal": 0.9625826315431896,
+        "precision": 0.9002016157123159,
+        "recall": 0.8579311197974775
+      },
+      "metrics": {
+        "accuracy": 0.9284514943800249,
+        "confusion_matrix": [
+          [
+            17136,
+            1443
+          ],
+          [
+            2179,
+            29865
+          ]
+        ],
+        "f1": 0.9428273771940902,
+        "fpr": 0.07766833521718068,
+        "macro_f1": 0.9236224815457968,
+        "normal_precision": 0.8871861247734921,
+        "normal_recall": 0.9223316647828194,
+        "pr_auc_average_precision": 0.9917175041391346,
+        "pr_auc_trapezoidal": 0.9917176698870448,
+        "precision": 0.9539095438865466,
+        "recall": 0.931999750343278
+      },
+      "model_bytes": 108587,
+      "pipeline_bytes": 115579,
+      "source_strata": {
+        "UNSW_NB15_testing-set.csv": {
+          "accuracy": 0.9299257317605941,
+          "confusion_matrix": [
+            [
+              10633,
+              540
+            ],
+            [
+              1866,
+              21296
+            ]
+          ],
+          "f1": 0.9465309569314192,
+          "fpr": 0.04833079745815806,
+          "macro_f1": 0.9224459448394845,
+          "normal_precision": 0.8507080566445315,
+          "normal_recall": 0.951669202541842,
+          "pr_auc_average_precision": 0.9944646201765929,
+          "pr_auc_trapezoidal": 0.9944647723045595,
+          "precision": 0.9752701960065946,
+          "recall": 0.9194370088938779
+        },
+        "UNSW_NB15_training-set.csv": {
+          "accuracy": 0.925343811394892,
+          "confusion_matrix": [
+            [
+              6503,
+              903
+            ],
+            [
+              313,
+              8569
+            ]
+          ],
+          "f1": 0.9337474120082816,
+          "fpr": 0.1219281663516068,
+          "macro_f1": 0.9241230380249537,
+          "normal_precision": 0.9540786384976526,
+          "normal_recall": 0.8780718336483931,
+          "pr_auc_average_precision": 0.9898774770091394,
+          "pr_auc_trapezoidal": 0.9898767156436169,
+          "precision": 0.9046663851351351,
+          "recall": 0.9647601891465886
+        }
+      },
+      "threshold": 0.5
+    },
+    "forest@0.5": {
+      "benchmark": {
+        "cpu_affinity": [
+          0
+        ],
+        "name": "measured2",
+        "process_peak_RSS_MiB": 148.40234375,
+        "rss_after_imports_MiB": 123.83203125,
+        "rss_after_model_preprocessor_load_MiB": 141.97265625,
+        "scopes": {
+          "model_batch_1": {
+            "aggregate_cpu_percent_one_core": 99.97406208110476,
+            "calls": 1280,
+            "latency_ms_max": 19.970098,
+            "latency_ms_min": 2.629401,
+            "latency_ms_p50": 2.939736,
+            "latency_ms_p95": 3.6550308499999997,
+            "median_cpu_us_per_row": 3041.291820312498,
+            "median_rows_per_second": 328.50196300021196,
+            "process_peak_RSS_MiB": 147.41015625,
+            "repeat_cpu_seconds": [
+              0.8113520030000001,
+              0.7680147580000001,
+              0.7679606319999999,
+              0.7785707059999996,
+              0.7918886600000006
+            ],
+            "repeat_wall_seconds": [
+              0.8101955350002754,
+              0.7690374960002373,
+              0.7669009510000251,
+              0.7792951909996191,
+              0.7933740419994137
+            ],
+            "rows_per_repetition": 256,
+            "rss_after_workload_MiB": 147.41015625
+          },
+          "model_batch_256": {
+            "aggregate_cpu_percent_one_core": 100.37141250736073,
+            "calls": 40,
+            "latency_ms_max": 8.306357,
+            "latency_ms_min": 4.11128,
+            "latency_ms_p50": 5.067893,
+            "latency_ms_p95": 6.583848949999999,
+            "median_cpu_us_per_row": 21.43811865234352,
+            "median_rows_per_second": 48237.62040242949,
+            "process_peak_RSS_MiB": 147.4140625,
+            "repeat_cpu_seconds": [
+              0.04000160699999977,
+              0.04399724700000007,
+              0.04409775500000013,
+              0.043905266999999526,
+              0.04000140600000002
+            ],
+            "repeat_wall_seconds": [
+              0.04245648899996013,
+              0.04139230800046789,
+              0.046599533999142295,
+              0.04271048900045571,
+              0.03805996899973252
+            ],
+            "rows_per_repetition": 2048,
+            "rss_after_workload_MiB": 147.4140625
+          },
+          "pipeline_batch_1": {
+            "aggregate_cpu_percent_one_core": 100.01386904194854,
+            "calls": 1280,
+            "latency_ms_max": 107.471187,
+            "latency_ms_min": 5.7316,
+            "latency_ms_p50": 6.738278,
+            "latency_ms_p95": 10.4205163,
+            "median_cpu_us_per_row": 7359.038722656245,
+            "median_rows_per_second": 135.83549661703776,
+            "process_peak_RSS_MiB": 148.3828125,
+            "repeat_cpu_seconds": [
+              1.6632571499999997,
+              2.1158867279999996,
+              2.087949677000001,
+              1.8839139129999989,
+              1.7359525020000017
+            ],
+            "repeat_wall_seconds": [
+              1.6646648879996064,
+              2.1153260369992495,
+              2.0860710739998467,
+              1.884632562000661,
+              1.734949840999434
+            ],
+            "rows_per_repetition": 256,
+            "rss_after_workload_MiB": 148.3828125
+          },
+          "pipeline_batch_256": {
+            "aggregate_cpu_percent_one_core": 100.6094410792604,
+            "calls": 40,
+            "latency_ms_max": 15.947802,
+            "latency_ms_min": 7.870853,
+            "latency_ms_p50": 9.2222855,
+            "latency_ms_p95": 11.383755599999999,
+            "median_cpu_us_per_row": 37.10956347656187,
+            "median_rows_per_second": 27440.267474983113,
+            "process_peak_RSS_MiB": 148.40234375,
+            "repeat_cpu_seconds": [
+              0.08000012699999992,
+              0.07199125800000061,
+              0.07163230200000115,
+              0.0760003859999987,
+              0.08400008300000117
+            ],
+            "repeat_wall_seconds": [
+              0.07634146600048553,
+              0.07419566200042027,
+              0.07250420899981691,
+              0.07463484100026108,
+              0.08362417700027436
+            ],
+            "rows_per_repetition": 2048,
+            "rss_after_workload_MiB": 148.40234375
+          }
+        },
+        "test_arrays_opened": false,
+        "threadpools": [
+          {
+            "architecture": "SkylakeX",
+            "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "threading_layer": "pthreads",
+            "user_api": "blas",
+            "version": "0.3.30"
+          },
+          {
+            "architecture": "SkylakeX",
+            "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "threading_layer": "pthreads",
+            "user_api": "blas",
+            "version": "0.3.30"
+          },
+          {
+            "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+            "internal_api": "openmp",
+            "num_threads": 1,
+            "prefix": "libgomp",
+            "user_api": "openmp",
+            "version": null
+          }
+        ],
+        "threshold": 0.5
+      },
+      "candidate": "forest",
+      "family_detection": {
+        "Analysis": {
+          "flagged_malicious": 453,
+          "malicious_recall": 0.8531073446327684,
+          "missed_attacks": 78,
+          "normal_fpr": null,
+          "support": 531
+        },
+        "Backdoor": {
+          "flagged_malicious": 487,
+          "malicious_recall": 1.0,
+          "missed_attacks": 0,
+          "normal_fpr": null,
+          "support": 487
+        },
+        "DoS": {
+          "flagged_malicious": 3162,
+          "malicious_recall": 0.9990521327014218,
+          "missed_attacks": 3,
+          "normal_fpr": null,
+          "support": 3165
+        },
+        "Exploits": {
+          "flagged_malicious": 8673,
+          "malicious_recall": 0.9915399565565337,
+          "missed_attacks": 74,
+          "normal_fpr": null,
+          "support": 8747
+        },
+        "Fuzzers": {
+          "flagged_malicious": 3713,
+          "malicious_recall": 0.7519238558120697,
+          "missed_attacks": 1225,
+          "normal_fpr": null,
+          "support": 4938
+        },
+        "Generic": {
+          "flagged_malicious": 11296,
+          "malicious_recall": 0.9997344897778564,
+          "missed_attacks": 3,
+          "normal_fpr": null,
+          "support": 11299
+        },
+        "Normal": {
+          "flagged_malicious": 1742,
+          "malicious_recall": null,
+          "missed_attacks": null,
+          "normal_fpr": 0.09376177404596588,
+          "support": 18579
+        },
+        "Reconnaissance": {
+          "flagged_malicious": 2557,
+          "malicious_recall": 0.998828125,
+          "missed_attacks": 3,
+          "normal_fpr": null,
+          "support": 2560
+        },
+        "Shellcode": {
+          "flagged_malicious": 277,
+          "malicious_recall": 0.9787985865724381,
+          "missed_attacks": 6,
+          "normal_fpr": null,
+          "support": 283
+        },
+        "Worms": {
+          "flagged_malicious": 34,
+          "malicious_recall": 1.0,
+          "missed_attacks": 0,
+          "normal_fpr": null,
+          "support": 34
+        }
+      },
+      "id": "forest@0.5",
+      "inverse_pattern_frequency": {
+        "accuracy": 0.909836121912662,
+        "confusion_matrix": [
+          [
+            15616.553571428516,
+            1520.1993811743796
+          ],
+          [
+            1250.4464285714282,
+            12341.800618826688
+          ]
+        ],
+        "f1": 0.8990813404949186,
+        "fpr": 0.08870988485268891,
+        "macro_f1": 0.9088003758804273,
+        "normal_precision": 0.925864325098037,
+        "normal_recall": 0.9112901151473131,
+        "pr_auc_average_precision": 0.9722624457775101,
+        "pr_auc_trapezoidal": 0.9722602078877811,
+        "precision": 0.8903333298821499,
+        "recall": 0.9080029649100237
+      },
+      "metrics": {
+        "accuracy": 0.9380913813879067,
+        "confusion_matrix": [
+          [
+            16837,
+            1742
+          ],
+          [
+            1392,
+            30652
+          ]
+        ],
+        "f1": 0.9513641019274341,
+        "fpr": 0.09376177404596588,
+        "macro_f1": 0.9331097840652167,
+        "normal_precision": 0.9236381589774535,
+        "normal_recall": 0.9062382259540341,
+        "pr_auc_average_precision": 0.993623559804949,
+        "pr_auc_trapezoidal": 0.9936232735407983,
+        "precision": 0.9462246094955856,
+        "recall": 0.9565597303707403
+      },
+      "model_bytes": 9365321,
+      "pipeline_bytes": 9372313,
+      "source_strata": {
+        "UNSW_NB15_testing-set.csv": {
+          "accuracy": 0.94405125964759,
+          "confusion_matrix": [
+            [
+              10489,
+              684
+            ],
+            [
+              1237,
+              21925
+            ]
+          ],
+          "f1": 0.9580301937908282,
+          "fpr": 0.06121901011366688,
+          "macro_f1": 0.9370700337922218,
+          "normal_precision": 0.894507931093297,
+          "normal_recall": 0.9387809898863331,
+          "pr_auc_average_precision": 0.9955121117498167,
+          "pr_auc_trapezoidal": 0.9955115534706226,
+          "precision": 0.9697465611039852,
+          "recall": 0.9465935584146447
+        },
+        "UNSW_NB15_training-set.csv": {
+          "accuracy": 0.9255279960707269,
+          "confusion_matrix": [
+            [
+              6348,
+              1058
+            ],
+            [
+              155,
+              8727
+            ]
+          ],
+          "f1": 0.9350190175175443,
+          "fpr": 0.14285714285714285,
+          "macro_f1": 0.9239046485962874,
+          "normal_precision": 0.9761648469936952,
+          "normal_recall": 0.8571428571428571,
+          "pr_auc_average_precision": 0.9929760768833892,
+          "pr_auc_trapezoidal": 0.9929754716929646,
+          "precision": 0.8918753193663771,
+          "recall": 0.9825489754559784
+        }
+      },
+      "threshold": 0.5
+    },
+    "forest@0.7": {
+      "benchmark": {
+        "cpu_affinity": [
+          0
+        ],
+        "name": "measured3",
+        "process_peak_RSS_MiB": 148.41796875,
+        "rss_after_imports_MiB": 123.83984375,
+        "rss_after_model_preprocessor_load_MiB": 141.97265625,
+        "scopes": {
+          "model_batch_1": {
+            "aggregate_cpu_percent_one_core": 99.94671543116748,
+            "calls": 1280,
+            "latency_ms_max": 11.47643,
+            "latency_ms_min": 2.526909,
+            "latency_ms_p50": 2.9428405,
+            "latency_ms_p95": 3.9674613499999984,
+            "median_cpu_us_per_row": 3046.78816796875,
+            "median_rows_per_second": 328.87084247807763,
+            "process_peak_RSS_MiB": 147.41796875,
+            "repeat_cpu_seconds": [
+              0.8550666000000002,
+              0.7759619339999997,
+              0.779977771,
+              0.8558915469999997,
+              0.7639782020000006
+            ],
+            "repeat_wall_seconds": [
+              0.857303633999436,
+              0.7745698079997965,
+              0.7784210910003821,
+              0.8558263370005079,
+              0.7669041640001524
+            ],
+            "rows_per_repetition": 256,
+            "rss_after_workload_MiB": 147.41796875
+          },
+          "model_batch_256": {
+            "aggregate_cpu_percent_one_core": 99.39112343729391,
+            "calls": 40,
+            "latency_ms_max": 9.694768,
+            "latency_ms_min": 4.028584,
+            "latency_ms_p50": 5.3725795000000005,
+            "latency_ms_p95": 8.500474449999997,
+            "median_cpu_us_per_row": 21.486586425781013,
+            "median_rows_per_second": 44444.917056810926,
+            "process_peak_RSS_MiB": 147.42578125,
+            "repeat_cpu_seconds": [
+              0.03999068799999961,
+              0.05200180300000046,
+              0.044004528999999515,
+              0.0559985489999999,
+              0.04000602000000075
+            ],
+            "repeat_wall_seconds": [
+              0.04074707600011607,
+              0.04915743800029304,
+              0.04607951000070898,
+              0.057111113000246405,
+              0.040327708999939205
+            ],
+            "rows_per_repetition": 2048,
+            "rss_after_workload_MiB": 147.42578125
+          },
+          "pipeline_batch_1": {
+            "aggregate_cpu_percent_one_core": 99.97269345126385,
+            "calls": 1280,
+            "latency_ms_max": 22.649606,
+            "latency_ms_min": 5.702236,
+            "latency_ms_p50": 6.491819,
+            "latency_ms_p95": 10.312682449999997,
+            "median_cpu_us_per_row": 7063.242632812501,
+            "median_rows_per_second": 141.35566768787007,
+            "process_peak_RSS_MiB": 148.3984375,
+            "repeat_cpu_seconds": [
+              1.8399528299999997,
+              1.9122779979999995,
+              1.8081901140000003,
+              1.6791645119999998,
+              1.6679211489999997
+            ],
+            "repeat_wall_seconds": [
+              1.8398442219995559,
+              1.9122540610005672,
+              1.8110345639997831,
+              1.6816387389999363,
+              1.6651680139993914
+            ],
+            "rows_per_repetition": 256,
+            "rss_after_workload_MiB": 148.3984375
+          },
+          "pipeline_batch_256": {
+            "aggregate_cpu_percent_one_core": 99.30732552962235,
+            "calls": 40,
+            "latency_ms_max": 12.988203,
+            "latency_ms_min": 7.543913,
+            "latency_ms_p50": 8.992648500000001,
+            "latency_ms_p95": 10.581328599999999,
+            "median_cpu_us_per_row": 35.15586083984411,
+            "median_rows_per_second": 28531.035741468735,
+            "process_peak_RSS_MiB": 148.41796875,
+            "repeat_cpu_seconds": [
+              0.06800076100000041,
+              0.07526532700000033,
+              0.07599873799999912,
+              0.06800174099999978,
+              0.07199920300000073
+            ],
+            "repeat_wall_seconds": [
+              0.07002986199950101,
+              0.07666628299921285,
+              0.07454212700031349,
+              0.06875191699964489,
+              0.0717814810004711
+            ],
+            "rows_per_repetition": 2048,
+            "rss_after_workload_MiB": 148.41796875
+          }
+        },
+        "test_arrays_opened": false,
+        "threadpools": [
+          {
+            "architecture": "SkylakeX",
+            "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "threading_layer": "pthreads",
+            "user_api": "blas",
+            "version": "0.3.30"
+          },
+          {
+            "architecture": "SkylakeX",
+            "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "threading_layer": "pthreads",
+            "user_api": "blas",
+            "version": "0.3.30"
+          },
+          {
+            "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+            "internal_api": "openmp",
+            "num_threads": 1,
+            "prefix": "libgomp",
+            "user_api": "openmp",
+            "version": null
+          }
+        ],
+        "threshold": 0.7
+      },
+      "candidate": "forest",
+      "family_detection": {
+        "Analysis": {
+          "flagged_malicious": 437,
+          "malicious_recall": 0.8229755178907722,
+          "missed_attacks": 94,
+          "normal_fpr": null,
+          "support": 531
+        },
+        "Backdoor": {
+          "flagged_malicious": 482,
+          "malicious_recall": 0.9897330595482546,
+          "missed_attacks": 5,
+          "normal_fpr": null,
+          "support": 487
+        },
+        "DoS": {
+          "flagged_malicious": 3119,
+          "malicious_recall": 0.9854660347551343,
+          "missed_attacks": 46,
+          "normal_fpr": null,
+          "support": 3165
+        },
+        "Exploits": {
+          "flagged_malicious": 8503,
+          "malicious_recall": 0.9721047216188408,
+          "missed_attacks": 244,
+          "normal_fpr": null,
+          "support": 8747
+        },
+        "Fuzzers": {
+          "flagged_malicious": 2262,
+          "malicious_recall": 0.4580801944106926,
+          "missed_attacks": 2676,
+          "normal_fpr": null,
+          "support": 4938
+        },
+        "Generic": {
+          "flagged_malicious": 11280,
+          "malicious_recall": 0.9983184352597575,
+          "missed_attacks": 19,
+          "normal_fpr": null,
+          "support": 11299
+        },
+        "Normal": {
+          "flagged_malicious": 469,
+          "malicious_recall": null,
+          "missed_attacks": null,
+          "normal_fpr": 0.025243554550836968,
+          "support": 18579
+        },
+        "Reconnaissance": {
+          "flagged_malicious": 2508,
+          "malicious_recall": 0.9796875,
+          "missed_attacks": 52,
+          "normal_fpr": null,
+          "support": 2560
+        },
+        "Shellcode": {
+          "flagged_malicious": 255,
+          "malicious_recall": 0.901060070671378,
+          "missed_attacks": 28,
+          "normal_fpr": null,
+          "support": 283
+        },
+        "Worms": {
+          "flagged_malicious": 33,
+          "malicious_recall": 0.9705882352941176,
+          "missed_attacks": 1,
+          "normal_fpr": null,
+          "support": 34
+        }
+      },
+      "id": "forest@0.7",
+      "inverse_pattern_frequency": {
+        "accuracy": 0.8952897592895641,
+        "confusion_matrix": [
+          [
+            16691.055982905906,
+            445.6969696969696
+          ],
+          [
+            2771.9440170940184,
+            10820.303030304713
+          ]
+        ],
+        "f1": 0.8705604228385716,
+        "fpr": 0.026008250858822902,
+        "macro_f1": 0.8913230706298687,
+        "normal_precision": 0.8575787896473335,
+        "normal_recall": 0.973991749141178,
+        "pr_auc_average_precision": 0.9722624457775101,
+        "pr_auc_trapezoidal": 0.9722602078877811,
+        "precision": 0.9604387564622264,
+        "recall": 0.7960643293616605
+      },
+      "metrics": {
+        "accuracy": 0.9282144479781917,
+        "confusion_matrix": [
+          [
+            18110,
+            469
+          ],
+          [
+            3165,
+            28879
+          ]
+        ],
+        "f1": 0.9408066197550169,
+        "fpr": 0.025243554550836968,
+        "macro_f1": 0.9248119012359668,
+        "normal_precision": 0.8512338425381903,
+        "normal_recall": 0.9747564454491631,
+        "pr_auc_average_precision": 0.993623559804949,
+        "pr_auc_trapezoidal": 0.9936232735407983,
+        "precision": 0.9840193539593839,
+        "recall": 0.9012295593558857
+      },
+      "model_bytes": 9365321,
+      "pipeline_bytes": 9372313,
+      "source_strata": {
+        "UNSW_NB15_testing-set.csv": {
+          "accuracy": 0.9200232998398136,
+          "confusion_matrix": [
+            [
+              10982,
+              191
+            ],
+            [
+              2555,
+              20607
+            ]
+          ],
+          "f1": 0.9375341219290264,
+          "fpr": 0.017094782063904055,
+          "macro_f1": 0.9132025121988313,
+          "normal_precision": 0.8112580335377114,
+          "normal_recall": 0.982905217936096,
+          "pr_auc_average_precision": 0.9955121117498167,
+          "pr_auc_trapezoidal": 0.9955115534706226,
+          "precision": 0.990816424656217,
+          "recall": 0.8896900094983162
+        },
+        "UNSW_NB15_training-set.csv": {
+          "accuracy": 0.9454813359528488,
+          "confusion_matrix": [
+            [
+              7128,
+              278
+            ],
+            [
+              610,
+              8272
+            ]
+          ],
+          "f1": 0.9490592014685636,
+          "fpr": 0.03753713205509047,
+          "macro_f1": 0.9452110587374514,
+          "normal_precision": 0.9211682605324373,
+          "normal_recall": 0.9624628679449095,
+          "pr_auc_average_precision": 0.9929760768833892,
+          "pr_auc_trapezoidal": 0.9929754716929646,
+          "precision": 0.9674853801169591,
+          "recall": 0.9313217743751407
+        }
+      },
+      "threshold": 0.7
+    },
+    "logistic@0.5": {
+      "benchmark": {
+        "cpu_affinity": [
+          0
+        ],
+        "name": "measured4",
+        "process_peak_RSS_MiB": 130.81640625,
+        "rss_after_imports_MiB": 123.83984375,
+        "rss_after_model_preprocessor_load_MiB": 123.90625,
+        "scopes": {
+          "model_batch_1": {
+            "aggregate_cpu_percent_one_core": 99.33457233585524,
+            "calls": 1280,
+            "latency_ms_max": 1.554355,
+            "latency_ms_min": 0.046818,
+            "latency_ms_p50": 0.051269999999999996,
+            "latency_ms_p95": 0.08342335,
+            "median_cpu_us_per_row": 62.50720312500017,
+            "median_rows_per_second": 17690.906825169055,
+            "process_peak_RSS_MiB": 129.546875,
+            "repeat_cpu_seconds": [
+              0.019990956000000004,
+              0.011996895000000007,
+              0.016002846999999987,
+              0.011998530999999923,
+              0.016001844000000043
+            ],
+            "repeat_wall_seconds": [
+              0.018749499000477954,
+              0.014034567000635434,
+              0.014823224999418017,
+              0.014422124000702752,
+              0.014470711000285519
+            ],
+            "rows_per_repetition": 256,
+            "rss_after_workload_MiB": 129.546875
+          },
+          "model_batch_256": {
+            "aggregate_cpu_percent_one_core": 0.0,
+            "calls": 40,
+            "latency_ms_max": 0.204211,
+            "latency_ms_min": 0.058721,
+            "latency_ms_p50": 0.062611,
+            "latency_ms_p95": 0.10267704999999995,
+            "median_cpu_us_per_row": 0.0,
+            "median_rows_per_second": 3752702.7506157663,
+            "process_peak_RSS_MiB": 129.56640625,
+            "repeat_cpu_seconds": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "repeat_wall_seconds": [
+              0.0006365330000335234,
+              0.0005397690001700539,
+              0.0005457400002342183,
+              0.0004850999994232552,
+              0.0006463919999077916
+            ],
+            "rows_per_repetition": 2048,
+            "rss_after_workload_MiB": 129.56640625
+          },
+          "pipeline_batch_1": {
+            "aggregate_cpu_percent_one_core": 100.02334679886368,
+            "calls": 1280,
+            "latency_ms_max": 9.392971,
+            "latency_ms_min": 2.997648,
+            "latency_ms_p50": 3.432793,
+            "latency_ms_p95": 4.4162292999999995,
+            "median_cpu_us_per_row": 3546.422976562498,
+            "median_rows_per_second": 282.0843201602208,
+            "process_peak_RSS_MiB": 130.796875,
+            "repeat_cpu_seconds": [
+              0.9233347239999998,
+              0.9439808040000002,
+              0.9039774390000002,
+              0.9078842819999995,
+              0.8919295090000006
+            ],
+            "repeat_wall_seconds": [
+              0.9228643000005832,
+              0.9425960819999091,
+              0.9075300599997718,
+              0.9059959209998851,
+              0.8910534369997549
+            ],
+            "rows_per_repetition": 256,
+            "rss_after_workload_MiB": 130.796875
+          },
+          "pipeline_batch_256": {
+            "aggregate_cpu_percent_one_core": 99.05652574994213,
+            "calls": 40,
+            "latency_ms_max": 4.857633,
+            "latency_ms_min": 3.504127,
+            "latency_ms_p50": 3.8822650000000003,
+            "latency_ms_p95": 4.3856550499999996,
+            "median_cpu_us_per_row": 15.62211376953098,
+            "median_rows_per_second": 64571.019687412096,
+            "process_peak_RSS_MiB": 130.81640625,
+            "repeat_cpu_seconds": [
+              0.0319923339999999,
+              0.03200863600000048,
+              0.03199408899999945,
+              0.032004879000000486,
+              0.028001706999999598
+            ],
+            "repeat_wall_seconds": [
+              0.032317000000148255,
+              0.031863088000136486,
+              0.031290535000152886,
+              0.031717015000140236,
+              0.0302998609995484
+            ],
+            "rows_per_repetition": 2048,
+            "rss_after_workload_MiB": 130.81640625
+          }
+        },
+        "test_arrays_opened": false,
+        "threadpools": [
+          {
+            "architecture": "SkylakeX",
+            "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "threading_layer": "pthreads",
+            "user_api": "blas",
+            "version": "0.3.30"
+          },
+          {
+            "architecture": "SkylakeX",
+            "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "threading_layer": "pthreads",
+            "user_api": "blas",
+            "version": "0.3.30"
+          },
+          {
+            "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+            "internal_api": "openmp",
+            "num_threads": 1,
+            "prefix": "libgomp",
+            "user_api": "openmp",
+            "version": null
+          }
+        ],
+        "threshold": 0.5
+      },
+      "candidate": "logistic",
+      "family_detection": {
+        "Analysis": {
+          "flagged_malicious": 456,
+          "malicious_recall": 0.8587570621468926,
+          "missed_attacks": 75,
+          "normal_fpr": null,
+          "support": 531
+        },
+        "Backdoor": {
+          "flagged_malicious": 467,
+          "malicious_recall": 0.9589322381930184,
+          "missed_attacks": 20,
+          "normal_fpr": null,
+          "support": 487
+        },
+        "DoS": {
+          "flagged_malicious": 3056,
+          "malicious_recall": 0.9655608214849921,
+          "missed_attacks": 109,
+          "normal_fpr": null,
+          "support": 3165
+        },
+        "Exploits": {
+          "flagged_malicious": 8276,
+          "malicious_recall": 0.9461529667314508,
+          "missed_attacks": 471,
+          "normal_fpr": null,
+          "support": 8747
+        },
+        "Fuzzers": {
+          "flagged_malicious": 3171,
+          "malicious_recall": 0.6421628189550426,
+          "missed_attacks": 1767,
+          "normal_fpr": null,
+          "support": 4938
+        },
+        "Generic": {
+          "flagged_malicious": 11275,
+          "malicious_recall": 0.9978759182228516,
+          "missed_attacks": 24,
+          "normal_fpr": null,
+          "support": 11299
+        },
+        "Normal": {
+          "flagged_malicious": 1944,
+          "malicious_recall": null,
+          "missed_attacks": null,
+          "normal_fpr": 0.10463426449216857,
+          "support": 18579
+        },
+        "Reconnaissance": {
+          "flagged_malicious": 2303,
+          "malicious_recall": 0.899609375,
+          "missed_attacks": 257,
+          "normal_fpr": null,
+          "support": 2560
+        },
+        "Shellcode": {
+          "flagged_malicious": 238,
+          "malicious_recall": 0.8409893992932862,
+          "missed_attacks": 45,
+          "normal_fpr": null,
+          "support": 283
+        },
+        "Worms": {
+          "flagged_malicious": 33,
+          "malicious_recall": 0.9705882352941176,
+          "missed_attacks": 1,
+          "normal_fpr": null,
+          "support": 34
+        }
+      },
+      "id": "logistic@0.5",
+      "inverse_pattern_frequency": {
+        "accuracy": 0.8622507790769043,
+        "confusion_matrix": [
+          [
+            15452.928571428529,
+            1683.824381174381
+          ],
+          [
+            2549.0714285714294,
+            11043.17561882732
+          ]
+        ],
+        "f1": 0.8391710901865512,
+        "fpr": 0.09825807641806636,
+        "macro_f1": 0.8593543835683448,
+        "normal_precision": 0.8584006538956007,
+        "normal_recall": 0.9017419235819363,
+        "pr_auc_average_precision": 0.9370672805341458,
+        "pr_auc_trapezoidal": 0.9370635505741121,
+        "precision": 0.8676966778366157,
+        "recall": 0.8124613671542656
+      },
+      "metrics": {
+        "accuracy": 0.9069000256800268,
+        "confusion_matrix": [
+          [
+            16635,
+            1944
+          ],
+          [
+            2769,
+            29275
+          ]
+        ],
+        "f1": 0.9255014779570997,
+        "fpr": 0.10463426449216857,
+        "macro_f1": 0.9007098259385056,
+        "normal_precision": 0.8572974644403216,
+        "normal_recall": 0.8953657355078314,
+        "pr_auc_average_precision": 0.9858584857767432,
+        "pr_auc_trapezoidal": 0.9858550210352588,
+        "precision": 0.9377302283865595,
+        "recall": 0.913587567095244
+      },
+      "model_bytes": 2415,
+      "pipeline_bytes": 9407,
+      "source_strata": {
+        "UNSW_NB15_testing-set.csv": {
+          "accuracy": 0.9186835590505316,
+          "confusion_matrix": [
+            [
+              10455,
+              718
+            ],
+            [
+              2074,
+              21088
+            ]
+          ],
+          "f1": 0.9379114036648283,
+          "fpr": 0.06426206032399534,
+          "macro_f1": 0.9100577185398651,
+          "normal_precision": 0.8344640434192673,
+          "normal_recall": 0.9357379396760046,
+          "pr_auc_average_precision": 0.991775465076109,
+          "pr_auc_trapezoidal": 0.9917746639986873,
+          "precision": 0.9670732825827754,
+          "recall": 0.9104567826612555
+        },
+        "UNSW_NB15_training-set.csv": {
+          "accuracy": 0.8820604125736738,
+          "confusion_matrix": [
+            [
+              6180,
+              1226
+            ],
+            [
+              695,
+              8187
+            ]
+          ],
+          "f1": 0.8949986335064225,
+          "fpr": 0.16554145287604644,
+          "macro_f1": 0.8802421218789027,
+          "normal_precision": 0.8989090909090909,
+          "normal_recall": 0.8344585471239535,
+          "pr_auc_average_precision": 0.9737849913995256,
+          "pr_auc_trapezoidal": 0.973758715282331,
+          "precision": 0.8697545947094444,
+          "recall": 0.9217518576897096
+        }
+      },
+      "threshold": 0.5
+    },
+    "tree@0.5": {
+      "benchmark": {
+        "cpu_affinity": [
+          0
+        ],
+        "name": "measured5",
+        "process_peak_RSS_MiB": 130.921875,
+        "rss_after_imports_MiB": 123.84375,
+        "rss_after_model_preprocessor_load_MiB": 123.96484375,
+        "scopes": {
+          "model_batch_1": {
+            "aggregate_cpu_percent_one_core": 98.2536391620148,
+            "calls": 1280,
+            "latency_ms_max": 0.637938,
+            "latency_ms_min": 0.070754,
+            "latency_ms_p50": 0.07519100000000001,
+            "latency_ms_p95": 0.11626099999999999,
+            "median_cpu_us_per_row": 78.13997656249978,
+            "median_rows_per_second": 11623.643143995512,
+            "process_peak_RSS_MiB": 129.7734375,
+            "repeat_cpu_seconds": [
+              0.020003833999999943,
+              0.02399969599999996,
+              0.020001095000000024,
+              0.02400041400000008,
+              0.020001278000000067
+            ],
+            "repeat_wall_seconds": [
+              0.02207795999947848,
+              0.02198376299929805,
+              0.022024075999979686,
+              0.02140269699975761,
+              0.022437526000430807
+            ],
+            "rows_per_repetition": 256,
+            "rss_after_workload_MiB": 129.7734375
+          },
+          "model_batch_256": {
+            "aggregate_cpu_percent_one_core": 75.2211725989137,
+            "calls": 40,
+            "latency_ms_max": 0.515116,
+            "latency_ms_min": 0.100261,
+            "latency_ms_p50": 0.1119945,
+            "latency_ms_p95": 0.1916478999999999,
+            "median_cpu_us_per_row": 0.0,
+            "median_rows_per_second": 2008630.8350491954,
+            "process_peak_RSS_MiB": 129.79296875,
+            "repeat_cpu_seconds": [
+              0.0,
+              0.0,
+              0.004002826999999876,
+              0.0,
+              0.0
+            ],
+            "repeat_wall_seconds": [
+              0.0010196000002906658,
+              0.0009868389997791382,
+              0.0009817479995035683,
+              0.0010292649994880776,
+              0.0013039579998803674
+            ],
+            "rows_per_repetition": 2048,
+            "rss_after_workload_MiB": 129.79296875
+          },
+          "pipeline_batch_1": {
+            "aggregate_cpu_percent_one_core": 99.90784399566355,
+            "calls": 1280,
+            "latency_ms_max": 9.913517,
+            "latency_ms_min": 3.00545,
+            "latency_ms_p50": 3.3876555,
+            "latency_ms_p95": 4.239259899999999,
+            "median_cpu_us_per_row": 3515.459785156251,
+            "median_rows_per_second": 283.7900284226389,
+            "process_peak_RSS_MiB": 130.90234375,
+            "repeat_cpu_seconds": [
+              0.907344996,
+              0.911946736,
+              0.8879812359999999,
+              0.8839603949999999,
+              0.8999577050000003
+            ],
+            "repeat_wall_seconds": [
+              0.9113206579995676,
+              0.9092522959999769,
+              0.8893232030004583,
+              0.8833622430001924,
+              0.9020753880004122
+            ],
+            "rows_per_repetition": 256,
+            "rss_after_workload_MiB": 130.90234375
+          },
+          "pipeline_batch_256": {
+            "aggregate_cpu_percent_one_core": 100.75423235128649,
+            "calls": 40,
+            "latency_ms_max": 5.000176,
+            "latency_ms_min": 3.56504,
+            "latency_ms_p50": 4.032456,
+            "latency_ms_p95": 4.661914299999999,
+            "median_cpu_us_per_row": 15.627872070312494,
+            "median_rows_per_second": 62694.88450690513,
+            "process_peak_RSS_MiB": 130.921875,
+            "repeat_cpu_seconds": [
+              0.0319972479999997,
+              0.032005881999999986,
+              0.031998267000000524,
+              0.032005908999999555,
+              0.0359978390000002
+            ],
+            "repeat_wall_seconds": [
+              0.032666142000380205,
+              0.0332038320002539,
+              0.03177827399940725,
+              0.030728943000212894,
+              0.034400233999804186
+            ],
+            "rows_per_repetition": 2048,
+            "rss_after_workload_MiB": 130.921875
+          }
+        },
+        "test_arrays_opened": false,
+        "threadpools": [
+          {
+            "architecture": "SkylakeX",
+            "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "threading_layer": "pthreads",
+            "user_api": "blas",
+            "version": "0.3.30"
+          },
+          {
+            "architecture": "SkylakeX",
+            "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "threading_layer": "pthreads",
+            "user_api": "blas",
+            "version": "0.3.30"
+          },
+          {
+            "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+            "internal_api": "openmp",
+            "num_threads": 1,
+            "prefix": "libgomp",
+            "user_api": "openmp",
+            "version": null
+          }
+        ],
+        "threshold": 0.5
+      },
+      "candidate": "tree",
+      "family_detection": {
+        "Analysis": {
+          "flagged_malicious": 455,
+          "malicious_recall": 0.8568738229755178,
+          "missed_attacks": 76,
+          "normal_fpr": null,
+          "support": 531
+        },
+        "Backdoor": {
+          "flagged_malicious": 485,
+          "malicious_recall": 0.9958932238193019,
+          "missed_attacks": 2,
+          "normal_fpr": null,
+          "support": 487
+        },
+        "DoS": {
+          "flagged_malicious": 3151,
+          "malicious_recall": 0.9955766192733018,
+          "missed_attacks": 14,
+          "normal_fpr": null,
+          "support": 3165
+        },
+        "Exploits": {
+          "flagged_malicious": 8627,
+          "malicious_recall": 0.9862810106322167,
+          "missed_attacks": 120,
+          "normal_fpr": null,
+          "support": 8747
+        },
+        "Fuzzers": {
+          "flagged_malicious": 3719,
+          "malicious_recall": 0.7531389226407452,
+          "missed_attacks": 1219,
+          "normal_fpr": null,
+          "support": 4938
+        },
+        "Generic": {
+          "flagged_malicious": 11293,
+          "malicious_recall": 0.9994689795557129,
+          "missed_attacks": 6,
+          "normal_fpr": null,
+          "support": 11299
+        },
+        "Normal": {
+          "flagged_malicious": 1855,
+          "malicious_recall": null,
+          "missed_attacks": null,
+          "normal_fpr": 0.09984390979062382,
+          "support": 18579
+        },
+        "Reconnaissance": {
+          "flagged_malicious": 2548,
+          "malicious_recall": 0.9953125,
+          "missed_attacks": 12,
+          "normal_fpr": null,
+          "support": 2560
+        },
+        "Shellcode": {
+          "flagged_malicious": 274,
+          "malicious_recall": 0.9681978798586572,
+          "missed_attacks": 9,
+          "normal_fpr": null,
+          "support": 283
+        },
+        "Worms": {
+          "flagged_malicious": 34,
+          "malicious_recall": 1.0,
+          "missed_attacks": 0,
+          "normal_fpr": null,
+          "support": 34
+        }
+      },
+      "id": "tree@0.5",
+      "inverse_pattern_frequency": {
+        "accuracy": 0.9042388034187312,
+        "confusion_matrix": [
+          [
+            15526.553571428514,
+            1610.1993811743782
+          ],
+          [
+            1332.4464285714284,
+            12259.800618826685
+          ]
+        ],
+        "f1": 0.8928475952945172,
+        "fpr": 0.09396175492684604,
+        "macro_f1": 0.9031441883700584,
+        "normal_precision": 0.9209652750120764,
+        "normal_recall": 0.9060382450731557,
+        "pr_auc_average_precision": 0.9606889014498572,
+        "pr_auc_trapezoidal": 0.9602986674569253,
+        "precision": 0.8839077591078853,
+        "recall": 0.9019701139977309
+      },
+      "metrics": {
+        "accuracy": 0.9345554392272287,
+        "confusion_matrix": [
+          [
+            16724,
+            1855
+          ],
+          [
+            1458,
+            30586
+          ]
+        ],
+        "f1": 0.9486237109405288,
+        "fpr": 0.09984390979062382,
+        "macro_f1": 0.9292505132869724,
+        "normal_precision": 0.9198108018919811,
+        "normal_recall": 0.9001560902093761,
+        "pr_auc_average_precision": 0.990623029294342,
+        "pr_auc_trapezoidal": 0.9808480568367579,
+        "precision": 0.942819271909004,
+        "recall": 0.9545000624141805
+      },
+      "model_bytes": 15657,
+      "pipeline_bytes": 22649,
+      "source_strata": {
+        "UNSW_NB15_testing-set.csv": {
+          "accuracy": 0.9410514052715887,
+          "confusion_matrix": [
+            [
+              10412,
+              761
+            ],
+            [
+              1263,
+              21899
+            ]
+          ],
+          "f1": 0.9558290777355856,
+          "fpr": 0.06811062382529312,
+          "macro_f1": 0.933621821780958,
+          "normal_precision": 0.8918201284796574,
+          "normal_recall": 0.9318893761747069,
+          "pr_auc_average_precision": 0.9935402117016746,
+          "pr_auc_trapezoidal": 0.9868457745071572,
+          "precision": 0.9664165931156222,
+          "recall": 0.9454710301355669
+        },
+        "UNSW_NB15_training-set.csv": {
+          "accuracy": 0.9208619842829077,
+          "confusion_matrix": [
+            [
+              6312,
+              1094
+            ],
+            [
+              195,
+              8687
+            ]
+          ],
+          "f1": 0.9309328618121416,
+          "fpr": 0.1477180664326222,
+          "macro_f1": 0.9191428486448763,
+          "normal_precision": 0.9700322729368372,
+          "normal_recall": 0.8522819335673778,
+          "pr_auc_average_precision": 0.9877908189582045,
+          "pr_auc_trapezoidal": 0.9693333975725298,
+          "precision": 0.888150495859319,
+          "recall": 0.9780454852510696
+        }
+      },
+      "threshold": 0.5
+    },
+    "tree@0.6": {
+      "benchmark": {
+        "cpu_affinity": [
+          0
+        ],
+        "name": "measured6",
+        "process_peak_RSS_MiB": 130.91796875,
+        "rss_after_imports_MiB": 123.84375,
+        "rss_after_model_preprocessor_load_MiB": 123.96875,
+        "scopes": {
+          "model_batch_1": {
+            "aggregate_cpu_percent_one_core": 100.72249935197932,
+            "calls": 1280,
+            "latency_ms_max": 3.493406,
+            "latency_ms_min": 0.071049,
+            "latency_ms_p50": 0.075275,
+            "latency_ms_p95": 0.12267924999999999,
+            "median_cpu_us_per_row": 93.74476171875034,
+            "median_rows_per_second": 11575.849305764772,
+            "process_peak_RSS_MiB": 129.7734375,
+            "repeat_cpu_seconds": [
+              0.02399865900000009,
+              0.020001194,
+              0.0240042669999998,
+              0.023997716000000002,
+              0.024002427000000104
+            ],
+            "repeat_wall_seconds": [
+              0.02120928800013644,
+              0.021077753999634297,
+              0.02409453299969755,
+              0.022115007999673253,
+              0.026675561999581987
+            ],
+            "rows_per_repetition": 256,
+            "rss_after_workload_MiB": 129.7734375
+          },
+          "model_batch_256": {
+            "aggregate_cpu_percent_one_core": 83.06440787173047,
+            "calls": 40,
+            "latency_ms_max": 0.200546,
+            "latency_ms_min": 0.100113,
+            "latency_ms_p50": 0.1084755,
+            "latency_ms_p95": 0.18260439999999997,
+            "median_cpu_us_per_row": 0.0,
+            "median_rows_per_second": 2159050.77504622,
+            "process_peak_RSS_MiB": 129.7890625,
+            "repeat_cpu_seconds": [
+              0.0,
+              0.0,
+              0.0,
+              0.0039976690000000925,
+              0.0
+            ],
+            "repeat_wall_seconds": [
+              0.0010221409993391717,
+              0.0009873760000118637,
+              0.0009246640001947526,
+              0.000929988000279991,
+              0.0009485650007263757
+            ],
+            "rows_per_repetition": 2048,
+            "rss_after_workload_MiB": 129.7890625
+          },
+          "pipeline_batch_1": {
+            "aggregate_cpu_percent_one_core": 99.78253462716273,
+            "calls": 1280,
+            "latency_ms_max": 7.586896,
+            "latency_ms_min": 3.016556,
+            "latency_ms_p50": 3.4116239999999998,
+            "latency_ms_p95": 4.09992705,
+            "median_cpu_us_per_row": 3479.6408984375007,
+            "median_rows_per_second": 287.41755809073726,
+            "process_peak_RSS_MiB": 130.90625,
+            "repeat_cpu_seconds": [
+              0.8911949379999999,
+              0.8919761149999998,
+              0.8907880700000002,
+              0.888108076,
+              0.8866344880000003
+            ],
+            "repeat_wall_seconds": [
+              0.8962003999995432,
+              0.8935613450003075,
+              0.8906901919999655,
+              0.8885178500004258,
+              0.8894273699997939
+            ],
+            "rows_per_repetition": 256,
+            "rss_after_workload_MiB": 130.90625
+          },
+          "pipeline_batch_256": {
+            "aggregate_cpu_percent_one_core": 100.37843847164717,
+            "calls": 40,
+            "latency_ms_max": 4.90972,
+            "latency_ms_min": 3.555453,
+            "latency_ms_p50": 3.941764,
+            "latency_ms_p95": 4.64569515,
+            "median_cpu_us_per_row": 15.625088867187495,
+            "median_rows_per_second": 65161.43746266927,
+            "process_peak_RSS_MiB": 130.91796875,
+            "repeat_cpu_seconds": [
+              0.0320946830000004,
+              0.031903192999999774,
+              0.03200305399999959,
+              0.03200018199999999,
+              0.031995242999999896
+            ],
+            "repeat_wall_seconds": [
+              0.03406004099997517,
+              0.031036856999890006,
+              0.03192489899993234,
+              0.030941721000090183,
+              0.031429631999344565
+            ],
+            "rows_per_repetition": 2048,
+            "rss_after_workload_MiB": 130.91796875
+          }
+        },
+        "test_arrays_opened": false,
+        "threadpools": [
+          {
+            "architecture": "SkylakeX",
+            "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "threading_layer": "pthreads",
+            "user_api": "blas",
+            "version": "0.3.30"
+          },
+          {
+            "architecture": "SkylakeX",
+            "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "threading_layer": "pthreads",
+            "user_api": "blas",
+            "version": "0.3.30"
+          },
+          {
+            "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+            "internal_api": "openmp",
+            "num_threads": 1,
+            "prefix": "libgomp",
+            "user_api": "openmp",
+            "version": null
+          }
+        ],
+        "threshold": 0.6
+      },
+      "candidate": "tree",
+      "family_detection": {
+        "Analysis": {
+          "flagged_malicious": 444,
+          "malicious_recall": 0.8361581920903954,
+          "missed_attacks": 87,
+          "normal_fpr": null,
+          "support": 531
+        },
+        "Backdoor": {
+          "flagged_malicious": 479,
+          "malicious_recall": 0.9835728952772074,
+          "missed_attacks": 8,
+          "normal_fpr": null,
+          "support": 487
+        },
+        "DoS": {
+          "flagged_malicious": 3121,
+          "malicious_recall": 0.9860979462875198,
+          "missed_attacks": 44,
+          "normal_fpr": null,
+          "support": 3165
+        },
+        "Exploits": {
+          "flagged_malicious": 8520,
+          "malicious_recall": 0.97404824511261,
+          "missed_attacks": 227,
+          "normal_fpr": null,
+          "support": 8747
+        },
+        "Fuzzers": {
+          "flagged_malicious": 2758,
+          "malicious_recall": 0.5585257189145403,
+          "missed_attacks": 2180,
+          "normal_fpr": null,
+          "support": 4938
+        },
+        "Generic": {
+          "flagged_malicious": 11285,
+          "malicious_recall": 0.9987609522966634,
+          "missed_attacks": 14,
+          "normal_fpr": null,
+          "support": 11299
+        },
+        "Normal": {
+          "flagged_malicious": 838,
+          "malicious_recall": null,
+          "missed_attacks": null,
+          "normal_fpr": 0.0451046880887023,
+          "support": 18579
+        },
+        "Reconnaissance": {
+          "flagged_malicious": 2540,
+          "malicious_recall": 0.9921875,
+          "missed_attacks": 20,
+          "normal_fpr": null,
+          "support": 2560
+        },
+        "Shellcode": {
+          "flagged_malicious": 270,
+          "malicious_recall": 0.9540636042402827,
+          "missed_attacks": 13,
+          "normal_fpr": null,
+          "support": 283
+        },
+        "Worms": {
+          "flagged_malicious": 33,
+          "malicious_recall": 0.9705882352941176,
+          "missed_attacks": 1,
+          "normal_fpr": null,
+          "support": 34
+        }
+      },
+      "id": "tree@0.6",
+      "inverse_pattern_frequency": {
+        "accuracy": 0.9006918224871949,
+        "confusion_matrix": [
+          [
+            16348.055982905942,
+            788.69696969697
+          ],
+          [
+            2262.9440170940184,
+            11329.303030304403
+          ]
+        ],
+        "f1": 0.8813064308108721,
+        "fpr": 0.04602371125255525,
+        "macro_f1": 0.8979702390679167,
+        "normal_precision": 0.8784082522651144,
+        "normal_recall": 0.9539762887474477,
+        "pr_auc_average_precision": 0.9606889014498572,
+        "pr_auc_trapezoidal": 0.9602986674569253,
+        "precision": 0.9349152525419565,
+        "recall": 0.8335121478294052
+      },
+      "metrics": {
+        "accuracy": 0.9322047290757166,
+        "confusion_matrix": [
+          [
+            17741,
+            838
+          ],
+          [
+            2594,
+            29450
+          ]
+        ],
+        "f1": 0.9449399987165501,
+        "fpr": 0.0451046880887023,
+        "macro_f1": 0.9283727592904332,
+        "normal_precision": 0.8724366855175806,
+        "normal_recall": 0.9548953119112977,
+        "pr_auc_average_precision": 0.990623029294342,
+        "pr_auc_trapezoidal": 0.9808480568367579,
+        "precision": 0.9723322768092975,
+        "recall": 0.9190488078891524
+      },
+      "model_bytes": 15657,
+      "pipeline_bytes": 22649,
+      "source_strata": {
+        "UNSW_NB15_testing-set.csv": {
+          "accuracy": 0.9254987621960099,
+          "confusion_matrix": [
+            [
+              10825,
+              348
+            ],
+            [
+              2210,
+              20952
+            ]
+          ],
+          "f1": 0.9424677252485268,
+          "fpr": 0.031146513917479638,
+          "macro_f1": 0.9184000886652416,
+          "normal_precision": 0.8304564633678557,
+          "normal_recall": 0.9688534860825203,
+          "pr_auc_average_precision": 0.9935402117016746,
+          "pr_auc_trapezoidal": 0.9868457745071572,
+          "precision": 0.9836619718309859,
+          "recall": 0.904585096278387
+        },
+        "UNSW_NB15_training-set.csv": {
+          "accuracy": 0.9463408644400786,
+          "confusion_matrix": [
+            [
+              6916,
+              490
+            ],
+            [
+              384,
+              8498
+            ]
+          ],
+          "f1": 0.9510912143256856,
+          "fpr": 0.0661625708884688,
+          "macro_f1": 0.945829844888941,
+          "normal_precision": 0.9473972602739726,
+          "normal_recall": 0.9338374291115312,
+          "pr_auc_average_precision": 0.9877908189582045,
+          "pr_auc_trapezoidal": 0.9693333975725298,
+          "precision": 0.9454828660436138,
+          "recall": 0.9567664940328755
+        }
+      },
+      "threshold": 0.6
+    }
+  },
+  "new_neural_training_runs": 2,
+  "parameter_counts_identical": true,
+  "preprocessing_refitted": false,
+  "promotion_checks": {
+    "direct": {
+      "checks": {
+        "Fuzzers_non_degradation": true,
+        "fpr_non_degradation": false,
+        "gate": false,
+        "inference_RSS": true,
+        "macro_f1_gain": false,
+        "pipeline_bytes": true,
+        "pipeline_cpu": true,
+        "recall_non_degradation": true,
+        "source_fpr_safeguard": false
+      },
+      "passed": false
+    },
+    "distilled": {
+      "checks": {
+        "Fuzzers_non_degradation": true,
+        "fpr_non_degradation": false,
+        "gate": false,
+        "inference_RSS": true,
+        "macro_f1_gain": false,
+        "pipeline_bytes": true,
+        "pipeline_cpu": true,
+        "recall_non_degradation": true,
+        "source_fpr_safeguard": false
+      },
+      "passed": false
+    }
+  },
+  "protocol_sha256": "8ce0dc927eafddb2bff76d1822d89bb2e6685a71860ce10315e35bd5b5d58403",
+  "recommended": "tree@0.6",
+  "schema": "sentinel.bounded-neural-results.v1"
+}

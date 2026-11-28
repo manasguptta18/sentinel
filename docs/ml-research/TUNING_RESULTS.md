@@ -1,5 +1,7 @@
 # Small-model tuning: actual validation quality and resource trade-offs
 
+**Later bounded experiment:** [Direct/distilled MLP comparison](NEURAL_RESULTS.md) retains this pruned tree after testing two fixed neural runs. The grid/protocol/results below remain the earlier checkpoint.
+
 28 November 2026 (Asia/Kolkata). Continues GitHub 8415612 on research/ml-first-compression. **11 new fits, 3 reused models, 112 fixed threshold/configuration points. No final-test feature/label access, no dataset download, no C++/preprocessing/split changes and no Random Forest retraining/compression.** Requested native Decision Tree pruning was evaluated.
 
 ## Decision in simple English

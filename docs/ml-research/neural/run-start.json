@@ -1,0 +1,20 @@
+{
+  "code_sha256": "2abb5ada68730bd41fe367a6f0694a97599d0bb033d6717e092a40a56667d72c",
+  "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "cpu_quota": "200000 100000",
+  "helpers_sha256": "f78b9a27bb51e8cf6fe8335e91f7cbf8f93c04c9d32ae5eb74435e08e81b705d",
+  "memory_limit_bytes": "8589934592",
+  "packages": {
+    "joblib": "1.5.3",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0"
+  },
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "protocol_sha256": "8ce0dc927eafddb2bff76d1822d89bb2e6685a71860ce10315e35bd5b5d58403",
+  "python": "3.12.14",
+  "test_access": false,
+  "utc": "2026-11-28T11:23:28.849300+00:00"
+}

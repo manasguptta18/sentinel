@@ -1,0 +1,11 @@
+{
+  "generation_cpu_seconds": 1.244212733,
+  "generation_wall_seconds": 1.247241023999777,
+  "probabilities_sha256": "c77aa99e529d82283b44fb8bc7d6f6d43e7aa549f688b4ff959ab12c01298cb1",
+  "process_peak_RSS_MiB": 221.671875,
+  "rows": 156357,
+  "target_partition": "train only",
+  "teacher_sha256": "03df3033dd2c7a8555fd42a2984175ba06ead97d33b546269726320a3655ae66",
+  "temperature": 1.0,
+  "test_access": false
+}

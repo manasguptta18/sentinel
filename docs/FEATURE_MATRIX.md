@@ -17,9 +17,12 @@
 | Compression proposal |Pruning, ensemble reduction, distillation, supported INT8; no method run |
 | Evaluation/data integrity |New pooled input-group split156,357/50,623/50,693; raw/encoded overlap0; no session/device independence claim;414 conflicting-label groups retained |
 | Preprocessing |42 inputs→196 float64 CSR columns; train-only fitted numeric scaler/imputer and nominal encoder; two reproducible runs |
-| Verification |29 current ML metric/preprocessing/protocol tests;25 frozen blobs unchanged. Prior audit had56 CTest passes |
+| Verification |38 current ML metric/preprocessing/protocol/neural-loss tests;25 frozen blobs unchanged. Prior audit had56 CTest passes |
 | Actual resource evidence |Separate-process single-thread cloud storage, CPU, RSS, batch1/batch256 latency; full pipeline and model-only scopes |
-| RF compression |Not performed; native Tree pruning evaluated as explicitly authorized model regularization |
+| Bounded neural experiment |Direct and RF-distilled MLP196→32→1,6337 active parameters each; one fixed objective pair/seed/budget; no promotion |
+| Knowledge distillation |Training-only RF targets,T1,50/50 hard/soft loss; standalone student inference, no runtime teacher |
+| Final research recommendation |Pruned Tree@0.6 retained; both MLPs fail fixed90%-recall/5%-FPR gate; all inference/pipeline costs measured |
+| Other optimization |No RF weight pruning, quantization or custom neural runtime; native Tree pruning evidence preserved |
 | Final test |No new feature/label array access or predictions; earlier data-QC-only history preserved |
 | Raw-PCAP/lab work |Paused; preserved historical evidence, not current prerequisites |
 | C++/live inference integration |Deferred until ML results and separate feature/runtime parity gate |
@@ -31,3 +34,5 @@
 [Actual baseline report](ml-research/BASELINE_RESULTS.md).
 
 [Latest tuning and all operating-point trade-offs](ml-research/TUNING_RESULTS.md).
+
+[Bounded neural results and Fuzzers diagnosis](ml-research/NEURAL_RESULTS.md).

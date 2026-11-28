@@ -1,6 +1,6 @@
 # Progress
 
-Current milestone: predefined compact LR/Tree tuning complete on research/ml-first-compression; final test reserved and RF unchanged. C++ is frozen at GitHub a53714c. Read ml-research/DATASET_RECOMMENDATION.md; all earlier entries below are preserved historical work.
+Current milestone: bounded direct/distilled neural comparison complete on research/ml-first-compression; neither promoted, pruned tree retained; final test reserved. C++ is frozen at GitHub a53714c. Read ml-research/DATASET_RECOMMENDATION.md; all earlier entries below are preserved historical work.
 
 ## 2026-11-25 · Phase 1
 
@@ -246,3 +246,13 @@ With recall>=90% andFPR<=5% declared before fitting, eligible quality anchor is 
 Same tree@0.5 is a high-recall diagnostic:95.45% recall vs RF95.66%,9.98% FPR vs9.38%; fails previous FPR-equivalence allowance. Low-FPR selected tree loses Fuzzers recall (55.85% vs75.19% original RF), and stratum FPR differs3.11%/6.62%. LR best macro-F1 .90071 but10.46% FPR at91.36% recall; no LR point meets new gate. No grid point reaches95% recall/5% FPR.
 
 29 tests pass;25 frozen C++/build/test/workflow blobs and historical result/model hashes verified. [Latest report](ml-research/TUNING_RESULTS.md), all112 metric rows and resource/fit/diagnostic evidence under ml-research/tuning/. Models/scores remain cached outside Git; prior results preserved. No RF retraining/compression, C++ change or new dataset. Next: settle quality/false-alarm trade-off and repeat resource validation locally before further model work.
+
+## 2026-11-28 · One bounded neural pair, tree remains recommended
+
+Continues700737b. Frozen protocol8ce0dc927eafddb2bff76d1822d89bb2e6685a71860ce10315e35bd5b5d58403:MLP196→32→1,6337 active float64 parameters, one seed, balanced training weights, cap30 epochs, external validation-log-loss checkpointing. KD q=.5*y+.5*RF_train_probability,T1. Teacher targets generated from156,357 training rows in1.244 CPU seconds; no teacher validation/test targets in gradients. Direct21epochs/best16,23.047 CPU seconds; KD30epochs/best28,35.921 CPU seconds. No additional real-data neural fits or thresholds.
+
+At0.5 direct/KD recall92.99%/93.20%,FPR8.15%/7.77%,macro-F1 .92073/.92362. At0.6 recall89.26%/89.86% misses90% target; no neural point qualifies90%-recall/5%-FPR gate among frozen thresholds. Resource caps pass but quality/source-FPR promotion checks fail. Retain Tree@0.6 and its0.5 high-recall alternative.
+
+Seven fresh cold-process benchmarks:each MLP108,587 serialized bytes vsTree15,657; pipeline p503.344/3.351ms vsTree3.412ms; all compact process peaks~130.9MiB. Shared Python/preprocessing floor prevents meaningful end-to-end neural advantage. Native backups/metadata included; optimizer/loss-history removal preserves exact predictions. Active weight bytes50,696 each, not a claim of minimal export.
+
+Fuzzers4938 rows:196 share exact input groups with Normal, insufficient to explain1793 KD misses. Direct/KD Fuzzers recall63.75%/63.69% at0.5, shared misses1531; KD gains259 but loses262 cases. Probability fidelity improves without Fuzzers-detection gain. No labels/features changed and no targeted tuning.38 tests and independent artifact/numeric/partition checks pass;25 C++/build/test/workflow hashes unchanged. [Full neural report](ml-research/NEURAL_RESULTS.md) and all40 point metrics/resource/history/teacher/diagnostic receipts published. No raw data, model binaries or row scores committed. Final test, C++, original artifacts and Git bundle remain preserved.
