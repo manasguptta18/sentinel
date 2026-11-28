@@ -1,0 +1,31 @@
+{
+  "architecture": "x86_64",
+  "available_affinity": [
+    0,
+    1,
+    2
+  ],
+  "build_type": "Release",
+  "cmake": "cmake version 3.31.6",
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "cpu_quota_at_cgroup_root": "200000 100000",
+  "floating_point_flags": [
+    "-ffp-contract=off",
+    "-fno-fast-math"
+  ],
+  "memory_limit_at_cgroup_root": "8589934592",
+  "packages": {
+    "joblib": "1.5.3",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0"
+  },
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "quota_note": "null means not visible at cgroup root, not proof of no limits",
+  "size_sections": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n  25244\t   1464\t    856\t  27564\t   6bac\tbuild-inference-release/sentinel-tree\n",
+  "utc": "2026-11-28T14:48:31.142720+00:00"
+}

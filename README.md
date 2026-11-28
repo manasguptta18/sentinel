@@ -2,7 +2,9 @@
 
 SENTINEL now follows **ML first, C++ later**. The objective is to reduce the size and CPU/RAM requirements of a network intrusion-detection model while minimizing detection-quality loss. The initial ML task is binary classification: normal versus malicious.
 
-Current branch: **research/ml-first-compression**. **Model selection is complete:** 179-node pruned Decision Tree at probability>=0.6. The preregistered final 50,693-row evaluation achieved 91.81% malicious recall and 4.73% FPR, passing both frozen research targets. **The final test is now permanently consumed.** No models/thresholds, C++, splits or preprocessing changed after inspection.
+Current branch: **research/ml-first-compression**. **Model selection is complete:** 179-node pruned Decision Tree at probability>=0.6. The preregistered final 50,693-row evaluation achieved 91.81% malicious recall and 4.73% FPR, passing both frozen research targets. **The final test is now permanently consumed.** No models/thresholds, splits or learned preprocessing changed after inspection. The subsequent authorized pipeline task adds a separate standalone C++ inference program while preserving the original capture engine.
+
+Current pipeline result: the same frozen tree now runs independently in C++ using27 required inputs/32 encoded features. Both probabilities and predictions match on all206,980 train/validation rows; the consumed final test was not accessed. See [native inference results and laptop commands](docs/ml-research/NATIVE_INFERENCE_RESULTS.md) and [standalone input contract](inference/README.md).
 
 ## Research recommendation
 
@@ -26,7 +28,7 @@ Candidate baselines are Dummy, Logistic Regression, Decision Tree and a bounded 
 
 ## C++ engine frozen and previous work preserved
 
-The 28-feature engine, tests/build/workflow and all historical branches/data/results remain preserved. The frozen GitHub checkpoint is [`a53714c`](https://github.com/manasguptta18/sentinel/tree/a53714c1f7e9339a73f3999f6ae57fab267b6414) on revised/phase-2-dataset-selection. [Exact source/build/test blob inventory](docs/ml-research/CPP_FREEZE.json) records the freeze. No C++ implementation, feature, lab setup or C++ model runtime was added by this research change.
+The 28-feature engine, tests/build/workflow and all historical branches/data/results remain preserved. The frozen GitHub checkpoint is [`a53714c`](https://github.com/manasguptta18/sentinel/tree/a53714c1f7e9339a73f3999f6ae57fab267b6414) on revised/phase-2-dataset-selection. [Exact source/build/test blob inventory](docs/ml-research/CPP_FREEZE.json) records the freeze. The existing capture implementation, feature catalogue and build remain unchanged. A separately authorized inference-only program now lives under `inference/` with its own CMake project; it does not integrate with capture.
 
 The [previous README and local C++ commands](https://github.com/manasguptta18/sentinel/blob/a53714c1f7e9339a73f3999f6ae57fab267b6414/README.md), older raw-data investigations, actual laptop measurements and experimental results remain available. The proposed isolated lab and raw-PCAP acquisition path are paused. Historical consumed tests stay consumed.
 

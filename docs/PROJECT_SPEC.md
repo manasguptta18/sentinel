@@ -29,3 +29,7 @@ The existing C++20 decoder/window/feature engine remains frozen at [GitHub commi
 After credible ML results, a separate later task may assess selected-feature extraction, timing/units, preprocessing/export and C++ runtime parity. Prepared data can contain expensive/offline-only features; that does not disqualify a model-compression benchmark, but it must not be silently presented as a deployable live detector.
 
 Current branch: `research/ml-first-compression`. Main and previous development branches remain unchanged. See [roadmap](IMPLEMENTATION_PLAN.md) and [evaluation plan](ml-research/EVALUATION_PLAN.md).
+
+## Authorized pipeline optimization after model freeze
+
+Keep the179-node Tree@0.6 and learned preprocessing unchanged. A separate `inference/` C++20 program exports all original nodes/probabilities, evaluates only the24 numeric and8 indicator inputs the model uses, and accepts27 prepared raw columns. Require exact train/validation probability, prediction and leaf parity, numeric/threshold boundary checks and declared resource benchmarks. No consumed-test reuse, retraining or capture-engine changes. Native table inference does not establish that live extraction of these UNSW features is available. [Measured results](ml-research/NATIVE_INFERENCE_RESULTS.md).

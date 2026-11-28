@@ -1,0 +1,12 @@
+test_header_and_row_failures (ml.test_cpp_inference.NativeContractTests.test_header_and_row_failures) ... ok
+test_invalid_required_values (ml.test_cpp_inference.NativeContractTests.test_invalid_required_values) ... ok
+test_missing_imputation_and_zero_rows (ml.test_cpp_inference.NativeContractTests.test_missing_imputation_and_zero_rows) ... ok
+test_model_identity (ml.test_cpp_inference.NativeContractTests.test_model_identity) ... ok
+test_partial_failure_count (ml.test_cpp_inference.NativeContractTests.test_partial_failure_count) ... ok
+test_reordered_header_and_extra_unused_fields (ml.test_cpp_inference.NativeContractTests.test_reordered_header_and_extra_unused_fields) ... ok
+test_unknown_category_and_csv_quoting (ml.test_cpp_inference.NativeContractTests.test_unknown_category_and_csv_quoting) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.239s
+
+OK

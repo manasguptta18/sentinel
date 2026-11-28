@@ -24,3 +24,7 @@ ML3a is complete within a limited prepared-table validation scope. It does not e
 ML3b does not justify a larger neural search or a claim that distillation solved detection. Current recommendation remains the pruned tree; next freeze practical quality requirements and repeat laptop resource validation before any authorized final holdout/deployment task. No final-test or C++ work has begun.
 
 Final selection is concluded and test consumed. Do not use final outcomes to authorize/retune a different model. Next is resource benchmarking on the laptop with the trusted validation-only kit. Any future changed detector requires new independent evaluation evidence and explicit scope; C++ remains frozen until separately authorized.
+
+## Current authorized checkpoint: inference pipeline, not model compression
+
+The separate standalone runtime is implemented under inference/; the original capture engine remains frozen. Acceptance: all original179 nodes/threshold0.6/leaf probabilities exported unchanged; only required27 raw/32 encoded inputs; exact parity on156357 training+50623 validation rows and split/decision boundaries; bounded streaming/error handling; Release and ASan/UBSan validation; fresh Python/native resource comparison on the identical2048 validation workload. Results and laptop reproduction are in [native report](ml-research/NATIVE_INFERENCE_RESULTS.md). Final test remains consumed and unused in this task. Next is laptop validation of this runtime; capture integration or new feature engineering requires a separate compatibility task.

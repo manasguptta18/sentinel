@@ -1,0 +1,22 @@
+{
+  "assignment_sha256": "c0b2451296c3b85d09696ae103a81ea0c3564c123e639ff669816ff4ec335154",
+  "boundary_cases_reaching_target_node": 267,
+  "counts": {
+    "train": 156357,
+    "validation": 50623
+  },
+  "encoded_boundary_cases": 267,
+  "full_train_validation_run": true,
+  "header_matches_frozen_export": true,
+  "label_threshold": 0.6,
+  "leaf_id_comparison": "exact",
+  "mismatches": 0,
+  "model_sha256": "031f4dd389fe6d3ec7bc7055f001cf5168e7058a98b90a38ddde2c2f46c81bd2",
+  "node_witnesses": 179,
+  "observed_leaves": 90,
+  "probability_comparison": "exact binary64 equality of both classes after decimal roundtrip",
+  "raw_preprocessing_cases": 313,
+  "schema": "sentinel.native-parity.v1",
+  "test_arrays_opened": false,
+  "test_rows_accessed": 0
+}

@@ -143,3 +143,12 @@ The user changes strategy to ML first/C++ later. Freeze engine source/build/test
 - Publish one bounded trusted artifact kit as requested delivery exception:9 saved models,preprocessor,2048 validation-only feature rows;no test or full dataset/raw captures. Check archive and each member before joblib loading;checksums are not independent signatures.
 - Laptop resource driver uses same frozen worker,workloads/model hashes/thresholds/threads;optional root-cgroup metadata is portable and introduces no test access or changes to frozen evaluator. Distinguish model bytes from Python process RSS and noisy shared-host timings.
 - Final model/source/counters in [FINAL_RESULTS.md](ml-research/FINAL_RESULTS.md). Model remains frozen;any future changes require fresh independent evidence and separate authorization. C++ remains unchanged.
+
+## 2026-11-28 · Preserve model, replace inference pipeline
+
+- Laptop-reported approximately160MiB Python RAM despite15.29KiB model motivates pipeline optimization. Export the exact frozen179-node tree, both class probabilities and its used preprocessing; do not retrain, prune again, quantize or change threshold0.6.
+- Separate inference/ CMake project; keep all25 capture source/build/test/workflow blobs unchanged. Prepared UNSW fields are not silently replaced by live28-feature values.
+- Tree uses24 scaled numeric fields and8 exact categorical indicators from27 raw fields. Remove unused preprocessing/framework/CSR overhead, preserve median/mean/scale subtraction+division in double followed by the existing float cast and original double split thresholds. No algebraic threshold folding.
+- Stream bounded CSV with fixed feature/node storage; fail explicitly, discard partial outputs after errors. Bound invalid-input behavior rather than claiming equivalence for unbounded/malformed records.
+- Verify training/validation only, all90 leaves and all89 split boundaries; preserve consumed test, original artifacts, evaluator and historical results. Resource comparisons use the same2048 validation rows, one CPU/native thread and separate processes; distinguish kernel latency from parsing/startup and report clock/shared-host limitations.
+- [Measured native report](ml-research/NATIVE_INFERENCE_RESULTS.md). Next:laptop repetition, no automatic capture integration or model changes.

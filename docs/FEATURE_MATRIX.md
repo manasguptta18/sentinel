@@ -41,3 +41,9 @@
 [Bounded neural results and Fuzzers diagnosis](ml-research/NEURAL_RESULTS.md).
 
 [Final results, limitations and resources](ml-research/FINAL_RESULTS.md).
+
+| Standalone C++ inference |Separate inference/ project, same179-node Tree@0.6;27 raw/32 encoded required inputs; no Python/ML runtime at inference |
+| Native parity |206980 train/validation rows,90 leaves; both probabilities/prediction/leaf exact; numerical boundaries included; no consumed-test reuse |
+| Capture integration |Unchanged/deferred: UNSW table fields are not interchangeable with the existing28 network features |
+
+[Native runtime measurements, bounds and commands](ml-research/NATIVE_INFERENCE_RESULTS.md).

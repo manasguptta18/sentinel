@@ -1,0 +1,306 @@
+{
+  "model_joblib_bytes": 15657,
+  "model_sha256": "031f4dd389fe6d3ec7bc7055f001cf5168e7058a98b90a38ddde2c2f46c81bd2",
+  "native": {
+    "cpu_affinity": 0,
+    "parameter_bytes": 6700,
+    "process_peak_RSS_MiB": 3.01171875,
+    "rows": 2048,
+    "rss_MiB": 3.03515625,
+    "scopes": {
+      "model_batch_1": {
+        "latency_ms_p50": 5.1e-05,
+        "latency_ms_p95": 0.00011604999999999996,
+        "median_cpu_us_per_row": 0.01784515380859375,
+        "median_rows_per_second": 55983338.942829266,
+        "repeat_cpu_seconds": [
+          0.004678,
+          0.004382,
+          0.006891,
+          0.004627,
+          0.00474
+        ],
+        "repeat_wall_seconds": [
+          0.004682536,
+          0.004383411,
+          0.006893584,
+          0.004627263,
+          0.004741033
+        ]
+      },
+      "model_batch_256": {
+        "latency_ms_p50": 0.0087625,
+        "latency_ms_p95": 0.015046849999999909,
+        "median_cpu_us_per_row": 0.018441200256347656,
+        "median_rows_per_second": 54222290.36504573,
+        "repeat_cpu_seconds": [
+          0.039489,
+          0.038418,
+          0.038674,
+          0.042388,
+          0.038239
+        ],
+        "repeat_wall_seconds": [
+          0.039492179,
+          0.038420075,
+          0.038676935,
+          0.042390997,
+          0.038241085
+        ]
+      },
+      "pipeline_batch_1": {
+        "latency_ms_p50": 0.000118,
+        "latency_ms_p95": 0.0005040499999999999,
+        "median_cpu_us_per_row": 0.07521820068359375,
+        "median_rows_per_second": 13293676.380747112,
+        "repeat_cpu_seconds": [
+          0.019718,
+          0.018524,
+          0.021471,
+          0.019272,
+          0.031921
+        ],
+        "repeat_wall_seconds": [
+          0.019719451,
+          0.018526548,
+          0.021623744,
+          0.019273311,
+          0.033150441
+        ]
+      },
+      "pipeline_batch_256": {
+        "latency_ms_p50": 0.023207,
+        "latency_ms_p95": 0.07286774999999991,
+        "median_cpu_us_per_row": 0.08411312103271484,
+        "median_rows_per_second": 11882076.58601973,
+        "repeat_cpu_seconds": [
+          0.175486,
+          0.176398,
+          0.16958,
+          0.176549,
+          0.185692
+        ],
+        "repeat_wall_seconds": [
+          0.176497095,
+          0.176401491,
+          0.169594769,
+          0.176580303,
+          0.18569552
+        ]
+      }
+    },
+    "test_arrays_opened": false
+  },
+  "native_dependencies": "\tlinux-vdso.so.1 (0x00007ffa09a07000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007ffa0976c000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007ffa0967c000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007ffa0964f000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007ffa0945b000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007ffa09a09000)\n",
+  "native_executable_bytes": 41136,
+  "native_stripped_bytes": 35456,
+  "native_stripped_sha256": "ceffbd80e0484cfe7a9e7d392f4e34174d451480c12779dfc7e6cf058a41f45f",
+  "native_worker_wall_s": 1.2365595560004294,
+  "notes": [
+    "Same 2048 validation rows. batch1 uses 256 evenly spread rows; batch256 uses all2048; 2warmup batches;5repetitions.",
+    "Native CPU/throughput use1024 whole-sequence repeats per repetition to amortize clock overhead; individual latency includes clock/call overhead.",
+    "Kernel latency excludes CSV/data loading and outputs, both include preprocessing+classification. Native fixed arrays vs Python raw42 DataFrame/CSR.",
+    "Native benchmark RSS includes bounded preload of2048 inputs+encoded arrays. Streaming executable RSS separately measured.",
+    "RSS includes shared runtime pages; executable size is not installed runtime size. Build is dynamically linked.",
+    "Python model-only batch256 CPU median below virtual process-clock resolution (reported0); do not interpret as zero CPU. Pipeline CPU measurements have positive repetitions.",
+    "No statistical confidence interval or laptop measurement; no new detection-quality claim."
+  ],
+  "parameter_array_bytes": 6700,
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "preprocessor_joblib_bytes": 6992,
+  "python": {
+    "cpu_affinity": [
+      0
+    ],
+    "name": "selected_tree",
+    "process_peak_RSS_MiB": 130.86328125,
+    "rss_after_imports_MiB": 124.5625,
+    "rss_after_model_preprocessor_load_MiB": 124.56640625,
+    "scopes": {
+      "model_batch_1": {
+        "aggregate_cpu_percent_one_core": 97.16766817135678,
+        "calls": 1280,
+        "latency_ms_max": 1.769445,
+        "latency_ms_min": 0.071084,
+        "latency_ms_p50": 0.07609,
+        "latency_ms_p95": 0.19756589999999996,
+        "median_cpu_us_per_row": 93.74480468749957,
+        "median_rows_per_second": 10327.45245364496,
+        "process_peak_RSS_MiB": 129.75,
+        "repeat_cpu_seconds": [
+          0.02165375199999997,
+          0.029615433000000024,
+          0.02399866999999989,
+          0.023965946999999987,
+          0.02400362700000014
+        ],
+        "repeat_wall_seconds": [
+          0.0233357180004532,
+          0.03152618199965218,
+          0.024846937998518115,
+          0.02478830100153573,
+          0.022332526998070534
+        ],
+        "rows_per_repetition": 256,
+        "rss_after_workload_MiB": 129.75
+      },
+      "model_batch_256": {
+        "aggregate_cpu_percent_one_core": 102.32197541965404,
+        "calls": 40,
+        "latency_ms_max": 1.570838,
+        "latency_ms_min": 0.103693,
+        "latency_ms_p50": 0.11547099999999999,
+        "latency_ms_p95": 0.6002064499999996,
+        "median_cpu_us_per_row": 0.0,
+        "median_rows_per_second": 1298228.754657774,
+        "process_peak_RSS_MiB": 129.7578125,
+        "repeat_cpu_seconds": [
+          0.00400648299999995,
+          0.0,
+          0.004025613000000039,
+          0.0,
+          0.0
+        ],
+        "repeat_wall_seconds": [
+          0.0018027419973805081,
+          0.0009299299999838695,
+          0.002504446998500498,
+          0.0015775339998072013,
+          0.0010351719975005835
+        ],
+        "rows_per_repetition": 2048,
+        "rss_after_workload_MiB": 129.7578125
+      },
+      "pipeline_batch_1": {
+        "aggregate_cpu_percent_one_core": 99.86849416214437,
+        "calls": 1280,
+        "latency_ms_max": 12.192468,
+        "latency_ms_min": 3.057962,
+        "latency_ms_p50": 3.8396974999999998,
+        "latency_ms_p95": 5.74488875,
+        "median_cpu_us_per_row": 4020.749714843749,
+        "median_rows_per_second": 249.0112320845922,
+        "process_peak_RSS_MiB": 130.85546875,
+        "repeat_cpu_seconds": [
+          1.0631523579999997,
+          1.0231136390000004,
+          1.0293119269999997,
+          1.0329239499999998,
+          1.027834381
+        ],
+        "repeat_wall_seconds": [
+          1.065662736997183,
+          1.0257873169975937,
+          1.028066074999515,
+          1.03599919699991,
+          1.0276370770006906
+        ],
+        "rows_per_repetition": 256,
+        "rss_after_workload_MiB": 130.85546875
+      },
+      "pipeline_batch_256": {
+        "aggregate_cpu_percent_one_core": 99.5459762530267,
+        "calls": 40,
+        "latency_ms_max": 6.891958,
+        "latency_ms_min": 3.795441,
+        "latency_ms_p50": 4.5473005,
+        "latency_ms_p95": 6.496422299999999,
+        "median_cpu_us_per_row": 19.403117187500023,
+        "median_rows_per_second": 53254.350470784775,
+        "process_peak_RSS_MiB": 130.86328125,
+        "repeat_cpu_seconds": [
+          0.03973758400000005,
+          0.04000650899999947,
+          0.031991040000000304,
+          0.03998961000000012,
+          0.035997747999999774
+        ],
+        "repeat_wall_seconds": [
+          0.03907182799957809,
+          0.03845695200288901,
+          0.03399443599846563,
+          0.037942488001135644,
+          0.03911297900049249
+        ],
+        "rows_per_repetition": 2048,
+        "rss_after_workload_MiB": 130.86328125
+      }
+    },
+    "test_arrays_opened": false,
+    "threadpools": [
+      {
+        "architecture": "SkylakeX",
+        "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.30"
+      },
+      {
+        "architecture": "SkylakeX",
+        "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.30"
+      },
+      {
+        "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libgomp",
+        "user_api": "openmp",
+        "version": null
+      }
+    ],
+    "threshold": 0.6
+  },
+  "python_version": "3.12.14",
+  "python_worker_wall_s": 7.195800157998747,
+  "schema": "sentinel.native-resource-comparison.v1",
+  "standalone_streaming_csv_runs": {
+    "columns": [
+      "process_cpu_s",
+      "parent_observed_wall_s"
+    ],
+    "includes_startup_parse_and_output": true,
+    "peak_RSS_MiB": [
+      1.82031,
+      1.82422,
+      1.82422,
+      1.82422,
+      1.82031
+    ],
+    "rows_each": 2048,
+    "times": [
+      [
+        0.013781,
+        0.02090717300234246
+      ],
+      [
+        0.021142,
+        0.024409244000707986
+      ],
+      [
+        0.015685,
+        0.0197825869981898
+      ],
+      [
+        0.018154,
+        0.020851796001807088
+      ],
+      [
+        0.014558,
+        0.01853456900062156
+      ]
+    ],
+    "wall_scope": "parent launch+wait overhead included; CPU measured inside child; peak via child /proc VmHWM"
+  },
+  "test_arrays_opened": false,
+  "workload_csv_sha256": "70c77eb5f250adf0bdc6a46c672c298ebb49572b140a94123ccbaeab5a3c70aa",
+  "workload_joblib_sha256": "3a2500ab705473a48d6a5c1b60924fa8ebf6900bae817f5cc3af3c84e4418956"
+}
