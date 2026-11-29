@@ -74,3 +74,17 @@
 | Training readiness |NO-GO for primary independent training/validation/test;no models or feature vectors generated |
 
 [Detailed pilot and feasibility ledger](experimental/live-ids/KITSUNE_PILOT.md).Preserved college capabilities/results above are unchanged.
+
+## AIT-LDSv2 bounded pilot (30 November2026)
+
+| Gate | Actual evidence |
+| --- | --- |
+| Manageable complete raw source |343232723B PCAP via291883232B member,688941 packets;independent digest matches |
+| Event/packet correspondence |Supplied TLS keys yield7672 unique attack request witnesses,208 normal;not complete packet/flow labels |
+| Quality |No PCAP truncation/reversals,but55980 IP totals exceed stored frame lengths;unknown loss |
+| Selection bias |Normal80/443=207/1;attack=1/7671. Current matched set not suitable for detection evidence |
+| Independent groups |Eight simulated testbeds documented;one inspected,three-way both-class support unverified |
+| New features/models |None implemented/selected/trained;catalogue size remains open |
+| Practical next route |Isolated laptop plan with equivalent both-class logging and HTTP/HTTPS controls;not set up |
+
+[Detailed evidence](experimental/live-ids/AIT_PILOT.md).Preserved college project behavior/results are unchanged.

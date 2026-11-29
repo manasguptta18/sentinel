@@ -1,0 +1,64 @@
+{
+  "source": "Canonical AIT-LDSv2 description",
+  "groups": [
+    {
+      "name": "russellmitchell",
+      "simulation_UTC": "2022-01-21 to25",
+      "attack_UTC": "2022-01-24 03:01\u201304:39",
+      "scan_volume": "Low",
+      "inspection": "One selected victim PCAP and source logs inspected"
+    },
+    {
+      "name": "fox",
+      "simulation_UTC": "2022-01-15 to20",
+      "attack_UTC": "2022-01-18 11:59\u201313:15",
+      "scan_volume": "High",
+      "inspection": "Metadata only"
+    },
+    {
+      "name": "harrison",
+      "simulation_UTC": "2022-02-04 to09",
+      "attack_UTC": "2022-02-08 07:07\u201308:38",
+      "scan_volume": "High",
+      "inspection": "Metadata only"
+    },
+    {
+      "name": "santos",
+      "simulation_UTC": "2022-01-14 to18",
+      "attack_UTC": "2022-01-17 11:15\u201311:59",
+      "scan_volume": "Low",
+      "inspection": "Metadata only"
+    },
+    {
+      "name": "shaw",
+      "simulation_UTC": "2022-01-25 to31",
+      "attack_UTC": "2022-01-29 14:37\u201315:21",
+      "scan_volume": "Low",
+      "inspection": "Metadata only;DNS exfiltration not visible in DNS logs"
+    },
+    {
+      "name": "wardbeck",
+      "simulation_UTC": "2022-01-19 to24",
+      "attack_UTC": "2022-01-23 12:10\u201312:56",
+      "scan_volume": "Low",
+      "inspection": "Metadata only"
+    },
+    {
+      "name": "wheeler",
+      "simulation_UTC": "2022-01-26 to31",
+      "attack_UTC": "2022-01-30 07:35\u201317:53",
+      "scan_volume": "High",
+      "inspection": "Metadata only;no password cracking"
+    },
+    {
+      "name": "wilson",
+      "simulation_UTC": "2022-02-03 to09",
+      "attack_UTC": "2022-02-07 10:57\u201311:49",
+      "scan_volume": "High",
+      "inspection": "Metadata only"
+    }
+  ],
+  "not_independent_real_world_sites": true,
+  "raw_group_readiness_verified": 1,
+  "three_partition_both_class_support_verified": false
+}

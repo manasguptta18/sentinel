@@ -170,3 +170,11 @@ The user changes strategy to ML first/C++ later. Freeze engine source/build/test
 - Preserve UCI CC-BY4.0 and author Kaggle AGPL3.0 discrepancy without asserting release equivalence;no raw/label redistribution.
 - Reuse existing AIT-LDSv2 member/event evidence for a compact alignment gate,or collect a new isolated independently grouped lab corpus in a later authorized task.No broad acquisition loop or training now.
 - Verification tools remain separate from frozen capture/inference engines.[Full decision/evidence](experimental/live-ids/KITSUNE_PILOT.md).
+
+## 2026-11-30 · Stop AIT pilot at demonstrated label-availability bias
+
+- One full manageable victim PCAP and original source labels/TLS keys establish strong request-level correspondence,not universal packet labels. Record the positive99.70% attack-event witness result without claiming dataset readiness.
+- Current matched normal/attack request labels almost separate by HTTP/HTTPS;keys available for attacker traffic bias admission. No rebalance,port removal,unmatched-to-normal mapping or speculative interval widening to conceal this.
+- Reject/report55980 inconsistent IP/frame-length observations;offload/export is an unproven explanation,not permission to synthesize lengths. Quality taint must remain attached to affected observations/contexts.
+- NO-GO for present primary training corpus. Stop acquisition and use the documented isolated laptop plan as next practical step;it balances class/encryption/logging and limits future claims to held-out lab campaigns. No lab setup/collection now.
+- No fixed feature count,new engine,model training or consumed-test reuse. Keep all earlier source/models/results/branches/bundle and publish only this experimental branch as manasguptta18.[Report](experimental/live-ids/AIT_PILOT.md).

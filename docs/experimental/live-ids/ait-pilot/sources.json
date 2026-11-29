@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-30",
+  "dataset": {
+    "url": "https://zenodo.org/records/5789064",
+    "doi": "10.5281/zenodo.5789064",
+    "version": "v2_0",
+    "license": "CC BY-NC-SA4.0",
+    "archive": "russellmitchell.zip",
+    "archive_bytes": 7132670599,
+    "published_whole_archive_md5": "78e9b7d169b438f03816019b52ab3ff7",
+    "whole_archive_md5_verified": false,
+    "label_definition": "Each JSON line refers to a one-based line in the corresponding original text log and supplies hierarchical attack-step labels and rules. Unlabelled text-log events are normal under the publisher contract;this does not label arbitrary packets normal.",
+    "simulation": "2022-01-21T00:00:00Z through2022-01-25T00:00:00Z",
+    "author_rules": "rules/apache.yaml includes URL/attacker-address/time sequences and Nmap-UA heuristics;processing source references TLS-decrypted attacker PCAP HTTP events.",
+    "annotation_limit": "Attack-related request/event intent,not independent certification of exploitation success or complete packet-level labels."
+  },
+  "paper": {
+    "title": "Maintainable Log Datasets for Evaluation of Intrusion Detection Systems",
+    "url": "https://arxiv.org/abs/2203.08580",
+    "doi": "10.1109/TDSC.2022.3201582",
+    "evidence": "Publisher dataset description and included original label/config/rule files;no new broad paper search"
+  },
+  "reused_prior_evidence": [
+    "docs/revised/FINAL_PUBLIC_DATA_ATTEMPT.md",
+    "docs/revised/final-data-attempt/ait-pcap-members.json",
+    "cached full ZIP central directory and metadata/server/attack logs"
+  ],
+  "acquisition": "14 complete members;one PCAP;292134556 compressed member payload bytes plus small ZIP headers;no full archive;all CRC/size verified and observed SHA256 pinned",
+  "raw_packets_labels_keys_and_debs_not_redistributed": true,
+  "decision": "NO-GO for present primary training corpus;technical packet/event witness method succeeds but class-dependent label availability and unexplained frame-length inconsistencies remain"
+}

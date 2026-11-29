@@ -1,0 +1,72 @@
+{
+  "base_tree": "24f421384d6322c3086bf77e8adc2cb598f436e6",
+  "date": "2026-11-30",
+  "decision": "NO-GO for present primary training corpus;technical HTTP/HTTPS event correspondence demonstrated",
+  "file_sha256": {
+    "docs/experimental/live-ids/AIT_PILOT.md": "889ce747fd2366fd8266bf74f5387a685b60302885bcfe4940dd2367ab40535d",
+    "docs/experimental/live-ids/ISOLATED_LAPTOP_COLLECTION.md": "70e9d70d72a7cfa434bd91a26f9d538acf7e30c10ddfdf8e54f5f1fb78ee567c",
+    "docs/experimental/live-ids/ait-pilot/acquisition.json": "503c6163c005bbc1ef3c17d5908a9969613d24291a8014d026c1a70402844b49",
+    "docs/experimental/live-ids/ait-pilot/group-inventory.json": "eafcdea546abd8e23fe5ec3e245055e9e9c512631e13d207d28bdae674c26eff",
+    "docs/experimental/live-ids/ait-pilot/independent-reader.json": "f27fb85c89034713fd1b9c882b101da091343d67fe5297ea25ebc3327eb12fd6",
+    "docs/experimental/live-ids/ait-pilot/length-diagnosis.json": "9fa13f381a60fb3656baf704ed428b1749820bc506bb671ec657fe27b6bcb031",
+    "docs/experimental/live-ids/ait-pilot/member-index.json": "33140412cef73f51ce7f61d199bb11956f4a600b8c662868eae43eea8cab8d65",
+    "docs/experimental/live-ids/ait-pilot/packet-event-qc.json": "0344cd7d7cbc6b64310292c4aa3dbf9800cc395a85c0c26c6795b59b048e100b",
+    "docs/experimental/live-ids/ait-pilot/preserved-inference-tests.txt": "85aa908bac91d797fc83bbc40b26c133885f7786d01fa6ff65b636c8087866e1",
+    "docs/experimental/live-ids/ait-pilot/preserved-off-tests.txt": "9934c5341c3ba52c2ddee7f9aef8054cf607e9d84fb1e87e9b8d8dff6afe9b62",
+    "docs/experimental/live-ids/ait-pilot/preserved-on-tests.txt": "7b49ddd2c7b91cfa9452da46bbdf1041d5840d3199b85e83a3b12b06c5745409",
+    "docs/experimental/live-ids/ait-pilot/qc-tests.txt": "341814777684b53e029066c33138124f694816f3f42e5243127f95096e6f5167",
+    "docs/experimental/live-ids/ait-pilot/sources.json": "f3c4e771d3c1177b066eccbdbe19d6fb5a5e4e33879e55cf8667e326ec157da0",
+    "docs/experimental/live-ids/ait-pilot/tool-provenance.json": "aa8c9fe9cbd6f9b3b53b1a93b44238090aa2db73b66177e2f3158a90fbfc0540",
+    "docs/experimental/live-ids/ait-pilot/tshark-run.json": "c85ca799b4c94d2a017f2b8bed6e71743ab9dda252ea61076ee595e8e5b7cceb",
+    "docs/experimental/live-ids/ait-pilot/tshark-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tools/verification/ait_event_audit.py": "f81e4cc864f2f751294048c69a61cb47935c7f4594eade866b0b19276d1f0c5f",
+    "tools/verification/ait_libpcap_check.py": "8de13903c3605754b9a184722bb6b3291da85c4dbac22f3b588ef0e63408f121",
+    "tools/verification/ait_member_acquire.py": "758c71b378ea33416c1ad351715858365d50f63512034f5ebee68828b80c13ce",
+    "tools/verification/test_ait_event_audit.py": "e24f6578d18b4e895689b0e880fe8857397d69838b11dad43becf64fda91938e"
+  },
+  "history_note": "Prior local/plugin histories differ;new commits retain their own parents and must have equal final trees.No reset or history rewrite.",
+  "local_base": "468a8296a8a7e310aabfafa8f8b0edc20a8b67f1",
+  "no_feature_engine_or_training_or_lab_execution": true,
+  "preservation": {
+    "all_prior_code_models_results_and_other_tracked_files_match": true,
+    "allowed_documentation_updates": [
+      "AGENTS.md",
+      "EXPERIMENTAL_RESEARCH.md",
+      "docs/DECISIONS.md",
+      "docs/FEATURE_MATRIX.md",
+      "docs/PROGRESS.md",
+      "docs/experimental/live-ids/PLAN.md"
+    ],
+    "byte_identical_previous_files": 278,
+    "git_bundle_sha256": "a08f711101478561838e23024fb6fc59e98112df49cdd3326c6ae0bf3d5ce778",
+    "main_and_other_remote_branches": "Must be rechecked after publication",
+    "previous_tracked_files": 284
+  },
+  "python": "3.12.14",
+  "remote_base": "ff8a614e098bbae0458c8d03812d0b50c3aea13e",
+  "schema": "sentinel.ait-feasibility-verification.v1",
+  "scope_limits": [
+    "No full archive hash verified",
+    "No complete packet/flow labels or feature dataset generated",
+    "No new extraction CPU/RAM benchmark",
+    "No sanitizer-instrumented library/tool build",
+    "No normal-HTTPS label solution or independent three-way both-class split verified"
+  ],
+  "tests": {
+    "QC": {
+      "failed": 0,
+      "new_AIT_tests": 19,
+      "passed": 49,
+      "preserved_Kitsune_tests": 30
+    },
+    "TShark_stderr_bytes": 0,
+    "all_member_observed_hash_pins_verified": true,
+    "capture_libpcap_off": 14,
+    "capture_libpcap_on": 14,
+    "full_TShark_with_supplied_keys_returncode": 0,
+    "full_recording_independent_libpcap_digest": true,
+    "native_inference": 1,
+    "promoted_acquisition_helper_validated_all_cached_members": true,
+    "report_metric_and_link_checks": true
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "schema": "sentinel.ait-length-diagnosis-summary.v1",
+  "reasons": {
+    "IP total exceeds original frame": 55980,
+    "bad_tcp_port_22": 43,
+    "bad_tcp_http_or_https": 55937,
+    "bad_tcp_telemetry_5044": 0,
+    "bad_tcp_port_443": 16189,
+    "bad_tcp_port_80": 39748
+  },
+  "distinct_inconsistent_declared_ip_lengths": 5068,
+  "top_declared_ip_lengths": [
+    [
+      2628,
+      26544
+    ],
+    [
+      2848,
+      13785
+    ],
+    [
+      5644,
+      1543
+    ],
+    [
+      8440,
+      1426
+    ],
+    [
+      9838,
+      1029
+    ],
+    [
+      11236,
+      821
+    ],
+    [
+      5204,
+      714
+    ],
+    [
+      7042,
+      529
+    ],
+    [
+      12634,
+      392
+    ],
+    [
+      14032,
+      213
+    ],
+    [
+      3916,
+      195
+    ],
+    [
+      4246,
+      192
+    ],
+    [
+      15430,
+      116
+    ],
+    [
+      16828,
+      91
+    ],
+    [
+      7780,
+      72
+    ],
+    [
+      19624,
+      64
+    ],
+    [
+      18226,
+      59
+    ],
+    [
+      21022,
+      41
+    ],
+    [
+      22420,
+      31
+    ],
+    [
+      4148,
+      29
+    ]
+  ],
+  "examples": [
+    {
+      "ordinal": 1089,
+      "timestamp_ns": 1642686400708959000,
+      "caplen": 1486,
+      "wirelen": 1486,
+      "ip_total": 1564,
+      "ihl": 20,
+      "reason": "IP total exceeds original frame",
+      "protocol": 6
+    },
+    {
+      "ordinal": 1090,
+      "timestamp_ns": 1642686400710303000,
+      "caplen": 1486,
+      "wirelen": 1486,
+      "ip_total": 1564,
+      "ihl": 20,
+      "reason": "IP total exceeds original frame",
+      "protocol": 6
+    },
+    {
+      "ordinal": 1108,
+      "timestamp_ns": 1642686405860965000,
+      "caplen": 1486,
+      "wirelen": 1486,
+      "ip_total": 1564,
+      "ihl": 20,
+      "reason": "IP total exceeds original frame",
+      "protocol": 6
+    },
+    {
+      "ordinal": 1122,
+      "timestamp_ns": 1642686406047986000,
+      "caplen": 1486,
+      "wirelen": 1486,
+      "ip_total": 1564,
+      "ihl": 20,
+      "reason": "IP total exceeds original frame",
+      "protocol": 6
+    },
+    {
+      "ordinal": 1372,
+      "timestamp_ns": 1642686431637348000,
+      "caplen": 1486,
+      "wirelen": 1486,
+      "ip_total": 4148,
+      "ihl": 20,
+      "reason": "IP total exceeds original frame",
+      "protocol": 6
+    },
+    {
+      "ordinal": 1397,
+      "timestamp_ns": 1642686432476309000,
+      "caplen": 1486,
+      "wirelen": 1486,
+      "ip_total": 4148,
+      "ihl": 20,
+      "reason": "IP total exceeds original frame",
+      "protocol": 6
+    },
+    {
+      "ordinal": 1422,
+      "timestamp_ns": 1642686433011668000,
+      "caplen": 1486,
+      "wirelen": 1486,
+      "ip_total": 4148,
+      "ihl": 20,
+      "reason": "IP total exceeds original frame",
+      "protocol": 6
+    },
+    {
+      "ordinal": 1449,
+      "timestamp_ns": 1642686433520333000,
+      "caplen": 1486,
+      "wirelen": 1486,
+      "ip_total": 2848,
+      "ihl": 20,
+      "reason": "IP total exceeds original frame",
+      "protocol": 6
+    }
+  ],
+  "full_diagnostic_histogram_sha256": "19960e25e4a6bdf77b9545b64aa33a2fc39eb36ab2f50cb31d7eea7b348bf0d2",
+  "full_histogram_retained_outside_git": true
+}

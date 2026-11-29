@@ -1,0 +1,345 @@
+{
+  "access_log": {
+    "annotation_records": 7695,
+    "attack_labels": {
+      "attacker_http": 7687,
+      "dirb": 4462,
+      "escalate": 4,
+      "foothold": 7691,
+      "service_scan": 12,
+      "webshell_cmd": 32,
+      "webshell_upload": 3,
+      "wpscan": 3186
+    },
+    "counters": {
+      "label_0": 835,
+      "label_1": 7695,
+      "unparsed_request_lines": 14
+    },
+    "log_lines": 8530
+  },
+  "correspondence": {
+    "all_packet_labels_generated": false,
+    "contract": "same source IP,method,exact retained request-target SHA256 and UTC request-start second;one-to-one across both sides;IPv4 TCP to declared server port80 only;request-line segment must be complete;SEQ+tuple+line retransmission dedup;no flow label propagation",
+    "counts": {
+      "label_0_no_observed_length_taint": 207,
+      "label_0_unique_request_witness": 207,
+      "label_0_unmatched": 614,
+      "label_1_ambiguous": 10,
+      "label_1_no_observed_length_taint": 1,
+      "label_1_unique_request_witness": 1,
+      "label_1_unmatched": 7684
+    },
+    "example_witnesses": [
+      {
+        "method": "GET",
+        "original_log_line": 1,
+        "packet_ordinal": 280901,
+        "published_binary_label": 0,
+        "target_sha256": "8a5edab282632443219e051e4ade2d1d5bbc671c781051bf1437897cbdfea0f1",
+        "timestamp_ns": 1642919773560455000,
+        "tuple_hash": "2e37acad4136c6a345bfa394337e81e8008c5cb6ed1bb89859c14175adf91d29"
+      },
+      {
+        "method": "GET",
+        "original_log_line": 2,
+        "packet_ordinal": 280918,
+        "published_binary_label": 0,
+        "target_sha256": "6477d1748d9bc69a859259cd66be56b8f7f1946d2e2d1b8ad4833c10cc308a4f",
+        "timestamp_ns": 1642919774404077000,
+        "tuple_hash": "2e37acad4136c6a345bfa394337e81e8008c5cb6ed1bb89859c14175adf91d29"
+      },
+      {
+        "method": "GET",
+        "original_log_line": 3,
+        "packet_ordinal": 280953,
+        "published_binary_label": 0,
+        "target_sha256": "f835047e1315b8c6d22284d4b81c253a64bb083ce09e62192dc3c6b0e44eef71",
+        "timestamp_ns": 1642919774421913000,
+        "tuple_hash": "829d8201d2da1b500cd53f8c724cd58e4c9d28231e4bbd97be8007d6c41c2cf7"
+      },
+      {
+        "method": "GET",
+        "original_log_line": 4,
+        "packet_ordinal": 280955,
+        "published_binary_label": 0,
+        "target_sha256": "d1e0fe2fcb589c565a0a138228d98c09f97feedc2de81529f78bfce9c36d93a2",
+        "timestamp_ns": 1642919774421944000,
+        "tuple_hash": "b1d4fac99e13644ae105d926ccd97b0ade49ebd6dc8be706e4bebba36a813169"
+      },
+      {
+        "method": "GET",
+        "original_log_line": 5,
+        "packet_ordinal": 280951,
+        "published_binary_label": 0,
+        "target_sha256": "eddb58e44dca6259279b34aa352d8ebbd3c6e324bec664e58ea7ff9131a012f1",
+        "timestamp_ns": 1642919774421865000,
+        "tuple_hash": "bc9dd3d18bbef83b74c41f4b814d49e3ed94b39f2253fd55bfd39ace38df42da"
+      },
+      {
+        "method": "GET",
+        "original_log_line": 7,
+        "packet_ordinal": 280957,
+        "published_binary_label": 0,
+        "target_sha256": "cf01308f447ef01f330870384ce429bc1cc27b3d50a7350d51fbaaeec00751e4",
+        "timestamp_ns": 1642919774421966000,
+        "tuple_hash": "305f59aa15778bab27d67ad688238e38be48d6518c24a0bdc7d14fcf908fb466"
+      },
+      {
+        "method": "GET",
+        "original_log_line": 832,
+        "packet_ordinal": 538844,
+        "published_binary_label": 1,
+        "target_sha256": "8a5edab282632443219e051e4ade2d1d5bbc671c781051bf1437897cbdfea0f1",
+        "timestamp_ns": 1642996613593858000,
+        "tuple_hash": "585d7d5ea8cb42085eca51442f28dd23a3261ebfb83f3d5b5fe8b82f41570725"
+      }
+    ],
+    "mixed_label_tuple_keys": 0,
+    "unique_witness_server_ports_by_label": {
+      "0": {
+        "80": 207
+      },
+      "1": {
+        "80": 1
+      }
+    },
+    "unique_witness_tuple_keys_by_label": {
+      "0": 144,
+      "1": 1
+    },
+    "unmatched_packets_default_to_normal": false
+  },
+  "digest_contract": "LE64 signed timestamp_ns;LE32 caplen,wirelen,linktype;retained bytes",
+  "distinct_request_line_observations_after_dedup": 832,
+  "first_ns": 1642684613292889000,
+  "last_ns": 1643093816502153000,
+  "max_highwater_lateness_ns": 0,
+  "max_timestamp_regression_ns": 0,
+  "no_feature_engine_or_training": true,
+  "ordered_packet_stream_sha256": "fd3b6f64f109b9e93a3140f26a9314706c1db999badc92b5d10025bed2d0fd92",
+  "packet_counts": {
+    "capture_truncated": 0,
+    "icmp_header": 1870,
+    "inside_simulation": 562034,
+    "invalid_ipv4_checksum": 0,
+    "kind_arp": 224339,
+    "kind_bad_ipv4_length": 55980,
+    "kind_ipv4": 406366,
+    "kind_ipv6": 2256,
+    "other_protocol": 44,
+    "outside_simulation": 126907,
+    "packets": 688941,
+    "tcp_complete": 396808,
+    "timestamp_regressions": 0,
+    "tls_like_record_start_segments": 31826,
+    "udp_complete": 9900,
+    "visible_http_request_line_observations": 832
+  },
+  "schema": "sentinel.ait-pilot-qc.v1",
+  "semantic_packet_action_labels_certified": false,
+  "top_tcp_destination_ports": [
+    [
+      "5044",
+      111869
+    ],
+    [
+      "53126",
+      67110
+    ],
+    [
+      "80",
+      59935
+    ],
+    [
+      "443",
+      47160
+    ],
+    [
+      "48620",
+      13513
+    ],
+    [
+      "42126",
+      1879
+    ],
+    [
+      "60014",
+      1322
+    ],
+    [
+      "59876",
+      1240
+    ],
+    [
+      "59870",
+      1139
+    ],
+    [
+      "22",
+      668
+    ],
+    [
+      "60018",
+      659
+    ],
+    [
+      "36270",
+      487
+    ]
+  ],
+  "tshark_tls_key_ground_truth_check": {
+    "TLS_keys_used_only_for_annotation": true,
+    "all_stream_packets_labelled": false,
+    "correspondence": {
+      "all_packet_labels_generated": false,
+      "contract": "same source IP,method,exact retained request-target SHA256 and UTC request-start second;one-to-one across both sides;IPv4 TCP to declared server port80 only;request-line segment must be complete;SEQ+tuple+line retransmission dedup;no flow label propagation",
+      "counts": {
+        "label_0_no_observed_length_taint": 208,
+        "label_0_unique_request_witness": 208,
+        "label_0_unmatched": 613,
+        "label_1_ambiguous": 12,
+        "label_1_no_observed_length_taint": 7670,
+        "label_1_observed_length_taint": 2,
+        "label_1_unique_request_witness": 7672,
+        "label_1_unmatched": 11
+      },
+      "example_witnesses": [
+        {
+          "method": "GET",
+          "original_log_line": 1,
+          "packet_ordinal": 280901,
+          "published_binary_label": 0,
+          "target_sha256": "8a5edab282632443219e051e4ade2d1d5bbc671c781051bf1437897cbdfea0f1",
+          "timestamp_ns": 1642919773560455000,
+          "tuple_hash": "5857079ca0e5b724d371efad2d4676ada655f468a0809222d42233097e56e76d"
+        },
+        {
+          "method": "GET",
+          "original_log_line": 2,
+          "packet_ordinal": 280918,
+          "published_binary_label": 0,
+          "target_sha256": "6477d1748d9bc69a859259cd66be56b8f7f1946d2e2d1b8ad4833c10cc308a4f",
+          "timestamp_ns": 1642919774404077000,
+          "tuple_hash": "5857079ca0e5b724d371efad2d4676ada655f468a0809222d42233097e56e76d"
+        },
+        {
+          "method": "GET",
+          "original_log_line": 3,
+          "packet_ordinal": 280953,
+          "published_binary_label": 0,
+          "target_sha256": "f835047e1315b8c6d22284d4b81c253a64bb083ce09e62192dc3c6b0e44eef71",
+          "timestamp_ns": 1642919774421913000,
+          "tuple_hash": "39aeff5424d59f372834ec6503c9ebefd98b7a900560b6030dd6859ea920319e"
+        },
+        {
+          "method": "GET",
+          "original_log_line": 4,
+          "packet_ordinal": 280955,
+          "published_binary_label": 0,
+          "target_sha256": "d1e0fe2fcb589c565a0a138228d98c09f97feedc2de81529f78bfce9c36d93a2",
+          "timestamp_ns": 1642919774421944000,
+          "tuple_hash": "a8b4b51b09feb257246d93ceef71373b30d5ef322cb44c3caaa9ec315f9a9d74"
+        },
+        {
+          "method": "GET",
+          "original_log_line": 5,
+          "packet_ordinal": 280951,
+          "published_binary_label": 0,
+          "target_sha256": "eddb58e44dca6259279b34aa352d8ebbd3c6e324bec664e58ea7ff9131a012f1",
+          "timestamp_ns": 1642919774421865000,
+          "tuple_hash": "28501044099c0dfb889f0a9745390ba6dfcacc1015c3b39089fce4b3a2660fdd"
+        },
+        {
+          "method": "GET",
+          "original_log_line": 7,
+          "packet_ordinal": 280957,
+          "published_binary_label": 0,
+          "target_sha256": "cf01308f447ef01f330870384ce429bc1cc27b3d50a7350d51fbaaeec00751e4",
+          "timestamp_ns": 1642919774421966000,
+          "tuple_hash": "a16f30915ec6db8650e582afa838ca63386cd5d988669a71ce4ad9da5ef8e03b"
+        },
+        {
+          "method": "GET",
+          "original_log_line": 832,
+          "packet_ordinal": 538844,
+          "published_binary_label": 1,
+          "target_sha256": "8a5edab282632443219e051e4ade2d1d5bbc671c781051bf1437897cbdfea0f1",
+          "timestamp_ns": 1642996613593858000,
+          "tuple_hash": "dfe502353ec45939b0640d91099445353ab6aed3995f04dffd055cd93c81ca3d"
+        },
+        {
+          "method": "GET",
+          "original_log_line": 835,
+          "packet_ordinal": 539039,
+          "published_binary_label": 1,
+          "target_sha256": "8a5edab282632443219e051e4ade2d1d5bbc671c781051bf1437897cbdfea0f1",
+          "timestamp_ns": 1642996619635851000,
+          "tuple_hash": "7e095b748f57d2ab8c545278746449a558d017c05f0d7dde66c04831771fe362"
+        },
+        {
+          "method": "GET",
+          "original_log_line": 846,
+          "packet_ordinal": 539351,
+          "published_binary_label": 1,
+          "target_sha256": "8ec69077b44ad05ff858e45a242592aef58adaa1fec91c24cef929aaaf5a09b8",
+          "timestamp_ns": 1642996646669169000,
+          "tuple_hash": "f97546a9c30c5a421a2c43a9df0a86dc07b73c827267132c39faeaf9b270e27f"
+        },
+        {
+          "method": "GET",
+          "original_log_line": 847,
+          "packet_ordinal": 539357,
+          "published_binary_label": 1,
+          "target_sha256": "e81019b1e150e707485ec6a2f83a62a841def029f44909caad0f482abaff729e",
+          "timestamp_ns": 1642996646672931000,
+          "tuple_hash": "f97546a9c30c5a421a2c43a9df0a86dc07b73c827267132c39faeaf9b270e27f"
+        },
+        {
+          "method": "GET",
+          "original_log_line": 848,
+          "packet_ordinal": 539359,
+          "published_binary_label": 1,
+          "target_sha256": "70ca8eb80ffbde2088a35c267977e4d41989aa45ae00a98e25da8efbf29459c3",
+          "timestamp_ns": 1642996646676390000,
+          "tuple_hash": "f97546a9c30c5a421a2c43a9df0a86dc07b73c827267132c39faeaf9b270e27f"
+        },
+        {
+          "method": "GET",
+          "original_log_line": 849,
+          "packet_ordinal": 539361,
+          "published_binary_label": 1,
+          "target_sha256": "ea36c641bfcc7e145003f24af2be0572ab824802e36e9003256881abbedaf18f",
+          "timestamp_ns": 1642996646678923000,
+          "tuple_hash": "f97546a9c30c5a421a2c43a9df0a86dc07b73c827267132c39faeaf9b270e27f"
+        }
+      ],
+      "mixed_label_tuple_keys": 0,
+      "unique_witness_server_ports_by_label": {
+        "0": {
+          "443": 1,
+          "80": 207
+        },
+        "1": {
+          "443": 7671,
+          "80": 1
+        }
+      },
+      "unique_witness_tuple_keys_by_label": {
+        "0": 145,
+        "1": 118
+      },
+      "unmatched_packets_default_to_normal": false
+    },
+    "diagnostics": {
+      "dissected_http_request_rows": 8801,
+      "inconsistent_ip_length_rows": 55980,
+      "multivalued_or_invalid_rows": 11,
+      "other_target_requests": 27,
+      "requests_outside_simulation": 252
+    },
+    "length_tainted_tcp_streams": 180,
+    "request_observations": 8522
+  },
+  "upstream_packet_loss": "unknown"
+}

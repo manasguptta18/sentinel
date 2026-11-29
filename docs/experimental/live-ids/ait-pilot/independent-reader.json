@@ -1,0 +1,8 @@
+{
+  "reader": "libpcap1.10.5 via ctypes,64-bit Linux timeval ABI",
+  "packets": 688941,
+  "capture_truncated": 0,
+  "timestamp_regressions": 0,
+  "linktype": 1,
+  "ordered_packet_stream_sha256": "fd3b6f64f109b9e93a3140f26a9314706c1db999badc92b5d10025bed2d0fd92"
+}
