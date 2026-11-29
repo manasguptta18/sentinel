@@ -152,3 +152,12 @@ The user changes strategy to ML first/C++ later. Freeze engine source/build/test
 - Stream bounded CSV with fixed feature/node storage; fail explicitly, discard partial outputs after errors. Bound invalid-input behavior rather than claiming equivalence for unbounded/malformed records.
 - Verify training/validation only, all90 leaves and all89 split boundaries; preserve consumed test, original artifacts, evaluator and historical results. Resource comparisons use the same2048 validation rows, one CPU/native thread and separate processes; distinguish kernel latency from parsing/startup and report clock/shared-host limitations.
 - [Measured native report](ml-research/NATIVE_INFERENCE_RESULTS.md). Next:laptop repetition, no automatic capture integration or model changes.
+
+## 2026-11-29 · Live IDS priority and compatibility audit
+
+- Preserve the frozen179-node Tree@0.6, learned preprocessing, inference code,28-feature engine and all previous experimental evidence. Current work is documentation only.
+- Audit27 raw inputs individually:8 reusable mechanisms,9 header/timing/state fields,4 application semantics and6 cross-record histories.0 certified full-domain drop-in fields; protocol string mapping is straightforward only for current TCP/UDP subset.
+- Recovered canonical author thesis explains ct_state_ttl six-rule code0..6, Bro HTTP joins and100-record context pseudocode. Exact versions/config/lifecycle/order/rounding and paired source-to-prepared-row parity remain unresolved. Do not implement guessed formulas or call zero/median padding live compatibility.
+- Passive HTTPS cannot supply original HTTP transaction depth, method counts or uncompressed body lengths. Header visibility, two-direction capture and native prediction parity do not establish model input or live detection validity.
+- Recommend one maintained passive IDS for the shortest functional-alert path if external detection is acceptable; attribute its outputs. Own lightweight ML should use a separately authorized native-schema data/training/fresh-evaluation task. Do not expand the28-feature catalogue by default or revisit consumed-test selection. Frozen-tree deployment gets only a time-limited reference parity gate if indispensable.
+- Commit with explicit manasguptta18 author/committer for this change, leaving inherited defaults/history/other credentials untouched. Publish through that account’s plugin and verify tree/identity/ref. [Detailed report](ml-research/LIVE_COMPATIBILITY_AUDIT.md).

@@ -1,5 +1,8 @@
 # Processing architecture
 
+Current compatibility notice (29 November2026): the separate native UNSW classifier accepts27 prepared raw features, while the existing capture engine emits its own28-feature one-second schema. These are not connected or live-compatible by renaming. [The current audit](ml-research/LIVE_COMPATIBILITY_AUDIT.md) documents lifecycle/direction/precision/application/context gaps. A single maintained passive alert sensor is the shortest proposed alert-first route; an own-schema ML detector requires separately authorized labelled-data/training work. Both are proposals. Existing capture/inference implementations and historical architecture below remain unchanged.
+
+
 Revised-project notice: this document preserves earlier work. The current scope is [Network Traffic Analysis](revised/NETWORK_TRAFFIC_ANALYSIS.md) under the [revised specification](PROJECT_SPEC.md). Existing engine/schema details are reused; old kernel, dataset and dual-model plans are not current requirements.
 
 ```mermaid

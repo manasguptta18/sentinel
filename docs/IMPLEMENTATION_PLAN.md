@@ -1,5 +1,20 @@
 # ML-first roadmap
 
+## Current priority: live IDS, compatibility audit first
+
+The [detailed27-feature audit](ml-research/LIVE_COMPATIBILITY_AUDIT.md) is complete as documentation only. There are0 certified full-domain drop-in UNSW inputs,8 reusable building blocks,9 header/timing/state additions,4 application-semantic inputs and6 history counts. Do not connect incompatible CSVs or pad unavailable fields. No model/extractor changes were made.
+
+Proposed next tasks, requiring their own implementation scope:
+
+1. Fix the supported passive interface/traffic/alert contract and resource/coverage gates.
+2. For the fastest functional alert path, evaluate one maintained passive IDS with existing JSON alerts/stats; clearly attribute its detections, measure resources and test on authorized isolated traffic. No new backend/dashboard is needed.
+3. If frozen-tree live deployment is mandatory, time-box original Argus/Bro/custom-extractor recovery and all27-value replay parity to at most two engineering days. Stop if reference/causality/encryption prevents validity.
+4. For an own-ML lightweight detector, keep the current28-feature shared offline/live schema and plan a separately authorized data/training/fresh-evaluation task. Never reuse the consumed final test.
+5. Integrate ML alerts only after a compatible feature contract is established; include bounded state, loss/abstention/output failure and end-to-end latency validation.
+
+The historical roadmap below remains preserved; proposals are not permission to start implementation or training in this audit.
+
+
 Objective: binary network intrusion model compression, Python research first and C++ later. The prior C++/raw-PCAP/lab roadmap is preserved at [frozen commit a53714c](https://github.com/manasguptta18/sentinel/blob/a53714c1f7e9339a73f3999f6ae57fab267b6414/docs/IMPLEMENTATION_PLAN.md). Do not mix these stages with earlier phase numbers.
 
 | Stage | Work | Acceptance evidence |

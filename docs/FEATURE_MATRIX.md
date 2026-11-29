@@ -1,8 +1,8 @@
-# ML-first status matrix
+# SENTINEL status matrix
 
 | Requirement | Current status |
 | --- | --- |
-| Primary objective |Smaller/cheaper network intrusion model with minimal quality loss |
+| Primary objective |Functional passive live IDS; preserve compact-model/resource research |
 | Prediction task |Binary normal/malicious; per-attack metadata retained for evaluation |
 | Separate research branch |research/ml-first-compression from frozen a53714c checkpoint |
 | C++20 engine/catalogue/build/tests |Frozen unchanged;28 features retained, not a dataset-selection restriction |
@@ -47,3 +47,17 @@
 | Capture integration |Unchanged/deferred: UNSW table fields are not interchangeable with the existing28 network features |
 
 [Native runtime measurements, bounds and commands](ml-research/NATIVE_INFERENCE_RESULTS.md).
+
+## Live compatibility audit,29 November2026
+
+| Requirement | Audited status |
+| --- | --- |
+| Frozen UNSW27 inputs from current capture engine |0 certified full-domain drop-in fields; no numerical paired original-PCAP/prepared-row test |
+| Reuse potential |8 arithmetic/protocol building blocks; record/orientation/byte/precision differences remain |
+| Missing extractor categories |9 header/timing/state inputs,4 application-semantic inputs,6 cross-record history counts |
+| Encrypted traffic |Outer metadata observable; HTTP depth/method/uncompressed body not reliably recoverable from passive HTTPS |
+| ct_state_ttl |Original thesis defines six-rule code0..6, requiring dttl and state; not a rolling counter |
+| Practical route |Maintained passive alert sensor if immediate functional IDS is primary; own28-feature ML requires separate data/training authorization |
+| Current implementation |All capture and inference/model code unchanged; documentation only |
+
+[Complete field-by-field audit, estimates, sources and proposed gates](ml-research/LIVE_COMPATIBILITY_AUDIT.md).

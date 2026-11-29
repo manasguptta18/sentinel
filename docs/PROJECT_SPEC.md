@@ -1,6 +1,8 @@
-# SENTINEL: ML-first model compression specification
+# SENTINEL: live IDS compatibility specification
 
-The objective is to significantly reduce the storage and computational requirements of a network intrusion-detection ML model with minimal loss of detection quality. Begin with **binary classification: normal versus malicious**, using prepared labelled feature tables and a reproducible Python research workflow. C++ integration is deferred.
+The current priority is a functional passive live network IDS on Linux, retaining low resource use and the completed model-compression research. Current authorization is a documentation-only input-compatibility audit: no new extraction, inference/model changes, retraining or consumed-test use. [The audit and per-feature matrix](ml-research/LIVE_COMPATIBILITY_AUDIT.md) establish why the frozen UNSW tree cannot yet be attached credibly to the28-feature capture engine.
+
+The previous ML-first objective was a compact binary normal/malicious classifier using prepared labelled tables. Its data, model, threshold0.6 and experimental outcomes remain preserved. Functional alerts from an external maintained sensor and a future own-schema ML detector are separately proposed routes, not implemented results.
 
 ## Current scope: frozen research model and final evaluation complete
 

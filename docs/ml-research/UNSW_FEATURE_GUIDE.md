@@ -68,3 +68,7 @@ Source file/data-row IDs and split/group hashes are also metadata only. The data
 The pipeline uses 39 numeric columns plus the 3 nominal columns. Numeric values use training-fitted median imputation and standardization; there are no missing numeric values in these files, so no source values were imputed in the audit. Nominal values use training-fitted one-hot encoding with unknown categories mapped to an all-zero category block. The actual training data covers every nominal category seen in validation/test.
 
 The fitted representation has **196 columns**, is CSR sparse and float64. Float32 conversion, quantization, feature selection and dropping suspicious fields are separate later experiments, not hidden changes in this audit. All learned preprocessing is fitted only on training rows. Feature names/order and version pins are in the audit artifact and ml/requirements.txt.
+
+## Later deployment audit,29 November2026
+
+[The detailed compatibility audit](LIVE_COMPATIBILITY_AUDIT.md) now checks the frozen27 used inputs against the actual C++ code and original author thesis. In particular, thesis Algorithm3.3 defines ct_state_ttl as a rule code0..6 from state and both TTLs, rather than a traffic-volume/history count. Other ct fields have distinct context/ordering contracts; do not infer formulas from names. The native engine has no certified original-UNSW feature export. This update adds source evidence without altering prepared data, models or historical results.

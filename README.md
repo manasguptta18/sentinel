@@ -1,6 +1,8 @@
 # SENTINEL
 
-SENTINEL now follows **ML first, C++ later**. The objective is to reduce the size and CPU/RAM requirements of a network intrusion-detection model while minimizing detection-quality loss. The initial ML task is binary classification: normal versus malicious.
+SENTINEL’s current priority is a **functional passive live network intrusion detection system** on Linux. Previous model-compression research and the frozen compact binary classifier are preserved. The current checkpoint is a compatibility audit, with no new extraction or model changes.
+
+Read the [27-input live compatibility audit and practical plan](docs/ml-research/LIVE_COMPATIBILITY_AUDIT.md): the existing one-second28-feature packet engine is **not a validated input source for the frozen UNSW tree**. Eight inputs have reusable building blocks, nine need header/timing/state work, four need application semantics and six need cross-flow history. Encrypted HTTP and unresolved original extraction semantics prevent a trustworthy direct connection. Fast table inference is not live detection.
 
 Current branch: **research/ml-first-compression**. **Model selection is complete:** 179-node pruned Decision Tree at probability>=0.6. The preregistered final 50,693-row evaluation achieved 91.81% malicious recall and 4.73% FPR, passing both frozen research targets. **The final test is now permanently consumed.** No models/thresholds, splits or learned preprocessing changed after inspection. The subsequent authorized pipeline task adds a separate standalone C++ inference program while preserving the original capture engine.
 

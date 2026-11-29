@@ -1,0 +1,115 @@
+{
+  "accessed_date": "2026-11-29",
+  "base_commit": "f6e9b8b22404c48cb872e196f7e91e8aa0bf8e1f",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "UNSW official UNSW-NB15 dataset page",
+      "url": "https://research.unsw.edu.au/projects/unsw-nb15-dataset",
+      "evidence": "Original packets plus Argus, Bro-IDS and12 additional algorithms; feature dictionary and thesis referenced. Page retrieval succeeded; not proof that all source files are accessible."
+    },
+    {
+      "id": "S2",
+      "title": "Previously pinned UNSW feature-dictionary witness",
+      "url": "https://raw.githubusercontent.com/notsodubeyous/IoT-Network-Intrusion-Detection-System-UNSW-NB15/1a5f864d62f16bc74ceb8bcfc5cf4f710a431946/datasets/UNSW_NB15_features.csv",
+      "sha256": "c36d353d2f850ea03ea1f7a88b36a89f0cc70202c5af79326da19cc45041166e",
+      "bytes": 4007,
+      "evidence": "Existing cached definition witness; names/units, not original executable calculations. Prepared aliases include smean/smeansz,dmean/dmeansz,response_body_len/res_bdy_len."
+    },
+    {
+      "id": "S3",
+      "title": "Nour Moustafa2017 PhD thesis, canonical UNSW repository",
+      "url": "https://unsworks.unsw.edu.au/entities/publication/5b20a9b9-9907-423f-bbb2-076549283b2f",
+      "doi": "10.26190/unsworks/3298",
+      "pdf_url": "https://unsworks.unsw.edu.au/bitstreams/b9a8eb29-88a6-47af-bd1b-d983ab6bb683/download",
+      "sha256": "667304ac97914003a28fb0f21052991a2ed34acab3cd84db65b6db907731394f",
+      "bytes": 4834335,
+      "evidence": "Chapter3 printed pp95-104 (PDF pp124-133). Argus field export, Bro log join, exact six-rule TTL/state code, pseudocode for HTTP and100-record context. Pseudocode is not a versioned executable specification. Cached PDF only; not committed."
+    },
+    {
+      "id": "S4",
+      "title": "ra(1) upstream manual distributed by Debian bookworm",
+      "url": "https://manpages.debian.org/bookworm/argus-client/ra.1.en.html",
+      "version": "argus-client1:3.0.8.2-6.1+b3",
+      "evidence": "Argus field names, units, active/idle jitter/IAT variants, setup-time definitions and state descriptions. Reference version, not a verified UNSW sensor/client version."
+    },
+    {
+      "id": "S5",
+      "title": "Zeek HTTP::Info documentation",
+      "url": "https://docs.zeek.org/en/current/scripts/base/protocols/http/main.zeek.html",
+      "observed_version": "9.0.1",
+      "evidence": "trans_depth,method and actual uncompressed response_body_len; documents a current analyzer, not parity proof with2015 Bro configuration."
+    },
+    {
+      "id": "S6",
+      "title": "Zeek TLS/ssl.log documentation",
+      "url": "https://docs.zeek.org/en/current/reference/logs/ssl.html",
+      "observed_version": "9.0.1",
+      "evidence": "Explicitly explains why passive encrypted HTTPS does not create a plaintext HTTP log; some TLS metadata remains visible."
+    },
+    {
+      "id": "S7",
+      "title": "Zeek Conn::Info documentation",
+      "url": "https://docs.zeek.org/en/current/scripts/base/protocols/conn/main.zeek.html",
+      "observed_version": "9.0.1",
+      "evidence": "Confirmed service, Zeek-specific state vocabulary, payload versus IP-byte counters, duration excluding some trailing TCP packets. A simple Zeek-only column mapping is not Argus parity."
+    },
+    {
+      "id": "S8",
+      "title": "Suricata stable8.0.8 quickstart",
+      "url": "https://docs.suricata.io/en/suricata-8.0.8/quickstart.html",
+      "evidence": "Passive IDS operation, rules, alert output and EVE JSON statistics. Read only; no installation, daemon, ruleset download, internet test trigger or capture performed."
+    },
+    {
+      "id": "S9",
+      "title": "Official OpenArgus clients repository",
+      "url": "https://github.com/openargus/clients",
+      "evidence": "Argus client architecture and companion sensor; not the complete UNSW custom extractor or a deployment parity certificate."
+    }
+  ],
+  "code_evidence": [
+    {
+      "id": "C1",
+      "path": "src/capture/packet.hpp",
+      "lines": "24-54",
+      "evidence": "Normalized timestamps, IP lengths, endpoints, TCP/UDP-only protocol and optional flags; no TTL, seq/ack or payload. Canonical sorting is not originator direction."
+    },
+    {
+      "id": "C2",
+      "path": "src/offline/engine.hpp",
+      "lines": "12-40",
+      "also": "src/offline/engine.cpp:163-283",
+      "evidence": "1-second tumbling windows,100ms default lateness, bounded4096 flow/reorder slots and canonical direction, float32 export."
+    },
+    {
+      "id": "C3",
+      "path": "src/capture/decoder.cpp",
+      "lines": "51-132",
+      "evidence": "IPv4/IPv6 header validation; TCP/UDP-only, fragments rejected, IP-byte accounting, optional TCP flags. Other relevant header fields are not retained."
+    },
+    {
+      "id": "C4",
+      "path": "src/offline/features.cpp",
+      "lines": "9-31,109-167",
+      "evidence": "Own28-feature catalogue; combined-direction gap moments and optional counters. No Argus lifecycle or100-record history."
+    },
+    {
+      "id": "C5",
+      "path": "src/inspection/main.cpp",
+      "lines": "155-187,224-242",
+      "evidence": "Passive nonpromiscuous256-byte snapshot, duplex capture, Ethernet-only, bounded duration/packets, loss counters and training_eligible=false."
+    },
+    {
+      "id": "F1",
+      "path": "docs/ml-research/native/FEATURE_PLAN.json",
+      "evidence": "Frozen27 raw/32 encoded dependencies, model/preprocessor pins; inference/generated_tree.hpp embeds179 nodes and0.6 threshold."
+    }
+  ],
+  "retrieval_limits": [
+    "Original publisher legacy thesis URL redirected to a page-not-found mapping page; canonical repository item/bitstream resolved instead.",
+    "openargus.org/ra.1 returned404; used versioned packaged upstream manual.",
+    "No original UNSW extractor configuration, executable custom SQL/scripts, or paired original-PCAP/prepared-row identity was recovered in this bounded audit.",
+    "No new dataset, raw capture, training data or heldout test was accessed. Only a4.83MB source thesis was downloaded.",
+    "Tools Argus/Zeek/Suricata were not installed or executed; resource costs of proposed additions are estimates."
+  ]
+}
