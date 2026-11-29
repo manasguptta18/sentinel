@@ -37,3 +37,9 @@ Measure several offered packet rates,concurrent-key counts,bursts,idle and hosti
 5. Keep IPv6 features conceptually supported but labelled attack evidence separate. Native IPv6 packet fields are not a substitute for evaluation evidence.
 
 The next practical task is G1+G2:verify one complete authentic pair and a feasible group inventory,without model training. Implementation and later training require separate scope. No database,dashboard,federation,kernel monitoring or advanced compression is needed now.
+
+## Completed bounded verification checkpoint
+
+See [Kitsune pilot](KITSUNE_PILOT.md) and machine-readable receipts. G1 structural portion passes:complete raw/label counts764137,original ordinal contract,two-reader ordered-byte/timestamp parity,source/quality pins. G1 semantic/rights limitations persist:one transition;no independently verified Mirai packet-action annotation;UCI/Kaggle license metadata differ. G2 does not pass:one Mirai episode/two described environments across nine attacks,not three independent both-class environment components.
+
+**NO-GO for primary train/validation/test use;limited engineering-replay use only.** No extra Kitsune acquisition now. Do not advance to G4/G6. The previous17/18-feature comparison at G5 is not compulsory:reassess ARP/ICMP scope and no-reply semantics after data gates pass. Reuse existing AIT archive/event findings for one scoped feasibility gate or take the documented isolated-lab route;do not silently restart old data loops. The full inspected pilot is development evidence,not an untouched final test.

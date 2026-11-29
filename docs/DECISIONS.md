@@ -161,3 +161,12 @@ The user changes strategy to ML first/C++ later. Freeze engine source/build/test
 - Passive HTTPS cannot supply original HTTP transaction depth, method counts or uncompressed body lengths. Header visibility, two-direction capture and native prediction parity do not establish model input or live detection validity.
 - Recommend one maintained passive IDS for the shortest functional-alert path if external detection is acceptable; attribute its outputs. Own lightweight ML should use a separately authorized native-schema data/training/fresh-evaluation task. Do not expand the28-feature catalogue by default or revisit consumed-test selection. Frozen-tree deployment gets only a time-limited reference parity gate if indispensable.
 - Commit with explicit manasguptta18 author/committer for this change, leaving inherited defaults/history/other credentials untouched. Publish through that account’s plugin and verify tree/identity/ref. [Detailed report](ml-research/LIVE_COMPATIBILITY_AUDIT.md).
+
+## 2026-11-30 · Kitsune structural pass does not establish training readiness
+
+- Keep complete author Mirai pair as inspected replay/QC evidence,not the primary live-IDS evaluation corpus. Count/order parity does not prove individual packet-action labels or independent groups.
+- Preserve original packet ordinals across all protocol exclusions;no sorting/relabeling/majority-label repair.1550 truncated payloads and173 small timestamp reversals remain reported;upstream loss unknown.
+- Do not impose17 or28 features.ARP dominates positive support;TCP/UDP exclusions change the target population.Conditional no-reply cannot be certified as true connection failure from these observations.
+- Preserve UCI CC-BY4.0 and author Kaggle AGPL3.0 discrepancy without asserting release equivalence;no raw/label redistribution.
+- Reuse existing AIT-LDSv2 member/event evidence for a compact alignment gate,or collect a new isolated independently grouped lab corpus in a later authorized task.No broad acquisition loop or training now.
+- Verification tools remain separate from frozen capture/inference engines.[Full decision/evidence](experimental/live-ids/KITSUNE_PILOT.md).

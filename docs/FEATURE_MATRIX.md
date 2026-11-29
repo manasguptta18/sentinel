@@ -61,3 +61,16 @@
 | Current implementation |All capture and inference/model code unchanged; documentation only |
 
 [Complete field-by-field audit, estimates, sources and proposed gates](ml-research/LIVE_COMPATIBILITY_AUDIT.md).
+
+## Experimental Kitsune QC checkpoint (30 November2026)
+
+| Item | Evidence/status |
+| --- | --- |
+| Complete raw/label alignment |764137/764137;two-reader ordered bytes,lengths,linktype,timestamps match |
+| Attack labels |Single0→1 boundary;packet-indexed positive phase,individual malicious action/exposure not independently certified |
+| Protocol coverage |TCP/UDP-only profile excludes89.22% positive packets;ARP/control scope needs review |
+| New research candidates |All32 audited for header/context/semantic limits;none implemented or finalized |
+| IPv6 |1116 observed packets,only11UDP+1105ICMPv6;no IPv6 TCP or independently proven attack labels |
+| Training readiness |NO-GO for primary independent training/validation/test;no models or feature vectors generated |
+
+[Detailed pilot and feasibility ledger](experimental/live-ids/KITSUNE_PILOT.md).Preserved college capabilities/results above are unchanged.

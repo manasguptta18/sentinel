@@ -1,0 +1,41 @@
+{
+  "retrieved_client_date": "2026-11-30",
+  "author_distribution": {
+    "url": "https://www.kaggle.com/api/v1/datasets/view/ymirsky/network-attack-dataset-kitsune",
+    "http_status": 200,
+    "response_sha256": "fb45d41d51d4575f6f2e522fe9a3e54cd9fd96c977b929d058b7987fad2510ad",
+    "owner": "ymirsky",
+    "creator": "YisroelMirsky",
+    "version": 1,
+    "created_utc": "2020-08-23T01:40:34.967Z",
+    "license_metadata": "GNU Affero General Public License 3.0",
+    "generic_million_clean_packets_claim_contradicted_for_this_pilot": true
+  },
+  "canonical_description": {
+    "url": "https://archive.ics.uci.edu/dataset/516/kitsune+network+attack+dataset",
+    "doi": "10.24432/C5D90Q",
+    "license_metadata": "CC BY 4.0",
+    "ordering": "N-by-1 packet labels correspond to original N captured packets; every attack starts with benign traffic",
+    "mitm_semantics": "All packets passing through the MitM are labelled 1",
+    "privacy_truncation": "Packets truncated to 200 bytes"
+  },
+  "paper": {
+    "url": "https://arxiv.org/abs/1802.09089",
+    "citation": "Mirsky, Doitshman, Elovici and Shabtai. Kitsune: An Ensemble of Autoencoders for Online Network Intrusion Detection. NDSS 2018.",
+    "evidence": "Section V and Fig7/TableIII: eight surveillance-network attack cases; Mirai on additional nine-IoT/three-PC Wi-Fi network; one infected security camera; some attack effects observed indirectly rather than explicit attack packets at probe.",
+    "mirai_table_packet_count": 764137,
+    "million_packet_training_statement_not_validated_for_mirai": true
+  },
+  "author_code": {
+    "url": "https://github.com/ymirsky/Kitsune-py",
+    "readme_observed_sha256": "4c251feed7a94046a2d07e745d3fde5394f2c6b5ec423ef1b5b25aed1094cfcb",
+    "purpose": "Published AfterImage/KitNET implementation, not proof of original Mirai annotation-generation algorithm"
+  },
+  "limitations": [
+    "No publisher-signed raw or label checksum recovered",
+    "No byte-equivalence comparison against UCI archive",
+    "No original per-packet attack-generator trace or independently verified Mirai annotation algorithm",
+    "Kaggle AGPL3.0 versus UCI CC-BY4.0 licensing discrepancy remains unresolved; do not silently apply one release license to the other",
+    "No raw packets, original labels or derivative feature datasets redistributed in Git"
+  ]
+}

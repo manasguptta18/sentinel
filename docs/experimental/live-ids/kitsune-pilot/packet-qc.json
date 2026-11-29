@@ -1,0 +1,405 @@
+{
+  "blocks": {
+    "1": 1,
+    "168627466": 1,
+    "6": 764137
+  },
+  "boundary_packet_anchors": [
+    {
+      "caplen": 60,
+      "label": 0,
+      "timestamp_ns": 1540446382933899000,
+      "wirelen": 60,
+      "zero_based_packet_index": 0
+    },
+    {
+      "caplen": 60,
+      "label": 0,
+      "timestamp_ns": 1540450841418179000,
+      "wirelen": 60,
+      "zero_based_packet_index": 121619
+    },
+    {
+      "caplen": 75,
+      "label": 0,
+      "timestamp_ns": 1540450841432895000,
+      "wirelen": 75,
+      "zero_based_packet_index": 121620
+    },
+    {
+      "caplen": 70,
+      "label": 1,
+      "timestamp_ns": 1540450841473288000,
+      "wirelen": 70,
+      "zero_based_packet_index": 121621
+    },
+    {
+      "caplen": 75,
+      "label": 1,
+      "timestamp_ns": 1540450841631673000,
+      "wirelen": 75,
+      "zero_based_packet_index": 121622
+    }
+  ],
+  "canonical_order_digest_format": "per packet signed LE64 timestamp_ns +LE32 caplen +LE32 original frame len +LE32 linktype +retained bytes,without section/interface blocks",
+  "capture_statistics": [],
+  "class_diagnostics": [
+    {
+      "counters": {
+        "arp_complete": 6060,
+        "arp_opcode_1": 3807,
+        "arp_opcode_2": 2253,
+        "caplen_eq_200": 829,
+        "caplen_gt_200": 0,
+        "capture_truncated": 829,
+        "captured_bytes": 10064568,
+        "fragmented": 0,
+        "icmp_header": 27951,
+        "invalid_ipv4_header_checksum": 0,
+        "ip_protocol_1": 27261,
+        "ip_protocol_17": 64174,
+        "ip_protocol_2": 7,
+        "ip_protocol_58": 690,
+        "ip_protocol_6": 20669,
+        "ipv4_options": 7,
+        "ipv4_terminal_1": 27261,
+        "ipv4_terminal_17": 64169,
+        "ipv4_terminal_2": 7,
+        "ipv4_terminal_6": 20669,
+        "ipv6_terminal_17": 5,
+        "ipv6_terminal_58": 690,
+        "kind_arp": 6060,
+        "kind_ipv4": 112106,
+        "kind_ipv6": 695,
+        "kind_other_ethertype": 2760,
+        "noninitial_fragment": 0,
+        "original_frame_bytes": 10245492,
+        "other_protocol": 7,
+        "packets": 121621,
+        "payload_fully_captured": 84088,
+        "payload_truncated": 755,
+        "tcp_ack": 18,
+        "tcp_complete": 20669,
+        "tcp_fin": 0,
+        "tcp_options": 20651,
+        "tcp_rst": 18,
+        "tcp_syn_no_ack": 20651,
+        "tcp_synack": 0,
+        "timestamp_submicrosecond_nonzero": 0,
+        "truncated_not_at_200": 0,
+        "udp_complete": 64174
+      },
+      "destination_keys_recorded": 77,
+      "identity_bound": 65536,
+      "identity_overflow": {},
+      "label": 0,
+      "source_keys_recorded": 24,
+      "top_destination_ports": [
+        [
+          "dport_10240",
+          39190
+        ],
+        [
+          "dport_53",
+          20775
+        ],
+        [
+          "dport_80",
+          10959
+        ],
+        [
+          "dport_8280",
+          3871
+        ],
+        [
+          "dport_443",
+          1919
+        ],
+        [
+          "dport_8000",
+          1856
+        ],
+        [
+          "dport_21047",
+          1036
+        ],
+        [
+          "dport_8080",
+          984
+        ],
+        [
+          "dport_1900",
+          636
+        ],
+        [
+          "dport_32100",
+          443
+        ],
+        [
+          "dport_123",
+          110
+        ],
+        [
+          "dport_68",
+          92
+        ]
+      ],
+      "top_source_pseudonyms": [
+        [
+          "07239067191699c3",
+          32235
+        ],
+        [
+          "e9d9e2404867a541",
+          21804
+        ],
+        [
+          "fa3bb56312dfbd10",
+          21161
+        ],
+        [
+          "2d524353d9c3fb26",
+          8648
+        ],
+        [
+          "ed21ba19e9b8224a",
+          8424
+        ],
+        [
+          "182cd0d9ae0739b6",
+          5870
+        ],
+        [
+          "2e82b933bc529456",
+          4440
+        ],
+        [
+          "01835ef3514d0ee2",
+          3607
+        ]
+      ],
+      "ttl_counts": {
+        "1": 43,
+        "128": 4437,
+        "2": 444,
+        "255": 32950,
+        "4": 165,
+        "64": 74762
+      }
+    },
+    {
+      "counters": {
+        "arp_complete": 554848,
+        "arp_opcode_1": 553404,
+        "arp_opcode_2": 1444,
+        "caplen_eq_200": 721,
+        "caplen_gt_200": 0,
+        "capture_truncated": 721,
+        "captured_bytes": 40248552,
+        "fragmented": 0,
+        "icmp_header": 16758,
+        "invalid_ipv4_header_checksum": 0,
+        "ip_protocol_1": 16343,
+        "ip_protocol_17": 38775,
+        "ip_protocol_58": 415,
+        "ip_protocol_6": 30483,
+        "ipv4_options": 0,
+        "ipv4_terminal_1": 16343,
+        "ipv4_terminal_17": 38769,
+        "ipv4_terminal_6": 30483,
+        "ipv6_terminal_17": 6,
+        "ipv6_terminal_58": 415,
+        "kind_arp": 554848,
+        "kind_ipv4": 85595,
+        "kind_ipv6": 421,
+        "kind_other_ethertype": 1652,
+        "noninitial_fragment": 0,
+        "original_frame_bytes": 40388092,
+        "packets": 642516,
+        "payload_fully_captured": 68583,
+        "payload_truncated": 675,
+        "tcp_ack": 8574,
+        "tcp_complete": 30483,
+        "tcp_fin": 6,
+        "tcp_options": 14934,
+        "tcp_rst": 7777,
+        "tcp_syn_no_ack": 20356,
+        "tcp_synack": 1558,
+        "timestamp_regressions": 173,
+        "timestamp_submicrosecond_nonzero": 0,
+        "truncated_not_at_200": 0,
+        "udp_complete": 38775
+      },
+      "destination_keys_recorded": 57,
+      "identity_bound": 65536,
+      "identity_overflow": {},
+      "label": 1,
+      "source_keys_recorded": 22,
+      "top_destination_ports": [
+        [
+          "dport_10240",
+          23394
+        ],
+        [
+          "dport_53",
+          12573
+        ],
+        [
+          "dport_23",
+          9466
+        ],
+        [
+          "dport_21897",
+          7158
+        ],
+        [
+          "dport_80",
+          6685
+        ],
+        [
+          "dport_8280",
+          2415
+        ],
+        [
+          "dport_443",
+          1151
+        ],
+        [
+          "dport_8000",
+          1114
+        ],
+        [
+          "dport_21047",
+          604
+        ],
+        [
+          "dport_8080",
+          596
+        ],
+        [
+          "dport_1900",
+          416
+        ],
+        [
+          "dport_50364",
+          371
+        ]
+      ],
+      "top_source_pseudonyms": [
+        [
+          "07239067191699c3",
+          19512
+        ],
+        [
+          "2d524353d9c3fb26",
+          14906
+        ],
+        [
+          "fa3bb56312dfbd10",
+          14255
+        ],
+        [
+          "e9d9e2404867a541",
+          13001
+        ],
+        [
+          "ed21ba19e9b8224a",
+          5062
+        ],
+        [
+          "2e82b933bc529456",
+          4248
+        ],
+        [
+          "182cd0d9ae0739b6",
+          3525
+        ],
+        [
+          "01835ef3514d0ee2",
+          2164
+        ]
+      ],
+      "ttl_counts": {
+        "1": 55,
+        "128": 4215,
+        "2": 270,
+        "255": 19929,
+        "4": 99,
+        "64": 61448
+      }
+    }
+  ],
+  "equal_adjacent_timestamps": 0,
+  "first_timestamp_ns": 1540446382933899000,
+  "highwater_lateness_exceedance_counts": {
+    "1000000": 0,
+    "10000000": 0,
+    "100000000": 0,
+    "1000000000": 0
+  },
+  "independent_libpcap_export": {
+    "exact_normalized_packet_stream_match": true,
+    "packets": 764137,
+    "structural_order_sha256": "6f9649ca8fb601c1084e931a17c907e3377d1bdb8fee99fe81ba11149d6a6b33"
+  },
+  "interfaces": [
+    {
+      "link_type": 1,
+      "options": [],
+      "snaplen": 262144,
+      "timestamp_denominator": 1000000,
+      "timestamp_offset_s": 0
+    }
+  ],
+  "label_counts": {
+    "0": 121621,
+    "1": 642516
+  },
+  "label_transitions": [
+    {
+      "label": 0,
+      "timestamp_ns": 1540446382933899000,
+      "utc": "2018-10-25T05:46:22.933899+00:00",
+      "zero_based_packet_index": 0
+    },
+    {
+      "label": 1,
+      "timestamp_ns": 1540450841473288000,
+      "utc": "2018-10-25T07:00:41.473288+00:00",
+      "zero_based_packet_index": 121621
+    }
+  ],
+  "labels_exactly_one_per_original_packet": true,
+  "last_timestamp_ns": 1540453519842464000,
+  "maximum_adjacent_forward_gap_ns": 885991000,
+  "maximum_adjacent_regression_ns": 301000,
+  "maximum_running_highwater_lateness_ns": 301000,
+  "maximum_timestamp_ns": 1540453519842464000,
+  "minimum_timestamp_ns": 1540446382933899000,
+  "no_model_or_feature_vector_export": true,
+  "not_a_feature_engine": true,
+  "one_second_bins": {
+    "malicious_only": 2678,
+    "mixed": 1,
+    "normal_only": 4459,
+    "observed": 7138
+  },
+  "packets": 764137,
+  "retained_frame_equality_diagnostics": {
+    "cross_label_repeated_frame_observations": 17249,
+    "repeated_retained_frames": 592761
+  },
+  "schema": "sentinel.kitsune-packet-qc.v1",
+  "sections": 1,
+  "semantic_packet_ground_truth_independently_verified": false,
+  "source_identity_overlap_recorded": 21,
+  "span_seconds": 7136.908565,
+  "structural_order_sha256": "6f9649ca8fb601c1084e931a17c907e3377d1bdb8fee99fe81ba11149d6a6b33",
+  "timestamp_regressions": 173,
+  "unrecognized_blocks": {},
+  "writer_metadata": [
+    {
+      "section_application": "Editcap 2.4.1"
+    }
+  ]
+}

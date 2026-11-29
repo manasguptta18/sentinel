@@ -1,0 +1,261 @@
+{
+  "status": "Research feasibility only;no extraction,feature values,utility tests or final feature selection",
+  "features": [
+    {
+      "id": "F01",
+      "name": "transport_protocol",
+      "pilot_status": "header feasible,limited scope",
+      "evidence_and_limits": "Terminal TCP/UDP headers present for154101 packets. Most labelled-positive traffic is ARP; do not zero-code it as TCP/UDP.",
+      "expected_cpu_estimate_not_measured": "One bounded header dispatch/packet; literal category at export.",
+      "expected_state_estimate_not_measured": "Existing key field; approximately1 byte logical ID."
+    },
+    {
+      "id": "F02",
+      "name": "initiator_packet_count",
+      "pilot_status": "conditional",
+      "evidence_and_limits": "All admitted TCP/UDP packets countable; TCP initiator needs valid SYN/role lifecycle; midstream and one-sided capture remain unknown.",
+      "expected_cpu_estimate_not_measured": "O(1) checked increment/packet.",
+      "expected_state_estimate_not_measured": "8 B/active flow-window."
+    },
+    {
+      "id": "F03",
+      "name": "responder_packet_count",
+      "pilot_status": "conditional",
+      "evidence_and_limits": "Same as F02; observed reverse packets do not establish complete two-direction capture.",
+      "expected_cpu_estimate_not_measured": "O(1) checked increment/packet.",
+      "expected_state_estimate_not_measured": "8 B/flow-window; may share total-minus-forward."
+    },
+    {
+      "id": "F04",
+      "name": "initiator_ip_bytes",
+      "pilot_status": "header feasible,role conditional",
+      "evidence_and_limits": "Use original IPv4 total length / IPv6 40+payload length,not caplen or Ethernet wire length. Excludes ARP.",
+      "expected_cpu_estimate_not_measured": "O(1) checked addition/packet.",
+      "expected_state_estimate_not_measured": "8 B/flow-window."
+    },
+    {
+      "id": "F05",
+      "name": "responder_ip_bytes",
+      "pilot_status": "header feasible,role conditional",
+      "evidence_and_limits": "Same units as F04; responder role and observation completeness must be declared.",
+      "expected_cpu_estimate_not_measured": "O(1) checked addition/packet.",
+      "expected_state_estimate_not_measured": "8 B/flow-window."
+    },
+    {
+      "id": "F06",
+      "name": "observed_span_s",
+      "pilot_status": "conditional",
+      "evidence_and_limits": "Timestamp span available at microsecond resolution; 173 reversals need deterministic bounded ordering policy.",
+      "expected_cpu_estimate_not_measured": "O(1) timestamp updates and one final division.",
+      "expected_state_estimate_not_measured": "16 B first/last times, shared."
+    },
+    {
+      "id": "F07",
+      "name": "ip_size_population_stddev",
+      "pilot_status": "header feasible,window conditional",
+      "evidence_and_limits": "IP lengths available despite payload truncation; define population moments,overflow and empty/single-packet behavior.",
+      "expected_cpu_estimate_not_measured": "O(1) floating updates/packet; square root/export.",
+      "expected_state_estimate_not_measured": "16-24 B shared moments/count."
+    },
+    {
+      "id": "F08",
+      "name": "initiator_mean_iat_s",
+      "pilot_status": "conditional",
+      "evidence_and_limits": "Directional arrivals available; preserve original ordinal labels while handling maximum301us lateness. Role and fewer-than-two policy unresolved.",
+      "expected_cpu_estimate_not_measured": "O(1) delta/sum update; one division/export.",
+      "expected_state_estimate_not_measured": "16 B previous time/gap sum; directional count shared."
+    },
+    {
+      "id": "F09",
+      "name": "responder_mean_iat_s",
+      "pilot_status": "conditional",
+      "evidence_and_limits": "Same as F08; missing replies cannot be filled with invented zero IAT.",
+      "expected_cpu_estimate_not_measured": "O(1) delta/sum update.",
+      "expected_state_estimate_not_measured": "16 B, shared directional count."
+    },
+    {
+      "id": "F10",
+      "name": "tcp_syn_without_ack_packets",
+      "pilot_status": "header feasible",
+      "evidence_and_limits": "TCP flags complete on51152 packets;41007 SYN-without-ACK observations. These are packets,not unique attempts.",
+      "expected_cpu_estimate_not_measured": "One bit test and checked increment/TCP packet.",
+      "expected_state_estimate_not_measured": "8 B/flow-window."
+    },
+    {
+      "id": "F11",
+      "name": "tcp_rst_packets",
+      "pilot_status": "header feasible",
+      "evidence_and_limits": "RST flags present; RST is not proof of a refused connection or maliciousness.",
+      "expected_cpu_estimate_not_measured": "One bit test and checked increment.",
+      "expected_state_estimate_not_measured": "8 B/flow-window."
+    },
+    {
+      "id": "F12",
+      "name": "tcp_synack_packets",
+      "pilot_status": "header feasible",
+      "evidence_and_limits": "1558 SYN+ACK observations,all in positive phase. Zero normal SYN+ACK is a coverage/shortcut warning,not a malicious rule.",
+      "expected_cpu_estimate_not_measured": "Two bit checks and increment.",
+      "expected_state_estimate_not_measured": "8 B/flow-window."
+    },
+    {
+      "id": "F13",
+      "name": "source_distinct_tcp_attempts_10s",
+      "pilot_status": "conditional,bounded context",
+      "evidence_and_limits": "Addresses,ports,SEQ,flags,time available; needs validated retransmission/tuple-reuse rules,exact dedup and state-cap diagnostics.",
+      "expected_cpu_estimate_not_measured": "Bounded tuple/sequence lookup on relevant TCP packets; expiry.",
+      "expected_state_estimate_not_measured": "Shared attempt table planning target128 B/slot,example8192 slots globally;includes IPv6 tuple,sequence,time/outcome and table metadata only if layout checks confirm."
+    },
+    {
+      "id": "F14",
+      "name": "source_unique_destination_ips_10s",
+      "pilot_status": "conditional,bounded context",
+      "evidence_and_limits": "IP destinations available,including IPv6; exact10s membership needs global bounds and causal warm-up. ARP targets require separate semantics.",
+      "expected_cpu_estimate_not_measured": "One bounded membership update/packet; bounded expiry.",
+      "expected_state_estimate_not_measured": "Shared exact-membership table planning target64 B/slot including source/destination and bucket mask;layout must be checked."
+    },
+    {
+      "id": "F15",
+      "name": "source_unique_transport_services_10s",
+      "pilot_status": "conditional,bounded context",
+      "evidence_and_limits": "TCP/UDP destination port+protocol available; service-number diversity is not application identity. Mask identifiers from predictors.",
+      "expected_cpu_estimate_not_measured": "One bounded membership update/packet.",
+      "expected_state_estimate_not_measured": "Shared table target48 B/slot; example8192 slots globally."
+    },
+    {
+      "id": "F16",
+      "name": "source_matured_no_transport_reply_fraction",
+      "pilot_status": "not reliable as failure evidence",
+      "evidence_and_limits": "Normal phase20651 SYN-no-ACK,zero SYN+ACK; loss/asymmetry/benign probes unknown. Observed no-reply ratio can be defined later but not certified failed-connection ground truth.",
+      "expected_cpu_estimate_not_measured": "Bounded state-machine updates and expiry; fraction at row emission.",
+      "expected_state_estimate_not_measured": "Shared F13 attempt table plus deadline/outcome flags; no second table."
+    },
+    {
+      "id": "F17",
+      "name": "source_ip_byte_rate_10s",
+      "pilot_status": "conditional,bounded context",
+      "evidence_and_limits": "IP lengths/time/source available; excludes560908 ARP frames. Include boundary warm-up,IP key caps and admission denominators.",
+      "expected_cpu_estimate_not_measured": "O(1) bucket addition/packet; sum bounded10 buckets/export.",
+      "expected_state_estimate_not_measured": "80 B/source for ten uint64 byte buckets plus shared host metadata."
+    },
+    {
+      "id": "F18",
+      "name": "destination_syn_attempt_rate_1s",
+      "pilot_status": "conditional,bounded context",
+      "evidence_and_limits": "SYN observations available; count distinct attempts only with declared SEQ dedup; distinguish packet rate. No IPv6 TCP evidence in this pilot.",
+      "expected_cpu_estimate_not_measured": "Shares F13 state; one destination counter update/new attempt.",
+      "expected_state_estimate_not_measured": "8 B/destination/bucket plus bounded destination-key slots; shared attempt records."
+    },
+    {
+      "id": "O19",
+      "name": "matched_synack_delay_s",
+      "pilot_status": "conditional,coverage unverified",
+      "evidence_and_limits": "SYN/SYN+ACK headers permit matching when both observed; no promise of complete pairs or RTT accuracy.",
+      "expected_cpu_estimate_not_measured": "Small state machine; normally setup only.",
+      "expected_state_estimate_not_measured": "Shared attempt state;0-16 B additional timestamps."
+    },
+    {
+      "id": "O20",
+      "name": "matured_rst_refusal_fraction_10s",
+      "pilot_status": "conditional,coverage unverified",
+      "evidence_and_limits": "RST and SEQ available; bounded request-response matching needed; packet RST counts are not refusal fractions.",
+      "expected_cpu_estimate_not_measured": "Shares outcome tracking; one counter/fraction.",
+      "expected_state_estimate_not_measured": "Shared attempt table/counters."
+    },
+    {
+      "id": "O21",
+      "name": "responder_byte_fraction",
+      "pilot_status": "conditional",
+      "evidence_and_limits": "Directional byte fraction header-feasible but role/missing-direction/zero-total rules required.",
+      "expected_cpu_estimate_not_measured": "One final division.",
+      "expected_state_estimate_not_measured": "No independent state."
+    },
+    {
+      "id": "O22",
+      "name": "peer_attempt_gap_cv_60s",
+      "pilot_status": "conditional,more context",
+      "evidence_and_limits": "60s cadence needs bounded histories and adequate repeated attempts; timestamps available,utility not measured.",
+      "expected_cpu_estimate_not_measured": "O(1) append; O(16) stable recomputation/export in simple design.",
+      "expected_state_estimate_not_measured": "Approximately128-160 B/bounded peer key plus key/table overhead."
+    },
+    {
+      "id": "O23",
+      "name": "peak_packet_rate_100ms",
+      "pilot_status": "conditional,window dependent",
+      "evidence_and_limits": "100ms packet bins possible;301us reordering can move observations across boundaries. Requires causal contract.",
+      "expected_cpu_estimate_not_measured": "O(1) bucket update,ten-value max at export.",
+      "expected_state_estimate_not_measured": "80 B/key counters plus rotation metadata."
+    },
+    {
+      "id": "O24",
+      "name": "destination_source_cardinality_10s",
+      "pilot_status": "conditional,bounded context",
+      "evidence_and_limits": "Destination/source addresses available,not reliable device identities; exact distinct tracking subject to caps.",
+      "expected_cpu_estimate_not_measured": "Extra bounded membership update/packet.",
+      "expected_state_estimate_not_measured": "Separate shared membership capacity roughly64 B/key."
+    },
+    {
+      "id": "O25",
+      "name": "dns_query_name_length",
+      "pilot_status": "partial,not general",
+      "evidence_and_limits": "Port53 present but DNS not parsed by this audit. 200B privacy cap,fragments,TCP reassembly and encrypted DNS prevent universal complete names.",
+      "expected_cpu_estimate_not_measured": "O(query bytes) bounds-checked DNS parsing.",
+      "expected_state_estimate_not_measured": "Small query buffer and bounded TCP reassembly if needed."
+    },
+    {
+      "id": "O26",
+      "name": "dns_query_name_entropy",
+      "pilot_status": "partial,not general",
+      "evidence_and_limits": "Same as O25; entropy cannot be inferred from an incomplete or encrypted name.",
+      "expected_cpu_estimate_not_measured": "O(L+alphabet) counting plus logarithms/query.",
+      "expected_state_estimate_not_measured": "Alphabet histogram up to256 counters,shared scratch; names bounded by protocol."
+    },
+    {
+      "id": "O27",
+      "name": "dns_nxdomain_fraction_60s",
+      "pilot_status": "partial,not general",
+      "evidence_and_limits": "Some DNS response headers may survive; query-response completeness,RCODE parsing and DoH/DoT visibility unverified.",
+      "expected_cpu_estimate_not_measured": "Bounded transaction lookup and counter updates.",
+      "expected_state_estimate_not_measured": "Approximately32-64 B/outstanding query plus host buckets,hard cap required."
+    },
+    {
+      "id": "O28",
+      "name": "visible_clienthello_category",
+      "pilot_status": "not certified",
+      "evidence_and_limits": "Port443 is not TLS proof. ClientHello may exceed200B or span segments; no parser/reassembly/handshake coverage audit performed.",
+      "expected_cpu_estimate_not_measured": "Bounded stream/handshake parsing; O(inspected bytes).",
+      "expected_state_estimate_not_measured": "Shared bounded reassembly,illustrative16-64 KiB/inspected flow plus parser state."
+    },
+    {
+      "id": "O29",
+      "name": "tls_record_length_moments",
+      "pilot_status": "not certified",
+      "evidence_and_limits": "TLS record boundary reconstruction requires payload/reassembly; truncation prevents complete general record-length statistics.",
+      "expected_cpu_estimate_not_measured": "Linear parsing/reassembly; final moments.",
+      "expected_state_estimate_not_measured": "Bounded stream state,typically more than simple packet counters."
+    },
+    {
+      "id": "O30",
+      "name": "observed_ttl_or_hoplimit",
+      "pilot_status": "header feasible,shortcut risk",
+      "evidence_and_limits": "TTL/hop-limit readable on198817 IP packets; device/OS/topology shortcuts and no independent environment support.",
+      "expected_cpu_estimate_not_measured": "One header read/update per packet.",
+      "expected_state_estimate_not_measured": "1-8 B/direction depending on representation."
+    },
+    {
+      "id": "O31",
+      "name": "arp_mapping_conflicts_60s",
+      "pilot_status": "ARP headers feasible,truth incomplete",
+      "evidence_and_limits": "560908 complete ARP headers,553404 positive-phase requests. Conflict logic needs temporal MAC/IP association,valid normal changes and IPv6 ND separate; not selected just to fit Mirai.",
+      "expected_cpu_estimate_not_measured": "One bounded map update/ARP event.",
+      "expected_state_estimate_not_measured": "Roughly32-64 B/neighbor entry plus timer state."
+    },
+    {
+      "id": "O32",
+      "name": "HTTP_semantics_or_payload_ngrams",
+      "pilot_status": "unavailable generally",
+      "evidence_and_limits": "No encrypted plaintext/authentication outcomes. Retained first200B cannot establish complete HTTP/application content even for unencrypted sessions.",
+      "expected_cpu_estimate_not_measured": "Potentially O(input+decoded bytes); DPI/decompression must be capped.",
+      "expected_state_estimate_not_measured": "Often tens of KiB/flow or more; adversarial expansion needs independent caps."
+    }
+  ]
+}

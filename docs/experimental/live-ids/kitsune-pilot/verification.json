@@ -1,0 +1,79 @@
+{
+  "base_tree": "8a281c24db8bd4f46cbe4056f7ef11c17e29f89a",
+  "date": "2026-11-30",
+  "decision": "NO-GO as primary general live-IDS train/validation/test corpus;structural pair verified for limited engineering use",
+  "development_failure_resolved": "Initial -Werror=misleading-indentation in standalone QC C++;format corrected,warning-clean Release and sanitizer builds rerun.",
+  "file_sha256": {
+    "docs/experimental/live-ids/KITSUNE_PILOT.md": "6526c30172afe6a9ca2513322801256a758db422013c2044c05c12ccda885a94",
+    "docs/experimental/live-ids/kitsune-pilot/acquisition.json": "2e069d05304d611f41d91965d1e53e7d9f950dce13947eb04662cabc70adecb2",
+    "docs/experimental/live-ids/kitsune-pilot/feature-feasibility.csv": "2585fbce9bfb8ed66e509a26f0f710911401f303a031ee90a4fc782ef365c61a",
+    "docs/experimental/live-ids/kitsune-pilot/feature-feasibility.json": "96e5d7cc90626bd0004bd862a25921dfcaf072e7ed4a858faeef5b7a973080a8",
+    "docs/experimental/live-ids/kitsune-pilot/independent-export-verification.json": "74d28226607f882e2260449204c373b11d9d80f8f1247e3a30d941f800060422",
+    "docs/experimental/live-ids/kitsune-pilot/libpcap-report.json": "cc1878e62ad050c49d0a6b17e6a9779dccfbf0cce740029d339ecd106b969bf0",
+    "docs/experimental/live-ids/kitsune-pilot/libpcap-sanitized-report.json": "cc1878e62ad050c49d0a6b17e6a9779dccfbf0cce740029d339ecd106b969bf0",
+    "docs/experimental/live-ids/kitsune-pilot/packet-qc.json": "0bdd7ed5684d4c2e702641eaf4e70cbb92426de62899b2b14079f21413490553",
+    "docs/experimental/live-ids/kitsune-pilot/preserved-capture-off-tests.txt": "eba1a3c18c789fef79a1e52b801f2f852a15b20c43aa3c1ea09b0cc10ce197ed",
+    "docs/experimental/live-ids/kitsune-pilot/preserved-capture-on-tests.txt": "19c9cec9444fb1c21cfd54f77bf2a2aef0906fb5af76dc85389cf4f4ac961ce4",
+    "docs/experimental/live-ids/kitsune-pilot/preserved-inference-tests.txt": "e2fdc86fc2bcdad0bc11fdc743aeffd20682db6b28dc22605c2d4a51a178da5e",
+    "docs/experimental/live-ids/kitsune-pilot/qc-tests.txt": "35581e4b861c8faadab624fd79bf474aff28f024deebeaa34e15b9ff40a73076",
+    "docs/experimental/live-ids/kitsune-pilot/recording-inventory.json": "edcb8a13282441c1edcf57b4f715a318d1d3a8592c98ec5190825b578f9be692",
+    "docs/experimental/live-ids/kitsune-pilot/sources.json": "3761dae8ab10d176157436616014573d3725c04f5f9c6a3eb5883ee6e11166b6",
+    "tools/verification/download_kitsune_pilot.py": "1a9e6e34d54d85e99f6c0a6d02a5e2868ba1d2f997b525fc4090095aa294018d",
+    "tools/verification/kitsune_audit.py": "ce241f3ff619af852b8085d3d0c2450b9c06d581f64e1649481222698c2603b8",
+    "tools/verification/pcap_order_check.cpp": "3fdc3124e71718ee2bd95c41053a1a8aee3ccb756ae0541a9ea08eaeb1e2f72c",
+    "tools/verification/test_kitsune_audit.py": "9ac83b8d0b49aa956b306d16f0271f48eb16ebddca2c6846e5be6a6957af366e"
+  },
+  "history_note": "Existing local and plugin commit histories differ;publish a child of the remote checkpoint and verify equal final trees.No history rewrite.",
+  "local_base_commit": "f6e133b8a73c2691e1782a9c6ac142b1881070ff",
+  "no_training_or_feature_vectors": true,
+  "preservation": {
+    "all_other_previous_tracked_hashes_match": true,
+    "allowed_documentation_updates": [
+      "AGENTS.md",
+      "EXPERIMENTAL_RESEARCH.md",
+      "docs/DECISIONS.md",
+      "docs/FEATURE_MATRIX.md",
+      "docs/PROGRESS.md",
+      "docs/experimental/live-ids/PLAN.md"
+    ],
+    "byte_identical": 259,
+    "cached_label_sha256": "190d5cc70c35e11000f98f5e508d0d5e50eed82c0ea3acd1abefda8d18a95817",
+    "git_bundle": {
+      "bytes": 20208,
+      "sha256": "a08f711101478561838e23024fb6fc59e98112df49cdd3326c6ae0bf3d5ce778"
+    },
+    "original_raw_capture_sha256": "3bebe40dbf24546be36880f89908e315f8f858c8256aa00de0b3bbab8c3c69e6",
+    "previous_tracked_files": 265
+  },
+  "remote_base_commit": "45591635ef1a2ad253a9352e24075a26034d191f",
+  "schema": "sentinel.kitsune-verification.v1",
+  "tests": {
+    "all_three_reference_export_hashes_equal": true,
+    "full_packet_independent_reader_asan_ubsan": true,
+    "full_packet_independent_reader_release": true,
+    "new_qc": {
+      "failed": 0,
+      "passed": 30
+    },
+    "preserved_capture_pcap_off": {
+      "failed": 0,
+      "passed": 14
+    },
+    "preserved_capture_pcap_on": {
+      "failed": 0,
+      "passed": 14
+    },
+    "preserved_native_inference": {
+      "failed": 0,
+      "passed": 1
+    },
+    "receipt_consistency_and_markdown_links": true,
+    "sanitizer_diagnostics_bytes": 0
+  },
+  "toolchain": {
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "libpcap": "1.10.5",
+    "libpcap_itself_rebuilt_with_sanitizers": false,
+    "python": "3.12.14"
+  }
+}

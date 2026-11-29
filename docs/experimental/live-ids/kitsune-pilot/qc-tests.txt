@@ -1,0 +1,35 @@
+test_arp_and_unsupported (tools.verification.test_kitsune_audit.AuditTests.test_arp_and_unsupported) ... ok
+test_bad_block_trailer (tools.verification.test_kitsune_audit.AuditTests.test_bad_block_trailer) ... ok
+test_bad_option (tools.verification.test_kitsune_audit.AuditTests.test_bad_option) ... ok
+test_binary_timestamp_resolution (tools.verification.test_kitsune_audit.AuditTests.test_binary_timestamp_resolution) ... ok
+test_both_endiannesses (tools.verification.test_kitsune_audit.AuditTests.test_both_endiannesses) ... ok
+test_caplen_exceeds_wire (tools.verification.test_kitsune_audit.AuditTests.test_caplen_exceeds_wire) ... ok
+test_determinism (tools.verification.test_kitsune_audit.AuditTests.test_determinism) ... ok
+test_empty_recording (tools.verification.test_kitsune_audit.AuditTests.test_empty_recording) ... ok
+test_independent_reference_and_link_mismatch (tools.verification.test_kitsune_audit.AuditTests.test_independent_reference_and_link_mismatch) ... ok
+test_independent_short_record (tools.verification.test_kitsune_audit.AuditTests.test_independent_short_record) ... ok
+test_ipv4_options_and_bad_lengths (tools.verification.test_kitsune_audit.AuditTests.test_ipv4_options_and_bad_lengths) ... ok
+test_ipv4_tcp_complete_with_missing_payload (tools.verification.test_kitsune_audit.AuditTests.test_ipv4_tcp_complete_with_missing_payload) ... ok
+test_ipv6_extension_truncation (tools.verification.test_kitsune_audit.AuditTests.test_ipv6_extension_truncation) ... ok
+test_ipv6_noninitial_fragment_no_ports (tools.verification.test_kitsune_audit.AuditTests.test_ipv6_noninitial_fragment_no_ports) ... ok
+test_ipv6_tcp (tools.verification.test_kitsune_audit.AuditTests.test_ipv6_tcp) ... ok
+test_ipv6_udp_extension (tools.verification.test_kitsune_audit.AuditTests.test_ipv6_udp_extension) ... ok
+test_missing_extra_header_labels (tools.verification.test_kitsune_audit.AuditTests.test_missing_extra_header_labels) ... ok
+test_no_timestamp_rejected (tools.verification.test_kitsune_audit.AuditTests.test_no_timestamp_rejected) ... ok
+test_noninitial_fragment_has_no_ports (tools.verification.test_kitsune_audit.AuditTests.test_noninitial_fragment_has_no_ports) ... ok
+test_original_ordinal_not_timestamp_sort (tools.verification.test_kitsune_audit.AuditTests.test_original_ordinal_not_timestamp_sort) ... ok
+test_short_block (tools.verification.test_kitsune_audit.AuditTests.test_short_block) ... ok
+test_short_tcp_options (tools.verification.test_kitsune_audit.AuditTests.test_short_tcp_options) ... ok
+test_unknown_interface (tools.verification.test_kitsune_audit.AuditTests.test_unknown_interface) ... ok
+test_bad_hash_not_published (tools.verification.test_kitsune_audit.DownloadTests.test_bad_hash_not_published) ... ok
+test_existing_partial_preserved (tools.verification.test_kitsune_audit.DownloadTests.test_existing_partial_preserved) ... ok
+test_failed_new_download_cleans_own_partial (tools.verification.test_kitsune_audit.DownloadTests.test_failed_new_download_cleans_own_partial) ... ok
+test_matching_cache_no_network (tools.verification.test_kitsune_audit.DownloadTests.test_matching_cache_no_network) ... ok
+test_mismatching_cache_preserved (tools.verification.test_kitsune_audit.DownloadTests.test_mismatching_cache_preserved) ... ok
+test_overlong_response_not_published (tools.verification.test_kitsune_audit.DownloadTests.test_overlong_response_not_published) ... ok
+test_successful_pinned_download (tools.verification.test_kitsune_audit.DownloadTests.test_successful_pinned_download) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.085s
+
+OK

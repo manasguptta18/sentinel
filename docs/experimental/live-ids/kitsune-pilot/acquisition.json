@@ -1,0 +1,25 @@
+{
+  "source_url": "https://www.kaggle.com/api/v1/datasets/download/ymirsky/network-attack-dataset-kitsune?fileName=Mirai+Botnet%2FMirai_pcap.pcap&raw=true",
+  "file_key": "Mirai Botnet/Mirai_pcap.pcap",
+  "expected_bytes": 75075844,
+  "max_source_bytes": 134217728,
+  "deadline_seconds": 90,
+  "dataset": "ymirsky/network-attack-dataset-kitsune",
+  "no_credentials": true,
+  "status": 200,
+  "content_length": "75075844",
+  "content_type": "application/octet-stream",
+  "seconds": 2.823528583001462,
+  "cached": false,
+  "bytes": 75075844,
+  "sha256": "3bebe40dbf24546be36880f89908e315f8f858c8256aa00de0b3bbab8c3c69e6",
+  "first16_hex": "0a0d0d0a340000004d3c2b1a01000000",
+  "full_capture_downloaded": true,
+  "remote_checksum_not_available": true,
+  "labels": {
+    "path": "/workspace/work/sentinel-fresh-research/kitsune-mirai-labels.csv",
+    "bytes": 2292409,
+    "sha256": "190d5cc70c35e11000f98f5e508d0d5e50eed82c0ea3acd1abefda8d18a95817",
+    "reused_complete_cache": true
+  }
+}

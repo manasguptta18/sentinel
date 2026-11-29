@@ -284,3 +284,9 @@ From remote f6e9b8b, all27 frozen UNSW model inputs audited against actual C++28
 No new extractor, model, training, inference-pipeline change, dataset download, final-test access or live capture. One4,834,335-byte canonical thesis PDF cached outside Git. Expected per-feature CPU/state costs are estimates, not measurements. Proposed routes and acceptance gates distinguish immediate maintained-sensor alerts from future separately authorized own-schema ML. [Audit, per-field matrix, source and preservation receipts](ml-research/LIVE_COMPATIBILITY_AUDIT.md).
 
 Audit verification:all27 features covered once, CSV/JSON consistent,53 tracked code/test/ML/artifact files and25 frozen capture blobs unchanged. Existing Release regressions14/14 with libpcap enabled and14/14 disabled, standalone inference1/1 passed; these validate preserved behavior, not new detection. New commit uses single-command manasguptta18 identity override and the matching GitHub plugin.
+
+## 2026-11-30 · Bounded Kitsune verification pilot
+
+Experimental branch only,from4559163. Complete75.08MB author Mirai PCAPng acquired;cached labels reused. Exact764137 packet/label parity and independent libpcap ordered-stream digest verified. Label0=121621,label1=642516;one transition;554848 positive ARP packets (86.36%). Timestamp maximum lateness301us;1550 privacy-truncated packets,no observed short IP/TCP/UDP headers;upstream loss unknown. IPv6 only1105 ICMPv6+11UDP,no verified IPv6 attack-action labels. UCI CC-BY4.0/author Kaggle AGPL3.0 mismatch documented.
+
+NO-GO as primary credible grouped live-IDS corpus;retained engineering case.32-candidate feasibility and nine-recording inventory published;no new features,ML rows,training or consumed-test use.30 QC tests pass,warning-clean independent reader Release+ASan/UBSan full replay passes;preserved capture14/14 on,14/14 off and inference1/1 pass. [Findings,receipts,next data gate and reproduction](experimental/live-ids/KITSUNE_PILOT.md).

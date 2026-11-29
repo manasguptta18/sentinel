@@ -1,0 +1,9 @@
+{
+  "sha256": {
+    "independent-nanosecond.pcap": "6bcd6336790397a6866f3b26af9c1bb1bba1ba98580894c9ca2a3055abe03f56",
+    "verified-final-reference.pcap": "6bcd6336790397a6866f3b26af9c1bb1bba1ba98580894c9ca2a3055abe03f56",
+    "sanitized-reference.pcap": "6bcd6336790397a6866f3b26af9c1bb1bba1ba98580894c9ca2a3055abe03f56"
+  },
+  "all_identical": true,
+  "sanitizer_stderr_bytes": 0
+}

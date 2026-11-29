@@ -1,0 +1,97 @@
+{
+  "source": "author Kaggle public file-list API, two pages",
+  "file_count": 27,
+  "remaining_page": false,
+  "files": [
+    {
+      "name": "ARP MitM/ARP_MitM_labels.csv",
+      "bytes": 31444373,
+      "created_utc": "2020-08-23T01:54:47.964Z"
+    },
+    {
+      "name": "ARP MitM/ARP_MitM_pcap.pcapng",
+      "bytes": 559743776,
+      "created_utc": "2020-08-23T01:55:02.503Z"
+    },
+    {
+      "name": "Active Wiretap/Active_Wiretap_labels.csv",
+      "bytes": 28511859,
+      "created_utc": "2020-08-23T01:54:24.211Z"
+    },
+    {
+      "name": "Active Wiretap/Active_Wiretap_pcap.pcapng",
+      "bytes": 508101460,
+      "created_utc": "2020-08-23T01:54:36.888Z"
+    },
+    {
+      "name": "Fuzzing/Fuzzing_labels.csv",
+      "bytes": 28062709,
+      "created_utc": "2020-08-23T01:55:07.903Z"
+    },
+    {
+      "name": "Fuzzing/Fuzzing_pcap.pcapng",
+      "bytes": 492960508,
+      "created_utc": "2020-08-23T01:55:20.101Z"
+    },
+    {
+      "name": "Mirai Botnet/Mirai_pcap.pcap",
+      "bytes": 75075844,
+      "created_utc": "2020-08-23T01:55:15.416Z"
+    },
+    {
+      "name": "Mirai Botnet/mirai_labels.csv",
+      "bytes": 2292409,
+      "created_utc": "2020-08-23T01:55:13.405Z"
+    },
+    {
+      "name": "OS Scan/OS_Scan_labels.csv",
+      "bytes": 20960965,
+      "created_utc": "2020-08-23T01:55:27.244Z"
+    },
+    {
+      "name": "OS Scan/OS_Scan_pcap.pcapng",
+      "bytes": 333076516,
+      "created_utc": "2020-08-23T01:55:35.802Z"
+    },
+    {
+      "name": "SSDP Flood/SSDP_Flood_labels.csv",
+      "bytes": 51893360,
+      "created_utc": "2020-08-23T01:56:01.272Z"
+    },
+    {
+      "name": "SSDP Flood/SSDP_Flood_pcap.pcap",
+      "bytes": 735859396,
+      "created_utc": "2020-08-23T01:56:18.739Z"
+    },
+    {
+      "name": "SSL Renegotiation/SSL_Renegotiation_labels.csv",
+      "bytes": 27587325,
+      "created_utc": "2020-08-23T01:56:19.157Z"
+    },
+    {
+      "name": "SSL Renegotiation/SSL_Renegotiation_pcap.pcap",
+      "bytes": 409496620,
+      "created_utc": "2020-08-23T01:56:29.14Z"
+    },
+    {
+      "name": "SYN DoS/SYN_DoS_labels.csv",
+      "bytes": 34915490,
+      "created_utc": "2020-08-23T01:56:39.779Z"
+    },
+    {
+      "name": "SYN DoS/SYN_DoS_pcap.pcap",
+      "bytes": 522367728,
+      "created_utc": "2020-08-23T01:56:53.441Z"
+    },
+    {
+      "name": "Video Injection/Video_Injection_labels.csv",
+      "bytes": 31030115,
+      "created_utc": "2020-08-23T01:56:58.333Z"
+    },
+    {
+      "name": "Video Injection/Video_Injection_pcap.pcapng",
+      "bytes": 568338540,
+      "created_utc": "2020-08-23T01:57:26.871Z"
+    }
+  ]
+}
