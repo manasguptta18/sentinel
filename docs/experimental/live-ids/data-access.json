@@ -1,0 +1,284 @@
+{
+  "date": "2026-11-30",
+  "evidence_level": "Bounded response probes and one complete small label file;not full PCAP/label parity",
+  "observations": {
+    "access-probes.json": [
+      {
+        "name": "hikari2021-raw-pcap",
+        "url": "https://zenodo.org/api/records/5199540/files/BRUTEFORCE_XML/pcap/Monday_2021-04-12_0611.pcap/content",
+        "requested_range": "bytes=0-4095",
+        "status": 206,
+        "final_url": "https://zenodo.org/api/records/5199540/files/BRUTEFORCE_XML/pcap/Monday_2021-04-12_0611.pcap/content",
+        "content_range": "bytes 0-4095/271079071",
+        "content_type": "application/octet-stream,application/octet-stream",
+        "content_length": "4096",
+        "bytes_read": 4096,
+        "prefix_sha256": "8ade43358b0887e292e1ddb7658d518fb5320d22ea407f9a5aae339cc8c1b808",
+        "range_honored": true,
+        "partial_only": true,
+        "pcap": {
+          "version": "2.4",
+          "snaplen": 65535,
+          "link_type": 1
+        },
+        "seconds": 0.654
+      },
+      {
+        "name": "hikari-groundtruth-tail",
+        "url": "https://zenodo.org/api/records/5199540/files/ground-truth.zip/content",
+        "requested_range": "bytes=97279598-97345154",
+        "status": 206,
+        "final_url": "https://zenodo.org/api/records/5199540/files/ground-truth.zip/content",
+        "content_range": "bytes 97279598-97345154/97345155",
+        "content_type": "application/octet-stream,application/octet-stream",
+        "content_length": "65557",
+        "bytes_read": 65557,
+        "prefix_sha256": "8c7d833653a582fbb440cdf852e7f58654d88de28f26e9f02c5eea5749fb2227",
+        "range_honored": true,
+        "partial_only": true,
+        "seconds": 0.953
+      },
+      {
+        "name": "corrected-cic2017",
+        "url": "https://intrusion-detection.distrinet-research.be/CNS2022/Datasets/",
+        "requested_range": "bytes=0-4095",
+        "error": "HTTP Error 503: Service Unavailable",
+        "seconds": 6.531
+      },
+      {
+        "name": "ciciot2023-download",
+        "url": "https://cicresearch.ca/IOTDataset/CIC_IOT_Dataset2023/",
+        "requested_range": "bytes=0-4095",
+        "status": 206,
+        "final_url": "https://cicresearch.ca/IOTDataset/CIC_IOT_Dataset2023/",
+        "content_range": "bytes 0-4095/10535",
+        "content_type": "text/html",
+        "content_length": "4096",
+        "bytes_read": 4096,
+        "prefix_sha256": "c890b8aa16a078a6f2273176aadb76a35368ffb62d5c43511bfe3038d46cdb56",
+        "range_honored": true,
+        "partial_only": true,
+        "possible_form": true,
+        "seconds": 0.387
+      },
+      {
+        "name": "iot23-label-log",
+        "url": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-IoT-Malware-Capture-3-1/bro/conn.log.labeled",
+        "requested_range": "bytes=0-4095",
+        "status": 206,
+        "final_url": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-IoT-Malware-Capture-3-1/bro/conn.log.labeled",
+        "content_range": "bytes 0-4095/24383537",
+        "content_type": null,
+        "content_length": "4096",
+        "bytes_read": 4096,
+        "prefix_sha256": "e754a7e90dc5ec959851a4ed3566e22fdb8c16b1c65e2a76c4917af96664d016",
+        "range_honored": true,
+        "partial_only": true,
+        "seconds": 2.257
+      },
+      {
+        "name": "ait-archive",
+        "url": "https://zenodo.org/api/records/5789064/files/russellmitchell.zip/content",
+        "requested_range": "bytes=0-63",
+        "status": 206,
+        "final_url": "https://zenodo.org/api/records/5789064/files/russellmitchell.zip/content",
+        "content_range": "bytes 0-63/7132670599",
+        "content_type": "application/octet-stream,application/octet-stream",
+        "content_length": "64",
+        "bytes_read": 64,
+        "prefix_sha256": "a8ceaaabd707974a122fd8c137cefd33697f834ab90ab4258a69a42575b32b9f",
+        "range_honored": true,
+        "partial_only": true,
+        "seconds": 0.842
+      }
+    ],
+    "kitsune-access-inventory.json": {
+      "url": "https://archive.ics.uci.edu/static/public/516/kitsune+network+attack+dataset.zip",
+      "full_archive_downloaded": false,
+      "error": "The read operation timed out",
+      "requests": [],
+      "total_range_bytes": 0
+    },
+    "kitsune-fallback-access.json": [
+      {
+        "name": "kitsune-uci-range",
+        "url": "https://archive.ics.uci.edu/static/public/516/kitsune+network+attack+dataset.zip",
+        "status": 200,
+        "final_url": "https://archive.ics.uci.edu/static/public/516/kitsune+network+attack+dataset.zip",
+        "bytes_read": 65537,
+        "content_range": null,
+        "content_type": null,
+        "sha256": "e9a7c0a7467e8d30a99aa6989fe3d2b8bae94777985ff7f630a76d2f824cbf3c"
+      },
+      {
+        "name": "kitsune-author-filelist",
+        "url": "https://www.kaggle.com/api/v1/datasets/list/ymirsky/network-attack-dataset-kitsune",
+        "status": 200,
+        "final_url": "https://www.kaggle.com/api/v1/datasets/list/ymirsky/network-attack-dataset-kitsune",
+        "bytes_read": 7816,
+        "content_range": null,
+        "content_type": "application/json",
+        "sha256": "4f8662d63102d23cce7756f069c10169b32a10f76feb6e59af057d63eec19446",
+        "json_keys": [
+          "nextPageTokenNullable",
+          "datasetFiles",
+          "errorMessage",
+          "hasErrorMessage",
+          "nextPageToken",
+          "hasNextPageToken"
+        ],
+        "files": [
+          {
+            "name": "ARP MitM/ARP_MitM_dataset.csv",
+            "bytes": 7213741515
+          },
+          {
+            "name": "ARP MitM/ARP_MitM_labels.csv",
+            "bytes": 31444373
+          },
+          {
+            "name": "ARP MitM/ARP_MitM_pcap.pcapng",
+            "bytes": 559743776
+          },
+          {
+            "name": "Active Wiretap/Active_Wiretap_dataset.csv",
+            "bytes": 6565241947
+          },
+          {
+            "name": "Active Wiretap/Active_Wiretap_labels.csv",
+            "bytes": 28511859
+          },
+          {
+            "name": "Active Wiretap/Active_Wiretap_pcap.pcapng",
+            "bytes": 508101460
+          },
+          {
+            "name": "Fuzzing/Fuzzing_dataset.csv",
+            "bytes": 6466349443
+          },
+          {
+            "name": "Fuzzing/Fuzzing_labels.csv",
+            "bytes": 28062709
+          },
+          {
+            "name": "Fuzzing/Fuzzing_pcap.pcapng",
+            "bytes": 492960508
+          },
+          {
+            "name": "Mirai Botnet/Mirai_dataset.csv",
+            "bytes": 1368241307
+          },
+          {
+            "name": "Mirai Botnet/Mirai_pcap.pcap",
+            "bytes": 75075844
+          },
+          {
+            "name": "Mirai Botnet/mirai_labels.csv",
+            "bytes": 2292409
+          },
+          {
+            "name": "OS Scan/OS_Scan_dataset.csv",
+            "bytes": 4891679954
+          },
+          {
+            "name": "OS Scan/OS_Scan_labels.csv",
+            "bytes": 20960965
+          },
+          {
+            "name": "OS Scan/OS_Scan_pcap.pcapng",
+            "bytes": 333076516
+          },
+          {
+            "name": "SSDP Flood/SSDP_Flood_dataset.csv",
+            "bytes": 11749831795
+          },
+          {
+            "name": "SSDP Flood/SSDP_Flood_labels.csv",
+            "bytes": 51893360
+          },
+          {
+            "name": "SSDP Flood/SSDP_Flood_pcap.pcap",
+            "bytes": 735859396
+          },
+          {
+            "name": "SSL Renegotiation/SSL_Renegotiation_dataset.csv",
+            "bytes": 6361027668
+          },
+          {
+            "name": "SSL Renegotiation/SSL_Renegotiation_labels.csv",
+            "bytes": 27587325
+          }
+        ]
+      }
+    ],
+    "kitsune-pair-access.json": [
+      {
+        "key": "Mirai Botnet/Mirai_pcap.pcap",
+        "url": "https://www.kaggle.com/api/v1/datasets/download/ymirsky/network-attack-dataset-kitsune/Mirai%20Botnet/Mirai_pcap.pcap?raw=true",
+        "partial_only": true,
+        "error": "HTTP Error 404: Not Found"
+      },
+      {
+        "key": "Mirai Botnet/mirai_labels.csv",
+        "url": "https://www.kaggle.com/api/v1/datasets/download/ymirsky/network-attack-dataset-kitsune/Mirai%20Botnet/mirai_labels.csv?raw=true",
+        "partial_only": true,
+        "error": "HTTP Error 404: Not Found"
+      }
+    ],
+    "kitsune-query-access.json": [
+      {
+        "file_key": "Mirai Botnet/Mirai_pcap.pcap",
+        "url": "https://www.kaggle.com/api/v1/datasets/download/ymirsky/network-attack-dataset-kitsune?fileName=Mirai+Botnet%2FMirai_pcap.pcap&raw=true",
+        "partial_only": true,
+        "method": "public single-file query; not a full download",
+        "status": 206,
+        "content_type": "application/octet-stream",
+        "content_range": "bytes 0-4095/75075844",
+        "bytes_read": 4096,
+        "sha256": "a1ae02f312c929a092f040e3587ab5b4468eb0cb00b8dfcd2a427d94f87cff0d",
+        "first16_hex": "0a0d0d0a340000004d3c2b1a01000000"
+      },
+      {
+        "file_key": "Mirai Botnet/mirai_labels.csv",
+        "url": "https://www.kaggle.com/api/v1/datasets/download/ymirsky/network-attack-dataset-kitsune?fileName=Mirai+Botnet%2Fmirai_labels.csv&raw=true",
+        "partial_only": true,
+        "method": "public single-file query; not a full download",
+        "status": 206,
+        "content_type": "text/csv",
+        "content_range": "bytes 0-4095/2292409",
+        "bytes_read": 4096,
+        "sha256": "dbae9f2f3032c7e97ca448587003386e29b97b6ada43795e2878d323fca08fba",
+        "first16_hex": "300d0a300d0a300d0a300d0a300d0a30"
+      }
+    ],
+    "kitsune-label-audit.json": {
+      "url": "https://www.kaggle.com/api/v1/datasets/download/ymirsky/network-attack-dataset-kitsune?fileName=Mirai+Botnet%2Fmirai_labels.csv&raw=true",
+      "expected_bytes": 2292409,
+      "raw_pcap_fully_downloaded": false,
+      "status": 200,
+      "bytes": 2292409,
+      "sha256": "190d5cc70c35e11000f98f5e508d0d5e50eed82c0ea3acd1abefda8d18a95817",
+      "label_rows": 764137,
+      "class_counts": {
+        "0": 121621,
+        "1": 642516
+      },
+      "transitions": [
+        {
+          "zero_based_packet_index": 0,
+          "label": 0
+        },
+        {
+          "zero_based_packet_index": 121621,
+          "label": 1
+        }
+      ],
+      "transition_count": 2,
+      "unrecognized_labels": 0
+    }
+  },
+  "cached_hikari_zip_directory_reused": "docs/revised/dataset-selection/hikari-zip-members.json",
+  "cached_iot23_sources_reused": true,
+  "full_label_file_kept_outside_git": true,
+  "no_credentials_or_forms_submitted": true
+}

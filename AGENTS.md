@@ -1,3 +1,11 @@
+# Current experimental branch scope
+
+Active branch: experimental/live-detection-research. Current user authorization is a fresh documentation-only research extension for lightweight passive live IDS:study attack behavior,live/encrypted observability,feature costs,papers and labelled raw-data accessibility. Do not treat the old28 catalogue as the baseline. Read EXPERIMENTAL_RESEARCH.md and docs/experimental/live-ids/REPORT.md,PLAN.md and machine-readable receipts. No extractor implementation,training,final model selection,live capture,kernel changes or sensor installation in this task. Preserve the original college project,all source,UNSW model/native inference,benchmarks,raw caches and previous branches.
+
+Use only the manasguptta18 GitHub plugin connection for publication of this NEW experimental branch. Explicitly set author and committer manasguptta18 <manasguptta18@gmail.com> for new commits without changing global credentials/defaults or historical commits. Verify remote identity/tree and that every original branch head remains unchanged. All previous test-use history persists;fresh branch/features do not make consumed data untouched.
+
+The preserved original project's instructions follow as historical context. Their old active-branch/current-task statements do not replace the user's separate experimental research scope. Their preservation,evaluation-integrity and no-credential-change requirements still apply.
+
 # Working on SENTINEL: ML first
 
 Active branch: `research/ml-first-compression`.

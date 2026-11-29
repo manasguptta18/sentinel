@@ -1,0 +1,189 @@
+{
+  "date": "2026-11-30",
+  "review": "Focused evidence synthesis;source claims are not SENTINEL experiment results",
+  "sources": [
+    {
+      "id": "P1",
+      "title": "Kitsune: An Ensemble of Autoencoders for Online Network Intrusion Detection",
+      "url": "https://arxiv.org/abs/1802.09089",
+      "evidence_depth": "Abstract and relevant full-text passages; author implementation README."
+    },
+    {
+      "id": "P2",
+      "title": "N-BaIoT: Network-based Detection of IoT Botnet Attacks Using Deep Autoencoders",
+      "url": "https://arxiv.org/abs/1805.03409",
+      "evidence_depth": "Abstract and full-text method/calibration/lab passages;canonical UCI dataset description."
+    },
+    {
+      "id": "P3",
+      "title": "D\u00cfoT: A Federated Self-learning Anomaly Detection System for IoT",
+      "url": "https://arxiv.org/abs/1804.07474",
+      "evidence_depth": "Abstract and full-text representation/adversary-assumption passages."
+    },
+    {
+      "id": "P4",
+      "title": "Realtime Robust Malicious Traffic Detection via Frequency Domain Analysis",
+      "url": "https://arxiv.org/abs/2106.14707",
+      "evidence_depth": "Abstract and full-text implementation/evaluation passages."
+    },
+    {
+      "id": "P5",
+      "title": "Outside the Closed World: On Using Machine Learning for Network Intrusion Detection",
+      "url": "https://www.computer.org/csdl/proceedings-article/sp/2010/05504793/12OmNA0dMRJ",
+      "evidence_depth": "Publisher metadata and abstract only;full-text lookup returned no indexed passages and attempted old author PDF URL returned404."
+    },
+    {
+      "id": "P6",
+      "title": "Generating Network Intrusion Detection Dataset Based on Real and Encrypted Synthetic Attack Traffic",
+      "url": "https://www.mdpi.com/2076-3417/11/17/7868",
+      "evidence_depth": "Full publisher text,especially sections4.3-4.9 and canonical release metadata."
+    },
+    {
+      "id": "D1",
+      "title": "Kitsune Network Attack",
+      "urls": [
+        "https://archive.ics.uci.edu/dataset/516/kitsune+network+attack+dataset",
+        "https://www.kaggle.com/datasets/ymirsky/network-attack-dataset-kitsune/",
+        "https://github.com/ymirsky/Kitsune-py"
+      ],
+      "access_summary": "UCI page available;HEAD timed out and bounded GET ignored Range (HTTP200). Author public file metadata and single-file query download both work,HTTP206;full small label file acquired.",
+      "label_limit": "Best first NEW small packet-label acquisition/engineering pilot. Not yet admitted training data: full packet count/index/integrity and independent groups are unverified. No final dataset commitment."
+    },
+    {
+      "id": "D2",
+      "title": "IoT-23",
+      "urls": [
+        "https://www.stratosphereips.org/datasets-iot23",
+        "https://zenodo.org/records/4743746"
+      ],
+      "access_summary": "Canonical metadata and individual labelled-log prefix reachable now,HTTP206;do not repeat prior successful raw downloads.",
+      "label_limit": "Reuse caches only for engineering/label-adapter checks or a clearly limited secondary study. Do not expand same source merely to gain rows or call a rebuilt representation a fresh test."
+    },
+    {
+      "id": "D3",
+      "title": "HIKARI-2021",
+      "urls": [
+        "https://zenodo.org/records/5199540",
+        "https://zenodo.org/records/6463389",
+        "https://www.mdpi.com/2076-3417/11/17/7868"
+      ],
+      "access_summary": "Zenodo API metadata and exact raw/header/ZIP-tail byte ranges work,HTTP206. Existing ZIP member/header findings reused.",
+      "label_limit": "Encrypted-traffic challenge candidate only after a documented raw-label map is recovered. Access success does not remove the earlier alignment blocker."
+    },
+    {
+      "id": "D4",
+      "title": "Corrected CICIDS2017",
+      "urls": [
+        "https://github.com/GintsEngelen/CNS2022_Code",
+        "https://intrusion-detection.distrinet-research.be/CNS2022/Datasets/"
+      ],
+      "access_summary": "One bounded recheck of corrected endpoint stillHTTP503. Prior official raw download was a registration form. No submission or repeated loop.",
+      "label_limit": "Conditional independent-behavior source if official access is restored;not an immediate acquisition plan."
+    },
+    {
+      "id": "D5",
+      "title": "CICIoT2023",
+      "urls": [
+        "https://www.unb.ca/cic/datasets/iotdataset-2023.html",
+        "https://cicresearch.ca/IOTDataset/CIC_IOT_Dataset2023/"
+      ],
+      "access_summary": "Official description available;current bounded download request returns HTML registration content,not a raw listing.",
+      "label_limit": "Potential later attack-diversity source;not a basis for all-packets-in-folder labels or random-row evaluation."
+    },
+    {
+      "id": "D6",
+      "title": "AIT-LDSv2",
+      "urls": [
+        "https://zenodo.org/records/5789064"
+      ],
+      "access_summary": "Canonical API and archive prefix reachable,HTTP206. Prior bounded archive/member evidence reused;no new multi-GB acquisition.",
+      "label_limit": "Potential richer event-ground-truth source if packet alignment is proven. Format support is an engineering task,not a dataset-quality disqualifier;label correspondence remains the main gate."
+    },
+    {
+      "id": "D7",
+      "title": "CTU-13",
+      "urls": [
+        "https://www.stratosphereips.org/datasets-ctu13"
+      ],
+      "access_summary": "Publisher documentation reachable;complete mixed raw traffic is explicitly unavailable,not a transient download error.",
+      "label_limit": "Unsuitable as the primary raw two-class source. Optional positive-only behavior check;never reconstruct raw context from NetFlow or label Background benign."
+    },
+    {
+      "id": "D8",
+      "title": "N-BaIoT prepared release",
+      "urls": [
+        "https://archive.ics.uci.edu/dataset/442/detection+of+iot+botnet+attacks+n+baiot"
+      ],
+      "access_summary": "Canonical page/list/license verified;no large prepared download needed.",
+      "label_limit": "Methodology reference,not a source for regenerating our independently defined packet features."
+    },
+    {
+      "id": "M1",
+      "title": "MITRE ATT&CK Network Service Discovery",
+      "url": "https://attack.mitre.org/techniques/T1046/",
+      "evidence_depth": "Official technique description retrieved."
+    },
+    {
+      "id": "M2",
+      "title": "MITRE ATT&CK Brute Force",
+      "url": "https://attack.mitre.org/techniques/T1110/",
+      "evidence_depth": "Official technique description retrieved."
+    },
+    {
+      "id": "M3",
+      "title": "MITRE ATT&CK Network Denial of Service",
+      "url": "https://attack.mitre.org/techniques/T1498/",
+      "evidence_depth": "Official technique description retrieved."
+    },
+    {
+      "id": "T1",
+      "title": "Zeek TLS/ssl.log observation limits",
+      "url": "https://docs.zeek.org/en/current/reference/logs/ssl.html",
+      "evidence_depth": "Current official documentation retrieved;not the oldUNSW Bro configuration."
+    },
+    {
+      "id": "T2",
+      "title": "RFC9293 TCP",
+      "url": "https://www.rfc-editor.org/rfc/rfc9293.html",
+      "evidence_depth": "Relevant protocol sections consulted;not a complete TCP-stack audit."
+    },
+    {
+      "id": "L1",
+      "title": "Prior own28 dataset expansion and collision/split audit",
+      "path": "docs/revised/DATASET_EXPANSION.md"
+    },
+    {
+      "id": "L2",
+      "title": "Prior raw acquisition,final data attempt and behavioral proposal",
+      "paths": [
+        "docs/revised/RAW_DATASET_SELECTION.md",
+        "docs/revised/FINAL_PUBLIC_DATA_ATTEMPT.md",
+        "docs/revised/BEHAVIORAL_FEATURE_PROPOSAL.md"
+      ]
+    },
+    {
+      "id": "L3",
+      "title": "UNSW live compatibility audit",
+      "path": "docs/ml-research/LIVE_COMPATIBILITY_AUDIT.md"
+    },
+    {
+      "id": "L4",
+      "title": "Native inference/resource report",
+      "path": "docs/ml-research/NATIVE_INFERENCE_RESULTS.md"
+    },
+    {
+      "id": "L5",
+      "title": "Bounded neural experiment including failed outcomes",
+      "path": "docs/ml-research/NEURAL_RESULTS.md"
+    }
+  ],
+  "access_note": "Live bounded HTTP probes are distinct from potentially cached research-page retrieval. Complete new labels only,not a full new PCAP.",
+  "failed_routes_preserved": [
+    "kitsune.ml DNS failure",
+    "UCI full ZIP HEAD timeout;GET ignored Range and was capped",
+    "Initial filename-in-path Kaggle route404;documented single-file query succeeded",
+    "Corrected CIC endpoint503",
+    "CICIoT2023 download returns registration HTML",
+    "Old NDSS/author-PDF routes404;used arXiv/author repository/publisher abstract instead"
+  ]
+}

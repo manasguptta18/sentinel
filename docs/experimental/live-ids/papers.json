@@ -1,0 +1,87 @@
+{
+  "review_scope": "Focused primary-source review,not an exhaustive systematic survey",
+  "no_model_selected": true,
+  "papers": [
+    {
+      "id": "P1",
+      "title": "Kitsune: An Ensemble of Autoencoders for Online Network Intrusion Detection",
+      "year": 2018,
+      "venue": "NDSS",
+      "url": "https://arxiv.org/abs/1802.09089",
+      "method": "AfterImage streaming host/channel/socket statistics at five decay rates;115 inputs feed small autoencoder ensemble.",
+      "evidence_depth": "Abstract and relevant full-text passages; author implementation README.",
+      "useful_idea": "Incremental summaries and sender/channel context can distinguish the same SYN observation under normal versus scan/flood conditions.",
+      "cost_caveat": "Multiple keys and decay states per packet; expected hash O(1) is not a hard memory/worst-case CPU bound. Include parser,feature extractor and runtime in measurements.",
+      "limitation": "Anomalous is not automatically malicious; clean grace training/calibration,device/workload drift and finite evaluation environments matter.",
+      "recommendation": "Borrow causal bounded summary/context ideas; do not select KitNET or115 features by default."
+    },
+    {
+      "id": "P2",
+      "title": "N-BaIoT: Network-based Detection of IoT Botnet Attacks Using Deep Autoencoders",
+      "year": 2018,
+      "venue": "IEEE Pervasive Computing",
+      "url": "https://arxiv.org/abs/1805.03409",
+      "method": "115 behavioral snapshots;separate autoencoder per device,benign calibration and temporal voting.",
+      "evidence_depth": "Abstract and full-text method/calibration/lab passages;canonical UCI dataset description.",
+      "useful_idea": "Diverse normal operating modes and persistence matter; packet-only decisions can raise many false alerts.",
+      "cost_caveat": "Per-device models/state and115 statistics cost more than a model file suggests; vote windows add latency. Canonical release is prepared features,not a verified raw-PCAP pair.",
+      "limitation": "Nine lab IoT devices,two botnet families; device-specific results do not establish laptop/campus/general-network transfer.",
+      "recommendation": "Study normal-mode calibration and alert persistence without adopting the architecture or dataset as a raw source."
+    },
+    {
+      "id": "P3",
+      "title": "D\u00cfoT: A Federated Self-learning Anomaly Detection System for IoT",
+      "year": 2019,
+      "venue": "IEEE ICDCS",
+      "url": "https://arxiv.org/abs/1804.07474",
+      "method": "Device-type-specific packet-symbol sequences and GRU-based normal-behavior models,federated learning.",
+      "evidence_depth": "Abstract and full-text representation/adversary-assumption passages.",
+      "useful_idea": "Peer/context/order can matter when single-packet values collide. Normal behavior is device/workload dependent.",
+      "cost_caveat": "Sequence buffers,recurrent inference,device classification and federation add dependencies and operational state.",
+      "limitation": "Assumes initial clean benign behavior,device-type identification and trusted gateway; adaptation can be poisoned.",
+      "recommendation": "Context motivation only; no federation or recurrent runtime needed for this first laptop experiment."
+    },
+    {
+      "id": "P4",
+      "title": "Realtime Robust Malicious Traffic Detection via Frequency Domain Analysis",
+      "year": 2021,
+      "venue": "ACM CCS",
+      "url": "https://arxiv.org/abs/2106.14707",
+      "doi": "10.1145/3460120.3484585",
+      "method": "Whisper transforms packet length,timestamp and protocol sequences into frequency features and clusters them.",
+      "evidence_depth": "Abstract and full-text implementation/evaluation passages.",
+      "useful_idea": "Useful encrypted-traffic information may exist in temporal patterns without plaintext payload.",
+      "cost_caveat": "Prototype uses DPDK,C/C++,Python/PyTorch,mlpack and parameter tooling. Sequence storage and transforms differ from scalar counters; throughput claims are hardware/setup-specific.",
+      "limitation": "Reported evasion/throughput results are not our laptop measurements or a guarantee against adaptive traffic.",
+      "recommendation": "Reserve cadence/sequence ablation for later only if cheap context leaves a demonstrated gap; no DPDK adoption."
+    },
+    {
+      "id": "P5",
+      "title": "Outside the Closed World: On Using Machine Learning for Network Intrusion Detection",
+      "year": 2010,
+      "venue": "IEEE Symposium on Security and Privacy",
+      "url": "https://www.computer.org/csdl/proceedings-article/sp/2010/05504793/12OmNA0dMRJ",
+      "doi": "10.1109/SP.2010.25",
+      "method": "Operational critique and guidelines for ML-based network anomaly detection.",
+      "evidence_depth": "Publisher metadata and abstract only;full-text lookup returned no indexed passages and attempted old author PDF URL returned404.",
+      "useful_idea": "Treat operational detection as an open-world problem,not a closed-table accuracy contest.",
+      "cost_caveat": "No SENTINEL resource figure can be inferred from this source.",
+      "limitation": "We do not claim a full-text review of this paper. Base-rate arithmetic and the proposed split protocol below are our explicit engineering analysis.",
+      "recommendation": "Use narrow claims,fresh evaluation and realistic false-alert reporting."
+    },
+    {
+      "id": "P6",
+      "title": "Generating Network Intrusion Detection Dataset Based on Real and Encrypted Synthetic Attack Traffic",
+      "year": 2021,
+      "venue": "Applied Sciences11(17),7868",
+      "url": "https://www.mdpi.com/2076-3417/11/17/7868",
+      "doi": "10.3390/app11177868",
+      "method": "HIKARI2021: real background plus synthetic HTTPS benign/bruteforce/probing;Zeek-based features and flow labels.",
+      "evidence_depth": "Full publisher text,especially sections4.3-4.9 and canonical release metadata.",
+      "useful_idea": "Encrypted-traffic labels must come from independent generation/endpoint evidence,not an imagined plaintext packet field.",
+      "cost_caveat": "Raw files can be gigabytes;packet-to-prepared-label identity still needs an authoritative join or producer replay.",
+      "limitation": "Background had rule-identified XMRIGCC; remaining background is not universal proof of normality. Metadata omitted from the prepared CSV blocks a straightforward packet join.",
+      "recommendation": "Conditional encrypted challenge set;do not repeat the earlier full-download path before alignment is solved."
+    }
+  ]
+}

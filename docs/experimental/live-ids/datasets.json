@@ -1,0 +1,168 @@
+{
+  "schema": "sentinel.experimental-dataset-research.v1",
+  "date": "2026-11-30",
+  "no_complete_pcap_download": true,
+  "no_training_ready_collection_claimed": true,
+  "datasets": [
+    {
+      "id": "D1",
+      "dataset": "Kitsune Network Attack",
+      "sources": [
+        "https://archive.ics.uci.edu/dataset/516/kitsune+network+attack+dataset",
+        "https://www.kaggle.com/datasets/ymirsky/network-attack-dataset-kitsune/",
+        "https://github.com/ymirsky/Kitsune-py"
+      ],
+      "labels": "UCI documents one0/1 label per packet,capture order. MitM labels mean traffic passed through MitM,not every packet contains malicious payload.",
+      "coverage": "Nine attack recordings,benign prefixes,recon/fuzzing/MitM/DoS/Mirai;commercial surveillance and IoT settings.",
+      "format": "PCAP/PCAPng,packets truncated to200 bytes per source documentation. Mirai filename .pcap actually starts with PCAPng section magic.",
+      "size": "UCI advertised full ZIP17.7GB;author file list Mirai raw75075844B,labels2292409B.",
+      "rights": "Canonical UCI release CC-BY-4.0;author-hosted alternative pins are observed bytes,not proven bit-identical to UCI.",
+      "access": "UCI page available;HEAD timed out and bounded GET ignored Range (HTTP200). Author public file metadata and single-file query download both work,HTTP206;full small label file acquired.",
+      "actual_label_audit": {
+        "url": "https://www.kaggle.com/api/v1/datasets/download/ymirsky/network-attack-dataset-kitsune?fileName=Mirai+Botnet%2Fmirai_labels.csv&raw=true",
+        "expected_bytes": 2292409,
+        "raw_pcap_fully_downloaded": false,
+        "status": 200,
+        "bytes": 2292409,
+        "sha256": "190d5cc70c35e11000f98f5e508d0d5e50eed82c0ea3acd1abefda8d18a95817",
+        "label_rows": 764137,
+        "class_counts": {
+          "0": 121621,
+          "1": 642516
+        },
+        "transitions": [
+          {
+            "zero_based_packet_index": 0,
+            "label": 0
+          },
+          {
+            "zero_based_packet_index": 121621,
+            "label": 1
+          }
+        ],
+        "transition_count": 2,
+        "unrecognized_labels": 0
+      },
+      "ipv6": "Labelled malicious IPv6 not verified;no coverage claim.",
+      "independence": "Nine files are not nine independent devices or laboratories;benign-prefix/attack chronology and shared testbeds create shortcuts.",
+      "decision": "Best first NEW small packet-label acquisition/engineering pilot. Not yet admitted training data: full packet count/index/integrity and independent groups are unverified. No final dataset commitment."
+    },
+    {
+      "id": "D2",
+      "dataset": "IoT-23",
+      "sources": [
+        "https://www.stratosphereips.org/datasets-iot23",
+        "https://zenodo.org/records/4743746"
+      ],
+      "labels": "Original labelled Zeek connection logs with tuple,time,duration and detailed labels; strict packet/interval matching needed.",
+      "coverage": "20 malware scenarios and3 benign-device captures;real malware,scanning,C2 and some floods.",
+      "format": "Raw classic-PCAP plus Zeek logs.",
+      "size": "Canonical full archive21510801277B;individual files available and prior complete cached pairs preserved.",
+      "rights": "Zenodo CC-BY-4.0;university notices also retained in earlier provenance.",
+      "access": "Canonical metadata and individual labelled-log prefix reachable now,HTTP206;do not repeat prior successful raw downloads.",
+      "ipv6": "Prior Somfy cache has labelled normal IPv6;malicious IPv6 not established.",
+      "independence": "Earlier accepted collection93.67% malicious;97.33% of malicious windows from Muhstik;conservative malicious device grouping collapses independence. Old tests consumed.",
+      "decision": "Reuse caches only for engineering/label-adapter checks or a clearly limited secondary study. Do not expand same source merely to gain rows or call a rebuilt representation a fresh test."
+    },
+    {
+      "id": "D3",
+      "dataset": "HIKARI-2021",
+      "sources": [
+        "https://zenodo.org/records/5199540",
+        "https://zenodo.org/records/6463389",
+        "https://www.mdpi.com/2076-3417/11/17/7868"
+      ],
+      "labels": "Paper flow labels use tuples and generation/day evidence. Previously inspected prepared header lacks explicit start timestamp/protocol;UID is absent from packets.",
+      "coverage": "Real background,synthetic HTTPS benign traffic,bruteforce,XML brute force,probing and rule-identified XMRIGCC.",
+      "format": "Ethernet classic-PCAP example verified;ground-truth ZIP contains six anonymized PCAPs,not a timestamped packet-label table.",
+      "size": "Original2021 example271079071B;ground-truth.zip97345155B;v1.4 release mixes2021/2022 and totalsabout27.4GB.",
+      "rights": "CC-BY-4.0 canonical release.",
+      "access": "Zenodo API metadata and exact raw/header/ZIP-tail byte ranges work,HTTP206. Existing ZIP member/header findings reused.",
+      "ipv6": "Native labelled IPv6 attack support unverified.",
+      "independence": "Multiple dates share lab/device/profile generators;anonymization and producer identity must be reconciled.",
+      "decision": "Encrypted-traffic challenge candidate only after a documented raw-label map is recovered. Access success does not remove the earlier alignment blocker."
+    },
+    {
+      "id": "D4",
+      "dataset": "Corrected CICIDS2017",
+      "sources": [
+        "https://github.com/GintsEngelen/CNS2022_Code",
+        "https://intrusion-detection.distrinet-research.be/CNS2022/Datasets/"
+      ],
+      "labels": "Corrected flow/scenario rules and original capture metadata,not universal packet-by-packet truth;some rules depend on measured traffic fields.",
+      "coverage": "Multiple weekdays,normal office-like activity,scans,DoS/bruteforce/web/bot behaviors;dated testbed.",
+      "format": "Raw PCAP and corrected labelling/flow products if obtained.",
+      "size": "Multi-GB raw days;no small validated pair newly obtained.",
+      "rights": "Release-specific attribution/terms and raw publisher access must be verified on acquisition.",
+      "access": "One bounded recheck of corrected endpoint stillHTTP503. Prior official raw download was a registration form. No submission or repeated loop.",
+      "ipv6": "Labelled IPv6 attack support not verified.",
+      "independence": "Days are not different networks;scenario schedules,IPs/ports/TTL and correction rules may be shortcuts.",
+      "decision": "Conditional independent-behavior source if official access is restored;not an immediate acquisition plan."
+    },
+    {
+      "id": "D5",
+      "dataset": "CICIoT2023",
+      "sources": [
+        "https://www.unb.ca/cic/datasets/iotdataset-2023.html",
+        "https://cicresearch.ca/IOTDataset/CIC_IOT_Dataset2023/"
+      ],
+      "labels": "Scenario/attack folders and provided feature labels need exact victim/attacker/time/packet attribution before own-feature supervision.",
+      "coverage": "Publisher105 devices,33 attacks in7 families including floods,recon,web,bruteforce,spoofing,Mirai;catalog claims,not newly measured coverage.",
+      "format": "Raw PCAP plus prepared CSV and supplementary collection/feature code.",
+      "size": "Large raw distribution;actual smallest suitable raw+label pair not verified here. CSV ZIP sizes are not raw PCAP sizes.",
+      "rights": "Publisher release-specific use/citation terms must be pinned before acquisition.",
+      "access": "Official description available;current bounded download request returns HTML registration content,not a raw listing.",
+      "ipv6": "Native labelled malicious IPv6 not established by description.",
+      "independence": "105 devices is not105 independent capture groups;split/merged shards of one experiment stay together.",
+      "decision": "Potential later attack-diversity source;not a basis for all-packets-in-folder labels or random-row evaluation."
+    },
+    {
+      "id": "D6",
+      "dataset": "AIT-LDSv2",
+      "sources": [
+        "https://zenodo.org/records/5789064"
+      ],
+      "labels": "Attack events and labelled host/application/DNS logs;raw PCAP-to-event attribution still required.",
+      "coverage": "Eight synthetic enterprise-like environments with multiple hosts/background and multi-step attacks;some steps have no visible network signal.",
+      "format": "ZIP archives containing PCAP,logs and scenario metadata. Prior raw examples include Ethernet andLinux SLL;new research does not reject it merely because the frozen parser lacks SLL.",
+      "size": "Smallest listed archive russellmitchell.zip7132670599B;othersabout10-26.5GB.",
+      "rights": "CC-BY-NC-SA-4.0 canonical metadata;respect noncommercial/share-alike terms.",
+      "access": "Canonical API and archive prefix reachable,HTTP206. Prior bounded archive/member evidence reused;no new multi-GB acquisition.",
+      "ipv6": "Labelled malicious IPv6 not verified.",
+      "independence": "Environment groups are promising but generator/template and attack-phase dependence must be audited.",
+      "decision": "Potential richer event-ground-truth source if packet alignment is proven. Format support is an engineering task,not a dataset-quality disqualifier;label correspondence remains the main gate."
+    },
+    {
+      "id": "D7",
+      "dataset": "CTU-13",
+      "sources": [
+        "https://www.stratosphereips.org/datasets-ctu13"
+      ],
+      "labels": "Detailed bidirectional NetFlows distinguish Botnet,Normal andBackground. Background is not a normal label.",
+      "coverage": "13 botnet scenarios,older but useful behaviors.",
+      "format": "Publisher explicitly withholds complete raw background/normal/botnet PCAPs for privacy;public raw PCAP is botnet-only.",
+      "size": "Publisher advertises1.9GB bundled release;not downloaded.",
+      "rights": "Confirm individual scenario notices if used.",
+      "access": "Publisher documentation reachable;complete mixed raw traffic is explicitly unavailable,not a transient download error.",
+      "ipv6": "No malicious IPv6 support verified.",
+      "independence": "Scenario/device overlaps and missing mixed raw background limit context reproduction.",
+      "decision": "Unsuitable as the primary raw two-class source. Optional positive-only behavior check;never reconstruct raw context from NetFlow or label Background benign."
+    },
+    {
+      "id": "D8",
+      "dataset": "N-BaIoT prepared release",
+      "sources": [
+        "https://archive.ics.uci.edu/dataset/442/detection+of+iot+botnet+attacks+n+baiot"
+      ],
+      "labels": "Benign/malware prepared feature files organized bydevice/attack.",
+      "coverage": "Nine commercial IoT devices,two botnets.",
+      "format": "Canonical files are115-feature CSV/archive products;no paired raw PCAP was verified in this release.",
+      "size": "UCI advertises1.7GB prepared archive.",
+      "rights": "CC-BY-4.0.",
+      "access": "Canonical page/list/license verified;no large prepared download needed.",
+      "ipv6": "Raw IPv6 attack evidence not verified.",
+      "independence": "Per-device train/test assumptions differ from a general laptop sensor.",
+      "decision": "Methodology reference,not a source for regenerating our independently defined packet features."
+    }
+  ]
+}
