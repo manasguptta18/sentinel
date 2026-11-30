@@ -1,0 +1,18 @@
+{
+  "url": "https://raw.githubusercontent.com/qemu/qemu/v11.1.3/hw/net/virtio-net.c",
+  "properties_found": {
+    "gso": true,
+    "guest_tso4": true,
+    "guest_tso6": true,
+    "guest_ecn": true,
+    "guest_ufo": true,
+    "host_tso4": true,
+    "host_tso6": true,
+    "host_ecn": true,
+    "host_ufo": true,
+    "guest_csum": true,
+    "csum": true,
+    "mrg_rxbuf": true
+  },
+  "note": "Source property inspection only,not installed laptop binary or VM boot"
+}

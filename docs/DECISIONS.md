@@ -178,3 +178,11 @@ The user changes strategy to ML first/C++ later. Freeze engine source/build/test
 - Reject/report55980 inconsistent IP/frame-length observations;offload/export is an unproven explanation,not permission to synthesize lengths. Quality taint must remain attached to affected observations/contexts.
 - NO-GO for present primary training corpus. Stop acquisition and use the documented isolated laptop plan as next practical step;it balances class/encryption/logging and limits future claims to held-out lab campaigns. No lab setup/collection now.
 - No fixed feature count,new engine,model training or consumed-test reuse. Keep all earlier source/models/results/branches/bundle and publish only this experimental branch as manasguptta18.[Report](experimental/live-ids/AIT_PILOT.md).
+
+## 2026-12-01 · Prefer two headless QEMU guests for the reported laptop
+
+- Use512MiB/1vCPU per guest initially;1GiB configured total plus overhead,not an actual RAM measurement. Require2500MiB MemAvailable before startup and measure at least1GiB remaining during the pilot.
+- Avoid a libvirt daemon;put QEMU,TAPs,unnumbered bridge and host dumpcap in a dedicated namespace with no external link. Keep physical interfaces,host routes and global sysctls unchanged.
+- Pin/retain one official Debian13 base by SHA512;build private NoCloud seeds/overlays outside Git. No guest internet/bootstrap NIC or package download.
+- Verify harmless normal HTTP and verified HTTPS equally. Use durable bounded event logs,unique operation/run IDs and no port-only TLS acceptance. No attack generation.
+- Require explicit local execution for VM/isolation/live capture/resource proof. Cloud mocks/source checks are not substituted for those results. Preserve college engines/models and all earlier outcomes.[Full procedure](experimental/live-ids/TWO_VM_LAB.md).

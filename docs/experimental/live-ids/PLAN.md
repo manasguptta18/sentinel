@@ -49,3 +49,7 @@ See [Kitsune pilot](KITSUNE_PILOT.md) and machine-readable receipts. G1 structur
 [AIT pilot](AIT_PILOT.md):complete manageable PCAP acquisition and independent stream integrity pass;supplied TLS keys establish7672 unique attack-request witnesses. G1 technical correspondence passes for a bounded subset,not all-packet ground truth. G1/G2 dataset readiness remains blocked:normal-TLS label availability differs sharply,55980 inconsistent frames,one inspected testbed,no verified three-partition both-class corpus. Final decision:NO-GO for primary training;stop acquisition.
 
 Next practical route is the[isolated laptop plan](ISOLATED_LAPTOP_COLLECTION.md).Its collection/setup is not yet authorized or executed. Do not advance to feature implementation/training or impose the old17/18/28 counts. If AIT is ever resumed,unbiased normal-TLS labels,capture representation and independent groups must pass before preparation/model claims.
+
+## Two-VM local setup checkpoint
+
+The user authorized a two-VM alternative for the reported7.6GiB laptop.[TWO_VM_LAB.md](TWO_VM_LAB.md) supplies executable local setup and harmless verification. Cloud checks pass;guest boot,isolation,capture,drops and actual resources require local receipts before collection. No attack generator,feature count,extractor or training is introduced. The older three-VM plan and dataset NO-GO results remain historical evidence. Do not promote setup traffic to a labelled intrusion dataset.

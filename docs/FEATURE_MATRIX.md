@@ -88,3 +88,16 @@
 | Practical next route |Isolated laptop plan with equivalent both-class logging and HTTP/HTTPS controls;not set up |
 
 [Detailed evidence](experimental/live-ids/AIT_PILOT.md).Preserved college project behavior/results are unchanged.
+
+## Two-VM laboratory preparation,1 December2026
+
+| Capability | Status |
+| --- | --- |
+| Lightweight two guests |Configured512MiB/1vCPU each,headless Debian13;actual laptop boot/resource use pending |
+| Isolation |Private host namespace,unnumbered bridge,two TAPs,no external links/routes;guard tests pass,real topology pending local verification |
+| Host-side passive capture |Single target TAP,classic PCAP,16MiB/time caps;local execution pending |
+| Harmless communication |Six GETs across HTTP/CA-verified HTTPS;unit/in-memory TLS tests pass,VM communication pending |
+| Evidence/resources |Bounded fail-closed JSONL logs,nonce-protected smoke,capture manifest and separate sampled QEMU/collector metrics |
+| New feature engine/training |None;all setup outputs remain training_eligible=false |
+
+[Commands and cloud/local distinction](experimental/live-ids/TWO_VM_LAB.md).

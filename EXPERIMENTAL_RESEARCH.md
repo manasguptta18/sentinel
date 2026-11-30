@@ -25,3 +25,9 @@ The [bounded pilot report](docs/experimental/live-ids/KITSUNE_PILOT.md) supersed
 **NO-GO for the current primary training corpus.** The matched set is almost HTTP-normal versus HTTPS-attack because of asymmetric TLS ground-truth availability(207/1 normal80/443 versus1/7671 attack).55980 frames also have inconsistent IP/frame lengths. No silent repairs,unknown-to-normal labels,training or feature-count selection.49 QC tests and preserved14/14+14/14 capture,1/1 inference checks pass. Main,models,engines,old reports/branches and bundle remain preserved.
 
 Next:[isolated laptop collection plan](docs/experimental/live-ids/ISOLATED_LAPTOP_COLLECTION.md),with both-class HTTP/HTTPS,complete operation/tuple logs and held-out campaigns. No further public-data search or lab execution in this task.
+
+## Two-VM laptop setup prepared
+
+[Local instructions and verification boundaries](docs/experimental/live-ids/TWO_VM_LAB.md). Direct headless QEMU,KVM,Debian13 NoCloud guests,512MiB/1vCPU each;host capture on a private TAP inside an isolated namespace with no external link or route. No libvirt daemon required. Nominal1GiB guest memory is a budget,not measured process RSS.
+
+Saved cloud checkpoint:85 tests pass(36 lab,49 preserved QC),capture14/14 on andoff,native inference1/1. Real VM/namespace/capture/resource checks remain local. A usage-limit interruption paused publication;work was preserved and finalized1December2026. No attacks,training,extractor implementation,image download or privileged network/VM operation occurred in the cloud. Main and prior results remain preserved.

@@ -1,0 +1,73 @@
+{
+  "VM_image_downloaded_in_cloud": false,
+  "attack_traffic_or_feature_engine_or_model_training": false,
+  "base_tree": "34265c946bae1e4dfb422f2865a4e522d8d8782d",
+  "cloud_executed_VM_or_privileged_network_or_live_capture_operations": false,
+  "configured_budget": {
+    "guest_ram_mib_each": 512,
+    "guests": 2,
+    "vcpus_each": 1
+  },
+  "file_sha256": {
+    "docs/experimental/live-ids/TWO_VM_LAB.md": "0e2554d7acc4d74ae1fe36f92ca89129e420543632997119385f8111d4d61fa7",
+    "docs/experimental/live-ids/two-vm/arch-package-check.json": "6c85788f504a20ae4ca9e9ff7a8bfc5f6e4a720a63f198a3a3a24a33e870c7b3",
+    "docs/experimental/live-ids/two-vm/image-source-check.json": "1d03c7bfee623c43625c61881fada10b1d00c5d354889123f23ff0e9163e5df2",
+    "docs/experimental/live-ids/two-vm/preserved-inference-tests.txt": "e2fdc86fc2bcdad0bc11fdc743aeffd20682db6b28dc22605c2d4a51a178da5e",
+    "docs/experimental/live-ids/two-vm/preserved-off-tests.txt": "ec246b426bbacb125db5ffea2da562c2cb705d539c1d6bc7489f470e9ca0302b",
+    "docs/experimental/live-ids/two-vm/preserved-on-tests.txt": "8ea4f5c1b98116b52d22e60cbf653a4025d9797956d45b3999e7e61e1df28d47",
+    "docs/experimental/live-ids/two-vm/qemu-property-source-current.json": "50bf5e58352a9b1f167e7a9ecfdd34d699e6e48e978362e7fa6122810427981c",
+    "docs/experimental/live-ids/two-vm/tests.txt": "106a5ff5371a0cc72343a513d47ebdaa6b862782bd309ef5883e4f913a236707",
+    "tools/lab/guest.py": "bae86891a94af37a7185c49578be7c2eb7bc730bb7b8416d5dc14392d524f15c",
+    "tools/lab/test_two_vm.py": "2ba4823d9964fdb985981f015b6233b19a7780cbb80f1c1b76c996a569d9474a",
+    "tools/lab/two_vm.py": "e31636af4dee33dbff4585ed1486d08eec0d83635c9295ff0f23ad8dfbec3af1"
+  },
+  "finalized_date": "2026-12-01",
+  "history_note": "Existing local/plugin histories differ;preserve both parents and verify equal final trees.No history rewrite.",
+  "local_parent": "0f10157d336a93b3e851214b10d4f0ae3a8708ac",
+  "not_verified": [
+    "VM boot",
+    "NoCloud ISO boot",
+    "512MiB guest sufficiency",
+    "actual KVM/namespace/TAP topology on laptop",
+    "real guest communication",
+    "live PCAP capture and drops",
+    "actual laptop resource consumption"
+  ],
+  "preservation": {
+    "all_prior_code_models_reports_benchmarks_and_other_tracked_files_match": true,
+    "allowed_doc_updates": [
+      "AGENTS.md",
+      "EXPERIMENTAL_RESEARCH.md",
+      "docs/DECISIONS.md",
+      "docs/FEATURE_MATRIX.md",
+      "docs/PROGRESS.md",
+      "docs/experimental/live-ids/PLAN.md"
+    ],
+    "byte_identical": 299,
+    "git_bundle_sha256": "a08f711101478561838e23024fb6fc59e98112df49cdd3326c6ae0bf3d5ce778",
+    "prior_tracked_files": 305
+  },
+  "remote_parent": "d9ba8fb1093b18b95b7c89286ca99ddfbe7f3ba7",
+  "schema": "sentinel.two-vm-verification.v1",
+  "test_evidence": "Saved completed checkpoint before usage-limit interruption;source/hash/result checks finalized on resume",
+  "tests": {
+    "capture_off": 14,
+    "capture_on": 14,
+    "lab_passed": 36,
+    "native_inference": 1,
+    "prior_QC_passed": 49,
+    "real_TShark_synthetic_file_checks": true,
+    "real_in_memory_TLS_certificate_checks": true,
+    "skipped": 0,
+    "total_passed": 85
+  },
+  "user_reported_laptop": {
+    "KVM_accessible": true,
+    "QEMU_and_libvirt_detected": false,
+    "available_ram_gib": 3.8,
+    "free_storage_GB": 197,
+    "installed_ram_gib": 7.6,
+    "logical_cores": 16,
+    "physical_cores": 8
+  }
+}
