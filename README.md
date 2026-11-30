@@ -1,3 +1,24 @@
+# SENTINEL — offline classification dashboard
+
+The experimental live-detection extension is concluded. Current branch: **dashboard/offline-demo**, a college demonstration of the frozen 179-node UNSW-NB15 Decision Tree and optimized C++ inference pipeline.
+
+The responsive dashboard accepts all 27 required features, provides two validation examples, calls the actual C++ predictor and displays classification, malicious probability and measured inference time. Historical accuracy, pruning and native resource evidence are clearly separated from current timings. **This is an offline network intrusion classification prototype; it does not capture traffic or protect a live network.**
+
+```bash
+python3 -m dashboard.build
+python3 -m unittest dashboard.test_dashboard -v
+python3 -m dashboard.server
+# Open http://127.0.0.1:8765
+```
+
+Requires Python 3 and a C++20 compiler; no Python ML library or Node runtime. Read the [dashboard instructions](dashboard/README.md) and [acceptance report](docs/dashboard/REPORT.md). Original engines, model, benchmark kit and previous research remain unchanged. The final test is permanently consumed and was not reused.
+
+---
+
+## Preserved project and research history
+
+The following earlier scope describes historical work, not the current dashboard task.
+
 # SENTINEL
 
 SENTINEL’s current priority is a **functional passive live network intrusion detection system** on Linux. Previous model-compression research and the frozen compact binary classifier are preserved. The current checkpoint is a compatibility audit, with no new extraction or model changes.

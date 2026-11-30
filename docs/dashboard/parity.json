@@ -1,0 +1,18 @@
+{
+  "test_data_opened": false,
+  "source_csv_sha256": "70c77eb5f250adf0bdc6a46c672c298ebb49572b140a94123ccbaeab5a3c70aa",
+  "configurations": {
+    "release": {
+      "validation_rows": 2048,
+      "probability_label_leaf_mismatches": 0,
+      "seconds": 5.771574474001682,
+      "scope": "adapter/API serialization parity,not a detection benchmark"
+    },
+    "asan_ubsan": {
+      "validation_rows": 2048,
+      "probability_label_leaf_mismatches": 0,
+      "seconds": 21.749621609000314,
+      "scope": "adapter/API serialization parity,not a detection benchmark"
+    }
+  }
+}

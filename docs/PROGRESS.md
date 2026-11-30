@@ -302,3 +302,8 @@ Final NO-GO for primary training:normal witnesses207HTTP/1HTTPS versusattack1HTT
 Continue d9ba8fb;resume preserved work after usage-limit interruption. User-reported Ryzen7/16threads,7.6GiB installed/3.8GiB available RAM,197GB disk,KVM accessible. Chosen direct-QEMU headless Debian guests each512MiB/1vCPU,two6GiB overlays,no libvirt. Dedicated unnumbered bridge/TAPs in a private host namespace;one target TAP for bidirectional capture. Local lifecycle,source-image pinning,serial consoles,harmless HTTP/verified-HTTPS smoke,JSONL evidence and resource/capture checks automated.
 
 85 saved tests pass(36 new lab+49 previous QC);preserved capture14/14 on,14/14 off andnative inference1/1. No local-laptop execution or actual VM memory/CPU result is claimed. No image download,VM boot,privileged interface creation,live capture,attack,feature/model change or training in cloud. [Full local procedure](experimental/live-ids/TWO_VM_LAB.md) and test/preservation receipts published on experimental branch only.
+
+
+## 1 December 2026 — offline dashboard
+
+Offline dashboard completed on `dashboard/offline-demo`: actual frozen C++ predictor, 27 validated fields, two permitted validation examples and historical evidence. 21 backend/API and 7 real-browser tests pass; Release and ASan/UBSan match all 2,048 validation records. Preserved regressions pass 14/14 libpcap on, 14/14 off and 1/1 inference. No new training, consumed-test access or live work. Laptop run remains an operator check. See dashboard/REPORT.md.

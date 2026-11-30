@@ -1,3 +1,9 @@
+# Current scope: offline dashboard
+
+The live experimental extension is concluded. This separate dashboard branch presents the frozen UNSW 179-node tree at threshold 0.6 through actual C++ inference. All 27 original fields are supplied offline, with validation examples, transparent timings and historical evidence. No live detection, training or final-test reuse is authorized. See [dashboard report](dashboard/REPORT.md) and [run instructions](../dashboard/README.md). The earlier specification below is preserved as history.
+
+---
+
 # SENTINEL: live IDS compatibility specification
 
 The current priority is a functional passive live network IDS on Linux, retaining low resource use and the completed model-compression research. Current authorization is a documentation-only input-compatibility audit: no new extraction, inference/model changes, retraining or consumed-test use. [The audit and per-feature matrix](ml-research/LIVE_COMPATIBILITY_AUDIT.md) establish why the frozen UNSW tree cannot yet be attached credibly to the28-feature capture engine.

@@ -1,0 +1,79 @@
+{
+  "model": {
+    "name": "Pruned Decision Tree",
+    "nodes": 179,
+    "leaves": 90,
+    "threshold": 0.6,
+    "model_sha256": "031f4dd389fe6d3ec7bc7055f001cf5168e7058a98b90a38ddde2c2f46c81bd2",
+    "artifact_bytes": 15657,
+    "parameter_array_bytes": 6700
+  },
+  "quality": {
+    "MCC": 0.8557012253829546,
+    "accuracy": 0.9307004911920778,
+    "balanced_accuracy": 0.9353909889490875,
+    "confusion_matrix": [
+      [
+        17595,
+        874
+      ],
+      [
+        2639,
+        29585
+      ]
+    ],
+    "f1": 0.9439560965493037,
+    "fnr": 0.08189548162859983,
+    "fpr": 0.047322540473225407,
+    "macro_f1": 0.9265939695210669,
+    "normal_f1": 0.9092318424928301,
+    "normal_precision": 0.8695759612533359,
+    "normal_recall": 0.9526774595267746,
+    "pr_auc_average_precision": 0.9906972183390794,
+    "pr_auc_trapezoidal": 0.9916945509638776,
+    "precision": 0.9713056896155488,
+    "recall": 0.9181045183714002,
+    "roc_auc": 0.9859604739789689,
+    "specificity": 0.9526774595267746,
+    "weighted_f1": 0.9313049958417304,
+    "rows": 50693,
+    "scope": "Historical frozen held-out UNSW-NB15 prepared-table evaluation;already completed,not re-run by this dashboard",
+    "fuzzers_recall": 0.5405803195962994
+  },
+  "compression": {
+    "original_tree_bytes": 222217,
+    "selected_tree_bytes": 15657,
+    "ratio": 14.192821102382322,
+    "reduction_percent": 92.95418442333396,
+    "scope": "Serialized pruned model versus original Decision Tree;not an equivalent-quality forest compression claim"
+  },
+  "resources": {
+    "python_peak_mib": 130.86328125,
+    "native_peak_mib": 3.01171875,
+    "reduction_percent": 97.69857616190562,
+    "native_pipeline_p50_us": 0.118,
+    "python_pipeline_p50_us": 3839.6974999999998,
+    "native_stripped_executable_bytes": 35456,
+    "scope": "Historical cloud benchmark:identical2048 validation rows;peakRSS includes preloaded workload;latency is cached in-memory preprocessing+prediction,excludes CSV/HTTP/startup. Dashboard server and browser memory are not included."
+  },
+  "sources": [
+    {
+      "title": "Frozen held-out results",
+      "url": "https://github.com/manasguptta18/sentinel/blob/e9eeab7935016a1fc7398a5bb244e39344d8ada1/docs/ml-research/FINAL_RESULTS.md"
+    },
+    {
+      "title": "Native pipeline benchmark",
+      "url": "https://github.com/manasguptta18/sentinel/blob/f6e9b8b22404c48cb872e196f7e91e8aa0bf8e1f/docs/ml-research/NATIVE_INFERENCE_RESULTS.md"
+    }
+  ],
+  "source_sha256": {
+    "docs/ml-research/final/results.json": "5c1c9d92833a61f9d3976d9f5c6fc16ea97a1e9d9194d61b713e50169bd78246",
+    "docs/ml-research/native/resources.json": "b37bbc87264ab6f1227010f4d6187f87214c6582ecca8e4b1fcf36d2f9043795",
+    "docs/ml-research/native/FEATURE_PLAN.json": "5e3e8df46d0c454c179be8e64c9bd69b0676f9c98d05dc4664642f057f26f6be"
+  },
+  "inference_source_sha256": {
+    "tree.hpp": "0b137dc54dd9f194111ae9e0058da705d3527d8f6a95a513c379c66a9d568851",
+    "csv.hpp": "0d620b8f72bb9622714e4eeb7b63b8e70b3b575bc512e17e7fd94b3d5bc4f5ab",
+    "generated_tree.hpp": "9825d6dc80fa51cd13937b2e87948d8ed2a19ac749a65845c1c65f6f72737483"
+  }
+}

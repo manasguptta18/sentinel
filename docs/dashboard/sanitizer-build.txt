@@ -1,0 +1,1 @@
+/workspace/sentinel-dashboard/build-dashboard/sentinel-dashboard-native-sanitized

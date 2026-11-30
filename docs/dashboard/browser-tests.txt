@@ -1,0 +1,12 @@
+test_edit_clears_prediction_and_ground_truth_caption (dashboard.test_browser.BrowserTests.test_edit_clears_prediction_and_ground_truth_caption) ... ok
+test_engine_error_never_shows_fake_prediction (dashboard.test_browser.BrowserTests.test_engine_error_never_shows_fake_prediction) ... ok
+test_evidence_and_field_guide (dashboard.test_browser.BrowserTests.test_evidence_and_field_guide) ... ok
+test_invalid_field_prevents_request (dashboard.test_browser.BrowserTests.test_invalid_field_prevents_request) ... ok
+test_late_response_cannot_overwrite_edited_record (dashboard.test_browser.BrowserTests.test_late_response_cannot_overwrite_edited_record) ... ok
+test_mobile_and_tablet_views_have_no_page_overflow (dashboard.test_browser.BrowserTests.test_mobile_and_tablet_views_have_no_page_overflow) ... ok
+test_real_native_normal_and_malicious (dashboard.test_browser.BrowserTests.test_real_native_normal_and_malicious) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 23.530s
+
+OK

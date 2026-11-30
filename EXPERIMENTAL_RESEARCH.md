@@ -1,3 +1,9 @@
+# Experimental extension concluded
+
+The user officially concluded this extension on 1 December 2026. All reports, lab tooling and results remain archived. No lab or live detection experiments are active. Current development is the separate offline dashboard described in [dashboard/README.md](dashboard/README.md).
+
+---
+
 # SENTINEL experimental live detection research
 
 This separate branch,`experimental/live-detection-research`,starts from GitHub `d9329294e29957d19499383a9cccdb0256ae81df`. The college project,UNSW179-node model,threshold0.6,C++ capture/inference engines and all previous results remain preserved.

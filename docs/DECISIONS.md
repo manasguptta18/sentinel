@@ -186,3 +186,8 @@ The user changes strategy to ML first/C++ later. Freeze engine source/build/test
 - Pin/retain one official Debian13 base by SHA512;build private NoCloud seeds/overlays outside Git. No guest internet/bootstrap NIC or package download.
 - Verify harmless normal HTTP and verified HTTPS equally. Use durable bounded event logs,unique operation/run IDs and no port-only TLS acceptance. No attack generation.
 - Require explicit local execution for VM/isolation/live capture/resource proof. Cloud mocks/source checks are not substituted for those results. Preserve college engines/models and all earlier outcomes.[Full procedure](experimental/live-ids/TWO_VM_LAB.md).
+
+
+## 1 December 2026 — offline dashboard
+
+Use a loopback-only Python standard-library HTTP server, vanilla frontend and thin timed C++ adapter including the unchanged original headers. Keep threshold 0.6 and both probabilities intact. Start one bounded process per request for simplicity; disclose startup overhead separately. Bundle only two curated validation examples, pin historical aggregate sources and reject nonfinite/missing inputs. Close the live-IDS extension; preserve all original evidence. No Flask, JS framework, Python ML model, database or live capture. See dashboard/REPORT.md.

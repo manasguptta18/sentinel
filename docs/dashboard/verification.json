@@ -1,0 +1,85 @@
+{
+  "schema": "sentinel.offline-dashboard-verification.v1",
+  "date": "2026-12-01",
+  "branch": "dashboard/offline-demo",
+  "remote_parent": "5e6ed6e959963acc6cc9b72b1a91b423396e4bfb",
+  "local_parent": "81766a434f61262bf84d022603dace8e4c8b8ffe",
+  "base_tree": "41daa2470f84d456cda775914a8afb654f5e1761",
+  "history_note": "Preserve existing distinct local/plugin parents;verify equal final trees without rewriting history.",
+  "preservation": {
+    "prior_tracked_files": 317,
+    "byte_identical": 310,
+    "allowed_existing_document_updates": [
+      "AGENTS.md",
+      "EXPERIMENTAL_RESEARCH.md",
+      "README.md",
+      "docs/DECISIONS.md",
+      "docs/FEATURE_MATRIX.md",
+      "docs/PROGRESS.md",
+      "docs/PROJECT_SPEC.md"
+    ],
+    "all_prior_code_models_reports_and_benchmarks_unchanged": true,
+    "git_bundle_sha256": "a08f711101478561838e23024fb6fc59e98112df49cdd3326c6ae0bf3d5ce778"
+  },
+  "tests": {
+    "backend_api_native_passed": 21,
+    "browser_passed": 7,
+    "capture_pcap_on_passed": 14,
+    "capture_pcap_off_passed": 14,
+    "original_inference_passed": 1,
+    "parity": {
+      "test_data_opened": false,
+      "source_csv_sha256": "70c77eb5f250adf0bdc6a46c672c298ebb49572b140a94123ccbaeab5a3c70aa",
+      "configurations": {
+        "release": {
+          "validation_rows": 2048,
+          "probability_label_leaf_mismatches": 0,
+          "seconds": 5.771574474001682,
+          "scope": "adapter/API serialization parity,not a detection benchmark"
+        },
+        "asan_ubsan": {
+          "validation_rows": 2048,
+          "probability_label_leaf_mismatches": 0,
+          "seconds": 21.749621609000314,
+          "scope": "adapter/API serialization parity,not a detection benchmark"
+        }
+      }
+    }
+  },
+  "not_performed": [
+    "training",
+    "threshold/model/preprocessor changes",
+    "consumed final-test row/label/prediction access",
+    "live capture or VM/lab activity",
+    "whole-dashboard resource benchmark",
+    "laptop dashboard execution"
+  ],
+  "historical_aggregate_results_read_only": true,
+  "model_sha256": "031f4dd389fe6d3ec7bc7055f001cf5168e7058a98b90a38ddde2c2f46c81bd2",
+  "threshold": 0.6,
+  "feature_count": 27,
+  "file_sha256": {
+    "dashboard/README.md": "00b5bbc785d76622dca5a6bb6d07da80f6ff44f955f7ba301c6eb0b9696c6d6b",
+    "dashboard/build.py": "44781f90b5702eac7d447a0aa992a19b94a2f7b431a5042945586df4d2c40716",
+    "dashboard/evidence.json": "552847788eac35dda0a7008d360ffb8db843f9cf87c01091190d172ffee2c6e1",
+    "dashboard/examples.json": "765b2f2ef65826401e5fc168b44c623bca51d108fcee79d0d52a7e5bb2252733",
+    "dashboard/fields.json": "399978594a6951bdbaa188311366fe4ecdd832ab7ba3e26b26c89d738fdd42d1",
+    "dashboard/native.cpp": "02887d7ea31fe9b19507e65d1eb58b870356ec5cf8237299de361a09196da4f5",
+    "dashboard/server.py": "747db1514bdb40f8fa9160eb8b21f0f1f0c360b19267cef5bcab72620a014cc2",
+    "dashboard/static/app.js": "3c3a0cc87d96c29d24f0e2d2028d740ada37a4aaf022f4991be3d36fc050490c",
+    "dashboard/static/index.html": "2116a751498bcf75da0a49e360b889a259726794653ce80b64d34b56866a7d21",
+    "dashboard/static/styles.css": "192de69adadc05da030c6c50e6652c9f61cee3e4a6378dd95f4146aa4e05ca56",
+    "dashboard/test_browser.py": "d4720cdb70317b7d60874b84f11df8d20bd6e7ef2a60ae805c9dd7751cf6fc2e",
+    "dashboard/test_dashboard.py": "d18290df52b2df893b7dd0743722254a37b26f532486c3cf293128157e40090e",
+    "docs/dashboard/REPORT.md": "7a97c0bc9c1c5a9aed3751e06eff01f21e8555e31acbd546a25f0e8f6b696dce",
+    "docs/dashboard/browser-tests.txt": "e115f4557a3bbb12609ed8b13c081dde2fe9392214e16fafd49515e531db01eb",
+    "docs/dashboard/parity.json": "a42f3bdf192a957860225fd93a6c3cb106738bcd95dd9cd5cc3bb450fb7c4106",
+    "docs/dashboard/preserved-inference-tests.txt": "e915d0fbe6998a6380f99213523e03587f95cbb0ba7c849dc3cfdb7b3ca862d7",
+    "docs/dashboard/preserved-off-tests.txt": "b329eaf236778e42f8486916c611c284caf7b2c3076a7c6b1691ee1c7c6ce4f7",
+    "docs/dashboard/preserved-on-tests.txt": "4eae273f58921a9a02b29ee7a3dea1784e6e2ec39ead1bb36419afba8cfa2c98",
+    "docs/dashboard/sanitizer-build.txt": "9cad8115a1971a25e5e17343e64d2f57e1daf1eade506dc66117dddeffc23e90",
+    "docs/dashboard/sentinel-dashboard-native-sanitized.build.json": "2c69d9bda57f44f006c267fb4fe7dc34b8ba0869e67a991f13f4234fbb3fc076",
+    "docs/dashboard/sentinel-dashboard-native.build.json": "dd9042be0b3cddb19cdc349c1ebd437d5b6173bd8435248d7078ed1428b9cb7a",
+    "docs/dashboard/tests.txt": "468f687326f6068ea3f25bed912b49f7ff02d811d488cdbf55699cb0b70cf412"
+  }
+}

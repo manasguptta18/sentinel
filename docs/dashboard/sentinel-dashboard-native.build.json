@@ -1,0 +1,20 @@
+{
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "argv": [
+    "/usr/bin/c++",
+    "-std=c++20",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Wconversion",
+    "-Werror",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "/workspace/sentinel-dashboard/dashboard/native.cpp",
+    "-o",
+    "/workspace/sentinel-dashboard/build-dashboard/sentinel-dashboard-native"
+  ],
+  "binary_bytes": 36104,
+  "binary_sha256": "40afea202e8cd2966aeec160393e337823ce86edd28a98b9b426f0d04ef4d5d7"
+}
