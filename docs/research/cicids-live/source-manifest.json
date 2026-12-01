@@ -1,0 +1,237 @@
+{
+  "flowguard_commit": "cb6523d1f104f0272b7995e7bc25ff13b4f7b29c",
+  "flowguard_tree": "9510fc2c02acf0d0df22404d12579a49240da232",
+  "cic_current_commit": "98a5ebad0df579cc8b43eedd3421b3ae87699901",
+  "cic_legacy_commit": "15b379ae8db327172cb4e2dd0831e0ccf6ff805c",
+  "flowguard": [
+    {
+      "path": "README.md",
+      "blob": "dd01123a936d38e734dfeae6a17bd88b149a4c78",
+      "sha256": "0f5702bceb860988de21dea0183db98b670f4c6865f09001fb56417add8b6df2"
+    },
+    {
+      "path": "docs/ml-models.md",
+      "blob": "3516f9de72dc8b7bd4a88f0d56f3871c7d4a5a83",
+      "sha256": "69b9bf974c264e94eeec8765b3cab7727d31fe5f3e6c102d9c4335ceaf4f9f69"
+    },
+    {
+      "path": "docs/real_dataset_preparation.txt",
+      "blob": "436034ab15b0b71245c441d3a6706432199ec93d",
+      "sha256": "467bab6ec485b78a9390745d67a82532de405e842df19d0d91ab8f9c92c71722"
+    },
+    {
+      "path": "docs/real_only_evaluation.txt",
+      "blob": "9a976d9befe76886c94288a6696d9a9026dcb3d6",
+      "sha256": "5cf2806c7981e4320b23c46a67df3eef0bbc0e09e067f14caedc4022c091ac3b"
+    },
+    {
+      "path": "docs/real_only_metrics.json",
+      "blob": "1ff2b49878b86d0e86f9c52c702ce1c1400874f9",
+      "sha256": "b98f24bd074513bafe8b264f8b428e743f8c783d4f21a80375cada55bd5db988"
+    },
+    {
+      "path": "docs/false-positive-analysis.md",
+      "blob": "6d884ffb2ade6de90dad263cdf1ec50774c0cdac",
+      "sha256": "381d0d405c04fc1fdef03dec6699a89597c0e5bfac4c9b179e88e1fd0b8eb7f6"
+    },
+    {
+      "path": "docs/rf_threshold_tuning.txt",
+      "blob": "cc8c4abc707b384226981945e2636c2fac252430",
+      "sha256": "da1e88898b60ca827c10c6545fc9966c9beef6518539cf1d2e1ff47c675967ef"
+    },
+    {
+      "path": "capture-cpp/include/PacketInfo.hpp",
+      "blob": "0c5f0ac87d3cb325123512e3d1a705914ca87906",
+      "sha256": "1e41f9578f38b18764084bd7631663c63610eeda6836aa7a82ffc06382e4bcac"
+    },
+    {
+      "path": "capture-cpp/include/FlowKey.hpp",
+      "blob": "c3cd2eede3a82761b699e44f822a0074f8322d65",
+      "sha256": "ca5f947993ad19c7406bf3cd6868739d9db2524159ec1578cb91d219af67392b"
+    },
+    {
+      "path": "capture-cpp/include/FlowStats.hpp",
+      "blob": "8a64a0ac87e052aa1680c0fbed9d7ea951f1c551",
+      "sha256": "feea3fd67b0c0d92aac3bfc58e694f724d7e7a374045ead4a686105387ae9748"
+    },
+    {
+      "path": "capture-cpp/include/BlockingQueue.hpp",
+      "blob": "09436ce09795fc0c715d419ab05edaa40e5ae61d",
+      "sha256": "97167de3724aea94cf59ddd3e366316d4bb47290124b143a2d12ce73d987ed55"
+    },
+    {
+      "path": "capture-cpp/src/PacketParser.cpp",
+      "blob": "efeb09813c17fb86394a497bd38ae0d8c6325b02",
+      "sha256": "5947d3dca34784a57b759be90362090f92471663a74fc11df96119f551dece72"
+    },
+    {
+      "path": "capture-cpp/src/FlowAggregator.cpp",
+      "blob": "045c36c02195765a7b8aeb5882bbc40bb78578d9",
+      "sha256": "f033fb16aca1ec9935838c84cef4769a99d419b721fd1c13588e1547e522b67d"
+    },
+    {
+      "path": "capture-cpp/src/main.cpp",
+      "blob": "bd344a6dee2fa947979df07278b8dcf07ebe127e",
+      "sha256": "298ae66ade13e52f9c71aeab159cdb9b66e9c83cc1292323bdb9335e8e8e368b"
+    },
+    {
+      "path": "capture-cpp/src/JsonSerializer.cpp",
+      "blob": "2a88e6845afb5697a65abfd9409e13e3a792f221",
+      "sha256": "2baea21d372e2a8eb607e6c6eace577f04419c6791beb3ef18597a91cf52cb8b"
+    },
+    {
+      "path": "capture-ebpf/xdp_filter.c",
+      "blob": "7f0db0635df783dc2cd7a26e5691025a3ae323d6",
+      "sha256": "47725205e4a29775ec0ae07d96eff3544ea39320afd9bf0f425b8c8f4c360c3f"
+    },
+    {
+      "path": "capture-ebpf/loader.c",
+      "blob": "f1a21ef46f5251f65646519f2fc85e7c2d2adc1f",
+      "sha256": "aa323ca2a1875625a1a0646edc89bfe419c4d1b360bb2ef0c2f82d8367ead073"
+    },
+    {
+      "path": "ml-service/training/prepare_real_cicids_data.py",
+      "blob": "e506df76db5c3880c6668d19853db99567b415e8",
+      "sha256": "bcbb78027bb2e4d71f01f2ad074b4d311f1dff3922fb0c323488151144b4044b"
+    },
+    {
+      "path": "ml-service/training/prepare_real_only.py",
+      "blob": "0965189696023d256e8e357cb774126c25756de0",
+      "sha256": "2a3dc9487b669897cde3d836577713a1865a08ca2252d4720e66888ea5b56788"
+    },
+    {
+      "path": "ml-service/training/train_evaluate_real_only.py",
+      "blob": "67b68b110a53091ce59df988a8f59e5cd759fe1f",
+      "sha256": "1873ce8cce5bc0b2afe4399feb2535c34777178dad5b41a90105eac95e176526"
+    },
+    {
+      "path": "ml-service/training/tune_real_rf_thresholds.py",
+      "blob": "553227510d49e626c14c87a77a543bb1240a06f5",
+      "sha256": "343ae01a197b4d22636b6f18d2ec028d28a31f21846b102e6d9474f67d62a44d"
+    },
+    {
+      "path": "ml-service/training/generate_sample_dataset.py",
+      "blob": "869621ea31e9eb32dc3c70bd07f95141a85c2277",
+      "sha256": "1936850d40c323af3fde6afa7370163461b1c28f0310a8deaf5d142c59838360"
+    },
+    {
+      "path": "ml-service/training/train_random_forest.py",
+      "blob": "99c76c93f186e7f9790692a809d5d8de8903678a",
+      "sha256": "d650d06103ca640886f560aba0880682471af979e192e181c2a48311b3d3fe02"
+    },
+    {
+      "path": "ml-service/app/ml/real_only_predictor.py",
+      "blob": "9f2ffb34c894b9fc426211b0d05c39cbb9e9d912",
+      "sha256": "07624a2278cbcc23d4bc02962fe0fec1685d5adb2e4142fd15b1b5002d6f3105"
+    },
+    {
+      "path": "ml-service/app/ml/ensemble.py",
+      "blob": "2ee2669878205c7ca46a6502812bb6cff404a14f",
+      "sha256": "2d60b20fdc2bf5897793586953294a5b1f6de310a688a93466bd9636b9ce74a0"
+    },
+    {
+      "path": "ml-service/app/main.py",
+      "blob": "93498a65551da3254d4186bacbec47cba4a23aee",
+      "sha256": "e4715ca1b5ed76a1865033dc946fbae2d6989dfbc10401d00aef21236367c66e"
+    },
+    {
+      "path": "ml-service/app/services/feature_normalizer.py",
+      "blob": "e2f20e8f855f38b9371f4525b6c85062b4bc579b",
+      "sha256": "627b3301238a0a766a5f4cafafa809aee930195d2e5b91965f14e45eb3d33721"
+    },
+    {
+      "path": "ml-service/app/services/detector.py",
+      "blob": "355a2167591f4e6472505cd3bbfb373f614bcd53",
+      "sha256": "e12772a21efc9afc9defc4ddd57b9c56cee0baa38c29e869fc0d64fd39e5c647"
+    },
+    {
+      "path": "ml-service/app/services/flow_reader.py",
+      "blob": "3cedcf8035fbacd7a5eb3121e27e79f82581411c",
+      "sha256": "1f2d1686db08d3e83ed8c087c5919b7ec474260af996a96b8161b5f672e31b09"
+    },
+    {
+      "path": "data/cicids2017/Monday-WorkingHours.pcap_ISCX.csv",
+      "blob": "d930fc97a851037c1535bd544af0ae7a9e9e5de7",
+      "sha256": "955b57eee27e0d3acc04693cee03de99cec3c1f0d8f3d49225967ec946d3e7c5"
+    },
+    {
+      "path": "capture-cpp/include/FlowAggregator.hpp",
+      "blob": "282aa1151ebba2e6362e1be09a9e486517e21a04",
+      "sha256": "5e20a7b7a0ba59915bbb9f8e3fd9b8e7b1bb139ba132085887c72c86ceaaa5bf"
+    },
+    {
+      "path": "capture-cpp/include/FeatureEmitter.hpp",
+      "blob": "b6d55910a597a742a4717ef9b8be69f1f85c60cc",
+      "sha256": "fa3c22e59d2ae58f2b044dc8b90414c0eb44f682cebf7b29832dd3bde4ae10a5"
+    },
+    {
+      "path": "capture-cpp/include/JsonSerializer.hpp",
+      "blob": "7e9dce62caf437cb34f6efaccb6fe1416d8490da",
+      "sha256": "1649b2c77c3f8693881bde7ef79cc1128f8119c26451b53515e2c60f5e4d0c1b"
+    },
+    {
+      "path": "capture-cpp/src/FeatureEmitter.cpp",
+      "blob": "8a8e6e18bdf5e1c658f9535dbfb23dee91d98e4a",
+      "sha256": "6b85704853084aa16b32e1697c4036f8db7b1626ec050d1eccc7f521cbcf90fb"
+    },
+    {
+      "path": "ml-service/prepare_cicids_data.py",
+      "blob": "08afb221b4fd7b8c15b8d384a1a4a994821ad0c7",
+      "sha256": "843d06e5daf39053f8fb122901d010b45f1c8c1c3bfc42b0f2b8687654765a7f"
+    },
+    {
+      "path": "ml-service/app/routes/real_analysis.py",
+      "blob": "6cce83d5fec1c2c0bfeed86387ce9e83b6752e68",
+      "sha256": "c45de8c45798717d43e873a43843eff35e481d4019c3a3036815baf50026f938"
+    },
+    {
+      "path": "ml-service/app/models/real_only/rf_operational_thresholds.json",
+      "blob": "bdf40a9d64ceca24ac3490950d2cd2720fd6d5ac",
+      "sha256": "013b7b98acb743853c31d86daf5082d4767f5abcc28a2be777fde96bd22dd52a"
+    }
+  ],
+  "cic": [
+    {
+      "path": "src/main/java/cic/cs/unb/ca/jnetpcap/BasicFlow.java",
+      "blob": "d8f05dee68663a7991b5f670fa9fca30abea257f",
+      "sha256": "408feaefe77ef323c4279e68fbec30763cd9fc630aa75310ed1cf63e0cac0752"
+    },
+    {
+      "path": "src/main/java/cic/cs/unb/ca/jnetpcap/BasicPacketInfo.java",
+      "blob": "fdc4eadfb5fcf82c4f693d286f34d7071e727b50",
+      "sha256": "7a5c07d4d8f802a0de590d823bba38e4583c91faea9085202a58b1e373805a42"
+    },
+    {
+      "path": "src/main/java/cic/cs/unb/ca/jnetpcap/FlowFeature.java",
+      "blob": "35a8849b5e2ca7b06da83c5301a3a21b395d8350",
+      "sha256": "fadddf4ff18de8507b7dbf8f1c9a51df8d249cc3dd92b041d12d0d9115d59f8c"
+    },
+    {
+      "path": "src/main/java/cic/cs/unb/ca/jnetpcap/FlowGenerator.java",
+      "blob": "6f5469755d410c8ce3e4b4985db4574b44dfd493",
+      "sha256": "c66cb2d4fd97b8f3d0dac74e116e0cf12fe7de99508350222b474d876237e05e"
+    },
+    {
+      "path": "src/main/java/cic/cs/unb/ca/jnetpcap/PacketReader.java",
+      "blob": "f03284305d8d4d9af566386a5f39c9f7fb24bf5d",
+      "sha256": "af2c08f298fef4fde099b8f2d833cf63ddc9ff88e46a82a4dee27481b6f6e2f3"
+    }
+  ],
+  "legacy": [
+    {
+      "path": "src/main/java/cic/cs/unb/ca/jnetpcap/BasicFlow.java",
+      "blob": "1c4339f0ebd7ec1e86ae7090221457f696752e9e",
+      "sha256": "7519720889fe4f5de53b70c38efcd8f8b403a0b2cd6e743bce1648e4a46b31a9"
+    },
+    {
+      "path": "src/main/java/cic/cs/unb/ca/jnetpcap/FlowGenerator.java",
+      "blob": "a55abf244375ce355456f3f2b5a448276d9cef50",
+      "sha256": "a9a8cfc252f6ca66e2698b28d801ba0370c41ea79fad1258156109248713db9b"
+    },
+    {
+      "path": "src/main/java/cic/cs/unb/ca/jnetpcap/PacketReader.java",
+      "blob": "3efc852ab63be50cd6b2e357c2afc6f8bc59f4c0",
+      "sha256": "9fa2cfb3f849fb191be13e4d41b5e1bebb8b7e0a04cf0f9b229b02cd187cce6c"
+    }
+  ]
+}

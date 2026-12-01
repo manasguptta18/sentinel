@@ -1,3 +1,9 @@
+# Current priority: technically sound live ML classification
+
+The user has reprioritized live detection. This checkpoint is research only: assess FlowGuard and CICIDS2017 prepared CSV compatibility, preserving the verified UNSW model/native pipeline, dashboard and prior evidence. No immediate feature/model changes are authorized. See [compatibility report and gated implementation path](research/cicids-live/REPORT.md). Current one-second flow windows, IP-byte accounting and all-packet flags cannot be silently substituted for legacy CIC rows. A separate bounded completed-flow profile is proposed only after producer and real paired-row evidence. Previous specification versions below remain historical records.
+
+---
+
 # Current scope: offline dashboard
 
 The live experimental extension is concluded. This separate dashboard branch presents the frozen UNSW 179-node tree at threshold 0.6 through actual C++ inference. All 27 original fields are supplied offline, with validation examples, transparent timings and historical evidence. No live detection, training or final-test reuse is authorized. See [dashboard report](dashboard/REPORT.md) and [run instructions](../dashboard/README.md). The earlier specification below is preserved as history.

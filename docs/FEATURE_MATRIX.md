@@ -106,3 +106,8 @@
 ## 1 December 2026 — offline dashboard
 
 Offline prediction dashboard: implemented and cloud-tested. All 27 original UNSW inputs; 32 selected encoded features through unchanged native preprocessing. Responsive form/evidence/guide, example loading, native class/probability/timing. No live extraction compatibility claim. Server/browser memory is additional to historical native RSS. See dashboard/REPORT.md.
+
+
+## 1 December 2026 — CICIDS2017 live compatibility audit
+
+CICIDS2017 live input compatibility: research assessed, not implemented or certified. Thirty feature/family comparison rows; zero demonstrated release-row matches. Packet/count/time primitives reusable, but session membership, payload lengths and direction need a separately validated profile. Legacy flags/global size statistics excluded from first candidates. IPv4 baseline conditional; IPv6 parser support does not imply IPv6 model evidence. Existing UNSW/dashboard/capture behavior unchanged. See research/cicids-live/feature-compatibility.csv and REPORT.md.

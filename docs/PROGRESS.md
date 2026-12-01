@@ -307,3 +307,8 @@ Continue d9ba8fb;resume preserved work after usage-limit interruption. User-repo
 ## 1 December 2026 — offline dashboard
 
 Offline dashboard completed on `dashboard/offline-demo`: actual frozen C++ predictor, 27 validated fields, two permitted validation examples and historical evidence. 21 backend/API and 7 real-browser tests pass; Release and ASan/UBSan match all 2,048 validation records. Preserved regressions pass 14/14 libpcap on, 14/14 off and 1/1 inference. No new training, consumed-test access or live work. Laptop run remains an operator check. See dashboard/REPORT.md.
+
+
+## 1 December 2026 — CICIDS2017 live compatibility audit
+
+Completed documentation-only FlowGuard/CICIDS2017 audit on research/cicids-live-compatibility. Pinned45 upstream source/text blobs; audited an accessible20,000-row derived training-only table; seven bounded synthetic source checks passed. Found ordered-direction vs bidirectional grouping, frame/IP/payload byte mismatch, legacy first-packet flags, different flow lifetimes and inconsistent preprocessing. No end-to-end CIC release-row parity; six provisional cheap measurements require a paired-recording gate. Regressions:14/14 libpcap on,14/14 off,1/1 native and21/21 dashboard API. No implementation/training/live activity. See research/cicids-live/REPORT.md.

@@ -1,0 +1,71 @@
+{
+  "scope": "FlowGuard derived training CSV only;not original full CIC release or held-out evaluation",
+  "rows": 20000,
+  "columns": [
+    "duration_seconds",
+    "packet_count",
+    "total_bytes",
+    "bytes_per_sec",
+    "packets_per_sec",
+    "syn_count",
+    "ack_count",
+    "fin_count",
+    "rst_count",
+    "syn_ack_ratio",
+    "rst_ratio",
+    "attack_type",
+    "Label"
+  ],
+  "labels": {
+    "0": 10000,
+    "1": 10000
+  },
+  "attack_families": {
+    "DoS Hulk": 8692,
+    "BENIGN": 10000,
+    "FTP-Patator": 299,
+    "SSH-Patator": 222,
+    "DoS GoldenEye": 366,
+    "DoS Slowhttptest": 220,
+    "DoS slowloris": 200,
+    "Heartbleed": 1
+  },
+  "flag_stats": {
+    "syn_count": {
+      "min": 0,
+      "max": 1,
+      "nonzero": 868,
+      "greater_than_one": 0
+    },
+    "ack_count": {
+      "min": 0,
+      "max": 1,
+      "nonzero": 9350,
+      "greater_than_one": 0
+    },
+    "fin_count": {
+      "min": 0,
+      "max": 1,
+      "nonzero": 2402,
+      "greater_than_one": 0
+    },
+    "rst_count": {
+      "min": 0,
+      "max": 1,
+      "nonzero": 3,
+      "greater_than_one": 0
+    }
+  },
+  "unique_numeric_vectors": 16221,
+  "duplicate_extra_rows": 3779,
+  "conflicting_vector_groups": 116,
+  "rows_in_conflicting_groups": 2510,
+  "nonfinite": {},
+  "negative": {},
+  "zero_duration_rows": 0,
+  "rate_max_relative_residual_with_unit_floor": {
+    "bytes": 0.004651162790697674,
+    "packets": 1.3334012165374796e-7
+  },
+  "source_blob": "b8056db4caaafde352f09c2bfa92f7c50372bdc6"
+}

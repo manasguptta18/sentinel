@@ -1,3 +1,13 @@
+# SENTINEL — live ML compatibility research
+
+Current branch: **research/cicids-live-compatibility**. We are investigating a simple live classifier using available CICIDS2017 prepared data. The [FlowGuard/CICIDS2017 compatibility report](docs/research/cicids-live/REPORT.md) identifies direction, byte-layer, legacy TCP-flag, flow-lifetime and rate/preprocessing mismatches. **The CSVs cannot yet be connected correctly to the existing engine.** A small paired packet/CSV compatibility checkpoint is required before implementation or training.
+
+This branch changes research documents only. The completed UNSW model, optimized C++ inference and [offline dashboard](dashboard/README.md) remain preserved and usable. Six cheap direction-independent measurements are proposed for verification, not fixed as a final schema. No live detector, new features or model training was implemented. All earlier reports/results remain below and on their original branches.
+
+---
+
+## Preserved dashboard and project history
+
 # SENTINEL — offline classification dashboard
 
 The experimental live-detection extension is concluded. Current branch: **dashboard/offline-demo**, a college demonstration of the frozen 179-node UNSW-NB15 Decision Tree and optimized C++ inference pipeline.

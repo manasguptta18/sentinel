@@ -191,3 +191,8 @@ The user changes strategy to ML first/C++ later. Freeze engine source/build/test
 ## 1 December 2026 — offline dashboard
 
 Use a loopback-only Python standard-library HTTP server, vanilla frontend and thin timed C++ adapter including the unchanged original headers. Keep threshold 0.6 and both probabilities intact. Start one bounded process per request for simplicity; disclose startup overhead separately. Bundle only two curated validation examples, pin historical aggregate sources and reject nonfinite/missing inputs. Close the live-IDS extension; preserve all original evidence. No Flask, JS framework, Python ML model, database or live capture. See dashboard/REPORT.md.
+
+
+## 1 December 2026 — CICIDS2017 live compatibility audit
+
+Reprioritize live ML research while preserving completed UNSW/dashboard work. Do not adopt FlowGuard11 or SENTINEL28 by name. Prefer passive libpcap, checked decoder, bounded bidirectional completed-flow profile and one small classifier after compatibility proof. Six provisional direction-independent measurements; no final feature/model selection. Do not replicate XDP lifetime packet dropping or train on legacy flag columns as real counts. Original/corrected CSV producer and flow segmentation must match; no epsilon/rate/single-window substitutions. Next gate is bounded existing-CIC CSV/producers/paired-row verification, not model training or renewed dataset hunting. See research/cicids-live/REPORT.md.

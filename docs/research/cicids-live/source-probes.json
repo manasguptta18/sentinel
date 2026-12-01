@@ -1,0 +1,88 @@
+{
+  "scope": "bounded synthetic source checks;no capture,training or model deserialization",
+  "flowguard_actual_aggregator_handshake": [
+    {
+      "src_ip": "10.0.0.1",
+      "dst_ip": "10.0.0.2",
+      "src_port": 443,
+      "dst_port": 40000,
+      "protocol": "TCP",
+      "packet_count": 1,
+      "total_bytes": 74,
+      "duration_seconds": 0,
+      "syn_count": 1,
+      "ack_count": 1,
+      "fin_count": 0,
+      "rst_count": 0
+    },
+    {
+      "src_ip": "10.0.0.2",
+      "dst_ip": "10.0.0.1",
+      "src_port": 40000,
+      "dst_port": 443,
+      "protocol": "TCP",
+      "packet_count": 2,
+      "total_bytes": 128,
+      "duration_seconds": 0.002,
+      "syn_count": 1,
+      "ack_count": 1,
+      "fin_count": 0,
+      "rst_count": 0
+    }
+  ],
+  "expected_same_packets": {
+    "bidirectional_packets": 3,
+    "duration_s": 0.002,
+    "ethernet_frame_bytes": 202,
+    "ipv4_total_bytes": 160,
+    "transport_payload_bytes": 0,
+    "all_packet_syn": 2,
+    "all_packet_ack": 2,
+    "legacy_first_packet_syn": 1,
+    "legacy_first_packet_ack": 0
+  },
+  "normalization_counterexample": {
+    "input": {
+      "duration_seconds": 5e-05,
+      "packet_count": 3,
+      "total_bytes": 100,
+      "syn_count": 2,
+      "ack_count": 2,
+      "fin_count": 0,
+      "rst_count": 1
+    },
+    "real_predictor_raw": {
+      "duration_seconds": 4.999999873689376e-05,
+      "packet_count": 3.0,
+      "total_bytes": 100.0,
+      "bytes_per_sec": 2000000.0,
+      "packets_per_sec": 60000.0,
+      "syn_count": 2.0,
+      "ack_count": 2.0,
+      "fin_count": 0.0,
+      "rst_count": 1.0,
+      "syn_ack_ratio": 0.6666666865348816,
+      "rst_ratio": 0.25
+    },
+    "normalizer_then_real_predictor": {
+      "duration_seconds": 9.999999747378752e-05,
+      "packet_count": 3.0,
+      "total_bytes": 100.0,
+      "bytes_per_sec": 1000000.0,
+      "packets_per_sec": 30000.0,
+      "syn_count": 2.0,
+      "ack_count": 2.0,
+      "fin_count": 0.0,
+      "rst_count": 1.0,
+      "syn_ack_ratio": 1.0,
+      "rst_ratio": 0.3333333432674408
+    }
+  },
+  "zero_duration_rate": {
+    "raw": 0.0,
+    "normalized": 1000000.0
+  },
+  "unknown_label_mapped_to_attack_by_upstream": 1,
+  "checks_passed": 7,
+  "note": "7 assertions/groups:ordered-direction split,packet counts,frame-byte sum,clamp/ratio mismatch,zero-duration mismatch,unknown-label mapping,successful original C++ compilation"
+}

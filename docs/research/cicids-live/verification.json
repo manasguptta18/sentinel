@@ -1,0 +1,61 @@
+{
+  "schema": "sentinel.cicids-live-compatibility-audit.v1",
+  "date": "2026-12-01",
+  "branch": "research/cicids-live-compatibility",
+  "remote_parent": "a1b0b2ee2f119d851d222a8c4b616f053980d3df",
+  "local_parent": "d4a06fe281475e16180888242df95acd39b04de3",
+  "base_tree": "ab8f4d0c32efe6e271f04b52d3165bfb650e7fe7",
+  "history_note": "Preserve distinct local/plugin parent histories and require identical final trees.",
+  "preservation": {
+    "prior_tracked_files": 340,
+    "byte_identical": 334,
+    "only_changed_existing_documents": [
+      "AGENTS.md",
+      "README.md",
+      "docs/DECISIONS.md",
+      "docs/FEATURE_MATRIX.md",
+      "docs/PROGRESS.md",
+      "docs/PROJECT_SPEC.md"
+    ],
+    "all_prior_code_models_dashboard_reports_and_benchmarks_unchanged": true,
+    "git_bundle_sha256": "a08f711101478561838e23024fb6fc59e98112df49cdd3326c6ae0bf3d5ce778"
+  },
+  "research_checks": {
+    "upstream_objects_blob_and_sha256_verified": 45,
+    "comparison_rows": 30,
+    "synthetic_source_check_groups": 7,
+    "training_only_csv_rows_audited": 20000,
+    "real_packet_to_CIC_CSV_parity_demonstrated": false,
+    "direct_live_CSV_deployment": "NO-GO",
+    "focused_compatibility_checkpoint": "GO conditional on producer and paired evidence"
+  },
+  "regressions": {
+    "libpcap_enabled": 14,
+    "libpcap_disabled": 14,
+    "native_inference": 1,
+    "dashboard_backend_api": 21,
+    "existing_builds_reused": true,
+    "capture_test_source_files_match_preserved_checkout": 23,
+    "dashboard_browser_not_rerun": "UI unchanged;previous results preserved"
+  },
+  "not_performed": [
+    "feature/capture/inference/dashboard implementation changes",
+    "training or model deserialization",
+    "consumed UNSW final-test access",
+    "FlowGuard final-test row acquisition",
+    "live capture or packet injection",
+    "VM/lab/kernel activity",
+    "broad dataset search or bulk data download"
+  ],
+  "file_sha256": {
+    "docs/research/cicids-live/REPORT.md": "4c67f1460371dcf03b5f680919b03d273d1764cdf28c3e190eb16c3d5055f3c0",
+    "docs/research/cicids-live/capture-off-tests.txt": "3b66b827c726b1f9889bfccf23b4ecb905fe92416b03aadd5f2d669e313d4d45",
+    "docs/research/cicids-live/capture-on-tests.txt": "89b50ca234b27dcfddbe26d7acfb7ab1da1e24adda3002e5033002f7df5c07b2",
+    "docs/research/cicids-live/dashboard-tests.txt": "65a03cc267eaff2cb0dcd1c35bacb32c161de0ed26172320e30456d960b738d7",
+    "docs/research/cicids-live/feature-compatibility.csv": "0ea900eb1485617ec4f4d1172e43fc5189132e23aacd1ac18bfb139169b49218",
+    "docs/research/cicids-live/inference-tests.txt": "1536ba32b3e1884fa0850f159b2e1deaa292176fabcea09d414b4f5cc4d81cf6",
+    "docs/research/cicids-live/source-manifest.json": "0833c3d4a01b726865649fbb32542b9a39af27f0f28cc3aa63a98b0dbf255550",
+    "docs/research/cicids-live/source-probes.json": "9bf8ca78eba16efee72a3622cfa0a9347a1753b7f7fce36a628ec8df7a2a77d6",
+    "docs/research/cicids-live/training-sample-audit.json": "f5230b4c939173778efed487f2e5f924b63eb5bc3ec56d501ca69e482990df25"
+  }
+}
