@@ -1,3 +1,9 @@
+# Latest compatibility gate: blocked, no detector changes
+
+The bounded follow-up to16223c1 obtained an original-style CICIDS2017 ML CSV prefix, not corresponding raw packets. Official registration HTML, legacy HTML redirects, corrected HTTP503 and TLS hostname failure prevented a paired check. Zero packet comparisons; NO-GO for training/deployment. See [packet verification attempt](research/cicids-live/PACKET_VERIFICATION.md) for actual table arithmetic, exclusions and required access/evidence. Preserve all completed UNSW/dashboard/capture work. This checkpoint does not authorize training, synthetic substitution, dataset hunting or feature implementation.
+
+---
+
 # Current priority: technically sound live ML classification
 
 The user has reprioritized live detection. This checkpoint is research only: assess FlowGuard and CICIDS2017 prepared CSV compatibility, preserving the verified UNSW model/native pipeline, dashboard and prior evidence. No immediate feature/model changes are authorized. See [compatibility report and gated implementation path](research/cicids-live/REPORT.md). Current one-second flow windows, IP-byte accounting and all-packet flags cannot be silently substituted for legacy CIC rows. A separate bounded completed-flow profile is proposed only after producer and real paired-row evidence. Previous specification versions below remain historical records.

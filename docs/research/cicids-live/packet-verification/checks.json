@@ -1,0 +1,19 @@
+{
+  "scope": "bounded research-helper checks,not packet feature parity",
+  "network_mocked_no_repeat_download": true,
+  "fetch_cases_passed": [
+    "success",
+    "no_range",
+    "wrong_range",
+    "wrong_bytes",
+    "existing_file_preserved"
+  ],
+  "csv_audit_checks_passed": [
+    "182complete_and216trailing_bytes",
+    "174finite_rate_cases",
+    "eight_exact_zero_span_exclusions",
+    "82_and114_size_field_discrepancies",
+    "zero_packet_parity_claims"
+  ],
+  "total_check_groups": 10
+}

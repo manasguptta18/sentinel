@@ -1,0 +1,34 @@
+Internal ctest changing into directory: /workspace/sentinel-revised/build-release-off
+Test project /workspace/sentinel-revised/build-release-off
+      Start  1: cli.default
+ 1/14 Test  #1: cli.default ......................   Passed    0.02 sec
+      Start  2: cli.version
+ 2/14 Test  #2: cli.version ......................   Passed    0.01 sec
+      Start  3: cli.help
+ 3/14 Test  #3: cli.help .........................   Passed    0.04 sec
+      Start  4: cli.invalid
+ 4/14 Test  #4: cli.invalid ......................   Passed    0.01 sec
+      Start  5: cli.extra
+ 5/14 Test  #5: cli.extra ........................   Passed    0.01 sec
+      Start  6: features.selective
+ 6/14 Test  #6: features.selective ...............   Passed    0.01 sec
+      Start  7: offline.core
+ 7/14 Test  #7: offline.core .....................   Passed    0.01 sec
+      Start  8: dataset.v2_pilot
+ 8/14 Test  #8: dataset.v2_pilot .................   Passed    0.19 sec
+      Start  9: dataset.collection
+ 9/14 Test  #9: dataset.collection ...............   Passed    0.27 sec
+      Start 10: offline.integration
+10/14 Test #10: offline.integration ..............   Passed    0.13 sec
+      Start 11: offline.acceptance
+11/14 Test #11: offline.acceptance ...............   Passed    0.01 sec
+      Start 12: offline.acceptance.integration
+12/14 Test #12: offline.acceptance.integration ...   Passed    0.07 sec
+      Start 13: inspection.contracts
+13/14 Test #13: inspection.contracts .............   Passed    0.24 sec
+      Start 14: features.adapters
+14/14 Test #14: features.adapters ................   Passed    0.29 sec
+
+100% tests passed, 0 tests failed out of 14
+
+Total Test time (real) =   1.33 sec

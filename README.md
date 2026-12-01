@@ -1,6 +1,8 @@
 # SENTINEL — live ML compatibility research
 
-Current branch: **research/cicids-live-compatibility**. We are investigating a simple live classifier using available CICIDS2017 prepared data. The [FlowGuard/CICIDS2017 compatibility report](docs/research/cicids-live/REPORT.md) identifies direction, byte-layer, legacy TCP-flag, flow-lifetime and rate/preprocessing mismatches. **The CSVs cannot yet be connected correctly to the existing engine.** A small paired packet/CSV compatibility checkpoint is required before implementation or training.
+Current branch: **research/cicids-live-compatibility**. Latest [bounded packet/CSV attempt](docs/research/cicids-live/PACKET_VERIFICATION.md): obtained182 complete mirrored CSV rows with only64KiB, but no corresponding original PCAP. **NO-GO for training/live compatibility: zero packet pairs verified.** CSV arithmetic reconciles rates/IAT but reveals82 global-mean and114 average-size discrepancies; eight rows have infinite rates. These are table checks, not packet replay results.
+
+Previous source-audit checkpoint: We are investigating a simple live classifier using available CICIDS2017 prepared data. The [FlowGuard/CICIDS2017 compatibility report](docs/research/cicids-live/REPORT.md) identifies direction, byte-layer, legacy TCP-flag, flow-lifetime and rate/preprocessing mismatches. **The CSVs cannot yet be connected correctly to the existing engine.** A small paired packet/CSV compatibility checkpoint is required before implementation or training.
 
 This branch changes research documents only. The completed UNSW model, optimized C++ inference and [offline dashboard](dashboard/README.md) remain preserved and usable. Six cheap direction-independent measurements are proposed for verification, not fixed as a final schema. No live detector, new features or model training was implemented. All earlier reports/results remain below and on their original branches.
 

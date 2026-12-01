@@ -1,0 +1,77 @@
+{
+  "schema": "sentinel.bounded-cicids-packet-csv-attempt.v1",
+  "date": "2026-12-01",
+  "branch": "research/cicids-live-compatibility",
+  "remote_parent": "16223c1089c31a35bb27cd125d8bb22cd9c6896b",
+  "local_parent": "071c5fa58e55f91fa18cf918f3aae9794aaa937d",
+  "base_tree": "ad6dde8d0911d1a04d37ab405dab885ffcf32b09",
+  "preservation": {
+    "previous_tracked_files": 350,
+    "byte_identical": 344,
+    "only_changed_existing_documents": [
+      "AGENTS.md",
+      "README.md",
+      "docs/DECISIONS.md",
+      "docs/FEATURE_MATRIX.md",
+      "docs/PROGRESS.md",
+      "docs/PROJECT_SPEC.md"
+    ],
+    "all_model_engine_dashboard_previous_reports_and_results_unchanged": true,
+    "bundle_sha256": "a08f711101478561838e23024fb6fc59e98112df49cdd3326c6ae0bf3d5ce778"
+  },
+  "acquisition": {
+    "targeted_http_requests": 7,
+    "application_response_body_bytes_read": 143655,
+    "complete_packet_recordings_obtained": 0,
+    "prefix_bytes": 65536,
+    "prefix_sha256": "feb2fa5d957cc95775155cb0ad4edc42034825bcbd1914bd48b578868c835161",
+    "full_lfs_object_sha256_verified": false,
+    "registration_submitted": false,
+    "tls_verification_disabled": false,
+    "large_file_fallback": false
+  },
+  "evidence": {
+    "complete_csv_rows": 182,
+    "partial_trailing_bytes_excluded": 216,
+    "finite_positive_span_rows": 174,
+    "numeric_rate_excluded_rows": 8,
+    "packet_records_compared": 0,
+    "paired_matches": 0,
+    "all_csv_rows_excluded_from_packet_parity": 182,
+    "raw_prefix_committed": false,
+    "authentic_publisher_pair_verified": false
+  },
+  "checks": {
+    "research_helper_groups_passed": 10,
+    "final_cached_audit_replay_identical": true,
+    "capture_on_passed": 14,
+    "capture_off_passed": 14,
+    "inference_passed": 1,
+    "dashboard_api_passed": 21,
+    "no_new_browser_or_sanitizer_claim": true
+  },
+  "decision": "NO-GO for live-model training or extractor parity;packet/source-access evidence blocked",
+  "not_performed": [
+    "training",
+    "model loading",
+    "consumed-test access",
+    "new production feature logic",
+    "VM/lab/live capture/kernel changes",
+    "broad dataset hunt"
+  ],
+  "file_sha256": {
+    "docs/research/cicids-live/packet-verification/access.json": "a5e9bfb727ea5c872845cc1c66f45abc05ffdd49b5971153628f767ede850584",
+    "docs/research/cicids-live/packet-verification/audit_csv_prefix.py": "90c20d1ab2805c0d2e3e8728ebe5e98dad391d1fa41e9719b314a20e127422fe",
+    "docs/research/cicids-live/packet-verification/checks.json": "930b6e623118dfaa4c105401a9d46faa1f70bebb262d59ed31f24bf20862e2de",
+    "docs/research/cicids-live/packet-verification/csv-arithmetic.json": "2a2c88682cd09201f03e220e38d899b02b2d20dc88c0b99fdaee96234d773676",
+    "docs/research/cicids-live/packet-verification/dashboard-tests.txt": "b958a958007eef60912f4af5573c72db0490bc74ab91d52666cb772cb8840399",
+    "docs/research/cicids-live/packet-verification/extra-statistic-check.json": "97a8a8a49769e8a8767a3c72f671647c77930a6f783c734ae3939f4bfc45ee44",
+    "docs/research/cicids-live/packet-verification/fetch_csv_prefix.py": "13ee6086d066d0dd583baf0c8089479e528b57cbbc2124664aed3d961a1f6497",
+    "docs/research/cicids-live/packet-verification/inference-tests.txt": "e2fdc86fc2bcdad0bc11fdc743aeffd20682db6b28dc22605c2d4a51a178da5e",
+    "docs/research/cicids-live/packet-verification/off-tests.txt": "29a46c7f44b42c5e790e1d2e755b6320e8c09ef2ece1f8eedc0bfc01492ee9c2",
+    "docs/research/cicids-live/packet-verification/on-tests.txt": "5f3acdbd16375cdbc7cae5f29c634c13cfe15991eef35cc8c5b77c5977b5d1a4",
+    "docs/research/cicids-live/packet-verification/paired-access.json": "f2c28f3282eb71c6fb4fbd33740f2c8a27b38d65d285afecd8d24f27c4061004",
+    "docs/research/cicids-live/packet-verification/row-hashes.json": "ba68ea7bf959e8de44eb6b5555ecb520493fb33fa1613b280575ef77c13c6870",
+    "docs/research/cicids-live/PACKET_VERIFICATION.md": "b55205df9e156d2665b20477709f975bd14239a1f831a6f62efe0e951f2ace2d"
+  }
+}

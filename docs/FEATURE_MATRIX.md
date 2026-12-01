@@ -111,3 +111,8 @@ Offline prediction dashboard: implemented and cloud-tested. All 27 original UNSW
 ## 1 December 2026 — CICIDS2017 live compatibility audit
 
 CICIDS2017 live input compatibility: research assessed, not implemented or certified. Thirty feature/family comparison rows; zero demonstrated release-row matches. Packet/count/time primitives reusable, but session membership, payload lengths and direction need a separately validated profile. Legacy flags/global size statistics excluded from first candidates. IPv4 baseline conditional; IPv6 parser support does not imply IPv6 model evidence. Existing UNSW/dashboard/capture behavior unchanged. See research/cicids-live/feature-compatibility.csv and REPORT.md.
+
+
+## 1 December 2026 — bounded packet/CSV attempt
+
+CSV-only evidence strengthened for duration/count/payload-based rates,IAT anddirectional extrema; no packet-level equivalence established. Explicit S/N mean and rates are additional cheap candidates, not admitted training inputs. Original globalmean/average fields cannot be substituted. All182 sampled rows excluded from packet-compatibility acceptance;8 additionally fail finite-rate contract. IPv6,attack coverage,producerbuild andcompleted-flow membership remain unverified. See research/cicids-live/PACKET_VERIFICATION.md.

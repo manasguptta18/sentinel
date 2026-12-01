@@ -1,0 +1,44 @@
+[
+  {
+    "name": "monday-csv",
+    "url": "https://media.githubusercontent.com/media/puneetdixit200/flowguard/cb6523d1f104f0272b7995e7bc25ff13b4f7b29c/data/cicids2017/Monday-WorkingHours.pcap_ISCX.csv",
+    "requested_range": "bytes=0-65535",
+    "read_cap_bytes": 65536,
+    "status": 206,
+    "final_url": "https://media.githubusercontent.com/media/puneetdixit200/flowguard/cb6523d1f104f0272b7995e7bc25ff13b4f7b29c/data/cicids2017/Monday-WorkingHours.pcap_ISCX.csv",
+    "content_type": "text/plain",
+    "content_length": "65536",
+    "content_range": "bytes 0-65535/176927918",
+    "bytes_read": 65536,
+    "sha256": "feb2fa5d957cc95775155cb0ad4edc42034825bcbd1914bd48b578868c835161",
+    "magic_hex": "2044657374696e6174696f6e20506f72742c20466c6f7720"
+  },
+  {
+    "name": "monday-pcap-legacy",
+    "url": "http://205.174.165.80/CICDataset/CIC-IDS-2017/Dataset/CIC-IDS-2017/PCAPs/Monday-WorkingHours.pcap",
+    "requested_range": "bytes=0-1023",
+    "read_cap_bytes": 1024,
+    "status": 206,
+    "final_url": "https://www.unb.ca/cic/datasets/index.html",
+    "content_type": "text/html; charset=UTF-8",
+    "content_length": "1024",
+    "content_range": "bytes 0-1023/98436",
+    "bytes_read": 1024,
+    "sha256": "a51fcdcd11b6822532a2b654b1fb3419df715d504d12ebcdcb96844ed5b4fda0",
+    "magic_hex": "3c21444f43545950452068746d6c3e0a3c68746d6c20786d"
+  },
+  {
+    "name": "monday-pcap-domain",
+    "url": "https://cicresearch.ca/CICDataset/CIC-IDS-2017/Dataset/CIC-IDS-2017/PCAPs/Monday-WorkingHours.pcap",
+    "requested_range": "bytes=0-1023",
+    "read_cap_bytes": 1024,
+    "status": 206,
+    "final_url": "https://www.unb.ca/cic/datasets/index.html",
+    "content_type": "text/html; charset=UTF-8",
+    "content_length": "1024",
+    "content_range": "bytes 0-1023/98436",
+    "bytes_read": 1024,
+    "sha256": "a51fcdcd11b6822532a2b654b1fb3419df715d504d12ebcdcb96844ed5b4fda0",
+    "magic_hex": "3c21444f43545950452068746d6c3e0a3c68746d6c20786d"
+  }
+]

@@ -312,3 +312,8 @@ Offline dashboard completed on `dashboard/offline-demo`: actual frozen C++ predi
 ## 1 December 2026 — CICIDS2017 live compatibility audit
 
 Completed documentation-only FlowGuard/CICIDS2017 audit on research/cicids-live-compatibility. Pinned45 upstream source/text blobs; audited an accessible20,000-row derived training-only table; seven bounded synthetic source checks passed. Found ordered-direction vs bidirectional grouping, frame/IP/payload byte mismatch, legacy first-packet flags, different flow lifetimes and inconsistent preprocessing. No end-to-end CIC release-row parity; six provisional cheap measurements require a paired-recording gate. Regressions:14/14 libpcap on,14/14 off,1/1 native and21/21 dashboard API. No implementation/training/live activity. See research/cicids-live/REPORT.md.
+
+
+## 1 December 2026 — bounded packet/CSV attempt
+
+Bounded packet-to-CSV attempt:182 complete benign rows in a64KiB pinned Monday mirror prefix;216 trailing partial bytes excluded.174 finite-rate rows match bytes/s and packets/s arithmetic;182 IAT/min/max table checks match.82 published global means and114 average sizes differ fromS/N. Eight zero-span Infinity rows excluded from rates. No correspondingPCAP:0 packet comparisons and0 paired matches. Decision NO-GO for live training/deployment. Ten research-helper check groups pass; preserved tests14/14 on,14/14 off,1/1 inference,21/21 dashboard API. See research/cicids-live/PACKET_VERIFICATION.md.

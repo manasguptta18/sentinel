@@ -1,0 +1,38 @@
+{
+  "scope": "CSV-only extra-sample consistency;not packet proof",
+  "matches": 182,
+  "compared": 182,
+  "formula": "Average Packet Size = Packet Length Mean*(N+1)/N",
+  "examples": [
+    {
+      "row": 1,
+      "N": 2.0,
+      "S": 12.0,
+      "published_global_mean": 6.0,
+      "published_average_size": 9.0,
+      "true_payload_mean": 6.0,
+      "extra_sample_value_inferred_from_global_mean": 6.0,
+      "caveat": "inferred table quantity,not an independently observed first packet"
+    },
+    {
+      "row": 9,
+      "N": 11.0,
+      "S": 898.0,
+      "published_global_mean": 74.8333333333,
+      "published_average_size": 81.6363636364,
+      "true_payload_mean": 81.63636363636364,
+      "extra_sample_value_inferred_from_global_mean": -3.999502951046452e-10,
+      "caveat": "inferred table quantity,not an independently observed first packet"
+    },
+    {
+      "row": 56,
+      "N": 2.0,
+      "S": 7.0,
+      "published_global_mean": 4.6666666667,
+      "published_average_size": 7.0,
+      "true_payload_mean": 3.5,
+      "extra_sample_value_inferred_from_global_mean": 7.000000000100002,
+      "caveat": "inferred table quantity,not an independently observed first packet"
+    }
+  ]
+}

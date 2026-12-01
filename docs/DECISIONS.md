@@ -196,3 +196,8 @@ Use a loopback-only Python standard-library HTTP server, vanilla frontend and th
 ## 1 December 2026 — CICIDS2017 live compatibility audit
 
 Reprioritize live ML research while preserving completed UNSW/dashboard work. Do not adopt FlowGuard11 or SENTINEL28 by name. Prefer passive libpcap, checked decoder, bounded bidirectional completed-flow profile and one small classifier after compatibility proof. Six provisional direction-independent measurements; no final feature/model selection. Do not replicate XDP lifetime packet dropping or train on legacy flag columns as real counts. Original/corrected CSV producer and flow segmentation must match; no epsilon/rate/single-window substitutions. Next gate is bounded existing-CIC CSV/producers/paired-row verification, not model training or renewed dataset hunting. See research/cicids-live/REPORT.md.
+
+
+## 1 December 2026 — bounded packet/CSV attempt
+
+Stop bounded acquisition after seven targeted source requests and143655 body bytes;do not treatHTML206 asPCAP,disableTLSverification,submit personalregistration or substitute unrelatedsamples. Preserve all prior data/model evidence. No-GO because originalcorrespondingpackets andidentity-richlabelledrows plusproducerbuildremainmissing. CSV arithmeticcorrections are not extractionparity. Publish actualnumbers/exclusions and reproducible64KiB audit;requirepaired complete-flow witnessesbefore training or engine changes.
