@@ -201,3 +201,8 @@ Reprioritize live ML research while preserving completed UNSW/dashboard work. Do
 ## 1 December 2026 — bounded packet/CSV attempt
 
 Stop bounded acquisition after seven targeted source requests and143655 body bytes;do not treatHTML206 asPCAP,disableTLSverification,submit personalregistration or substitute unrelatedsamples. Preserve all prior data/model evidence. No-GO because originalcorrespondingpackets andidentity-richlabelledrows plusproducerbuildremainmissing. CSV arithmeticcorrections are not extractionparity. Publish actualnumbers/exclusions and reproducible64KiB audit;requirepaired complete-flow witnessesbefore training or engine changes.
+
+
+## 2 December 2026 — Hugging Face packet/CSV pilot
+
+Use originalstyle tuple-richCSV asprimarywitness;Parquetconversion/UTCclaim notassumedidentical. Freeze newninefeaturederivations fromexactcorestats;excludeconstantpayloadminimum andlegacybuggy/roundednativecolumns. SharedC++finalizer proposedforpreparedCSV andpacketpaths. PreservefirstFIN legacysegmentationexplicitly;changingTCPclosure needs regeneratedrows. Qualifytrainingadmissionwithpacketbackedevidence;do notrepairshuffledflagsusingPSHselection. GOonlyforseparatelyauthorizedboundedcompatibilityimplementation;no modeltrained. Retainallambiguous/open/unsupportedcounts andsourcepacketrecurrences. Mirrorsarecopies,notindependentgroups. Preserve UNSW/dashboard/history. See research/cicids-live/HF_PACKET_VERIFICATION.md.

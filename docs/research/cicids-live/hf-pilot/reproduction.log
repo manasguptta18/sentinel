@@ -1,0 +1,728 @@
+[
+  {
+    "name": "TrafficLabelling /",
+    "method": 0,
+    "crc32": 0,
+    "compressed_size": 0,
+    "uncompressed_size": 0,
+    "offset": 0
+  },
+  {
+    "name": "TrafficLabelling /Wednesday-workingHours.pcap_ISCX.csv",
+    "method": 8,
+    "crc32": 428905871,
+    "compressed_size": 68978549,
+    "uncompressed_size": 285642925,
+    "offset": 76
+  },
+  {
+    "name": "TrafficLabelling /Tuesday-WorkingHours.pcap_ISCX.csv",
+    "method": 8,
+    "crc32": 3668704229,
+    "compressed_size": 46075117,
+    "uncompressed_size": 174696560,
+    "offset": 68978737
+  },
+  {
+    "name": "TrafficLabelling /Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+    "method": 8,
+    "crc32": 211376417,
+    "compressed_size": 17316012,
+    "uncompressed_size": 92030223,
+    "offset": 115053964
+  },
+  {
+    "name": "TrafficLabelling /Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+    "method": 8,
+    "crc32": 2152440150,
+    "compressed_size": 23809665,
+    "uncompressed_size": 108723183,
+    "offset": 132370106
+  },
+  {
+    "name": "TrafficLabelling /Monday-WorkingHours.pcap_ISCX.csv",
+    "method": 8,
+    "crc32": 4204533040,
+    "compressed_size": 71569690,
+    "uncompressed_size": 268649908,
+    "offset": 156179906
+  },
+  {
+    "name": "TrafficLabelling /Friday-WorkingHours-Morning.pcap_ISCX.csv",
+    "method": 8,
+    "crc32": 1118272079,
+    "compressed_size": 19194378,
+    "uncompressed_size": 75386737,
+    "offset": 227749705
+  },
+  {
+    "name": "TrafficLabelling /Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+    "method": 8,
+    "crc32": 109966346,
+    "compressed_size": 20198898,
+    "uncompressed_size": 96101069,
+    "offset": 246944200
+  },
+  {
+    "name": "TrafficLabelling /Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+    "method": 8,
+    "crc32": 1540943679,
+    "compressed_size": 16731967,
+    "uncompressed_size": 101874777,
+    "offset": 267143222
+  }
+]
+{
+  "types": {
+    "168627466": 1,
+    "1": 1,
+    "6": 16694
+  },
+  "interfaces": [
+    {
+      "link": 1,
+      "snaplen": 262144,
+      "options_hex": ""
+    }
+  ],
+  "first": [
+    {
+      "offset": 92,
+      "timestamp": 1499169212.364079,
+      "utc": "2017-07-04T11:53:32.364079+00:00",
+      "caplen": 457,
+      "wirelen": 457
+    },
+    {
+      "offset": 584,
+      "timestamp": 1499169214.788169,
+      "utc": "2017-07-04T11:53:34.788169+00:00",
+      "caplen": 165,
+      "wirelen": 165
+    }
+  ],
+  "last": {
+    "offset": 4192832,
+    "timestamp": 1499169491.708516,
+    "utc": "2017-07-04T11:58:11.708516+00:00",
+    "caplen": 60,
+    "wirelen": 60
+  },
+  "complete_bytes": 4192924,
+  "partial_bytes": 1380
+}
+Reusing verified completed Tuesday-labels.csv
+benign-oriented CSV rows 445909 labels {'BENIGN': 432074, 'FTP-Patator': 7938, 'SSH-Patator': 5897} widthbad 0
+{
+  "tag": "benign-oriented",
+  "source_range_start": 0,
+  "source_range_bytes": 4194304,
+  "diagnostics": {
+    "counters": {
+      "records": 16694,
+      "capture_truncated": 0,
+      "excluded_ether_0x1bb": 184,
+      "excluded_ether_0x86dd": 2215,
+      "decoded": 13586,
+      "excluded_ether_0x1bc": 65,
+      "first_fin_closed": 210,
+      "closed_packets": 3178,
+      "excluded_ether_0x806": 542,
+      "active_timeout": 8,
+      "active_timeout_packets": 164,
+      "fragment": 44,
+      "excluded_transport_1": 27,
+      "excluded_transport_2": 23,
+      "excluded_ether_0x88cc": 8
+    },
+    "first_us": 1499169212364079,
+    "last_us": 1499169491708516,
+    "open_flows_excluded": 1079,
+    "open_packets_excluded": 10244
+  },
+  "first_fin_flows": 210,
+  "eligible_syn_started_interior": 156,
+  "unique_tuple_time_joined": 37,
+  "label_counts": {
+    "BENIGN": 37
+  },
+  "aggregate_features": {
+    "Flow Duration": {
+      "compared": 37,
+      "matches": 37,
+      "printed_precision_compatible": 37
+    },
+    "Total Fwd Packets": {
+      "compared": 37,
+      "matches": 37,
+      "printed_precision_compatible": 37
+    },
+    "Total Backward Packets": {
+      "compared": 37,
+      "matches": 37,
+      "printed_precision_compatible": 37
+    },
+    "Total Length of Fwd Packets": {
+      "compared": 37,
+      "matches": 37,
+      "printed_precision_compatible": 37
+    },
+    "Total Length of Bwd Packets": {
+      "compared": 37,
+      "matches": 37,
+      "printed_precision_compatible": 37
+    },
+    "Min Packet Length": {
+      "compared": 37,
+      "matches": 37,
+      "printed_precision_compatible": 37
+    },
+    "Max Packet Length": {
+      "compared": 37,
+      "matches": 37,
+      "printed_precision_compatible": 37
+    },
+    "Flow IAT Mean": {
+      "compared": 37,
+      "matches": 34,
+      "printed_precision_compatible": 37
+    },
+    "Flow IAT Min": {
+      "compared": 37,
+      "matches": 37,
+      "printed_precision_compatible": 37
+    },
+    "Flow IAT Max": {
+      "compared": 37,
+      "matches": 29,
+      "printed_precision_compatible": 37
+    },
+    "Flow IAT Std": {
+      "compared": 37,
+      "matches": 32,
+      "printed_precision_compatible": 37
+    },
+    "Flow Bytes/s": {
+      "compared": 37,
+      "matches": 36,
+      "printed_precision_compatible": 37
+    },
+    "Flow Packets/s": {
+      "compared": 37,
+      "matches": 37,
+      "printed_precision_compatible": 37
+    },
+    "Fwd Packet Length Min": {
+      "compared": 37,
+      "matches": 37,
+      "printed_precision_compatible": 37
+    },
+    "Fwd Packet Length Max": {
+      "compared": 37,
+      "matches": 37,
+      "printed_precision_compatible": 37
+    },
+    "Fwd Packet Length Mean": {
+      "compared": 37,
+      "matches": 37,
+      "printed_precision_compatible": 37
+    },
+    "Fwd Packet Length Std": {
+      "compared": 37,
+      "matches": 37,
+      "printed_precision_compatible": 37
+    },
+    "Fwd Header Length": {
+      "compared": 37,
+      "matches": 37,
+      "printed_precision_compatible": 37
+    },
+    "Bwd Packet Length Min": {
+      "compared": 37,
+      "matches": 37,
+      "printed_precision_compatible": 37
+    },
+    "Bwd Packet Length Max": {
+      "compared": 37,
+      "matches": 37,
+      "printed_precision_compatible": 37
+    },
+    "Bwd Packet Length Mean": {
+      "compared": 37,
+      "matches": 37,
+      "printed_precision_compatible": 37
+    },
+    "Bwd Packet Length Std": {
+      "compared": 37,
+      "matches": 37,
+      "printed_precision_compatible": 37
+    },
+    "Bwd Header Length": {
+      "compared": 37,
+      "matches": 37,
+      "printed_precision_compatible": 37
+    },
+    "Packet Length Mean": {
+      "compared": 37,
+      "matches": 37,
+      "printed_precision_compatible": 37
+    },
+    "Average Packet Size": {
+      "compared": 37,
+      "matches": 37,
+      "printed_precision_compatible": 37
+    },
+    "Packet Length Std": {
+      "compared": 37,
+      "matches": 37,
+      "printed_precision_compatible": 37
+    },
+    "Packet Length Variance": {
+      "compared": 37,
+      "matches": 37,
+      "printed_precision_compatible": 37
+    }
+  },
+  "timestamp_offset_seconds": 10800,
+  "timestamp_precision": "one minute",
+  "float_tolerance": {
+    "relative": 1e-06,
+    "absolute": 1e-07
+  }
+}
+ftp-labelled CSV rows 445909 labels {'BENIGN': 432074, 'FTP-Patator': 7938, 'SSH-Patator': 5897} widthbad 0
+{
+  "tag": "ftp-labelled",
+  "source_range_start": 8101491628,
+  "source_range_bytes": 8388608,
+  "diagnostics": {
+    "counters": {
+      "records": 12178,
+      "capture_truncated": 0,
+      "decoded": 11822,
+      "excluded_ether_0x806": 222,
+      "first_fin_closed": 254,
+      "closed_packets": 4101,
+      "excluded_ether_0x1bc": 12,
+      "excluded_ether_0x1bb": 18,
+      "excluded_ether_0x86dd": 104,
+      "active_timeout": 6,
+      "active_timeout_packets": 1623
+    },
+    "first_us": 1499174447736294,
+    "last_us": 1499174572360675,
+    "open_flows_excluded": 656,
+    "open_packets_excluded": 6098
+  },
+  "first_fin_flows": 254,
+  "eligible_syn_started_interior": 62,
+  "unique_tuple_time_joined": 33,
+  "label_counts": {
+    "BENIGN": 33
+  },
+  "aggregate_features": {
+    "Flow Duration": {
+      "compared": 33,
+      "matches": 33,
+      "printed_precision_compatible": 33
+    },
+    "Total Fwd Packets": {
+      "compared": 33,
+      "matches": 33,
+      "printed_precision_compatible": 33
+    },
+    "Total Backward Packets": {
+      "compared": 33,
+      "matches": 33,
+      "printed_precision_compatible": 33
+    },
+    "Total Length of Fwd Packets": {
+      "compared": 33,
+      "matches": 33,
+      "printed_precision_compatible": 33
+    },
+    "Total Length of Bwd Packets": {
+      "compared": 33,
+      "matches": 33,
+      "printed_precision_compatible": 33
+    },
+    "Min Packet Length": {
+      "compared": 33,
+      "matches": 33,
+      "printed_precision_compatible": 33
+    },
+    "Max Packet Length": {
+      "compared": 33,
+      "matches": 33,
+      "printed_precision_compatible": 33
+    },
+    "Flow IAT Mean": {
+      "compared": 33,
+      "matches": 33,
+      "printed_precision_compatible": 33
+    },
+    "Flow IAT Min": {
+      "compared": 33,
+      "matches": 33,
+      "printed_precision_compatible": 33
+    },
+    "Flow IAT Max": {
+      "compared": 33,
+      "matches": 30,
+      "printed_precision_compatible": 33
+    },
+    "Flow IAT Std": {
+      "compared": 33,
+      "matches": 32,
+      "printed_precision_compatible": 33
+    },
+    "Flow Bytes/s": {
+      "compared": 33,
+      "matches": 33,
+      "printed_precision_compatible": 33
+    },
+    "Flow Packets/s": {
+      "compared": 33,
+      "matches": 33,
+      "printed_precision_compatible": 33
+    },
+    "Fwd Packet Length Min": {
+      "compared": 33,
+      "matches": 33,
+      "printed_precision_compatible": 33
+    },
+    "Fwd Packet Length Max": {
+      "compared": 33,
+      "matches": 33,
+      "printed_precision_compatible": 33
+    },
+    "Fwd Packet Length Mean": {
+      "compared": 33,
+      "matches": 33,
+      "printed_precision_compatible": 33
+    },
+    "Fwd Packet Length Std": {
+      "compared": 33,
+      "matches": 33,
+      "printed_precision_compatible": 33
+    },
+    "Fwd Header Length": {
+      "compared": 33,
+      "matches": 33,
+      "printed_precision_compatible": 33
+    },
+    "Bwd Packet Length Min": {
+      "compared": 33,
+      "matches": 33,
+      "printed_precision_compatible": 33
+    },
+    "Bwd Packet Length Max": {
+      "compared": 33,
+      "matches": 33,
+      "printed_precision_compatible": 33
+    },
+    "Bwd Packet Length Mean": {
+      "compared": 33,
+      "matches": 33,
+      "printed_precision_compatible": 33
+    },
+    "Bwd Packet Length Std": {
+      "compared": 33,
+      "matches": 33,
+      "printed_precision_compatible": 33
+    },
+    "Bwd Header Length": {
+      "compared": 33,
+      "matches": 33,
+      "printed_precision_compatible": 33
+    },
+    "Packet Length Mean": {
+      "compared": 33,
+      "matches": 33,
+      "printed_precision_compatible": 33
+    },
+    "Average Packet Size": {
+      "compared": 33,
+      "matches": 33,
+      "printed_precision_compatible": 33
+    },
+    "Packet Length Std": {
+      "compared": 33,
+      "matches": 33,
+      "printed_precision_compatible": 33
+    },
+    "Packet Length Variance": {
+      "compared": 33,
+      "matches": 33,
+      "printed_precision_compatible": 33
+    }
+  },
+  "timestamp_offset_seconds": 10800,
+  "timestamp_precision": "one minute",
+  "float_tolerance": {
+    "relative": 1e-06,
+    "absolute": 1e-07
+  }
+}
+ftp-midpoint CSV rows 445909 labels {'BENIGN': 432074, 'FTP-Patator': 7938, 'SSH-Patator': 5897} widthbad 0
+Matched 125 {'BENIGN': 115, 'FTP-Patator': 10} packet_records 3856 shortidenticalrecurrences 250
+Artifacts [('verified-benign.pcapng', 7640), ('verified-ftp.pcapng', 2776)]
+Independent nine-feature parity 1125 / 1125
+[
+  {
+    "csv_ordinal": 8,
+    "label": "BENIGN",
+    "published_columns": {
+      "Flow Duration": "572849",
+      "Total Fwd Packets": "15",
+      "Total Backward Packets": "12",
+      "Total Length of Fwd Packets": "4076",
+      "Total Length of Bwd Packets": "1020",
+      "Flow Bytes/s": "8895.887049",
+      "Flow Packets/s": "47.13283954",
+      "Flow IAT Mean": "22032.65385",
+      "SYN Flag Count": "0",
+      "PSH Flag Count": "1"
+    },
+    "packet_summary": {
+      "N": 27,
+      "payload_total": 5096,
+      "payload_mean": 188.74074074074073,
+      "payload_min": 0,
+      "payload_max": 1646,
+      "IP_total": 6224,
+      "frame_total": 6656,
+      "first_us": 1499169251075453,
+      "last_us": 1499169251648302,
+      "direction_counts": [
+        15,
+        12
+      ]
+    },
+    "features": {
+      "duration_s": 0.572849,
+      "packets": 27,
+      "payload_bytes": 5096,
+      "payload_max": 1646.0,
+      "payload_mean": 188.74074074074073,
+      "mean_gap_s": 0.022032653846153848,
+      "minority_packet_fraction": 0.4444444444444444,
+      "payload_bytes_per_s": 8895.887048768524,
+      "packets_per_s": 47.13283954410324
+    }
+  },
+  {
+    "csv_ordinal": 39893,
+    "label": "FTP-Patator",
+    "published_columns": {
+      "Flow Duration": "9226609",
+      "Total Fwd Packets": "9",
+      "Total Backward Packets": "15",
+      "Total Length of Fwd Packets": "101",
+      "Total Length of Bwd Packets": "188",
+      "Flow Bytes/s": "31.3224501",
+      "Flow Packets/s": "2.601172327",
+      "Flow IAT Mean": "401156.913",
+      "SYN Flag Count": "0",
+      "PSH Flag Count": "1"
+    },
+    "packet_summary": {
+      "N": 24,
+      "payload_total": 289,
+      "payload_mean": 12.041666666666666,
+      "payload_min": 0,
+      "payload_max": 34,
+      "IP_total": 1553,
+      "frame_total": 1889,
+      "first_us": 1499172593594585,
+      "last_us": 1499172602821194,
+      "direction_counts": [
+        9,
+        15
+      ]
+    },
+    "features": {
+      "duration_s": 9.226609,
+      "packets": 24,
+      "payload_bytes": 289,
+      "payload_max": 34.0,
+      "payload_mean": 12.041666666666666,
+      "mean_gap_s": 0.4011569130434783,
+      "minority_packet_fraction": 0.375,
+      "payload_bytes_per_s": 31.322450100573246,
+      "packets_per_s": 2.601172326691204
+    }
+  }
+]
+{
+  "tag": "ftp-midpoint",
+  "source_range_start": 7128602428,
+  "source_range_bytes": 16777216,
+  "diagnostics": {
+    "counters": {
+      "records": 18611,
+      "capture_truncated": 0,
+      "decoded": 18554,
+      "first_fin_closed": 419,
+      "closed_packets": 3775,
+      "excluded_ether_0x1bb": 8,
+      "excluded_ether_0x806": 44,
+      "excluded_ether_0x1bc": 5
+    },
+    "first_us": 1499172591857923,
+    "last_us": 1499172640443012,
+    "open_flows_excluded": 709,
+    "open_packets_excluded": 14779
+  },
+  "first_fin_flows": 419,
+  "eligible_syn_started_interior": 103,
+  "unique_tuple_time_joined": 55,
+  "label_counts": {
+    "BENIGN": 45,
+    "FTP-Patator": 10
+  },
+  "aggregate_features": {
+    "Flow Duration": {
+      "compared": 55,
+      "matches": 55,
+      "printed_precision_compatible": 55
+    },
+    "Total Fwd Packets": {
+      "compared": 55,
+      "matches": 55,
+      "printed_precision_compatible": 55
+    },
+    "Total Backward Packets": {
+      "compared": 55,
+      "matches": 55,
+      "printed_precision_compatible": 55
+    },
+    "Total Length of Fwd Packets": {
+      "compared": 55,
+      "matches": 55,
+      "printed_precision_compatible": 55
+    },
+    "Total Length of Bwd Packets": {
+      "compared": 55,
+      "matches": 55,
+      "printed_precision_compatible": 55
+    },
+    "Min Packet Length": {
+      "compared": 55,
+      "matches": 55,
+      "printed_precision_compatible": 55
+    },
+    "Max Packet Length": {
+      "compared": 55,
+      "matches": 55,
+      "printed_precision_compatible": 55
+    },
+    "Flow IAT Mean": {
+      "compared": 55,
+      "matches": 55,
+      "printed_precision_compatible": 55
+    },
+    "Flow IAT Min": {
+      "compared": 55,
+      "matches": 55,
+      "printed_precision_compatible": 55
+    },
+    "Flow IAT Max": {
+      "compared": 55,
+      "matches": 55,
+      "printed_precision_compatible": 55
+    },
+    "Flow IAT Std": {
+      "compared": 55,
+      "matches": 55,
+      "printed_precision_compatible": 55
+    },
+    "Flow Bytes/s": {
+      "compared": 55,
+      "matches": 55,
+      "printed_precision_compatible": 55
+    },
+    "Flow Packets/s": {
+      "compared": 55,
+      "matches": 55,
+      "printed_precision_compatible": 55
+    },
+    "Fwd Packet Length Min": {
+      "compared": 55,
+      "matches": 55,
+      "printed_precision_compatible": 55
+    },
+    "Fwd Packet Length Max": {
+      "compared": 55,
+      "matches": 55,
+      "printed_precision_compatible": 55
+    },
+    "Fwd Packet Length Mean": {
+      "compared": 55,
+      "matches": 55,
+      "printed_precision_compatible": 55
+    },
+    "Fwd Packet Length Std": {
+      "compared": 55,
+      "matches": 55,
+      "printed_precision_compatible": 55
+    },
+    "Fwd Header Length": {
+      "compared": 55,
+      "matches": 55,
+      "printed_precision_compatible": 55
+    },
+    "Bwd Packet Length Min": {
+      "compared": 55,
+      "matches": 55,
+      "printed_precision_compatible": 55
+    },
+    "Bwd Packet Length Max": {
+      "compared": 55,
+      "matches": 55,
+      "printed_precision_compatible": 55
+    },
+    "Bwd Packet Length Mean": {
+      "compared": 55,
+      "matches": 55,
+      "printed_precision_compatible": 55
+    },
+    "Bwd Packet Length Std": {
+      "compared": 55,
+      "matches": 55,
+      "printed_precision_compatible": 55
+    },
+    "Bwd Header Length": {
+      "compared": 55,
+      "matches": 55,
+      "printed_precision_compatible": 55
+    },
+    "Packet Length Mean": {
+      "compared": 55,
+      "matches": 55,
+      "printed_precision_compatible": 55
+    },
+    "Average Packet Size": {
+      "compared": 55,
+      "matches": 55,
+      "printed_precision_compatible": 55
+    },
+    "Packet Length Std": {
+      "compared": 55,
+      "matches": 55,
+      "printed_precision_compatible": 55
+    },
+    "Packet Length Variance": {
+      "compared": 55,
+      "matches": 55,
+      "printed_precision_compatible": 55
+    }
+  },
+  "timestamp_offset_seconds": 10800,
+  "timestamp_precision": "one minute",
+  "float_tolerance": {
+    "relative": 1e-06,
+    "absolute": 1e-07
+  }
+}
+125 source-matchedsegments;1125/1125 derivedfeaturecomparisons. Not a traineddetector.

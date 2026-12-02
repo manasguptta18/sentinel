@@ -1,0 +1,18 @@
+test_corrupt_block_trailer_rejected (__main__.PilotChecks.test_corrupt_block_trailer_rejected) ... ok
+test_fragment_is_not_decoded (__main__.PilotChecks.test_fragment_is_not_decoded) ... ok
+test_nine_feature_parity (__main__.PilotChecks.test_nine_feature_parity) ... ok
+test_only_unambiguous_joined_segments (__main__.PilotChecks.test_only_unambiguous_joined_segments) ... ok
+test_partial_tail_not_a_packet (__main__.PilotChecks.test_partial_tail_not_a_packet) ... ok
+test_pcapng_header_and_packet_count (__main__.PilotChecks.test_pcapng_header_and_packet_count) ... ok
+test_random_bytes_do_not_resynchronize (__main__.PilotChecks.test_random_bytes_do_not_resynchronize) ... ok
+test_range_cache_fails_closed (__main__.PilotChecks.test_range_cache_fails_closed) ... ok
+test_reverse_direction_same_lookup_key (__main__.PilotChecks.test_reverse_direction_same_lookup_key) ... ok
+test_small_raw_samples_roundtrip (__main__.PilotChecks.test_small_raw_samples_roundtrip) ... ok
+test_source_packet_reconciliation (__main__.PilotChecks.test_source_packet_reconciliation) ... ok
+test_tcp_bounds_checked (__main__.PilotChecks.test_tcp_bounds_checked) ... ok
+test_transfer_budget_fails_before_network (__main__.PilotChecks.test_transfer_budget_fails_before_network) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.100s
+
+OK

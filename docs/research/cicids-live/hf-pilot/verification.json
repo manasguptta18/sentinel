@@ -1,0 +1,112 @@
+{
+  "schema": "sentinel.hf-cicids-paired-pilot-verification.v1",
+  "date": "2026-12-02",
+  "branch": "research/cicids-live-compatibility",
+  "remote_parent": "9fdccaf6f50057392d7712616cb44bcf0764ad75",
+  "local_parent": "098a164ba4d731a5fc80b454e44a28a2f5852792",
+  "base_tree": "341c0e64cea40b90b4bae0e6102af66b90ddb6d6",
+  "preservation": {
+    "prior_tracked_files": 364,
+    "byte_identical": 358,
+    "only_changed_prior_documents": [
+      "AGENTS.md",
+      "README.md",
+      "docs/DECISIONS.md",
+      "docs/FEATURE_MATRIX.md",
+      "docs/PROGRESS.md",
+      "docs/PROJECT_SPEC.md"
+    ],
+    "all_prior_model_engine_dashboard_reports_results_unchanged": true,
+    "git_bundle_sha256": "a08f711101478561838e23024fb6fc59e98112df49cdd3326c6ae0bf3d5ce778"
+  },
+  "acquisition": {
+    "dataset_response_body_bytes": 94375406,
+    "dataset_budget_bytes": 134217728,
+    "range_requests": 52,
+    "full_daily_capture_or_zip_downloaded": false,
+    "raw_source_data_committed": false,
+    "csv_member_complete_crc32_verified": true,
+    "csv_member_sha256": "ae9c88e10c41a8eb1ff454ae98bc513454925097d0b0b57180f94e79de445815",
+    "advertised_full_pcap_hash_locally_verified": false,
+    "mirror_role": "unofficial corroboratedsource,notindependent recording groups"
+  },
+  "scope": {
+    "protocol": "IPv4 TCP initial-SYN/first-FIN legacy segments",
+    "paired_segments": 125,
+    "label_counts": {
+      "BENIGN": 115,
+      "FTP-Patator": 10
+    },
+    "packet_records": 3856,
+    "nine_feature_comparisons": 1125,
+    "nine_feature_binary64_mismatches": 0,
+    "ambiguous_join_exclusions": 196,
+    "synthetic_or_reconstructed_packets_used_for_parity": false,
+    "source_csv_row_bytes_hashed": true
+  },
+  "tests": {
+    "research": 13,
+    "capture_pcap_on": 14,
+    "capture_pcap_off": 14,
+    "inference": 1,
+    "dashboard_api": 21,
+    "frozen_decoder_release_records": 3856,
+    "frozen_decoder_asan_ubsan_records": 3856,
+    "frozen_decoder_mismatches": 0,
+    "new_model_accuracy_benchmarks": false
+  },
+  "decision": {
+    "narrow_compatibility_implementation": "GO conditional onspecifiedprofile",
+    "bulk_prepared_training_cohort": "NOT READY;packet-backedadmission andlabel/group auditsrequired",
+    "production_or_general_live_detection": "NO-GO fromthispilot"
+  },
+  "not_performed": [
+    "training/model loading/threshold changes",
+    "consumed UNSWfinaltestaccess",
+    "productionfeature/capture/inference/dashboardchanges",
+    "live capture/attacktraffic/VM/kernelchanges",
+    "whole53GBdatasetdownload"
+  ],
+  "file_sha256": {
+    "docs/research/cicids-live/hf-pilot/README.md": "e61b81c9b7cab3c076fc6f5af2bdae3bbb2292534da9751ccb8f0965b3aa1e73",
+    "docs/research/cicids-live/hf-pilot/bencorn-CICIDS2017-README.md": "4cbdb9384c1b52a87b0a1ab11f0143aa287718fa5579a4b6ee20c0d12dd518ae",
+    "docs/research/cicids-live/hf-pilot/bencorn-CICIDS2017-metadata.json": "c30acc1f2290593c5eb65f1e7a4aa3642592c950b0baea9f7f1e009b9f80dd43",
+    "docs/research/cicids-live/hf-pilot/bencorn-CICIDS2017-tree.json": "643772458b5f0d694144bc95b88681015e4c77b83a656be5d9cf2df087c6a804",
+    "docs/research/cicids-live/hf-pilot/bvsam-cic-ids-2017-README.md": "5a4d4884c9c86675c65c89dfa4c4aa7201ed67a577677df16b56eb9c0edcc486",
+    "docs/research/cicids-live/hf-pilot/bvsam-cic-ids-2017-metadata.json": "d1fef3e4e0826c5608dc3fce11b2408e6b4a7875a117c6bdfefd913248307cfc",
+    "docs/research/cicids-live/hf-pilot/bvsam-cic-ids-2017-tree.json": "6a13f0eec34316b9bb3085d90e7a5c1e742e92799b5a4157de706141d5bea134",
+    "docs/research/cicids-live/hf-pilot/bvsam-filter-error.json": "7ba0c87ab64787da8710af7529b859a1655b0d7a0f45975ec9e4eb847aeb0d1b",
+    "docs/research/cicids-live/hf-pilot/bvsam-schema.json": "202e47074a18ae039e31580f0ec470d066d91ba5f42e131f1c76941e49987e53",
+    "docs/research/cicids-live/hf-pilot/check_decoder.py": "4241a57537b847c644553810fc50257e026786130c4ef0827ad1123cfc7ba188",
+    "docs/research/cicids-live/hf-pilot/compare.py": "ffe49b7757d62b6757a5b19a68f357b2b7829d6231fba8b680bf10b30f667e93",
+    "docs/research/cicids-live/hf-pilot/dashboard-tests.txt": "e65147e50355696a2680bb8d9313fa830a0b86e26aedc230c60dc7f7675051aa",
+    "docs/research/cicids-live/hf-pilot/decoder-parity.json": "7d029f56bf8dc29e03c2489c37939b0ef73d65af6b3bed84b2cb5ca656e77e32",
+    "docs/research/cicids-live/hf-pilot/decoder_probe.cpp": "40ddfe19ecb12580455110768820d0c22b2751edb5c4f622a38016cb1569e630",
+    "docs/research/cicids-live/hf-pilot/feature-parity.json": "0b020b3605967dcd0ff0b547325a7773b09ae8c3e1595b2579d05f853f79ae39",
+    "docs/research/cicids-live/hf-pilot/feature-witnesses.jsonl": "707093fbe81346713cd9a882a4effbfaeb0cd00ebe214f20499a0f2a988fed82",
+    "docs/research/cicids-live/hf-pilot/feature_parity.py": "1ef363c9ce2aa520f0af33d8d0285c2205c8471aef5b64bd136411a50e2d8a93",
+    "docs/research/cicids-live/hf-pilot/get_tuesday_labels.py": "5c255d9b0118ff245054add6179fb798075e887767896c92e6a651d80795a84a",
+    "docs/research/cicids-live/hf-pilot/inference-tests.txt": "643b80d143f4fa9ade98d4381bfb1a05a5246735ccaba3391f39097f84e0a420",
+    "docs/research/cicids-live/hf-pilot/inspect_sources.py": "19be25738dd1cbd1df9da99b9950bab807c19057531e6ab46315a7899d590b52",
+    "docs/research/cicids-live/hf-pilot/java-flag-order.txt": "81a0a2efbbec36e0e78800cec0166bbcdc517bf45fe105a30ac74a94deb4ef66",
+    "docs/research/cicids-live/hf-pilot/make_probe_input.py": "6ce7a89220b271c0630a718ffc342eac4b98fe8cd70ce0a73f122c78e2c3447e",
+    "docs/research/cicids-live/hf-pilot/off-tests.txt": "8a0f735137fe0bfcb36a8ec078ff43c63b293d6d8f8ce1e1c328048f67802793",
+    "docs/research/cicids-live/hf-pilot/on-tests.txt": "1893c9db94b4fa4dfcab7d7f39beab3e435e29e477c10ec1e8bde99aa3f0f02b",
+    "docs/research/cicids-live/hf-pilot/pcapng.py": "a1d17f2f19675a903d2abad712c551b6df89f80a6a960fe72d7b1706c9f1bc37",
+    "docs/research/cicids-live/hf-pilot/range-boundaries.json": "c3da3b39810edf7477d4af13fe8fc2a9cd99729f772f7852c2fdbbf2c71e7b27",
+    "docs/research/cicids-live/hf-pilot/ranges.json": "d14512e19319177ac8f50f1dab4bb66fdb31d1caf8a0b0bb94aede536381ee4b",
+    "docs/research/cicids-live/hf-pilot/ranges.py": "8b9c1a5105a8db62df599e6ae1d5cb3ded514f9c13523aa87a6c65dd4815e560",
+    "docs/research/cicids-live/hf-pilot/reproduction.log": "17c20bd399b2e0b951216f9541cab0b39d64be252495b00d46718e7d72694c88",
+    "docs/research/cicids-live/hf-pilot/research-tests.txt": "c090e65247c46634f6d9698d35eeb78c362e02955c147912eaeca328ba4c72af",
+    "docs/research/cicids-live/hf-pilot/results.json": "34e9768a3e319759cce10fce660319de12c431d75fe7b4fa9822e70a27b4fdf9",
+    "docs/research/cicids-live/hf-pilot/run_pilot.py": "d6ccaa4052eee37181c7ca16073c14b215ad8d8f60ca8f3a261eccbab6916e58",
+    "docs/research/cicids-live/hf-pilot/sample-download.json": "7d1c54024fdff3769797e93058d69ca02b4efc007f61190b15aa80915895d11f",
+    "docs/research/cicids-live/hf-pilot/sample-manifest.json": "03b575c60613d032b8f4ec217b78a98c3b012adc3ee8cc56329ed94349b9e305",
+    "docs/research/cicids-live/hf-pilot/test_pilot.py": "ea475d6ab88b15632c2b726f877cfb35869bf5529ff615fc256f2d398472f3cf",
+    "docs/research/cicids-live/hf-pilot/tuesday-label-receipt.json": "2c00727fa029fdd299f5d0d62703bf4668c93117fe75f679cc0ce21e97ef9e39",
+    "docs/research/cicids-live/hf-pilot/verify_witnesses.py": "8de3f5f73c02fa0f04bab12fb60edc836743deb44f8deafc8d2de45e2208200d",
+    "docs/research/cicids-live/hf-pilot/witnesses.jsonl": "57056810fcc29986296333316acee06cdb96b193ed80f63113705d2d100c8a99",
+    "docs/research/cicids-live/hf-pilot/zip-members.json": "8682b7b245393b284151708983e4ff421be0594a78f7446d30d5880a195f3004",
+    "docs/research/cicids-live/HF_PACKET_VERIFICATION.md": "eb2f2fefd1afa0323f9e4631c567814d450fda97804fc547aa91edf122f8aa5b"
+  }
+}

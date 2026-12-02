@@ -1,0 +1,11 @@
+{
+  "records": 3856,
+  "mismatches": 0,
+  "scope": "unchanged C++ timestamp/tuple/protocol/IP-byte/TCP-flag decode against independent research parser;not new payload/flow extraction",
+  "harness_correction": "Original write_address emits16-byte hex;comparison converts dotted IPv4tooriginal representation. No production codechanged.",
+  "asan_ubsan": {
+    "records": 3856,
+    "mismatches": 0,
+    "no_diagnostics": true
+  }
+}

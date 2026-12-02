@@ -116,3 +116,8 @@ CICIDS2017 live input compatibility: research assessed, not implemented or certi
 ## 1 December 2026 — bounded packet/CSV attempt
 
 CSV-only evidence strengthened for duration/count/payload-based rates,IAT anddirectional extrema; no packet-level equivalence established. Explicit S/N mean and rates are additional cheap candidates, not admitted training inputs. Original globalmean/average fields cannot be substituted. All182 sampled rows excluded from packet-compatibility acceptance;8 additionally fail finite-rate contract. IPv6,attack coverage,producerbuild andcompleted-flow membership remain unverified. See research/cicids-live/PACKET_VERIFICATION.md.
+
+
+## 2 December 2026 — Hugging Face packet/CSV pilot
+
+New separate proposedTCPsegment whitelist:nine clean derivedfeatures verified againstreal packet/CSV pairs;notimplemented asproductionfeatures. No changes toold28capturecatalogue orUNSW27inputs. LegacyfirstFIN/RST semantics,minuteCSVtimestamps,flagcolumnshuffle,firstpayloadduplication,scientificnotationrounding andpacketrecurrences documented. IPv6/UDP/timeout/RST-only paritynotestablished. SourcePCAPng notdirectlyacceptedbyfrozenclassicreader. See research/cicids-live/HF_PACKET_VERIFICATION.md andhf-pilot/feature-parity.json.

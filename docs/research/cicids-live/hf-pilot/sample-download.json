@@ -1,0 +1,8 @@
+{
+  "file": "sentinel-cicids2017-pilot-samples.tar.gz",
+  "bytes": 8956,
+  "sha256": "1cebd093dc284bb142acba81bff0c29c66f36d387f8f0087dd47009de4253424",
+  "raw_pcaps_committed_to_git": false,
+  "original_csv_row_bytes_verified": true,
+  "scope": "two complete legacysegments +paired originalCSV rows;not a training dataset"
+}

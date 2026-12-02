@@ -317,3 +317,8 @@ Completed documentation-only FlowGuard/CICIDS2017 audit on research/cicids-live-
 ## 1 December 2026 — bounded packet/CSV attempt
 
 Bounded packet-to-CSV attempt:182 complete benign rows in a64KiB pinned Monday mirror prefix;216 trailing partial bytes excluded.174 finite-rate rows match bytes/s and packets/s arithmetic;182 IAT/min/max table checks match.82 published global means and114 average sizes differ fromS/N. Eight zero-span Infinity rows excluded from rates. No correspondingPCAP:0 packet comparisons and0 paired matches. Decision NO-GO for live training/deployment. Ten research-helper check groups pass; preserved tests14/14 on,14/14 off,1/1 inference,21/21 dashboard API. See research/cicids-live/PACKET_VERIFICATION.md.
+
+
+## 2 December 2026 — Hugging Face packet/CSV pilot
+
+Real HF pilot:two pinned mirrors accessible;CSV ZIP Tuesday member CRC/SHA verified;90.0034MiB range bodies read.125 unique TCPsegment pairs,115BENIGN/10FTP-Patator,3856packet records.27 publishedmeasurements tested;23strictlymatchall125 andfourhaveexplicitserializationprecisiondifferences.1125/1125 derivedninefeature comparisons exact.196ambiguousjoins quarantined;allopen/timeouts/edges reported. FrozenC++decoder matches3856records inRelease+ASan/UBSan.13researchtests and14/14pcapon,14/14off,1/1inference,21/21dashboardAPI pass. ConditionalGO fornarrowimplementation;trainingcohort/labels/groups remainblocked. See research/cicids-live/HF_PACKET_VERIFICATION.md.

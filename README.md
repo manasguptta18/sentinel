@@ -1,3 +1,13 @@
+# SENTINEL — real packet/CSV compatibility evidence
+
+Latest [Hugging Face CICIDS2017 pilot](docs/research/cicids-live/HF_PACKET_VERIFICATION.md): **125 matched TCP legacy flow segments**,115 BENIGN/10 FTP-Patator-labelled,with1,125/1,125 exact comparisons for a proposed clean nine-feature representation. The unchanged C++ decoder agrees on3,856 source packets. Dataset ranges total90.00MiB;no whole recording or53GB download.
+
+**Conditional GO for the separate compatibility implementation;not a trained or production live detector.** Bulk training-cohort admission,labels,other protocols and independent evaluation groups remain unverified. The completed UNSW model,optimized inference,dashboard and all earlier results are preserved. See [bounded reproduction](docs/research/cicids-live/hf-pilot/README.md). No training or production-engine changes occurred.
+
+---
+
+## Previous checkpoints (preserved)
+
 # SENTINEL — live ML compatibility research
 
 Current branch: **research/cicids-live-compatibility**. Latest [bounded packet/CSV attempt](docs/research/cicids-live/PACKET_VERIFICATION.md): obtained182 complete mirrored CSV rows with only64KiB, but no corresponding original PCAP. **NO-GO for training/live compatibility: zero packet pairs verified.** CSV arithmetic reconciles rates/IAT but reveals82 global-mean and114 average-size discrepancies; eight rows have infinite rates. These are table checks, not packet replay results.

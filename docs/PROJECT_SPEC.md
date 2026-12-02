@@ -1,3 +1,9 @@
+# Latest research gate: narrow packet compatibility demonstrated
+
+See [Hugging Face packet/CSV verification](research/cicids-live/HF_PACKET_VERIFICATION.md). The blocked sourceaccess step is resolved for pinned Tuesday ranges:125 paired TCP first-FIN segments and nine clean derivedmeasurements. Conditional GO for a new boundedcompatibility mode,not training,all-protocol deployment or alteringthe completed UNSW/dashboard project. Corestats must sharea C++ finalizer acrossCSV/offline/live inputs;legacyflags/globalaverages androunded nativecolumns cannotbesubstituted. PreparedCSV alone doesnotcertify the packet-backed admissionpolicy. Previous specifications andNO-GO observations below remain historical evidence.
+
+---
+
 # Latest compatibility gate: blocked, no detector changes
 
 The bounded follow-up to16223c1 obtained an original-style CICIDS2017 ML CSV prefix, not corresponding raw packets. Official registration HTML, legacy HTML redirects, corrected HTTP503 and TLS hostname failure prevented a paired check. Zero packet comparisons; NO-GO for training/deployment. See [packet verification attempt](research/cicids-live/PACKET_VERIFICATION.md) for actual table arithmetic, exclusions and required access/evidence. Preserve all completed UNSW/dashboard/capture work. This checkpoint does not authorize training, synthetic substitution, dataset hunting or feature implementation.

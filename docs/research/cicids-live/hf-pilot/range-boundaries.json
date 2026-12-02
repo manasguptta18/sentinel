@@ -1,0 +1,41 @@
+[
+  {
+    "tag": "benign-oriented",
+    "file": "tuesday-first-4m.bin",
+    "start_offset": 0,
+    "bytes": 4194304,
+    "leading_header_or_resync_bytes": 92,
+    "trailing_partial_block_bytes": 1380,
+    "first_record_offset": 92,
+    "last_record_end_offset": 4192924,
+    "first_utc": "2017-07-04T11:53:32.364079+00:00",
+    "last_utc": "2017-07-04T11:58:11.708516+00:00",
+    "EPB_records": 16694
+  },
+  {
+    "tag": "ftp-labelled",
+    "file": "tuesday-labelled-ftp-8m.bin",
+    "start_offset": 8101491628,
+    "bytes": 8388608,
+    "leading_header_or_resync_bytes": 600,
+    "trailing_partial_block_bytes": 1432,
+    "first_record_offset": 8101492228,
+    "last_record_end_offset": 8109878804,
+    "first_utc": "2017-07-04T13:20:47.736294+00:00",
+    "last_utc": "2017-07-04T13:22:52.360675+00:00",
+    "EPB_records": 12178
+  },
+  {
+    "tag": "ftp-midpoint",
+    "file": "tuesday-ftp-midpoint-16m.bin",
+    "start_offset": 7128602428,
+    "bytes": 16777216,
+    "leading_header_or_resync_bytes": 956,
+    "trailing_partial_block_bytes": 700,
+    "first_record_offset": 7128603384,
+    "last_record_end_offset": 7145378944,
+    "first_utc": "2017-07-04T12:49:51.857923+00:00",
+    "last_utc": "2017-07-04T12:50:40.443012+00:00",
+    "EPB_records": 18611
+  }
+]

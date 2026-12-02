@@ -1,0 +1,108 @@
+{
+  "scope": "Independent packet aggregates vs explicit CSV-derived nine-feature adapter;not equality to rounded/buggy original columns or production implementation",
+  "segments": 125,
+  "label_counts": {
+    "BENIGN": 115,
+    "FTP-Patator": 10
+  },
+  "feature_order": [
+    "duration_s",
+    "packets",
+    "payload_bytes",
+    "payload_max",
+    "payload_mean",
+    "mean_gap_s",
+    "minority_packet_fraction",
+    "payload_bytes_per_s",
+    "packets_per_s"
+  ],
+  "binary64_mismatches": 0,
+  "comparisons": 1125,
+  "full_table_duplicate_header_disagreements": 0,
+  "examples": [
+    {
+      "csv_ordinal": 8,
+      "label": "BENIGN",
+      "published_columns": {
+        "Flow Duration": "572849",
+        "Total Fwd Packets": "15",
+        "Total Backward Packets": "12",
+        "Total Length of Fwd Packets": "4076",
+        "Total Length of Bwd Packets": "1020",
+        "Flow Bytes/s": "8895.887049",
+        "Flow Packets/s": "47.13283954",
+        "Flow IAT Mean": "22032.65385",
+        "SYN Flag Count": "0",
+        "PSH Flag Count": "1"
+      },
+      "packet_summary": {
+        "N": 27,
+        "payload_total": 5096,
+        "payload_mean": 188.74074074074073,
+        "payload_min": 0,
+        "payload_max": 1646,
+        "IP_total": 6224,
+        "frame_total": 6656,
+        "first_us": 1499169251075453,
+        "last_us": 1499169251648302,
+        "direction_counts": [
+          15,
+          12
+        ]
+      },
+      "features": {
+        "duration_s": 0.572849,
+        "packets": 27,
+        "payload_bytes": 5096,
+        "payload_max": 1646.0,
+        "payload_mean": 188.74074074074073,
+        "mean_gap_s": 0.022032653846153848,
+        "minority_packet_fraction": 0.4444444444444444,
+        "payload_bytes_per_s": 8895.887048768524,
+        "packets_per_s": 47.13283954410324
+      }
+    },
+    {
+      "csv_ordinal": 39893,
+      "label": "FTP-Patator",
+      "published_columns": {
+        "Flow Duration": "9226609",
+        "Total Fwd Packets": "9",
+        "Total Backward Packets": "15",
+        "Total Length of Fwd Packets": "101",
+        "Total Length of Bwd Packets": "188",
+        "Flow Bytes/s": "31.3224501",
+        "Flow Packets/s": "2.601172327",
+        "Flow IAT Mean": "401156.913",
+        "SYN Flag Count": "0",
+        "PSH Flag Count": "1"
+      },
+      "packet_summary": {
+        "N": 24,
+        "payload_total": 289,
+        "payload_mean": 12.041666666666666,
+        "payload_min": 0,
+        "payload_max": 34,
+        "IP_total": 1553,
+        "frame_total": 1889,
+        "first_us": 1499172593594585,
+        "last_us": 1499172602821194,
+        "direction_counts": [
+          9,
+          15
+        ]
+      },
+      "features": {
+        "duration_s": 9.226609,
+        "packets": 24,
+        "payload_bytes": 289,
+        "payload_max": 34.0,
+        "payload_mean": 12.041666666666666,
+        "mean_gap_s": 0.4011569130434783,
+        "minority_packet_fraction": 0.375,
+        "payload_bytes_per_s": 31.322450100573246,
+        "packets_per_s": 2.601172326691204
+      }
+    }
+  ]
+}
