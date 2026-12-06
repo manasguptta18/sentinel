@@ -1,4 +1,8 @@
-"""Packet-backed cohort audit using cached source ranges and sentinel-cic."""
+"""Packet-backed source-admission-v2 audit; versioned outputs preserve old evidence.
+
+The earlier one-second history check cannot certify legacy tuple state. This
+version requires 120 seconds of preceding context unless at capture offset zero.
+"""
 import argparse
 import collections
 import csv
@@ -19,6 +23,7 @@ parser.add_argument("--pilot-cache", type=Path, default=Path("/workspace/work/hf
 args = parser.parse_args()
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "hf-pilot"))
 from pcapng import build, key, records
+from admission import candidate
 root = args.cache
 binary = args.binary.resolve()
 names = ["duration_s", "packets", "payload_bytes", "payload_max", "payload_mean",
@@ -30,9 +35,8 @@ for tag in ["tuesday-ssh", "wednesday-slowloris", "thursday-web"]:
     meta = json.loads((root / (tag + ".json")).read_text())
     data = (root / (tag + ".bin")).read_bytes()
     flows, diagnostics = build(data, meta["start"])
-    selected = [f for f in flows if f[0]["flags"] & 2 and not f[0]["flags"] & 16
-                and f[0]["time"] >= diagnostics["first_us"] + 1000000
-                and f[-1]["time"] <= diagnostics["last_us"] - 1000000]
+    selected = [f for f in flows if candidate(f, diagnostics["first_us"], diagnostics["last_us"],
+                                                capture_start=meta["start"] == 0)]
     wanted = {key(f[0]) for f in selected}
     lookup = collections.defaultdict(list)
     table = root / (meta["day"] + ".csv")
@@ -137,7 +141,7 @@ for tag in ["tuesday-ssh", "wednesday-slowloris", "thursday-web"]:
                           eligible=len(selected), corrections=dict(corrections), admitted=dict(collections.Counter(admitted)),
                           exclusions=dict(exclusions)))
     print(tag, summaries[-1]["admitted"], dict(exclusions), flush=True)
-(root / "cohort.jsonl").write_text("".join(json.dumps(x) + "\n" for x in outputs))
-(root / "cohort-summary.json").write_text(json.dumps(summaries, indent=2) + "\n")
+(root / "cohort-context-v2.jsonl").write_text("".join(json.dumps(x) + "\n" for x in outputs))
+(root / "cohort-context-v2-summary.json").write_text(json.dumps(summaries, indent=2) + "\n")
 
-(root / "mismatch-investigation.json").write_text(json.dumps(mismatches, indent=2) + "\n")
+(root / "mismatch-context-v2.json").write_text(json.dumps(mismatches, indent=2) + "\n")

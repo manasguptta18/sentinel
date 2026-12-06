@@ -1,0 +1,1272 @@
+{
+  "records": 610305,
+  "first_us": 1499262470258947,
+  "last_us": 1499262737257391,
+  "nondecoded": 756,
+  "tuple": [
+    6,
+    [
+      [
+        "172.16.0.1",
+        59892
+      ],
+      [
+        "192.168.10.50",
+        80
+      ]
+    ]
+  ],
+  "segments": [
+    {
+      "reason": "first_fin",
+      "packets": [
+        {
+          "time": 1499262503993752,
+          "offset": 8853346276,
+          "source": [
+            "172.16.0.1",
+            59892
+          ],
+          "dest": [
+            "192.168.10.50",
+            80
+          ],
+          "proto": 6,
+          "payload": 0,
+          "ip_bytes": 60,
+          "frame_bytes": 74,
+          "flags": 2,
+          "truncated": false,
+          "header_bytes": 40,
+          "seq": 4102462261,
+          "ack": 0,
+          "window": 29200,
+          "frame_sha256": "4e5301494dd74a36646295b6951f8650be2f9ea0bcd056740d4e55fe740fc6f2",
+          "utc": "2017-07-05T13:48:23.993752+00:00"
+        },
+        {
+          "time": 1499262503993842,
+          "offset": 8853346792,
+          "source": [
+            "192.168.10.50",
+            80
+          ],
+          "dest": [
+            "172.16.0.1",
+            59892
+          ],
+          "proto": 6,
+          "payload": 0,
+          "ip_bytes": 60,
+          "frame_bytes": 74,
+          "flags": 18,
+          "truncated": false,
+          "header_bytes": 40,
+          "seq": 4110336123,
+          "ack": 4102462262,
+          "window": 28960,
+          "frame_sha256": "d7749894e77810e0d5b566a09cbd34a82d3a520285bada5cb1ea60113b58b0a6",
+          "utc": "2017-07-05T13:48:23.993842+00:00"
+        },
+        {
+          "time": 1499262504005741,
+          "offset": 8853492680,
+          "source": [
+            "172.16.0.1",
+            59892
+          ],
+          "dest": [
+            "192.168.10.50",
+            80
+          ],
+          "proto": 6,
+          "payload": 0,
+          "ip_bytes": 52,
+          "frame_bytes": 66,
+          "flags": 16,
+          "truncated": false,
+          "header_bytes": 32,
+          "seq": 4102462262,
+          "ack": 4110336124,
+          "window": 229,
+          "frame_sha256": "843b734c03df54024623f3ea7932c5efc1021dcabbe1cabbb509647623820b60",
+          "utc": "2017-07-05T13:48:24.005741+00:00"
+        },
+        {
+          "time": 1499262504005745,
+          "offset": 8853492780,
+          "source": [
+            "172.16.0.1",
+            59892
+          ],
+          "dest": [
+            "192.168.10.50",
+            80
+          ],
+          "proto": 6,
+          "payload": 327,
+          "ip_bytes": 379,
+          "frame_bytes": 393,
+          "flags": 24,
+          "truncated": false,
+          "header_bytes": 32,
+          "seq": 4102462262,
+          "ack": 4110336124,
+          "window": 229,
+          "frame_sha256": "3ce3f252b06819470abf687b1510ba467a880792542728f9b8ad20b7dacb124a",
+          "utc": "2017-07-05T13:48:24.005745+00:00"
+        },
+        {
+          "time": 1499262504005799,
+          "offset": 8853494060,
+          "source": [
+            "192.168.10.50",
+            80
+          ],
+          "dest": [
+            "172.16.0.1",
+            59892
+          ],
+          "proto": 6,
+          "payload": 0,
+          "ip_bytes": 52,
+          "frame_bytes": 66,
+          "flags": 16,
+          "truncated": false,
+          "header_bytes": 32,
+          "seq": 4110336124,
+          "ack": 4102462589,
+          "window": 235,
+          "frame_sha256": "8a23c65e9e1d4533b870fe050ecb96063fc5e0c8cd9b2291746b2108f9e57d05",
+          "utc": "2017-07-05T13:48:24.005799+00:00"
+        },
+        {
+          "time": 1499262504037939,
+          "offset": 8853893380,
+          "source": [
+            "192.168.10.50",
+            80
+          ],
+          "dest": [
+            "172.16.0.1",
+            59892
+          ],
+          "proto": 6,
+          "payload": 2896,
+          "ip_bytes": 2948,
+          "frame_bytes": 2962,
+          "flags": 16,
+          "truncated": false,
+          "header_bytes": 32,
+          "seq": 4110336124,
+          "ack": 4102462589,
+          "window": 235,
+          "frame_sha256": "808aecf12bcd5b40c8b9c2798b459f60ba84d3e3ed714248c358eac2e44e3ce6",
+          "utc": "2017-07-05T13:48:24.037939+00:00"
+        },
+        {
+          "time": 1499262504037972,
+          "offset": 8853896376,
+          "source": [
+            "192.168.10.50",
+            80
+          ],
+          "dest": [
+            "172.16.0.1",
+            59892
+          ],
+          "proto": 6,
+          "payload": 4344,
+          "ip_bytes": 4396,
+          "frame_bytes": 4410,
+          "flags": 16,
+          "truncated": false,
+          "header_bytes": 32,
+          "seq": 4110339020,
+          "ack": 4102462589,
+          "window": 235,
+          "frame_sha256": "b4b6a7caefae0343ee793592ba00fda73186938999e7b9b9ecc86817d0dae342",
+          "utc": "2017-07-05T13:48:24.037972+00:00"
+        },
+        {
+          "time": 1499262504038020,
+          "offset": 8853900820,
+          "source": [
+            "192.168.10.50",
+            80
+          ],
+          "dest": [
+            "172.16.0.1",
+            59892
+          ],
+          "proto": 6,
+          "payload": 1448,
+          "ip_bytes": 1500,
+          "frame_bytes": 1514,
+          "flags": 16,
+          "truncated": false,
+          "header_bytes": 32,
+          "seq": 4110343364,
+          "ack": 4102462589,
+          "window": 235,
+          "frame_sha256": "fe6e4e05c432230adb1b2772326ec0bc141183dfa81977c230eca64936d38c63",
+          "utc": "2017-07-05T13:48:24.038020+00:00"
+        },
+        {
+          "time": 1499262504038214,
+          "offset": 8853902368,
+          "source": [
+            "192.168.10.50",
+            80
+          ],
+          "dest": [
+            "172.16.0.1",
+            59892
+          ],
+          "proto": 6,
+          "payload": 2907,
+          "ip_bytes": 2959,
+          "frame_bytes": 2973,
+          "flags": 25,
+          "truncated": false,
+          "header_bytes": 32,
+          "seq": 4110344812,
+          "ack": 4102462589,
+          "window": 235,
+          "frame_sha256": "41985477624b3f36f1e2cc805c40847b9e1f9fd5e561517d8af0c0ef50e2d0b6",
+          "utc": "2017-07-05T13:48:24.038214+00:00"
+        }
+      ],
+      "summary": {
+        "start_us": 1499262503993752,
+        "end_us": 1499262504038214,
+        "utc": "2017-07-05T13:48:23.993752+00:00",
+        "duration_us": 44462,
+        "fwd": 3,
+        "bwd": 6,
+        "fwd_bytes": 327,
+        "bwd_bytes": 11595,
+        "max_payload": 4344,
+        "first_flags": 2,
+        "first_window": 29200,
+        "initial_syn_packets": 1
+      }
+    },
+    {
+      "reason": "first_fin",
+      "packets": [
+        {
+          "time": 1499262504048756,
+          "offset": 8854038616,
+          "source": [
+            "172.16.0.1",
+            59892
+          ],
+          "dest": [
+            "192.168.10.50",
+            80
+          ],
+          "proto": 6,
+          "payload": 0,
+          "ip_bytes": 52,
+          "frame_bytes": 66,
+          "flags": 16,
+          "truncated": false,
+          "header_bytes": 32,
+          "seq": 4102462589,
+          "ack": 4110337572,
+          "window": 251,
+          "frame_sha256": "0f7efdd2b66e61eac63600aa82b20e46eee3b8007c6d40f9ca1bac6dfa90624d",
+          "utc": "2017-07-05T13:48:24.048756+00:00"
+        },
+        {
+          "time": 1499262504048757,
+          "offset": 8854038716,
+          "source": [
+            "172.16.0.1",
+            59892
+          ],
+          "dest": [
+            "192.168.10.50",
+            80
+          ],
+          "proto": 6,
+          "payload": 0,
+          "ip_bytes": 52,
+          "frame_bytes": 66,
+          "flags": 17,
+          "truncated": false,
+          "header_bytes": 32,
+          "seq": 4102462589,
+          "ack": 4110337572,
+          "window": 251,
+          "frame_sha256": "f6732d3a29869fa86966786754aee8cad956c3a5b8f19aa3449c3ec2b755affa",
+          "utc": "2017-07-05T13:48:24.048757+00:00"
+        }
+      ],
+      "summary": {
+        "start_us": 1499262504048756,
+        "end_us": 1499262504048757,
+        "utc": "2017-07-05T13:48:24.048756+00:00",
+        "duration_us": 1,
+        "fwd": 2,
+        "bwd": 0,
+        "fwd_bytes": 0,
+        "bwd_bytes": 0,
+        "max_payload": 0,
+        "first_flags": 16,
+        "first_window": 251,
+        "initial_syn_packets": 0
+      }
+    },
+    {
+      "reason": "first_fin",
+      "packets": [
+        {
+          "time": 1499262504048757,
+          "offset": 8854038816,
+          "source": [
+            "172.16.0.1",
+            59892
+          ],
+          "dest": [
+            "192.168.10.50",
+            80
+          ],
+          "proto": 6,
+          "payload": 0,
+          "ip_bytes": 40,
+          "frame_bytes": 60,
+          "flags": 4,
+          "truncated": false,
+          "header_bytes": 20,
+          "seq": 4102462589,
+          "ack": 0,
+          "window": 0,
+          "frame_sha256": "8b018c9cd265e4c0ffdbac2ed0b743e999718d90068d444e9bac9b9c7191af09",
+          "utc": "2017-07-05T13:48:24.048757+00:00"
+        },
+        {
+          "time": 1499262504048859,
+          "offset": 8854039016,
+          "source": [
+            "192.168.10.50",
+            80
+          ],
+          "dest": [
+            "172.16.0.1",
+            59892
+          ],
+          "proto": 6,
+          "payload": 0,
+          "ip_bytes": 52,
+          "frame_bytes": 66,
+          "flags": 16,
+          "truncated": false,
+          "header_bytes": 32,
+          "seq": 4110347720,
+          "ack": 4102462590,
+          "window": 235,
+          "frame_sha256": "93206b5edde6be6cb95c802c4c42fd0b82b0422c9d0b500fadd0c3bfedda679a",
+          "utc": "2017-07-05T13:48:24.048859+00:00"
+        },
+        {
+          "time": 1499262504060741,
+          "offset": 8854171340,
+          "source": [
+            "172.16.0.1",
+            59892
+          ],
+          "dest": [
+            "192.168.10.50",
+            80
+          ],
+          "proto": 6,
+          "payload": 0,
+          "ip_bytes": 40,
+          "frame_bytes": 60,
+          "flags": 4,
+          "truncated": false,
+          "header_bytes": 20,
+          "seq": 4102462590,
+          "ack": 0,
+          "window": 0,
+          "frame_sha256": "733e5af460ca4b9c52edd9afcc04881df07195fe841af048448e27928137ea5b",
+          "utc": "2017-07-05T13:48:24.060741+00:00"
+        },
+        {
+          "time": 1499262602938716,
+          "offset": 9054047920,
+          "source": [
+            "172.16.0.1",
+            59892
+          ],
+          "dest": [
+            "192.168.10.50",
+            80
+          ],
+          "proto": 6,
+          "payload": 0,
+          "ip_bytes": 60,
+          "frame_bytes": 74,
+          "flags": 2,
+          "truncated": false,
+          "header_bytes": 40,
+          "seq": 1353529052,
+          "ack": 0,
+          "window": 29200,
+          "frame_sha256": "fd944247d74477b1e58e45691712316b759d8901f46dd137b15c1ecbf4f4e11e",
+          "utc": "2017-07-05T13:50:02.938716+00:00"
+        },
+        {
+          "time": 1499262602938772,
+          "offset": 9054048136,
+          "source": [
+            "192.168.10.50",
+            80
+          ],
+          "dest": [
+            "172.16.0.1",
+            59892
+          ],
+          "proto": 6,
+          "payload": 0,
+          "ip_bytes": 60,
+          "frame_bytes": 74,
+          "flags": 18,
+          "truncated": false,
+          "header_bytes": 40,
+          "seq": 1361382647,
+          "ack": 1353529053,
+          "window": 28960,
+          "frame_sha256": "7bc2255b720054598fc172ff59f2786928ed0e9ad122e3619cca07f84452c9f4",
+          "utc": "2017-07-05T13:50:02.938772+00:00"
+        },
+        {
+          "time": 1499262602940690,
+          "offset": 9054048752,
+          "source": [
+            "172.16.0.1",
+            59892
+          ],
+          "dest": [
+            "192.168.10.50",
+            80
+          ],
+          "proto": 6,
+          "payload": 0,
+          "ip_bytes": 52,
+          "frame_bytes": 66,
+          "flags": 16,
+          "truncated": false,
+          "header_bytes": 32,
+          "seq": 1353529053,
+          "ack": 1361382648,
+          "window": 229,
+          "frame_sha256": "1a583a6d0896a46c37bb6781f85edc41e30790e150ef96a23ab408411a94ac49",
+          "utc": "2017-07-05T13:50:02.940690+00:00"
+        },
+        {
+          "time": 1499262602940796,
+          "offset": 9054048952,
+          "source": [
+            "172.16.0.1",
+            59892
+          ],
+          "dest": [
+            "192.168.10.50",
+            80
+          ],
+          "proto": 6,
+          "payload": 327,
+          "ip_bytes": 379,
+          "frame_bytes": 393,
+          "flags": 24,
+          "truncated": false,
+          "header_bytes": 32,
+          "seq": 1353529053,
+          "ack": 1361382648,
+          "window": 229,
+          "frame_sha256": "65e7328c6e8bfc24dd7a71b9136a0e930b455589c05dc730ca84b21b9dbc3582",
+          "utc": "2017-07-05T13:50:02.940796+00:00"
+        },
+        {
+          "time": 1499262602940899,
+          "offset": 9054050120,
+          "source": [
+            "192.168.10.50",
+            80
+          ],
+          "dest": [
+            "172.16.0.1",
+            59892
+          ],
+          "proto": 6,
+          "payload": 0,
+          "ip_bytes": 52,
+          "frame_bytes": 66,
+          "flags": 16,
+          "truncated": false,
+          "header_bytes": 32,
+          "seq": 1361382648,
+          "ack": 1353529380,
+          "window": 235,
+          "frame_sha256": "67c01bd5e56a52494ba434040d4d4010f5355ece1907792ffdf7e34141c25f4c",
+          "utc": "2017-07-05T13:50:02.940899+00:00"
+        },
+        {
+          "time": 1499262602941060,
+          "offset": 9054050220,
+          "source": [
+            "192.168.10.50",
+            80
+          ],
+          "dest": [
+            "172.16.0.1",
+            59892
+          ],
+          "proto": 6,
+          "payload": 1448,
+          "ip_bytes": 1500,
+          "frame_bytes": 1514,
+          "flags": 16,
+          "truncated": false,
+          "header_bytes": 32,
+          "seq": 1361382648,
+          "ack": 1353529380,
+          "window": 235,
+          "frame_sha256": "ecb6e2ee7ea0024967a98e8b805ced4ebc3d55ba5eaf9db688a6bb4f43cb72a7",
+          "utc": "2017-07-05T13:50:02.941060+00:00"
+        },
+        {
+          "time": 1499262602941110,
+          "offset": 9054051768,
+          "source": [
+            "192.168.10.50",
+            80
+          ],
+          "dest": [
+            "172.16.0.1",
+            59892
+          ],
+          "proto": 6,
+          "payload": 4344,
+          "ip_bytes": 4396,
+          "frame_bytes": 4410,
+          "flags": 16,
+          "truncated": false,
+          "header_bytes": 32,
+          "seq": 1361384096,
+          "ack": 1353529380,
+          "window": 235,
+          "frame_sha256": "3cdf4d9cebc42e9fdc4172595578de70c2ab35a8ee0859552729dcbb72c7a58c",
+          "utc": "2017-07-05T13:50:02.941110+00:00"
+        },
+        {
+          "time": 1499262602941160,
+          "offset": 9054056212,
+          "source": [
+            "192.168.10.50",
+            80
+          ],
+          "dest": [
+            "172.16.0.1",
+            59892
+          ],
+          "proto": 6,
+          "payload": 5803,
+          "ip_bytes": 5855,
+          "frame_bytes": 5869,
+          "flags": 24,
+          "truncated": false,
+          "header_bytes": 32,
+          "seq": 1361388440,
+          "ack": 1353529380,
+          "window": 235,
+          "frame_sha256": "36d48b8725187627bb7eefeaa6e4c736489331e2b026186b8d00dea0af5539f4",
+          "utc": "2017-07-05T13:50:02.941160+00:00"
+        },
+        {
+          "time": 1499262602941349,
+          "offset": 9054074012,
+          "source": [
+            "192.168.10.50",
+            80
+          ],
+          "dest": [
+            "172.16.0.1",
+            59892
+          ],
+          "proto": 6,
+          "payload": 0,
+          "ip_bytes": 52,
+          "frame_bytes": 66,
+          "flags": 17,
+          "truncated": false,
+          "header_bytes": 32,
+          "seq": 1361394243,
+          "ack": 1353529380,
+          "window": 235,
+          "frame_sha256": "32d966370bd51451a79b46465fd7b3e0bc1b1e71f0450d962ce7669f827d56ec",
+          "utc": "2017-07-05T13:50:02.941349+00:00"
+        }
+      ],
+      "summary": {
+        "start_us": 1499262504048757,
+        "end_us": 1499262602941349,
+        "utc": "2017-07-05T13:48:24.048757+00:00",
+        "duration_us": 98892592,
+        "fwd": 5,
+        "bwd": 7,
+        "fwd_bytes": 327,
+        "bwd_bytes": 11595,
+        "max_payload": 5803,
+        "first_flags": 4,
+        "first_window": 0,
+        "initial_syn_packets": 1
+      }
+    },
+    {
+      "reason": "first_fin",
+      "packets": [
+        {
+          "time": 1499262602942144,
+          "offset": 9054074880,
+          "source": [
+            "172.16.0.1",
+            59892
+          ],
+          "dest": [
+            "192.168.10.50",
+            80
+          ],
+          "proto": 6,
+          "payload": 0,
+          "ip_bytes": 52,
+          "frame_bytes": 66,
+          "flags": 16,
+          "truncated": false,
+          "header_bytes": 32,
+          "seq": 1353529380,
+          "ack": 1361385544,
+          "window": 274,
+          "frame_sha256": "4af77714a7d084abd35b02ccde39cab7cbbd84511b46c7189878ef1e1a33fc47",
+          "utc": "2017-07-05T13:50:02.942144+00:00"
+        },
+        {
+          "time": 1499262602942194,
+          "offset": 9054074980,
+          "source": [
+            "172.16.0.1",
+            59892
+          ],
+          "dest": [
+            "192.168.10.50",
+            80
+          ],
+          "proto": 6,
+          "payload": 0,
+          "ip_bytes": 52,
+          "frame_bytes": 66,
+          "flags": 16,
+          "truncated": false,
+          "header_bytes": 32,
+          "seq": 1353529380,
+          "ack": 1361388440,
+          "window": 319,
+          "frame_sha256": "ade3e98eac841ab25b88a997f0ea058134d4714ce051c313a24ee0199eb7a404",
+          "utc": "2017-07-05T13:50:02.942194+00:00"
+        },
+        {
+          "time": 1499262602942888,
+          "offset": 9054087076,
+          "source": [
+            "172.16.0.1",
+            59892
+          ],
+          "dest": [
+            "192.168.10.50",
+            80
+          ],
+          "proto": 6,
+          "payload": 0,
+          "ip_bytes": 52,
+          "frame_bytes": 66,
+          "flags": 20,
+          "truncated": false,
+          "header_bytes": 32,
+          "seq": 1353529380,
+          "ack": 1361388440,
+          "window": 319,
+          "frame_sha256": "4810b28ab1f12d988beb77d55a7e71b1e888222562872dffc64acc54315434fe",
+          "utc": "2017-07-05T13:50:02.942888+00:00"
+        },
+        {
+          "time": 1499262688195541,
+          "offset": 9247620008,
+          "source": [
+            "172.16.0.1",
+            59892
+          ],
+          "dest": [
+            "192.168.10.50",
+            80
+          ],
+          "proto": 6,
+          "payload": 0,
+          "ip_bytes": 60,
+          "frame_bytes": 74,
+          "flags": 2,
+          "truncated": false,
+          "header_bytes": 40,
+          "seq": 2685663577,
+          "ack": 0,
+          "window": 29200,
+          "frame_sha256": "3bfa49d78f181b7af9bd66ad9a262876e63ccee377b1c677fbab42366f4a243c",
+          "utc": "2017-07-05T13:51:28.195541+00:00"
+        },
+        {
+          "time": 1499262688195609,
+          "offset": 9247620724,
+          "source": [
+            "192.168.10.50",
+            80
+          ],
+          "dest": [
+            "172.16.0.1",
+            59892
+          ],
+          "proto": 6,
+          "payload": 0,
+          "ip_bytes": 60,
+          "frame_bytes": 74,
+          "flags": 18,
+          "truncated": false,
+          "header_bytes": 40,
+          "seq": 2693519994,
+          "ack": 2685663578,
+          "window": 28960,
+          "frame_sha256": "81d61e1f7d16861b589ce1622b6b14d4e41c331da29baf1afc0f8adb57d87377",
+          "utc": "2017-07-05T13:51:28.195609+00:00"
+        },
+        {
+          "time": 1499262688209534,
+          "offset": 9247794596,
+          "source": [
+            "172.16.0.1",
+            59892
+          ],
+          "dest": [
+            "192.168.10.50",
+            80
+          ],
+          "proto": 6,
+          "payload": 0,
+          "ip_bytes": 52,
+          "frame_bytes": 66,
+          "flags": 16,
+          "truncated": false,
+          "header_bytes": 32,
+          "seq": 2685663578,
+          "ack": 2693519995,
+          "window": 229,
+          "frame_sha256": "0547a6d5dc5c914c9804efb141535cf7334a5e621436ca9db2af450ae86b071a",
+          "utc": "2017-07-05T13:51:28.209534+00:00"
+        },
+        {
+          "time": 1499262688209538,
+          "offset": 9247794896,
+          "source": [
+            "172.16.0.1",
+            59892
+          ],
+          "dest": [
+            "192.168.10.50",
+            80
+          ],
+          "proto": 6,
+          "payload": 354,
+          "ip_bytes": 406,
+          "frame_bytes": 420,
+          "flags": 24,
+          "truncated": false,
+          "header_bytes": 32,
+          "seq": 2685663578,
+          "ack": 2693519995,
+          "window": 229,
+          "frame_sha256": "ac7977293179a185d1687928740986843b7b605a3dfc1fcde411b126d6655898",
+          "utc": "2017-07-05T13:51:28.209538+00:00"
+        },
+        {
+          "time": 1499262688209544,
+          "offset": 9247795348,
+          "source": [
+            "192.168.10.50",
+            80
+          ],
+          "dest": [
+            "172.16.0.1",
+            59892
+          ],
+          "proto": 6,
+          "payload": 0,
+          "ip_bytes": 52,
+          "frame_bytes": 66,
+          "flags": 16,
+          "truncated": false,
+          "header_bytes": 32,
+          "seq": 2693519995,
+          "ack": 2685663932,
+          "window": 235,
+          "frame_sha256": "d67ae93128a3689ed3d01d262d9a3e1c10ec763875eb75125cb5675f136c399f",
+          "utc": "2017-07-05T13:51:28.209544+00:00"
+        },
+        {
+          "time": 1499262688344805,
+          "offset": 9249488212,
+          "source": [
+            "192.168.10.50",
+            80
+          ],
+          "dest": [
+            "172.16.0.1",
+            59892
+          ],
+          "proto": 6,
+          "payload": 11584,
+          "ip_bytes": 11636,
+          "frame_bytes": 11650,
+          "flags": 16,
+          "truncated": false,
+          "header_bytes": 32,
+          "seq": 2693519995,
+          "ack": 2685663932,
+          "window": 235,
+          "frame_sha256": "41af80afac16672c490c58bd457fd6a2136015c6280ec293244369a8d51bb204",
+          "utc": "2017-07-05T13:51:28.344805+00:00"
+        },
+        {
+          "time": 1499262688344992,
+          "offset": 9249499896,
+          "source": [
+            "192.168.10.50",
+            80
+          ],
+          "dest": [
+            "172.16.0.1",
+            59892
+          ],
+          "proto": 6,
+          "payload": 11,
+          "ip_bytes": 63,
+          "frame_bytes": 77,
+          "flags": 25,
+          "truncated": false,
+          "header_bytes": 32,
+          "seq": 2693531579,
+          "ack": 2685663932,
+          "window": 235,
+          "frame_sha256": "58463b615ea34a5d11bf14845d9dbbcbd3aba8cdbebb09be0fb9874af5f06016",
+          "utc": "2017-07-05T13:51:28.344992+00:00"
+        }
+      ],
+      "summary": {
+        "start_us": 1499262602942144,
+        "end_us": 1499262688344992,
+        "utc": "2017-07-05T13:50:02.942144+00:00",
+        "duration_us": 85402848,
+        "fwd": 6,
+        "bwd": 4,
+        "fwd_bytes": 354,
+        "bwd_bytes": 11595,
+        "max_payload": 11584,
+        "first_flags": 16,
+        "first_window": 274,
+        "initial_syn_packets": 1
+      }
+    },
+    {
+      "reason": "range_end",
+      "packets": [
+        {
+          "time": 1499262688357517,
+          "offset": 9249646512,
+          "source": [
+            "172.16.0.1",
+            59892
+          ],
+          "dest": [
+            "192.168.10.50",
+            80
+          ],
+          "proto": 6,
+          "payload": 0,
+          "ip_bytes": 52,
+          "frame_bytes": 66,
+          "flags": 16,
+          "truncated": false,
+          "header_bytes": 32,
+          "seq": 2685663932,
+          "ack": 2693521443,
+          "window": 251,
+          "frame_sha256": "dcf061de5851af18b81c6939b09b5f7bbcf11ceb620950651339a7f3a8fd5bdf",
+          "utc": "2017-07-05T13:51:28.357517+00:00"
+        },
+        {
+          "time": 1499262688357521,
+          "offset": 9249646612,
+          "source": [
+            "172.16.0.1",
+            59892
+          ],
+          "dest": [
+            "192.168.10.50",
+            80
+          ],
+          "proto": 6,
+          "payload": 0,
+          "ip_bytes": 52,
+          "frame_bytes": 66,
+          "flags": 16,
+          "truncated": false,
+          "header_bytes": 32,
+          "seq": 2685663932,
+          "ack": 2693524339,
+          "window": 296,
+          "frame_sha256": "0d292b3ea1f9a70dba6f5246d6d7ecd61838921fbba0ad29a24eb7a09c1f9c7d",
+          "utc": "2017-07-05T13:51:28.357521+00:00"
+        },
+        {
+          "time": 1499262688357521,
+          "offset": 9249646712,
+          "source": [
+            "172.16.0.1",
+            59892
+          ],
+          "dest": [
+            "192.168.10.50",
+            80
+          ],
+          "proto": 6,
+          "payload": 0,
+          "ip_bytes": 52,
+          "frame_bytes": 66,
+          "flags": 16,
+          "truncated": false,
+          "header_bytes": 32,
+          "seq": 2685663932,
+          "ack": 2693527235,
+          "window": 342,
+          "frame_sha256": "7c8f0d49a451cc4216a69d23abb7da3e213b802a07ae51c4ec166ddad9409369",
+          "utc": "2017-07-05T13:51:28.357521+00:00"
+        },
+        {
+          "time": 1499262688357522,
+          "offset": 9249646812,
+          "source": [
+            "172.16.0.1",
+            59892
+          ],
+          "dest": [
+            "192.168.10.50",
+            80
+          ],
+          "proto": 6,
+          "payload": 0,
+          "ip_bytes": 52,
+          "frame_bytes": 66,
+          "flags": 20,
+          "truncated": false,
+          "header_bytes": 32,
+          "seq": 2685663932,
+          "ack": 2693527235,
+          "window": 342,
+          "frame_sha256": "4213973b1c0b5f13b89f9e927e579e3edcf3813aad537db42f9ee615d875b952",
+          "utc": "2017-07-05T13:51:28.357522+00:00"
+        }
+      ],
+      "summary": {
+        "start_us": 1499262688357517,
+        "end_us": 1499262688357522,
+        "utc": "2017-07-05T13:51:28.357517+00:00",
+        "duration_us": 5,
+        "fwd": 4,
+        "bwd": 0,
+        "fwd_bytes": 0,
+        "bwd_bytes": 0,
+        "max_payload": 0,
+        "first_flags": 16,
+        "first_window": 251,
+        "initial_syn_packets": 0
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "ordinal": 60413,
+      "values": {
+        "Timestamp": "5/7/2017 10:04",
+        "Flow Duration": "3001201",
+        "Total Fwd Packets": "3",
+        "Total Backward Packets": "0",
+        "Total Length of Fwd Packets": "0",
+        "Total Length of Bwd Packets": "0",
+        "Max Packet Length": "0",
+        "Init_Win_bytes_forward": "29200",
+        "Label": "DoS slowloris"
+      }
+    },
+    {
+      "ordinal": 85740,
+      "values": {
+        "Timestamp": "5/7/2017 10:43",
+        "Flow Duration": "1000202",
+        "Total Fwd Packets": "4",
+        "Total Backward Packets": "6",
+        "Total Length of Fwd Packets": "327",
+        "Total Length of Bwd Packets": "11595",
+        "Max Packet Length": "5792",
+        "Init_Win_bytes_forward": "29200",
+        "Label": "DoS Hulk"
+      }
+    },
+    {
+      "ordinal": 86723,
+      "values": {
+        "Timestamp": "5/7/2017 10:43",
+        "Flow Duration": "97484720",
+        "Total Fwd Packets": "6",
+        "Total Backward Packets": "5",
+        "Total Length of Fwd Packets": "351",
+        "Total Length of Bwd Packets": "11595",
+        "Max Packet Length": "5792",
+        "Init_Win_bytes_forward": "274",
+        "Label": "DoS Hulk"
+      }
+    },
+    {
+      "ordinal": 115183,
+      "values": {
+        "Timestamp": "5/7/2017 10:45",
+        "Flow Duration": "3",
+        "Total Fwd Packets": "2",
+        "Total Backward Packets": "0",
+        "Total Length of Fwd Packets": "0",
+        "Total Length of Bwd Packets": "0",
+        "Max Packet Length": "0",
+        "Init_Win_bytes_forward": "251",
+        "Label": "DoS Hulk"
+      }
+    },
+    {
+      "ordinal": 115953,
+      "values": {
+        "Timestamp": "5/7/2017 10:45",
+        "Flow Duration": "85283178",
+        "Total Fwd Packets": "6",
+        "Total Backward Packets": "7",
+        "Total Length of Fwd Packets": "596",
+        "Total Length of Bwd Packets": "11595",
+        "Max Packet Length": "4344",
+        "Init_Win_bytes_forward": "0",
+        "Label": "DoS Hulk"
+      }
+    },
+    {
+      "ordinal": 135841,
+      "values": {
+        "Timestamp": "5/7/2017 10:46",
+        "Flow Duration": "4",
+        "Total Fwd Packets": "2",
+        "Total Backward Packets": "0",
+        "Total Length of Fwd Packets": "0",
+        "Total Length of Bwd Packets": "0",
+        "Max Packet Length": "0",
+        "Init_Win_bytes_forward": "274",
+        "Label": "DoS Hulk"
+      }
+    },
+    {
+      "ordinal": 136620,
+      "values": {
+        "Timestamp": "5/7/2017 10:46",
+        "Flow Duration": "98165709",
+        "Total Fwd Packets": "6",
+        "Total Backward Packets": "7",
+        "Total Length of Fwd Packets": "345",
+        "Total Length of Bwd Packets": "11595",
+        "Max Packet Length": "4344",
+        "Init_Win_bytes_forward": "0",
+        "Label": "DoS Hulk"
+      }
+    },
+    {
+      "ordinal": 156341,
+      "values": {
+        "Timestamp": "5/7/2017 10:48",
+        "Flow Duration": "1",
+        "Total Fwd Packets": "2",
+        "Total Backward Packets": "0",
+        "Total Length of Fwd Packets": "0",
+        "Total Length of Bwd Packets": "0",
+        "Max Packet Length": "0",
+        "Init_Win_bytes_forward": "251",
+        "Label": "DoS Hulk"
+      }
+    },
+    {
+      "ordinal": 156918,
+      "values": {
+        "Timestamp": "5/7/2017 10:48",
+        "Flow Duration": "98892592",
+        "Total Fwd Packets": "5",
+        "Total Backward Packets": "7",
+        "Total Length of Fwd Packets": "339",
+        "Total Length of Bwd Packets": "11595",
+        "Max Packet Length": "5803",
+        "Init_Win_bytes_forward": "0",
+        "Label": "DoS Hulk"
+      }
+    },
+    {
+      "ordinal": 177188,
+      "values": {
+        "Timestamp": "5/7/2017 10:50",
+        "Flow Duration": "85402848",
+        "Total Fwd Packets": "6",
+        "Total Backward Packets": "4",
+        "Total Length of Fwd Packets": "354",
+        "Total Length of Bwd Packets": "11595",
+        "Max Packet Length": "11584",
+        "Init_Win_bytes_forward": "274",
+        "Label": "DoS Hulk"
+      }
+    },
+    {
+      "ordinal": 198322,
+      "values": {
+        "Timestamp": "5/7/2017 10:51",
+        "Flow Duration": "98622927",
+        "Total Fwd Packets": "7",
+        "Total Backward Packets": "6",
+        "Total Length of Fwd Packets": "409",
+        "Total Length of Bwd Packets": "11595",
+        "Max Packet Length": "5792",
+        "Init_Win_bytes_forward": "251",
+        "Label": "DoS Hulk"
+      }
+    },
+    {
+      "ordinal": 218404,
+      "values": {
+        "Timestamp": "5/7/2017 10:53",
+        "Flow Duration": "85658245",
+        "Total Fwd Packets": "7",
+        "Total Backward Packets": "6",
+        "Total Length of Fwd Packets": "370",
+        "Total Length of Bwd Packets": "11595",
+        "Max Packet Length": "4344",
+        "Init_Win_bytes_forward": "251",
+        "Label": "DoS Hulk"
+      }
+    },
+    {
+      "ordinal": 238629,
+      "values": {
+        "Timestamp": "5/7/2017 10:54",
+        "Flow Duration": "1",
+        "Total Fwd Packets": "2",
+        "Total Backward Packets": "0",
+        "Total Length of Fwd Packets": "0",
+        "Total Length of Bwd Packets": "0",
+        "Max Packet Length": "0",
+        "Init_Win_bytes_forward": "274",
+        "Label": "DoS Hulk"
+      }
+    },
+    {
+      "ordinal": 239282,
+      "values": {
+        "Timestamp": "5/7/2017 10:54",
+        "Flow Duration": "99831048",
+        "Total Fwd Packets": "6",
+        "Total Backward Packets": "8",
+        "Total Length of Fwd Packets": "333",
+        "Total Length of Bwd Packets": "11595",
+        "Max Packet Length": "5792",
+        "Init_Win_bytes_forward": "0",
+        "Label": "DoS Hulk"
+      }
+    },
+    {
+      "ordinal": 260347,
+      "values": {
+        "Timestamp": "5/7/2017 10:56",
+        "Flow Duration": "98365619",
+        "Total Fwd Packets": "7",
+        "Total Backward Packets": "6",
+        "Total Length of Fwd Packets": "372",
+        "Total Length of Bwd Packets": "11595",
+        "Max Packet Length": "5792",
+        "Init_Win_bytes_forward": "251",
+        "Label": "DoS Hulk"
+      }
+    },
+    {
+      "ordinal": 281502,
+      "values": {
+        "Timestamp": "5/7/2017 10:57",
+        "Flow Duration": "86642226",
+        "Total Fwd Packets": "8",
+        "Total Backward Packets": "5",
+        "Total Length of Fwd Packets": "366",
+        "Total Length of Bwd Packets": "11595",
+        "Max Packet Length": "10147",
+        "Init_Win_bytes_forward": "274",
+        "Label": "DoS Hulk"
+      }
+    },
+    {
+      "ordinal": 303437,
+      "values": {
+        "Timestamp": "5/7/2017 10:59",
+        "Flow Duration": "3",
+        "Total Fwd Packets": "2",
+        "Total Backward Packets": "0",
+        "Total Length of Fwd Packets": "0",
+        "Total Length of Bwd Packets": "0",
+        "Max Packet Length": "0",
+        "Init_Win_bytes_forward": "251",
+        "Label": "DoS Hulk"
+      }
+    },
+    {
+      "ordinal": 303559,
+      "values": {
+        "Timestamp": "5/7/2017 10:59",
+        "Flow Duration": "2115",
+        "Total Fwd Packets": "2",
+        "Total Backward Packets": "1",
+        "Total Length of Fwd Packets": "12",
+        "Total Length of Bwd Packets": "0",
+        "Max Packet Length": "6",
+        "Init_Win_bytes_forward": "0",
+        "Label": "DoS Hulk"
+      }
+    },
+    {
+      "ordinal": 331719,
+      "values": {
+        "Timestamp": "5/7/2017 11:10",
+        "Flow Duration": "17510516",
+        "Total Fwd Packets": "8",
+        "Total Backward Packets": "5",
+        "Total Length of Fwd Packets": "468",
+        "Total Length of Bwd Packets": "11632",
+        "Max Packet Length": "8736",
+        "Init_Win_bytes_forward": "29200",
+        "Label": "DoS GoldenEye"
+      }
+    }
+  ]
+}
