@@ -1,0 +1,13 @@
+# CIC cohort protocol frozen before model fitting
+
+This checkpoint uses the nine verified measurements and packet-backed segment admission in sentinel-cic. Source day and episode form the grouping unit. Tuesday is the development training source, Wednesday is validation, and Thursday is reserved for final evaluation. Friday remains available for a later independent extension. Different mirrors of the same recording belong to one group.
+
+The readiness gate requires at least 500 admitted observations per binary class in training and 100 per class in each evaluation partition, two malicious families in training, and distinct recording days across partitions. These are minimum support safeguards for the small planned study. One hundred benign evaluation observations still give substantial uncertainty around a 5% false-positive rate. A larger confirmation cohort would be required for deployment.
+
+Packet records require unique directed tuple/time annotation identity, complete observed handshake and first-FIN segment, finite features, and exact core-statistic agreement. Ambiguous joins, unsupported traffic, incomplete coverage and inconsistent features remain excluded with counts. Duplicate vectors and conflicting labels are audited without majority relabelling. Full source capture provenance is retained. Source identifiers, addresses, ports, labels and time metadata stay outside the model inputs. Repeated or overlapping packet observations stay within the same partition.
+
+The fitting experiment, if readiness passes, compares Dummy, depth-limited Decision Trees and a bounded Random Forest. Use a predefined small validation-only configuration set and thresholds. The primary acceptance gates are malicious recall at least 90% and false-positive rate at most 5%, reported with precision, F1, accuracy, confusion matrices and family support. A compact tree is preferred when it satisfies the gates within two percentage points of the best validation F1. CPU, RAM, artifact size and latency are measured under identical conditions.
+
+Feature ablations and any pruning/distillation decisions use training and validation only. Both the baseline comparison and final optimized candidate must be frozen before a single reserved-test evaluation. Phase 2 selection and Phase 3 optimization therefore precede the final evaluation operationally. No test-driven changes are permitted after that evaluation. If validation gates fail, report the failure and retain the reserved test for a later declared protocol.
+
+This protocol is frozen before fitting or test-performance access. Its gates will remain fixed during this checkpoint.
