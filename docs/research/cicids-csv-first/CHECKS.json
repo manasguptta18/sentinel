@@ -1,0 +1,13 @@
+{
+  "release_pcap_on_ctest": "17/17",
+  "release_pcap_off_ctest": "17/17",
+  "asan_ubsan_pcap_on_ctest": "17/17",
+  "asan_ubsan_pcap_off_ctest": "17/17",
+  "csv_unit_pcap_on": "14/14",
+  "dashboard_api": "21/21",
+  "original_packet_replay": "125 segments, 1125 feature values",
+  "final_test_status": "consumed; not rerun in this continuation",
+  "final_results_sha256": "5ec1d2bd24d8adeeea181325f4f1d82087312768f3c73f02d3ce6fdd505ee915",
+  "release_freeze_hashes": "5/5 match after final evaluation",
+  "live_nic_test": "not run in cloud"
+}

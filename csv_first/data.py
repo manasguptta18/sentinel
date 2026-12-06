@@ -46,7 +46,7 @@ def member_lines(m,cache,reuse):
 RECEIPTS=[]
 
 def prepare(cache,reuse,binary):
-    if (cache/'FROZEN.json').exists():raise RuntimeError('preserve frozen dataset; use a new cache for a new experiment')
+    if (cache/'FROZEN.json').exists() or (cache/'TEST_LEDGER.json').exists():raise RuntimeError('preserve frozen dataset; use a new cache for a new experiment')
     cache.mkdir(parents=True,exist_ok=True);ranges.ROOT=cache;ranges.LIMIT=256*1024**2
     parts={'train':[],'validation':[],'test':[]};labels={k:[] for k in parts};family={k:[] for k in parts};days={k:[] for k in parts}
     summaries=[]

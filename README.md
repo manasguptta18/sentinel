@@ -1,3 +1,7 @@
+# SENTINEL: CICIDS2017 CSV-first research branch
+
+The [complete final report](docs/research/cicids-csv-first/REPORT.md) and [all-model comparison](docs/research/cicids-csv-first/MODEL_COMPARISON.md) cover the separate CSV-first prototype. The nine-feature C++ scorer and passive shadow capture path work in recorded and synthetic tests, but **detection quality failed**: the frozen compact LR scored 9.54% malicious recall and 10.33% false-positive rate on the consumed Friday test partition. No candidate met both 90% recall and 5% FPR targets. This is not a validated live detector. [Local build and smoke commands](csv_first/README.md) are available; the preserved UNSW model/dashboard remain below.
+
 ## Decisive CICIDS2017 context audit
 
 [Wednesday tuple reuse is resolved](docs/research/cicids-live/decisive/REPORT.md): the legacy CSV segment absorbs a later connection after an ACK-started appendix. Source-admission-v2 fixes the short-range history check. A contiguous610,305-packet audit admits266 normal and0 malicious validation segments; ambiguous/mismatched observations remain excluded. **NO-GO for training through the original CSV-matching route.** No new model or live detector is claimed. The existing UNSW model and dashboard remain preserved.

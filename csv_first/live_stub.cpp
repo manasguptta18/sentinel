@@ -46,6 +46,7 @@ int pcap_next_ex(pcap_t*,pcap_pkthdr** h,const unsigned char** data) {
         if (!input) return -1;
         header={};header.ts.tv_sec=little32(record.data());header.ts.tv_usec=little32(record.data()+4);
         header.caplen=little32(record.data()+8);header.len=little32(record.data()+12);
+        if(mode("bad-time")){header.ts.tv_sec=9223372036LL;header.ts.tv_usec=999999;}
         if(mode("bad-metadata")){header.caplen=262145;*h=&header;*data=captured.data();return 1;}
         if (header.caplen>captured.size()) return -1;
         input.read(reinterpret_cast<char*>(captured.data()),header.caplen);if (!input) return -1;

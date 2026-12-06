@@ -1,0 +1,933 @@
+{
+  "freeze_commit": "f5ec2854c936c0ffdcee42374f9a01b3bcbc3222",
+  "test_rows": 419151,
+  "unseen_pattern_rows": 266663,
+  "models": {
+    "dummy": {
+      "threshold": 0.7,
+      "all_rows": {
+        "accuracy": 0.42218198214963104,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "macro_f1": 0.2968551053582482,
+        "fpr": 0.0,
+        "pr_auc": 0.577818017850369,
+        "confusion_matrix": [
+          [
+            176958,
+            0
+          ],
+          [
+            242193,
+            0
+          ]
+        ],
+        "normal_support": 176958,
+        "malicious_support": 242193,
+        "families": {
+          "BENIGN": {
+            "support": 176958,
+            "predicted_malicious_rate": 0.0
+          },
+          "Bot": {
+            "support": 1956,
+            "predicted_malicious_rate": 0.0
+          },
+          "DDoS": {
+            "support": 81497,
+            "predicted_malicious_rate": 0.0
+          },
+          "PortScan": {
+            "support": 158740,
+            "predicted_malicious_rate": 0.0
+          }
+        },
+        "targets_met": false
+      },
+      "unseen_patterns": {
+        "accuracy": 0.5223296820331279,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "macro_f1": 0.34311206580136916,
+        "fpr": 0.0,
+        "pr_auc": 0.47767031796687204,
+        "confusion_matrix": [
+          [
+            139286,
+            0
+          ],
+          [
+            127377,
+            0
+          ]
+        ],
+        "normal_support": 139286,
+        "malicious_support": 127377,
+        "families": {
+          "BENIGN": {
+            "support": 139286,
+            "predicted_malicious_rate": 0.0
+          },
+          "Bot": {
+            "support": 1230,
+            "predicted_malicious_rate": 0.0
+          },
+          "DDoS": {
+            "support": 81430,
+            "predicted_malicious_rate": 0.0
+          },
+          "PortScan": {
+            "support": 44717,
+            "predicted_malicious_rate": 0.0
+          }
+        },
+        "targets_met": false
+      },
+      "numeric_boundary_unknown": 0
+    },
+    "tree_d6": {
+      "threshold": 0.05,
+      "all_rows": {
+        "accuracy": 0.8635742250406179,
+        "precision": 0.814174800806961,
+        "recall": 0.9898056508652191,
+        "f1": 0.8934407441985275,
+        "macro_f1": 0.8519432804994745,
+        "fpr": 0.3091920116637846,
+        "pr_auc": 0.8985391951768835,
+        "confusion_matrix": [
+          [
+            122244,
+            54714
+          ],
+          [
+            2469,
+            239724
+          ]
+        ],
+        "normal_support": 176958,
+        "malicious_support": 242193,
+        "families": {
+          "BENIGN": {
+            "support": 176958,
+            "predicted_malicious_rate": 0.3091920116637846
+          },
+          "Bot": {
+            "support": 1956,
+            "predicted_malicious_rate": 0.26482617586912066
+          },
+          "DDoS": {
+            "support": 81497,
+            "predicted_malicious_rate": 0.9878032320208106
+          },
+          "PortScan": {
+            "support": 158740,
+            "predicted_malicious_rate": 0.9997669144513041
+          }
+        },
+        "targets_met": false
+      },
+      "unseen_patterns": {
+        "accuracy": 0.8690106988971098,
+        "precision": 0.7909608787335158,
+        "recall": 0.9864889265723011,
+        "f1": 0.8779703886920858,
+        "macro_f1": 0.8683007307628081,
+        "fpr": 0.23842310067056272,
+        "pr_auc": 0.8035827346731218,
+        "confusion_matrix": [
+          [
+            106077,
+            33209
+          ],
+          [
+            1721,
+            125656
+          ]
+        ],
+        "normal_support": 139286,
+        "malicious_support": 127377,
+        "families": {
+          "BENIGN": {
+            "support": 139286,
+            "predicted_malicious_rate": 0.23842310067056272
+          },
+          "Bot": {
+            "support": 1230,
+            "predicted_malicious_rate": 0.4211382113821138
+          },
+          "DDoS": {
+            "support": 81430,
+            "predicted_malicious_rate": 0.9880633673093454
+          },
+          "PortScan": {
+            "support": 44717,
+            "predicted_malicious_rate": 0.9991725741887872
+          }
+        },
+        "targets_met": false
+      },
+      "numeric_boundary_unknown": 93250
+    },
+    "tree_d10": {
+      "threshold": 0.9,
+      "all_rows": {
+        "accuracy": 0.6068147278665684,
+        "precision": 0.9780344678485391,
+        "recall": 0.3268756735330914,
+        "f1": 0.48998879735592843,
+        "macro_f1": 0.5850414516552686,
+        "fpr": 0.010047581912092134,
+        "pr_auc": 0.8960792729589782,
+        "confusion_matrix": [
+          [
+            175180,
+            1778
+          ],
+          [
+            163026,
+            79167
+          ]
+        ],
+        "normal_support": 176958,
+        "malicious_support": 242193,
+        "families": {
+          "BENIGN": {
+            "support": 176958,
+            "predicted_malicious_rate": 0.010047581912092134
+          },
+          "Bot": {
+            "support": 1956,
+            "predicted_malicious_rate": 0.0
+          },
+          "DDoS": {
+            "support": 81497,
+            "predicted_malicious_rate": 0.012748935543639643
+          },
+          "PortScan": {
+            "support": 158740,
+            "predicted_malicious_rate": 0.4921758850951241
+          }
+        },
+        "targets_met": false
+      },
+      "unseen_patterns": {
+        "accuracy": 0.5312998053723239,
+        "precision": 0.7251506024096386,
+        "recall": 0.030240938316964602,
+        "f1": 0.058060577741937916,
+        "macro_f1": 0.37304744155531916,
+        "fpr": 0.010482029780451733,
+        "pr_auc": 0.8022485748085548,
+        "confusion_matrix": [
+          [
+            137826,
+            1460
+          ],
+          [
+            123525,
+            3852
+          ]
+        ],
+        "normal_support": 139286,
+        "malicious_support": 127377,
+        "families": {
+          "BENIGN": {
+            "support": 139286,
+            "predicted_malicious_rate": 0.010482029780451733
+          },
+          "Bot": {
+            "support": 1230,
+            "predicted_malicious_rate": 0.0
+          },
+          "DDoS": {
+            "support": 81430,
+            "predicted_malicious_rate": 0.01275942527324082
+          },
+          "PortScan": {
+            "support": 44717,
+            "predicted_malicious_rate": 0.06290672451193059
+          }
+        },
+        "targets_met": false
+      },
+      "numeric_boundary_unknown": 4
+    },
+    "tree_d14": {
+      "threshold": 0.05,
+      "all_rows": {
+        "accuracy": 0.7273035254597985,
+        "precision": 0.8336463909672437,
+        "recall": 0.6597011474320067,
+        "f1": 0.7365431910955604,
+        "macro_f1": 0.7269677045943643,
+        "fpr": 0.18017269634602562,
+        "pr_auc": 0.8956699329873906,
+        "confusion_matrix": [
+          [
+            145075,
+            31883
+          ],
+          [
+            82418,
+            159775
+          ]
+        ],
+        "normal_support": 176958,
+        "malicious_support": 242193,
+        "families": {
+          "BENIGN": {
+            "support": 176958,
+            "predicted_malicious_rate": 0.18017269634602562
+          },
+          "Bot": {
+            "support": 1956,
+            "predicted_malicious_rate": 0.013292433537832311
+          },
+          "DDoS": {
+            "support": 81497,
+            "predicted_malicious_rate": 0.9982576045744015
+          },
+          "PortScan": {
+            "support": 158740,
+            "predicted_malicious_rate": 0.4938515812019655
+          }
+        },
+        "targets_met": false
+      },
+      "unseen_patterns": {
+        "accuracy": 0.7475427787132073,
+        "precision": 0.7759672824188953,
+        "recall": 0.6628590718889595,
+        "f1": 0.7149673775440647,
+        "macro_f1": 0.7442016894383872,
+        "fpr": 0.1750139999712821,
+        "pr_auc": 0.7932791720288387,
+        "confusion_matrix": [
+          [
+            114909,
+            24377
+          ],
+          [
+            42944,
+            84433
+          ]
+        ],
+        "normal_support": 139286,
+        "malicious_support": 127377,
+        "families": {
+          "BENIGN": {
+            "support": 139286,
+            "predicted_malicious_rate": 0.1750139999712821
+          },
+          "Bot": {
+            "support": 1230,
+            "predicted_malicious_rate": 0.02113821138211382
+          },
+          "DDoS": {
+            "support": 81430,
+            "predicted_malicious_rate": 0.9990421220680339
+          },
+          "PortScan": {
+            "support": 44717,
+            "predicted_malicious_rate": 0.06831853657445715
+          }
+        },
+        "targets_met": false
+      },
+      "numeric_boundary_unknown": 93991
+    },
+    "forest32": {
+      "threshold": 0.5,
+      "all_rows": {
+        "accuracy": 0.629448575811581,
+        "precision": 0.8993858148985859,
+        "recall": 0.4038886342710153,
+        "f1": 0.5574446866407374,
+        "macro_f1": 0.6193728449136893,
+        "fpr": 0.061839532544445575,
+        "pr_auc": 0.8675132723339449,
+        "confusion_matrix": [
+          [
+            166015,
+            10943
+          ],
+          [
+            144374,
+            97819
+          ]
+        ],
+        "normal_support": 176958,
+        "malicious_support": 242193,
+        "families": {
+          "BENIGN": {
+            "support": 176958,
+            "predicted_malicious_rate": 0.061839532544445575
+          },
+          "Bot": {
+            "support": 1956,
+            "predicted_malicious_rate": 0.0
+          },
+          "DDoS": {
+            "support": 81497,
+            "predicted_malicious_rate": 0.990183687743107
+          },
+          "PortScan": {
+            "support": 158740,
+            "predicted_malicious_rate": 0.10786191256142119
+          }
+        },
+        "targets_met": false
+      },
+      "unseen_patterns": {
+        "accuracy": 0.7947934284096406,
+        "precision": 0.8844883789848017,
+        "recall": 0.6560839083979054,
+        "f1": 0.7533545778663217,
+        "macro_f1": 0.7888327478129707,
+        "fpr": 0.07835676234510289,
+        "pr_auc": 0.8202379247617108,
+        "confusion_matrix": [
+          [
+            128372,
+            10914
+          ],
+          [
+            43807,
+            83570
+          ]
+        ],
+        "normal_support": 139286,
+        "malicious_support": 127377,
+        "families": {
+          "BENIGN": {
+            "support": 139286,
+            "predicted_malicious_rate": 0.07835676234510289
+          },
+          "Bot": {
+            "support": 1230,
+            "predicted_malicious_rate": 0.0
+          },
+          "DDoS": {
+            "support": 81430,
+            "predicted_malicious_rate": 0.99099840353678
+          },
+          "PortScan": {
+            "support": 44717,
+            "predicted_malicious_rate": 0.06424849609768098
+          }
+        },
+        "targets_met": false
+      },
+      "numeric_boundary_unknown": 0
+    },
+    "logistic": {
+      "threshold": 0.7,
+      "all_rows": {
+        "accuracy": 0.4337028898893239,
+        "precision": 0.5583170301668962,
+        "recall": 0.0954445421626554,
+        "f1": 0.16302063498779953,
+        "macro_f1": 0.36755553784486045,
+        "fpr": 0.10334090575164728,
+        "pr_auc": 0.6129604628999377,
+        "confusion_matrix": [
+          [
+            158671,
+            18287
+          ],
+          [
+            219077,
+            23116
+          ]
+        ],
+        "normal_support": 176958,
+        "malicious_support": 242193,
+        "families": {
+          "BENIGN": {
+            "support": 176958,
+            "predicted_malicious_rate": 0.10334090575164728
+          },
+          "Bot": {
+            "support": 1956,
+            "predicted_malicious_rate": 0.0
+          },
+          "DDoS": {
+            "support": 81497,
+            "predicted_malicious_rate": 0.28117599420837575
+          },
+          "PortScan": {
+            "support": 158740,
+            "predicted_malicious_rate": 0.0012662214942673554
+          }
+        },
+        "targets_met": false
+      },
+      "unseen_patterns": {
+        "accuracy": 0.5405174321146916,
+        "precision": 0.5586003576434199,
+        "recall": 0.1814770327453151,
+        "f1": 0.27395279659158916,
+        "macro_f1": 0.46893184132821386,
+        "fpr": 0.13114024381488448,
+        "pr_auc": 0.6575287389198017,
+        "confusion_matrix": [
+          [
+            121020,
+            18266
+          ],
+          [
+            104261,
+            23116
+          ]
+        ],
+        "normal_support": 139286,
+        "malicious_support": 127377,
+        "families": {
+          "BENIGN": {
+            "support": 139286,
+            "predicted_malicious_rate": 0.13114024381488448
+          },
+          "Bot": {
+            "support": 1230,
+            "predicted_malicious_rate": 0.0
+          },
+          "DDoS": {
+            "support": 81430,
+            "predicted_malicious_rate": 0.2814073437308117
+          },
+          "PortScan": {
+            "support": 44717,
+            "predicted_malicious_rate": 0.004494934812263793
+          }
+        },
+        "targets_met": false
+      },
+      "numeric_boundary_unknown": 0
+    },
+    "tree_prune_0.0001": {
+      "threshold": 0.05,
+      "all_rows": {
+        "accuracy": 0.5670581723531615,
+        "precision": 0.8100967185154168,
+        "recall": 0.3275032721837543,
+        "f1": 0.4664369343675207,
+        "macro_f1": 0.5510933597963065,
+        "fpr": 0.10507578069372393,
+        "pr_auc": 0.8886903215791727,
+        "confusion_matrix": [
+          [
+            158364,
+            18594
+          ],
+          [
+            162874,
+            79319
+          ]
+        ],
+        "normal_support": 176958,
+        "malicious_support": 242193,
+        "families": {
+          "BENIGN": {
+            "support": 176958,
+            "predicted_malicious_rate": 0.10507578069372393
+          },
+          "Bot": {
+            "support": 1956,
+            "predicted_malicious_rate": 0.005112474437627812
+          },
+          "DDoS": {
+            "support": 81497,
+            "predicted_malicious_rate": 0.01386554106286121
+          },
+          "PortScan": {
+            "support": 158740,
+            "predicted_malicious_rate": 0.4924971651757591
+          }
+        },
+        "targets_met": false
+      },
+      "unseen_patterns": {
+        "accuracy": 0.5024394085418674,
+        "precision": 0.30030120481927713,
+        "recall": 0.03130863499689897,
+        "f1": 0.05670531861194253,
+        "macro_f1": 0.35940502147359843,
+        "fpr": 0.06671165802736814,
+        "pr_auc": 0.7824037399762485,
+        "confusion_matrix": [
+          [
+            129994,
+            9292
+          ],
+          [
+            123389,
+            3988
+          ]
+        ],
+        "normal_support": 139286,
+        "malicious_support": 127377,
+        "families": {
+          "BENIGN": {
+            "support": 139286,
+            "predicted_malicious_rate": 0.06671165802736814
+          },
+          "Bot": {
+            "support": 1230,
+            "predicted_malicious_rate": 0.0
+          },
+          "DDoS": {
+            "support": 81430,
+            "predicted_malicious_rate": 0.013864669040894019
+          },
+          "PortScan": {
+            "support": 44717,
+            "predicted_malicious_rate": 0.06393541606100588
+          }
+        },
+        "targets_met": false
+      },
+      "numeric_boundary_unknown": 0
+    },
+    "tree_prune_0.0003": {
+      "threshold": 0.05,
+      "all_rows": {
+        "accuracy": 0.7475969280760394,
+        "precision": 0.8769399982313406,
+        "recall": 0.6551097678297887,
+        "f1": 0.749965139995415,
+        "macro_f1": 0.7475742830096228,
+        "fpr": 0.12582081623888156,
+        "pr_auc": 0.9101228883052215,
+        "confusion_matrix": [
+          [
+            154693,
+            22265
+          ],
+          [
+            83530,
+            158663
+          ]
+        ],
+        "normal_support": 176958,
+        "malicious_support": 242193,
+        "families": {
+          "BENIGN": {
+            "support": 176958,
+            "predicted_malicious_rate": 0.12582081623888156
+          },
+          "Bot": {
+            "support": 1956,
+            "predicted_malicious_rate": 0.0
+          },
+          "DDoS": {
+            "support": 81497,
+            "predicted_malicious_rate": 0.013067965691988662
+          },
+          "PortScan": {
+            "support": 158740,
+            "predicted_malicious_rate": 0.9928058460375456
+          }
+        },
+        "targets_met": false
+      },
+      "unseen_patterns": {
+        "accuracy": 0.6503189418854509,
+        "precision": 0.8079880161709501,
+        "recall": 0.35146847547045384,
+        "f1": 0.48985420028995813,
+        "macro_f1": 0.6119226869664921,
+        "fpr": 0.07638240742070272,
+        "pr_auc": 0.791215753953695,
+        "confusion_matrix": [
+          [
+            128647,
+            10639
+          ],
+          [
+            82608,
+            44769
+          ]
+        ],
+        "normal_support": 139286,
+        "malicious_support": 127377,
+        "families": {
+          "BENIGN": {
+            "support": 139286,
+            "predicted_malicious_rate": 0.07638240742070272
+          },
+          "Bot": {
+            "support": 1230,
+            "predicted_malicious_rate": 0.0
+          },
+          "DDoS": {
+            "support": 81430,
+            "predicted_malicious_rate": 0.013041876458307749
+          },
+          "PortScan": {
+            "support": 44717,
+            "predicted_malicious_rate": 0.9774135116398686
+          }
+        },
+        "targets_met": false
+      },
+      "numeric_boundary_unknown": 0
+    },
+    "forest_prefix8": {
+      "threshold": 0.3,
+      "all_rows": {
+        "accuracy": 0.7552433371267157,
+        "precision": 0.8891633168490715,
+        "recall": 0.6584954973925753,
+        "f1": 0.756639687253888,
+        "macro_f1": 0.7552352789280626,
+        "fpr": 0.11234304185173884,
+        "pr_auc": 0.848810028763359,
+        "confusion_matrix": [
+          [
+            157078,
+            19880
+          ],
+          [
+            82710,
+            159483
+          ]
+        ],
+        "normal_support": 176958,
+        "malicious_support": 242193,
+        "families": {
+          "BENIGN": {
+            "support": 176958,
+            "predicted_malicious_rate": 0.11234304185173884
+          },
+          "Bot": {
+            "support": 1956,
+            "predicted_malicious_rate": 0.0
+          },
+          "DDoS": {
+            "support": 81497,
+            "predicted_malicious_rate": 0.9974722995938501
+          },
+          "PortScan": {
+            "support": 158740,
+            "predicted_malicious_rate": 0.4925790600982739
+          }
+        },
+        "targets_met": false
+      },
+      "unseen_patterns": {
+        "accuracy": 0.7699643370096338,
+        "precision": 0.8227548656389603,
+        "recall": 0.6607707827943821,
+        "f1": 0.732919416917745,
+        "macro_f1": 0.7654519692854821,
+        "fpr": 0.1301781945062677,
+        "pr_auc": 0.7940077974070381,
+        "confusion_matrix": [
+          [
+            121154,
+            18132
+          ],
+          [
+            43210,
+            84167
+          ]
+        ],
+        "normal_support": 139286,
+        "malicious_support": 127377,
+        "families": {
+          "BENIGN": {
+            "support": 139286,
+            "predicted_malicious_rate": 0.1301781945062677
+          },
+          "Bot": {
+            "support": 1230,
+            "predicted_malicious_rate": 0.0
+          },
+          "DDoS": {
+            "support": 81430,
+            "predicted_malicious_rate": 0.9982930124032912
+          },
+          "PortScan": {
+            "support": 44717,
+            "predicted_malicious_rate": 0.06431558467696849
+          }
+        },
+        "targets_met": false
+      },
+      "numeric_boundary_unknown": 0
+    },
+    "forest_prefix16": {
+      "threshold": 0.3,
+      "all_rows": {
+        "accuracy": 0.7593921999470358,
+        "precision": 0.9024773620365625,
+        "recall": 0.6542963669470215,
+        "f1": 0.7586043472328936,
+        "macro_f1": 0.7593896369653086,
+        "fpr": 0.09676872478215169,
+        "pr_auc": 0.8387968750189746,
+        "confusion_matrix": [
+          [
+            159834,
+            17124
+          ],
+          [
+            83727,
+            158466
+          ]
+        ],
+        "normal_support": 176958,
+        "malicious_support": 242193,
+        "families": {
+          "BENIGN": {
+            "support": 176958,
+            "predicted_malicious_rate": 0.09676872478215169
+          },
+          "Bot": {
+            "support": 1956,
+            "predicted_malicious_rate": 0.0
+          },
+          "DDoS": {
+            "support": 81497,
+            "predicted_malicious_rate": 0.9976563554486668
+          },
+          "PortScan": {
+            "support": 158740,
+            "predicted_malicious_rate": 0.4860778631724833
+          }
+        },
+        "targets_met": false
+      },
+      "unseen_patterns": {
+        "accuracy": 0.7785744553987617,
+        "precision": 0.8415491197728704,
+        "recall": 0.6608806927467282,
+        "f1": 0.7403521424048406,
+        "macro_f1": 0.7736698178927098,
+        "fpr": 0.11379463836997257,
+        "pr_auc": 0.7901252104525756,
+        "confusion_matrix": [
+          [
+            123436,
+            15850
+          ],
+          [
+            43196,
+            84181
+          ]
+        ],
+        "normal_support": 139286,
+        "malicious_support": 127377,
+        "families": {
+          "BENIGN": {
+            "support": 139286,
+            "predicted_malicious_rate": 0.11379463836997257
+          },
+          "Bot": {
+            "support": 1230,
+            "predicted_malicious_rate": 0.0
+          },
+          "DDoS": {
+            "support": 81430,
+            "predicted_malicious_rate": 0.9984772196979
+          },
+          "PortScan": {
+            "support": 44717,
+            "predicted_malicious_rate": 0.06429322181720598
+          }
+        },
+        "targets_met": false
+      },
+      "numeric_boundary_unknown": 0
+    },
+    "tree_top4": {
+      "threshold": 0.1,
+      "all_rows": {
+        "accuracy": 0.5532015908348066,
+        "precision": 0.7556919237538295,
+        "recall": 0.3350757453766211,
+        "f1": 0.46428591861137014,
+        "macro_f1": 0.5405444980190588,
+        "fpr": 0.14826116931701308,
+        "pr_auc": 0.6740357087931586,
+        "confusion_matrix": [
+          [
+            150722,
+            26236
+          ],
+          [
+            161040,
+            81153
+          ]
+        ],
+        "normal_support": 176958,
+        "malicious_support": 242193,
+        "families": {
+          "BENIGN": {
+            "support": 176958,
+            "predicted_malicious_rate": 0.14826116931701308
+          },
+          "Bot": {
+            "support": 1956,
+            "predicted_malicious_rate": 0.01687116564417178
+          },
+          "DDoS": {
+            "support": 81497,
+            "predicted_malicious_rate": 0.9887848632464998
+          },
+          "PortScan": {
+            "support": 158740,
+            "predicted_malicious_rate": 0.0033828902608038303
+          }
+        },
+        "targets_met": false
+      },
+      "unseen_patterns": {
+        "accuracy": 0.7467402676786806,
+        "precision": 0.7922828953795057,
+        "recall": 0.6367397567849769,
+        "f1": 0.7060462160550519,
+        "macro_f1": 0.7417917646210321,
+        "fpr": 0.15266430222707236,
+        "pr_auc": 0.7262043602303363,
+        "confusion_matrix": [
+          [
+            118022,
+            21264
+          ],
+          [
+            46271,
+            81106
+          ]
+        ],
+        "normal_support": 139286,
+        "malicious_support": 127377,
+        "families": {
+          "BENIGN": {
+            "support": 139286,
+            "predicted_malicious_rate": 0.15266430222707236
+          },
+          "Bot": {
+            "support": 1230,
+            "predicted_malicious_rate": 0.026829268292682926
+          },
+          "DDoS": {
+            "support": 81430,
+            "predicted_malicious_rate": 0.9895984280977527
+          },
+          "PortScan": {
+            "support": 44717,
+            "predicted_malicious_rate": 0.01095780128362815
+          }
+        },
+        "targets_met": false
+      },
+      "numeric_boundary_unknown": 101
+    }
+  },
+  "baseline": "logistic",
+  "selected": "logistic"
+}

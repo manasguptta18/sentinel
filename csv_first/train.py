@@ -47,7 +47,7 @@ def sample(y,f,d,cap=200000):
 def probabilities(pack,x):return pack['model'].predict_proba(x[:,pack['features']])[:,1]
 
 def fit(root):
-    if (root/'FROZEN.json').exists():raise RuntimeError('frozen experiment exists; preserve it, do not refit')
+    if (root/'FROZEN.json').exists() or (root/'TEST_LEDGER.json').exists():raise RuntimeError('frozen experiment exists; preserve it, do not refit')
     train=np.load(root/'train.npz');val=np.load(root/'validation.npz');indices=sample(train['y'],train['family'],train['day']);np.save(root/'sample_indices.npy',indices)
     x=train['X'][indices];y=train['y'][indices];vx=val['X'];vy=val['y'];packs={};results={}
     configs={'dummy':DummyClassifier(strategy='prior'),**{f'tree_d{d}':DecisionTreeClassifier(max_depth=d,min_samples_leaf=20,class_weight='balanced',random_state=SEED) for d in (6,10,14)},'forest32':RandomForestClassifier(n_estimators=32,max_depth=12,min_samples_leaf=10,max_features='sqrt',class_weight='balanced_subsample',random_state=SEED,n_jobs=1),'logistic':make_pipeline(FunctionTransformer(np.log1p),StandardScaler(),LogisticRegression(C=1,class_weight='balanced',max_iter=500,random_state=SEED))}

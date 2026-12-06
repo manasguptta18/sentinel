@@ -1,0 +1,26 @@
+test_body_bound (dashboard.test_dashboard.HTTPTests.test_body_bound) ... ok
+test_cross_origin_and_host_rejected (dashboard.test_dashboard.HTTPTests.test_cross_origin_and_host_rejected) ... ok
+test_engine_failure_has_no_partial_prediction (dashboard.test_dashboard.HTTPTests.test_engine_failure_has_no_partial_prediction) ... ok
+test_meta_and_examples_routes (dashboard.test_dashboard.HTTPTests.test_meta_and_examples_routes) ... ok
+test_missing_fields_wrong_type_and_bad_json (dashboard.test_dashboard.HTTPTests.test_missing_fields_wrong_type_and_bad_json) ... ok
+test_no_file_serving_outside_whitelist (dashboard.test_dashboard.HTTPTests.test_no_file_serving_outside_whitelist) ... ok
+test_predict_actual_cpp (dashboard.test_dashboard.HTTPTests.test_predict_actual_cpp) ... ok
+test_static_and_disclosure (dashboard.test_dashboard.HTTPTests.test_static_and_disclosure) ... ok
+test_adapter_rejects_multiple_records (dashboard.test_dashboard.NativeTests.test_adapter_rejects_multiple_records) ... ok
+test_changed_binary_fails_integrity (dashboard.test_dashboard.NativeTests.test_changed_binary_fails_integrity) ... ok
+test_examples_use_actual_model (dashboard.test_dashboard.NativeTests.test_examples_use_actual_model) ... ok
+test_missing_binary_fails (dashboard.test_dashboard.NativeTests.test_missing_binary_fails) ... ok
+test_original_cli_probability_label_and_leaf_parity (dashboard.test_dashboard.NativeTests.test_original_cli_probability_label_and_leaf_parity) ... ok
+test_all27_match_frozen_plan (dashboard.test_dashboard.ValidationTests.test_all27_match_frozen_plan) ... ok
+test_categories_and_case_preserved (dashboard.test_dashboard.ValidationTests.test_categories_and_case_preserved) ... ok
+test_duplicate_json_keys_rejected (dashboard.test_dashboard.ValidationTests.test_duplicate_json_keys_rejected) ... ok
+test_evidence_pins_and_arithmetic (dashboard.test_dashboard.ValidationTests.test_evidence_pins_and_arithmetic) ... ok
+test_integer_ttl_and_rule_code_ranges (dashboard.test_dashboard.ValidationTests.test_integer_ttl_and_rule_code_ranges) ... ok
+test_invalid_numeric_values (dashboard.test_dashboard.ValidationTests.test_invalid_numeric_values) ... ok
+test_missing_extra_and_threshold_rejected (dashboard.test_dashboard.ValidationTests.test_missing_extra_and_threshold_rejected) ... ok
+test_only_validation_examples (dashboard.test_dashboard.ValidationTests.test_only_validation_examples) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 2.087s
+
+OK

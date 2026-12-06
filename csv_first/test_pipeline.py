@@ -43,6 +43,11 @@ class NativeTests(unittest.TestCase):
   summary=json.loads(r.stderr);self.assertFalse(summary['coverage_lost']);self.assertEqual(summary['records'],3856)
   r=subprocess.run([str(BUILD/'sentinel-cic-shadow'),'--offline',str(fixture),'--reported-loss','5'],text=True,capture_output=True)
   self.assertEqual(r.returncode,2);self.assertEqual(len(r.stdout.splitlines()),1);self.assertTrue(json.loads(r.stderr)['coverage_lost'])
+ def test_flow_capacity_forwarded_and_reported(self):
+  fixture=Path('/workspace/work/hf-cic-parity/verified-125-segments.pcap')
+  if not fixture.exists():self.skipTest('optional recorded cache not present')
+  r=subprocess.run([str(BUILD/'sentinel-cic-shadow'),'--offline',str(fixture),'--flow-capacity','1'],text=True,capture_output=True,check=True)
+  summary=json.loads(r.stderr);self.assertLessEqual(summary['peak_flows'],1);self.assertGreater(summary['unknown']['capacity'],0)
  def test_shadow_invalid_file_and_arguments(self):
   for args in [['--authorized-interface','any'],['--offline','/missing'],['--offline','/missing','--flow-capacity','0']]:
    self.assertEqual(subprocess.run([str(BUILD/'sentinel-cic-shadow'),*args],capture_output=True).returncode,2)

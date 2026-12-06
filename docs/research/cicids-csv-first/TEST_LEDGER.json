@@ -1,0 +1,6 @@
+{
+  "status": "consumed",
+  "freeze_commit": "f5ec2854c936c0ffdcee42374f9a01b3bcbc3222",
+  "final_results_sha256": "5ec1d2bd24d8adeeea181325f4f1d82087312768f3c73f02d3ce6fdd505ee915",
+  "no_test_driven_tuning": true
+}

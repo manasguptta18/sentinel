@@ -2,6 +2,7 @@
 import json,os,struct,subprocess,tempfile,unittest
 from pathlib import Path
 from .test_pipeline import BUILD
+from .data import NAMES
 
 def frame(flags,reverse=False,seq=10,ack=0):
     b=bytearray(54);b[12:14]=b'\x08\x00';b[14]=0x45;b[16:18]=(40).to_bytes(2,'big');b[23]=6
@@ -24,15 +25,19 @@ class PassiveAdapterTests(unittest.TestCase):
  def test_full_passive_path_scores_actual_model(self):
     r=self.run_fixture('file');self.assertEqual(r.returncode,0,r.stderr)
     rows=list(map(json.loads,r.stdout.splitlines()));scores=[x for x in rows if x['type']=='shadow_prediction'];self.assertEqual(len(scores),1);self.assertEqual(scores[0]['features'][1],4)
+    with tempfile.TemporaryDirectory() as folder:
+        path=Path(folder)/'features.csv';path.write_text(','.join(NAMES)+'\n'+','.join(format(v,'.17g') for v in scores[0]['features'])+'\n')
+        direct=subprocess.run([str(BUILD/'sentinel-csv-predict'),str(path)],text=True,capture_output=True,check=True)
+        expected=float(direct.stdout.splitlines()[1].split(',')[0]);self.assertEqual(scores[0]['malicious_probability'],expected)
     self.assertTrue(0<=scores[0]['malicious_probability']<=1);self.assertGreaterEqual(scores[0]['inference_ns'],0)
     self.assertFalse(json.loads(r.stderr.splitlines()[-1])['coverage_lost'])
  def test_drop_before_completion_is_unknown(self):
     r=self.run_fixture('drop');self.assertEqual(r.returncode,2)
     self.assertNotIn('shadow_prediction',r.stdout);s=json.loads(r.stderr.splitlines()[-1]);self.assertEqual(s['reported_lost'],5);self.assertEqual(s['unknown']['coverage'],4)
  def test_statistics_failure_and_unsupported_link(self):
-    for mode in ('stats-failure','cooked','read-error','bad-metadata'):
+    for mode in ('stats-failure','cooked','read-error','bad-metadata','bad-time'):
         r=self.run_fixture(mode);self.assertEqual(r.returncode,2);self.assertNotIn('shadow_prediction',r.stdout);self.assertIn('unknown capture_error',r.stderr)
- def test_incomplete_handshake_never_normal(self):
+ def test_unfinished_connection_never_normal(self):
     b=pcap();r=self.run_fixture('file',b[:24+3*(16+54)])
     self.assertEqual(r.returncode,2);self.assertNotIn('shadow_prediction',r.stdout)
 

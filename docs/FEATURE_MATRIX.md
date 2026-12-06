@@ -128,3 +128,7 @@ The existing nine-feature sentinel-cic catalogue is unchanged. Combined admissio
 ## 6 December 2026 — decisive CIC context audit
 
 The9-feature C++ schema and native inference engines are unchanged. Source-admission-v2 corrects insufficient preceding exporter-state context;266 new Wednesday benign measurements pass,0 malicious admitted. No learned CIC feature selection, trained model, C++ export or live-detection performance exists. Preserve old arithmetic evidence and all historical engines. See research/cicids-live/decisive/REPORT.md.
+
+## 6 December 2026 — separate CSV-first research profile
+
+Nine derived C++ features were shared between CSV preparation and the sentinel-cic TCP segment path. Legacy flags/buggy means were excluded. A frozen native LR and passive IPv4/TCP shadow scorer are implemented; unsupported, incomplete or loss-affected observations are unknown. CSV training rows are not equivalent to all live segments, and the frozen classifier fails cross-day quality targets. No expansion of the historical 28-feature or UNSW catalogues. See [final report](research/cicids-csv-first/REPORT.md).
