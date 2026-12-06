@@ -1,0 +1,8 @@
+test_bad_endpoint_is_rejected (csv_first.test_v2.GroupContract.test_bad_endpoint_is_rejected) ... ok
+test_reverse_direction_and_tuple_reuse_stay_together (csv_first.test_v2.GroupContract.test_reverse_direction_and_tuple_reuse_stay_together) ... ok
+test_training_sample_takes_complete_groups_and_is_stable (csv_first.test_v2.GroupContract.test_training_sample_takes_complete_groups_and_is_stable) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK

@@ -1,0 +1,317 @@
+{
+  "protocol": "sentinel.cic.known-family.v2",
+  "config": {
+    "n_estimators": 500,
+    "max_depth": 20,
+    "min_samples_leaf": 5,
+    "max_features": "sqrt",
+    "bootstrap": true,
+    "class_weight": "balanced_subsample",
+    "random_state": 1729,
+    "n_jobs": 2
+  },
+  "training_sample_rows": 41112,
+  "training_sample_family": {
+    "BENIGN": 20556,
+    "FTP-Patator": 4499,
+    "SSH-Patator": 4060,
+    "DoS Hulk": 11997
+  },
+  "training_sample_sha256": "74923f6b13030dd4d5d7278ed11708b5284376977bad6c197cf1166adf3bded1",
+  "source_npz_sha256": {
+    "train": "8f5f1236fea19351967dae3febe1b907b34f6da1e2d2b347d5c3c1cb584bacd8",
+    "validation": "7f73bd7dc4da08c76cd75543559f3e2982523bc2715c7b126fff2a42a49dfdfc",
+    "holdout": "a9d65e69cd30d88f6c673af5a59b2d8805ba652d235814982e8610a7f3035c27"
+  },
+  "models": {
+    "forest500_nine": {
+      "features": [
+        "duration_s",
+        "packets",
+        "payload_bytes",
+        "payload_max",
+        "payload_mean",
+        "mean_gap_s",
+        "minority_packet_fraction",
+        "payload_bytes_per_s",
+        "packets_per_s"
+      ],
+      "fit_wall_s": 19.29777152400129,
+      "fit_cpu_s": 37.040867096,
+      "peak_process_rss_kib_at_save": 197768,
+      "artifact_bytes": 7115210,
+      "artifact_sha256": "6efbc574ffdad7480508dde255678f241cfbbe81b8e05fe4cf1348a643505cbe",
+      "scores": {
+        "train": {
+          "accuracy": 0.9657520918466628,
+          "precision": 0.9672523182040019,
+          "recall": 0.9641467211519751,
+          "f1": 0.9656970228524094,
+          "macro_f1": 0.9657520035822104,
+          "fpr": 0.03264253745864954,
+          "pr_auc": 0.9969160763434473,
+          "confusion_matrix": [
+            [
+              19885,
+              671
+            ],
+            [
+              737,
+              19819
+            ]
+          ],
+          "normal_support": 20556,
+          "malicious_support": 20556,
+          "families": {
+            "BENIGN": {
+              "support": 20556,
+              "predicted_malicious_rate": 0.03264253745864954
+            },
+            "FTP-Patator": {
+              "support": 4499,
+              "predicted_malicious_rate": 0.9988886419204268
+            },
+            "SSH-Patator": {
+              "support": 4060,
+              "predicted_malicious_rate": 0.822167487684729
+            },
+            "DoS Hulk": {
+              "support": 11997,
+              "predicted_malicious_rate": 0.999166458281237
+            }
+          },
+          "targets_met": true
+        },
+        "validation": {
+          "accuracy": 0.9686588816592695,
+          "precision": 0.7948425849212924,
+          "recall": 0.9744794311833418,
+          "f1": 0.8755418663016199,
+          "macro_f1": 0.9288070024959747,
+          "fpr": 0.032083569519799175,
+          "pr_auc": 0.9881460360201133,
+          "confusion_matrix": [
+            [
+              59764,
+              1981
+            ],
+            [
+              201,
+              7675
+            ]
+          ],
+          "normal_support": 61745,
+          "malicious_support": 7876,
+          "families": {
+            "BENIGN": {
+              "support": 61745,
+              "predicted_malicious_rate": 0.032083569519799175
+            },
+            "FTP-Patator": {
+              "support": 905,
+              "predicted_malicious_rate": 0.9955801104972376
+            },
+            "SSH-Patator": {
+              "support": 882,
+              "predicted_malicious_rate": 0.7879818594104309
+            },
+            "DoS Hulk": {
+              "support": 6089,
+              "predicted_malicious_rate": 0.9983576942026605
+            }
+          },
+          "targets_met": true
+        },
+        "holdout": {
+          "accuracy": 0.9672897196261683,
+          "precision": 0.7829409334985543,
+          "recall": 0.9768101004895645,
+          "f1": 0.8691963773930987,
+          "macro_f1": 0.9252520115369354,
+          "fpr": 0.033902132189284215,
+          "pr_auc": 0.9880799363150055,
+          "confusion_matrix": [
+            [
+              59900,
+              2102
+            ],
+            [
+              180,
+              7582
+            ]
+          ],
+          "normal_support": 62002,
+          "malicious_support": 7762,
+          "families": {
+            "BENIGN": {
+              "support": 62002,
+              "predicted_malicious_rate": 0.033902132189284215
+            },
+            "FTP-Patator": {
+              "support": 983,
+              "predicted_malicious_rate": 0.9989827060020345
+            },
+            "SSH-Patator": {
+              "support": 880,
+              "predicted_malicious_rate": 0.8056818181818182
+            },
+            "DoS Hulk": {
+              "support": 5899,
+              "predicted_malicious_rate": 0.9986438379386336
+            }
+          },
+          "targets_met": true
+        }
+      }
+    },
+    "forest500_directional15": {
+      "features": [
+        "duration_s",
+        "packets",
+        "payload_bytes",
+        "payload_max",
+        "payload_mean",
+        "mean_gap_s",
+        "minority_packet_fraction",
+        "payload_bytes_per_s",
+        "packets_per_s",
+        "fwd_packets",
+        "bwd_packets",
+        "fwd_payload_bytes",
+        "bwd_payload_bytes",
+        "fwd_payload_max",
+        "bwd_payload_max"
+      ],
+      "fit_wall_s": 15.836274572000548,
+      "fit_cpu_s": 30.175968114,
+      "peak_process_rss_kib_at_save": 213668,
+      "artifact_bytes": 6177072,
+      "artifact_sha256": "bcc91cdcb88a797c69d8071261dfcff0273d9ded6e9ac6ee9085eb68b9e3d37e",
+      "scores": {
+        "train": {
+          "accuracy": 0.9657277680482584,
+          "precision": 0.9694503015740695,
+          "recall": 0.9617629889083479,
+          "f1": 0.9655913453319983,
+          "macro_f1": 0.9657272292983432,
+          "fpr": 0.030307452811831094,
+          "pr_auc": 0.9969599878769798,
+          "confusion_matrix": [
+            [
+              19933,
+              623
+            ],
+            [
+              786,
+              19770
+            ]
+          ],
+          "normal_support": 20556,
+          "malicious_support": 20556,
+          "families": {
+            "BENIGN": {
+              "support": 20556,
+              "predicted_malicious_rate": 0.030307452811831094
+            },
+            "FTP-Patator": {
+              "support": 4499,
+              "predicted_malicious_rate": 0.9995554567681707
+            },
+            "SSH-Patator": {
+              "support": 4060,
+              "predicted_malicious_rate": 0.8086206896551724
+            },
+            "DoS Hulk": {
+              "support": 11997,
+              "predicted_malicious_rate": 0.9994165207968659
+            }
+          },
+          "targets_met": true
+        },
+        "validation": {
+          "accuracy": 0.9713735798106893,
+          "precision": 0.8111710568073628,
+          "recall": 0.973590655154901,
+          "f1": 0.8849904783888279,
+          "macro_f1": 0.9343213775061608,
+          "fpr": 0.028909223418900315,
+          "pr_auc": 0.9885626185216566,
+          "confusion_matrix": [
+            [
+              59960,
+              1785
+            ],
+            [
+              208,
+              7668
+            ]
+          ],
+          "normal_support": 61745,
+          "malicious_support": 7876,
+          "families": {
+            "BENIGN": {
+              "support": 61745,
+              "predicted_malicious_rate": 0.028909223418900315
+            },
+            "FTP-Patator": {
+              "support": 905,
+              "predicted_malicious_rate": 0.9977900552486187
+            },
+            "SSH-Patator": {
+              "support": 882,
+              "predicted_malicious_rate": 0.7755102040816326
+            },
+            "DoS Hulk": {
+              "support": 6089,
+              "predicted_malicious_rate": 0.9986861553621285
+            }
+          },
+          "targets_met": true
+        },
+        "holdout": {
+          "accuracy": 0.9702281979244309,
+          "precision": 0.7998101466090075,
+          "recall": 0.9769389332646226,
+          "f1": 0.8795453227396625,
+          "macro_f1": 0.931280205222307,
+          "fpr": 0.030611915744653398,
+          "pr_auc": 0.9885868458061109,
+          "confusion_matrix": [
+            [
+              60104,
+              1898
+            ],
+            [
+              179,
+              7583
+            ]
+          ],
+          "normal_support": 62002,
+          "malicious_support": 7762,
+          "families": {
+            "BENIGN": {
+              "support": 62002,
+              "predicted_malicious_rate": 0.030611915744653398
+            },
+            "FTP-Patator": {
+              "support": 983,
+              "predicted_malicious_rate": 1.0
+            },
+            "SSH-Patator": {
+              "support": 880,
+              "predicted_malicious_rate": 0.803409090909091
+            },
+            "DoS Hulk": {
+              "support": 5899,
+              "predicted_malicious_rate": 0.9989828784539753
+            }
+          },
+          "targets_met": true
+        }
+      }
+    }
+  },
+  "friday_accessed": false,
+  "independent_test": false,
+  "gate_passed": true
+}

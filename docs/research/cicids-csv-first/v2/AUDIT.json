@@ -1,0 +1,266 @@
+{
+  "protocol": "sentinel.cic.known-family.v2",
+  "source": {
+    "Tuesday": {
+      "source_rows": 445909,
+      "unsupported_protocol": 200128,
+      "eligible_before_group_audit": 189201,
+      "native_rejected": 56563,
+      "invalid_identity_or_measurement": 17
+    },
+    "Wednesday": {
+      "source_rows": 692703,
+      "unsupported_protocol": 203253,
+      "invalid_identity_or_measurement": 21,
+      "eligible_before_group_audit": 357012,
+      "native_rejected": 132417
+    },
+    "Thursday morning": {
+      "source_rows": 458968,
+      "unsupported_protocol": 81911,
+      "eligible_before_group_audit": 67911,
+      "native_rejected": 20533,
+      "invalid_identity_or_measurement": 11,
+      "unknown_label": 288602
+    }
+  },
+  "eligible_before_group_audit": 614124,
+  "excluded_mixed_label_tuple_rows": 148830,
+  "support_before_rare_family_exclusion": {
+    "BENIGN": [
+      {
+        "rows": 289706,
+        "groups": 169762
+      },
+      {
+        "rows": 61745,
+        "groups": 36229
+      },
+      {
+        "rows": 62002,
+        "groups": 36325
+      }
+    ],
+    "FTP-Patator": [
+      {
+        "rows": 4499,
+        "groups": 2755
+      },
+      {
+        "rows": 905,
+        "groups": 565
+      },
+      {
+        "rows": 983,
+        "groups": 611
+      }
+    ],
+    "SSH-Patator": [
+      {
+        "rows": 4060,
+        "groups": 2034
+      },
+      {
+        "rows": 882,
+        "groups": 442
+      },
+      {
+        "rows": 880,
+        "groups": 442
+      }
+    ],
+    "DoS slowloris": [
+      {
+        "rows": 1,
+        "groups": 1
+      },
+      {
+        "rows": 1,
+        "groups": 1
+      },
+      {
+        "rows": 0,
+        "groups": 0
+      }
+    ],
+    "DoS Slowhttptest": [
+      {
+        "rows": 0,
+        "groups": 0
+      },
+      {
+        "rows": 0,
+        "groups": 0
+      },
+      {
+        "rows": 1,
+        "groups": 1
+      }
+    ],
+    "DoS Hulk": [
+      {
+        "rows": 27272,
+        "groups": 2253
+      },
+      {
+        "rows": 6089,
+        "groups": 501
+      },
+      {
+        "rows": 5899,
+        "groups": 487
+      }
+    ],
+    "DoS GoldenEye": [
+      {
+        "rows": 0,
+        "groups": 0
+      },
+      {
+        "rows": 0,
+        "groups": 0
+      },
+      {
+        "rows": 0,
+        "groups": 0
+      }
+    ],
+    "Heartbleed": [
+      {
+        "rows": 0,
+        "groups": 0
+      },
+      {
+        "rows": 0,
+        "groups": 0
+      },
+      {
+        "rows": 0,
+        "groups": 0
+      }
+    ],
+    "Web Attack \u2013 Brute Force": [
+      {
+        "rows": 224,
+        "groups": 125
+      },
+      {
+        "rows": 41,
+        "groups": 22
+      },
+      {
+        "rows": 44,
+        "groups": 24
+      }
+    ],
+    "Web Attack \u2013 XSS": [
+      {
+        "rows": 29,
+        "groups": 25
+      },
+      {
+        "rows": 5,
+        "groups": 4
+      },
+      {
+        "rows": 8,
+        "groups": 7
+      }
+    ],
+    "Web Attack \u2013 Sql Injection": [
+      {
+        "rows": 16,
+        "groups": 8
+      },
+      {
+        "rows": 2,
+        "groups": 1
+      },
+      {
+        "rows": 0,
+        "groups": 0
+      }
+    ],
+    "Infiltration": [
+      {
+        "rows": 0,
+        "groups": 0
+      },
+      {
+        "rows": 0,
+        "groups": 0
+      },
+      {
+        "rows": 0,
+        "groups": 0
+      }
+    ],
+    "Bot": [
+      {
+        "rows": 0,
+        "groups": 0
+      },
+      {
+        "rows": 0,
+        "groups": 0
+      },
+      {
+        "rows": 0,
+        "groups": 0
+      }
+    ],
+    "DDoS": [
+      {
+        "rows": 0,
+        "groups": 0
+      },
+      {
+        "rows": 0,
+        "groups": 0
+      },
+      {
+        "rows": 0,
+        "groups": 0
+      }
+    ],
+    "PortScan": [
+      {
+        "rows": 0,
+        "groups": 0
+      },
+      {
+        "rows": 0,
+        "groups": 0
+      },
+      {
+        "rows": 0,
+        "groups": 0
+      }
+    ]
+  },
+  "target_families": [
+    "FTP-Patator",
+    "SSH-Patator",
+    "DoS Hulk"
+  ],
+  "readiness": true,
+  "feature_names": [
+    "duration_s",
+    "packets",
+    "payload_bytes",
+    "payload_max",
+    "payload_mean",
+    "mean_gap_s",
+    "minority_packet_fraction",
+    "payload_bytes_per_s",
+    "packets_per_s",
+    "fwd_packets",
+    "bwd_packets",
+    "fwd_payload_bytes",
+    "bwd_payload_bytes",
+    "fwd_payload_max",
+    "bwd_payload_max"
+  ],
+  "friday_accessed": false,
+  "independent_recording_groups": false
+}

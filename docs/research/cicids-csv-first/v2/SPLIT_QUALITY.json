@@ -1,0 +1,56 @@
+{
+  "train": {
+    "rows": 325537,
+    "benign": 289706,
+    "malicious": 35831,
+    "groups": 176804,
+    "vectors9": {
+      "unique": 248031,
+      "duplicate_extra": 77506,
+      "conflicting_groups": 154,
+      "rows_in_conflicting_groups": 39349
+    },
+    "vectors15": {
+      "unique": 248587,
+      "duplicate_extra": 76950,
+      "conflicting_groups": 150,
+      "rows_in_conflicting_groups": 39148
+    }
+  },
+  "validation": {
+    "rows": 69621,
+    "benign": 61745,
+    "malicious": 7876,
+    "groups": 37737,
+    "vectors9": {
+      "unique": 54905,
+      "duplicate_extra": 14716,
+      "conflicting_groups": 102,
+      "rows_in_conflicting_groups": 7626
+    },
+    "vectors15": {
+      "unique": 55054,
+      "duplicate_extra": 14567,
+      "conflicting_groups": 99,
+      "rows_in_conflicting_groups": 7579
+    }
+  },
+  "holdout": {
+    "rows": 69764,
+    "benign": 62002,
+    "malicious": 7762,
+    "groups": 37865,
+    "vectors9": {
+      "unique": 55010,
+      "duplicate_extra": 14754,
+      "conflicting_groups": 107,
+      "rows_in_conflicting_groups": 7566
+    },
+    "vectors15": {
+      "unique": 55177,
+      "duplicate_extra": 14587,
+      "conflicting_groups": 106,
+      "rows_in_conflicting_groups": 7554
+    }
+  }
+}
