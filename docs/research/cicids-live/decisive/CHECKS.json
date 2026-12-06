@@ -1,0 +1,39 @@
+{
+  "build-cic-release": {
+    "passed": 16,
+    "total": 16
+  },
+  "build-cic-on": {
+    "passed": 16,
+    "total": 16
+  },
+  "build-cic-san": {
+    "passed": 16,
+    "total": 16
+  },
+  "build-cic-san-on": {
+    "passed": 16,
+    "total": 16
+  },
+  "dashboard": {
+    "passed": 21,
+    "total": 21
+  },
+  "context": {
+    "passed": 8,
+    "total": 8
+  },
+  "audit": {
+    "passed": 6,
+    "total": 6
+  },
+  "original_pilot": {
+    "segments": 125,
+    "feature_comparisons": 1125
+  },
+  "new_models_trained": 0,
+  "new_test_predictions": 0,
+  "core_cpp_changed": false,
+  "thresholds_changed": false,
+  "cache_replay_http_disabled": true
+}

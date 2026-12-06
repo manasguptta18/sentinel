@@ -1,0 +1,133 @@
+[
+  {
+    "tag": "Wednesday-context",
+    "source_label_counts": {
+      "BENIGN": 440031,
+      "DoS slowloris": 5796,
+      "DoS Slowhttptest": 5499,
+      "DoS Hulk": 231073,
+      "DoS GoldenEye": 10293,
+      "Heartbleed": 11
+    },
+    "table_exclusions": {},
+    "diagnostics": {
+      "counters": {
+        "records": 610305,
+        "capture_truncated": 0,
+        "decoded": 609549,
+        "first_fin_closed": 57300,
+        "closed_packets": 529427,
+        "excluded_ether_0x1bb": 41,
+        "excluded_ether_0x806": 343,
+        "excluded_ether_0x1bc": 25,
+        "excluded_ether_0x88cc": 1,
+        "excluded_ether_0x86dd": 338,
+        "fragment": 8,
+        "active_timeout": 110,
+        "active_timeout_packets": 4172
+      },
+      "first_us": 1499262470258947,
+      "last_us": 1499262737257391,
+      "open_flows_excluded": 16595,
+      "open_packets_excluded": 75950,
+      "fragment_events": [
+        {
+          "time": 1499262586003542,
+          "offset": 9008787552,
+          "protocol": 17,
+          "addresses": [
+            "192.168.10.3",
+            "192.168.10.50"
+          ]
+        },
+        {
+          "time": 1499262586003545,
+          "offset": 9008789100,
+          "protocol": 17,
+          "addresses": [
+            "192.168.10.3",
+            "192.168.10.50"
+          ]
+        },
+        {
+          "time": 1499262586003546,
+          "offset": 9008789304,
+          "protocol": 17,
+          "addresses": [
+            "192.168.10.3",
+            "192.168.10.50"
+          ]
+        },
+        {
+          "time": 1499262586003547,
+          "offset": 9008790852,
+          "protocol": 17,
+          "addresses": [
+            "192.168.10.3",
+            "192.168.10.50"
+          ]
+        },
+        {
+          "time": 1499262618916468,
+          "offset": 9088579180,
+          "protocol": 17,
+          "addresses": [
+            "192.168.10.3",
+            "192.168.10.50"
+          ]
+        },
+        {
+          "time": 1499262618916472,
+          "offset": 9088580728,
+          "protocol": 17,
+          "addresses": [
+            "192.168.10.3",
+            "192.168.10.50"
+          ]
+        },
+        {
+          "time": 1499262618916473,
+          "offset": 9088580932,
+          "protocol": 17,
+          "addresses": [
+            "192.168.10.3",
+            "192.168.10.50"
+          ]
+        },
+        {
+          "time": 1499262618916474,
+          "offset": 9088582480,
+          "protocol": 17,
+          "addresses": [
+            "192.168.10.3",
+            "192.168.10.50"
+          ]
+        }
+      ]
+    },
+    "eligible": 449,
+    "eligible_roles": {
+      "other": 389,
+      "attack_pair": 60
+    },
+    "join_diagnostics": {
+      "other:ambiguous": 123,
+      "attack_pair:ambiguous": 57
+    },
+    "role_exclusions": {
+      "other:ambiguous_or_unmatched": 123,
+      "attack_pair:feature_mismatch": 3,
+      "attack_pair:ambiguous_or_unmatched": 57
+    },
+    "corrections": {
+      "verified_frame_padding_source_difference": 204
+    },
+    "admitted": {
+      "BENIGN": 266
+    },
+    "exclusions": {
+      "ambiguous_or_unmatched": 180,
+      "feature_mismatch": 3
+    }
+  }
+]

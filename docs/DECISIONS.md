@@ -209,3 +209,7 @@ Use originalstyle tuple-richCSV asprimarywitness;Parquetconversion/UTCclaim nota
 # 2026-12-06 — retain cohort readiness gates
 
 The packet-backed CIC cohort protocol is frozen before fitting/test-performance access. Day-separated training/validation/reserved groups require minimum per-class support and verified correspondence. The expanded326-row cohort fails those gates, with162 unresolved Wednesday mismatches and no admitted malicious validation segments. Quarantine persists; do not substitute CSV-only rows, random splits, feature-based joins or relabelling to progress. Training, optimization and one-time final evaluation remain pending. See research/cicids-live/cohort/REPORT.md.
+
+## 6 December 2026 — decisive CIC context audit
+
+Stop further original-CSV matching acquisitions after the decisive expanded Wednesday audit. ACK-started appendices absorb reused TCP connections; source-admission-v2 fixes missing history without changing the9feature arithmetic or relaxing frozen gates. Mixed/ambiguous segments remain quarantined, validation malicious support0. Corrected CNS2022 requires a separate declared regeneration/label policy, not row substitution. Recommend the existing isolated lab for own event-backed labels and shared extractor; no lab was executed. See research/cicids-live/decisive/REPORT.md.

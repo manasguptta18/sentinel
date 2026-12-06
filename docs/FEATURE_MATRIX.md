@@ -124,3 +124,7 @@ New separate proposedTCPsegment whitelist:nine clean derivedfeatures verified ag
 # 2026-12-06 — CIC cohort checkpoint
 
 The existing nine-feature sentinel-cic catalogue is unchanged. Combined admission:326 observations, including10 independently verified source-padding differences retained as clean native payload measurements.162 unresolved Wednesday packet/CSV mismatches are excluded. No trained CIC classifier, new native inference artifact or new model/resource score is available:training readiness failed. Details:research/cicids-live/cohort/REPORT.md and AUDIT.json.
+
+## 6 December 2026 — decisive CIC context audit
+
+The9-feature C++ schema and native inference engines are unchanged. Source-admission-v2 corrects insufficient preceding exporter-state context;266 new Wednesday benign measurements pass,0 malicious admitted. No learned CIC feature selection, trained model, C++ export or live-detection performance exists. Preserve old arithmetic evidence and all historical engines. See research/cicids-live/decisive/REPORT.md.

@@ -1,3 +1,5 @@
+> Historical checkpoint: the one-second source-history guard was subsequently found insufficient. Counts below are preserved evidence, not a recertified training cohort. See [the decisive context audit](../decisive/REPORT.md) and source-admission-v2. Reproduce the historical sampler at commit65e9557.
+
 # Three-phase checkpoint
 
 Phase 1 does not meet the frozen training-readiness gate. Phase 2 fitting and Phase 3 model optimization/export remain pending. There are no new detection scores, trained weights or test-performance results.

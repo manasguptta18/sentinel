@@ -1,0 +1,98 @@
+[
+  {
+    "tag": "tuesday-ssh",
+    "source_label_counts": {
+      "BENIGN": 432074,
+      "FTP-Patator": 7938,
+      "SSH-Patator": 5897
+    },
+    "table_exclusions": {},
+    "diagnostics": {
+      "counters": {
+        "records": 33510,
+        "capture_truncated": 0,
+        "decoded": 33229,
+        "first_fin_closed": 1006,
+        "closed_packets": 16416,
+        "excluded_ether_0x1bb": 19,
+        "excluded_ether_0x806": 250,
+        "excluded_ether_0x1bc": 12,
+        "active_timeout": 7,
+        "active_timeout_packets": 174
+      },
+      "first_us": 1499189380893276,
+      "last_us": 1499189506634500,
+      "open_flows_excluded": 1426,
+      "open_packets_excluded": 16639
+    },
+    "eligible": 1,
+    "corrections": {},
+    "admitted": {},
+    "exclusions": {
+      "ambiguous_or_unmatched": 1
+    }
+  },
+  {
+    "tag": "wednesday-slowloris",
+    "source_label_counts": {
+      "BENIGN": 440031,
+      "DoS slowloris": 5796,
+      "DoS Slowhttptest": 5499,
+      "DoS Hulk": 231073,
+      "DoS GoldenEye": 10293,
+      "Heartbleed": 11
+    },
+    "table_exclusions": {},
+    "diagnostics": {
+      "counters": {
+        "records": 19557,
+        "capture_truncated": 0,
+        "decoded": 19530,
+        "first_fin_closed": 1734,
+        "closed_packets": 11581,
+        "excluded_ether_0x86dd": 26,
+        "excluded_ether_0x1bc": 1
+      },
+      "first_us": 1499262594387767,
+      "last_us": 1499262604297349,
+      "open_flows_excluded": 1756,
+      "open_packets_excluded": 7949
+    },
+    "eligible": 0,
+    "corrections": {},
+    "admitted": {},
+    "exclusions": {}
+  },
+  {
+    "tag": "thursday-web",
+    "source_label_counts": {
+      "BENIGN": 168186,
+      "Web Attack \u2013 Brute Force": 1507,
+      "Web Attack \u2013 XSS": 652,
+      "Web Attack \u2013 Sql Injection": 21
+    },
+    "table_exclusions": {
+      "empty_rows": 288602
+    },
+    "diagnostics": {
+      "counters": {
+        "records": 18438,
+        "capture_truncated": 0,
+        "decoded": 18361,
+        "first_fin_closed": 291,
+        "closed_packets": 4774,
+        "excluded_ether_0x1bb": 7,
+        "excluded_ether_0x806": 65,
+        "excluded_ether_0x1bc": 5
+      },
+      "first_us": 1499344794232513,
+      "last_us": 1499344838896416,
+      "open_flows_excluded": 540,
+      "open_packets_excluded": 13587
+    },
+    "eligible": 0,
+    "corrections": {},
+    "admitted": {},
+    "exclusions": {}
+  }
+]

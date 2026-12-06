@@ -1,0 +1,46 @@
+{
+  "total_rows": 266,
+  "partitions": {
+    "Tuesday": {
+      "rows": 0,
+      "classes": {},
+      "families": {}
+    },
+    "Wednesday": {
+      "rows": 266,
+      "classes": {
+        "0": 266
+      },
+      "families": {
+        "BENIGN": 266
+      }
+    },
+    "Thursday": {
+      "rows": 0,
+      "classes": {},
+      "families": {}
+    }
+  },
+  "unique_vectors": 266,
+  "extra_duplicate_vectors": 0,
+  "conflicting_vector_groups": 0,
+  "cross_partition_equal_vectors": 0,
+  "repeated_packet_observations": 0,
+  "reused_source_annotations": 0,
+  "class_counts": {
+    "0": 266
+  },
+  "training_ready": false,
+  "class_support_pass": false,
+  "training_diversity_pass": false,
+  "test_performance_accessed": false,
+  "training_started": false,
+  "scope": "expanded Wednesday only; historical cohorts not recertified here",
+  "source_admission": "source-admission-v2",
+  "feature_schemas": [
+    "sentinel.cic.tcp-segment.v1"
+  ],
+  "input_sha256": "2677dcddfc795fc0d816bc9664dc1c321be17b5d2a825b57841a2f187e99ad7c",
+  "packet_observations": 7159,
+  "protocol_sha256": "e26b7b57c13cdc1cc33b327b426b400d1532cc3a3aa973d7e9f4f4ad63b969e5"
+}

@@ -1,0 +1,131 @@
+[
+  {
+    "tag": "Wednesday-context",
+    "ordinal": 179959,
+    "label": "DoS Hulk",
+    "different": {
+      "duration_s": {
+        "packet": 0.152481,
+        "csv": 66.197619
+      },
+      "packets": {
+        "packet": 9.0,
+        "csv": 12
+      },
+      "payload_bytes": {
+        "packet": 12015.0,
+        "csv": 11913.0
+      },
+      "payload_max": {
+        "packet": 4344.0,
+        "csv": 5792.0
+      },
+      "payload_mean": {
+        "packet": 1335.0,
+        "csv": 992.75
+      },
+      "mean_gap_s": {
+        "packet": 0.019060125,
+        "csv": 6.017965363636364
+      },
+      "minority_packet_fraction": {
+        "packet": 0.3333333333333333,
+        "csv": 0.5
+      },
+      "payload_bytes_per_s": {
+        "packet": 78796.70253998859,
+        "csv": 179.96115540046839
+      },
+      "packets_per_s": {
+        "packet": 59.023747220965234,
+        "csv": 0.18127540206544285
+      }
+    }
+  },
+  {
+    "tag": "Wednesday-context",
+    "ordinal": 180371,
+    "label": "DoS Hulk",
+    "different": {
+      "duration_s": {
+        "packet": 0.146702,
+        "csv": 99.024694
+      },
+      "packets": {
+        "packet": 10.0,
+        "csv": 14
+      },
+      "payload_bytes": {
+        "packet": 11962.0,
+        "csv": 11961.0
+      },
+      "payload_max": {
+        "packet": 4344.0,
+        "csv": 5792.0
+      },
+      "payload_mean": {
+        "packet": 1196.2,
+        "csv": 854.3571428571429
+      },
+      "mean_gap_s": {
+        "packet": 0.016300222222222223,
+        "csv": 7.617284153846153
+      },
+      "minority_packet_fraction": {
+        "packet": 0.3,
+        "csv": 0.42857142857142855
+      },
+      "payload_bytes_per_s": {
+        "packet": 81539.44731496503,
+        "csv": 120.78805312945477
+      },
+      "packets_per_s": {
+        "packet": 68.16539651811155,
+        "csv": 0.14137887666686452
+      }
+    }
+  },
+  {
+    "tag": "Wednesday-context",
+    "ordinal": 196674,
+    "label": "DoS Hulk",
+    "different": {
+      "duration_s": {
+        "packet": 0.147527,
+        "csv": 34.530461
+      },
+      "packets": {
+        "packet": 9.0,
+        "csv": 11
+      },
+      "payload_bytes": {
+        "packet": 11938.0,
+        "csv": 11970.0
+      },
+      "payload_max": {
+        "packet": 5792.0,
+        "csv": 7240.0
+      },
+      "payload_mean": {
+        "packet": 1326.4444444444443,
+        "csv": 1088.1818181818182
+      },
+      "mean_gap_s": {
+        "packet": 0.018440875,
+        "csv": 3.4530461000000003
+      },
+      "minority_packet_fraction": {
+        "packet": 0.3333333333333333,
+        "csv": 0.45454545454545453
+      },
+      "payload_bytes_per_s": {
+        "packet": 80920.7806028727,
+        "csv": 346.65045450739854
+      },
+      "packets_per_s": {
+        "packet": 61.005781992448846,
+        "csv": 0.3185593149190797
+      }
+    }
+  }
+]

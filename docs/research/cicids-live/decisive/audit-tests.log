@@ -1,0 +1,11 @@
+test_conflicting_vectors_not_relabelled (test_audit.AdmissionAuditTests.test_conflicting_vectors_not_relabelled) ... ok
+test_cross_day_equal_vectors_flagged (test_audit.AdmissionAuditTests.test_cross_day_equal_vectors_flagged) ... ok
+test_empty_and_single_class_not_ready (test_audit.AdmissionAuditTests.test_empty_and_single_class_not_ready) ... ok
+test_identity_and_label_errors_fail (test_audit.AdmissionAuditTests.test_identity_and_label_errors_fail) ... ok
+test_invalid_features_rejected (test_audit.AdmissionAuditTests.test_invalid_features_rejected) ... ok
+test_repeated_source_packets_flagged (test_audit.AdmissionAuditTests.test_repeated_source_packets_flagged) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK

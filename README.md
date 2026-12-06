@@ -1,3 +1,7 @@
+## Decisive CICIDS2017 context audit
+
+[Wednesday tuple reuse is resolved](docs/research/cicids-live/decisive/REPORT.md): the legacy CSV segment absorbs a later connection after an ACK-started appendix. Source-admission-v2 fixes the short-range history check. A contiguous610,305-packet audit admits266 normal and0 malicious validation segments; ambiguous/mismatched observations remain excluded. **NO-GO for training through the original CSV-matching route.** No new model or live detector is claimed. The existing UNSW model and dashboard remain preserved.
+
 ## Latest CIC cohort preparation checkpoint
 
 The [three-phase preparation audit](docs/research/cicids-live/cohort/REPORT.md) admits 326 packet-backed observations across three recording days: 276 normal and 50 malicious. The frozen training-readiness gate fails: Wednesday has no verified malicious observations and 162 unresolved packet/CSV mismatches. No new model was trained or tested. Training and native-model optimization remain blocked; the UNSW model and dashboard are preserved.
