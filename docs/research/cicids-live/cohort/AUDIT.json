@@ -1,0 +1,56 @@
+{
+  "total_rows": 326,
+  "partitions": {
+    "Tuesday": {
+      "rows": 295,
+      "classes": {
+        "0": 265,
+        "1": 30
+      },
+      "families": {
+        "BENIGN": 265,
+        "SSH-Patator": 20,
+        "FTP-Patator": 10
+      }
+    },
+    "Wednesday": {
+      "rows": 8,
+      "classes": {
+        "0": 8
+      },
+      "families": {
+        "BENIGN": 8
+      }
+    },
+    "Thursday": {
+      "rows": 23,
+      "classes": {
+        "1": 20,
+        "0": 3
+      },
+      "families": {
+        "Web Attack \u2013 Brute Force": 20,
+        "BENIGN": 3
+      }
+    }
+  },
+  "unique_vectors": 326,
+  "extra_duplicate_vectors": 0,
+  "conflicting_vector_groups": 0,
+  "cross_partition_equal_vectors": 0,
+  "repeated_packet_observations": 0,
+  "reused_source_annotations": 0,
+  "class_counts": {
+    "0": 276,
+    "1": 50
+  },
+  "training_ready": false,
+  "class_support_pass": false,
+  "training_diversity_pass": true,
+  "test_performance_accessed": false,
+  "training_started": false,
+  "input_sha256": {
+    "cohort.jsonl": "765be0583a0bbac55dc6d2f9b57248c68b89d7b4f81eb24c6a7b1f75f1ae5d06",
+    "feature-witnesses.jsonl": "707093fbe81346713cd9a882a4effbfaeb0cd00ebe214f20499a0f2a988fed82"
+  }
+}

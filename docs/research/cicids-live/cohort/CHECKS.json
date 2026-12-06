@@ -1,0 +1,15 @@
+{
+  "cached_ranges_verified": 71,
+  "response_body_bytes": 139313861,
+  "cache_replay_new_requests": 0,
+  "original_pilot_segments": 125,
+  "original_pilot_feature_comparisons": 1125,
+  "release_tests_passed": 16,
+  "release_tests_total": 16,
+  "audit_tests_passed": 6,
+  "audit_tests_total": 6,
+  "core_cpp_changed": false,
+  "sanitizers_rerun_this_checkpoint": false,
+  "models_trained": 0,
+  "final_test_predictions_computed": 0
+}

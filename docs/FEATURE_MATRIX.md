@@ -121,3 +121,6 @@ CSV-only evidence strengthened for duration/count/payload-based rates,IAT anddir
 ## 2 December 2026 — Hugging Face packet/CSV pilot
 
 New separate proposedTCPsegment whitelist:nine clean derivedfeatures verified againstreal packet/CSV pairs;notimplemented asproductionfeatures. No changes toold28capturecatalogue orUNSW27inputs. LegacyfirstFIN/RST semantics,minuteCSVtimestamps,flagcolumnshuffle,firstpayloadduplication,scientificnotationrounding andpacketrecurrences documented. IPv6/UDP/timeout/RST-only paritynotestablished. SourcePCAPng notdirectlyacceptedbyfrozenclassicreader. See research/cicids-live/HF_PACKET_VERIFICATION.md andhf-pilot/feature-parity.json.
+# 2026-12-06 — CIC cohort checkpoint
+
+The existing nine-feature sentinel-cic catalogue is unchanged. Combined admission:326 observations, including10 independently verified source-padding differences retained as clean native payload measurements.162 unresolved Wednesday packet/CSV mismatches are excluded. No trained CIC classifier, new native inference artifact or new model/resource score is available:training readiness failed. Details:research/cicids-live/cohort/REPORT.md and AUDIT.json.

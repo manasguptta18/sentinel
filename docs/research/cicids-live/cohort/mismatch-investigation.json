@@ -1,0 +1,420 @@
+[
+  {
+    "tag": "wednesday-slowloris",
+    "ordinal": 177188,
+    "label": "DoS Hulk",
+    "different": {
+      "duration_s": {
+        "packet": 0.002633,
+        "csv": 85.402848
+      },
+      "packets": {
+        "packet": 9.0,
+        "csv": 10
+      },
+      "payload_bytes": {
+        "packet": 11922.0,
+        "csv": 11949.0
+      },
+      "payload_max": {
+        "packet": 5803.0,
+        "csv": 11584.0
+      },
+      "payload_mean": {
+        "packet": 1324.6666666666667,
+        "csv": 1194.9
+      },
+      "mean_gap_s": {
+        "packet": 0.000329125,
+        "csv": 9.489205333333334
+      },
+      "minority_packet_fraction": {
+        "packet": 0.3333333333333333,
+        "csv": 0.4
+      },
+      "payload_bytes_per_s": {
+        "packet": 4527914.925939992,
+        "csv": 139.91336682355134
+      },
+      "packets_per_s": {
+        "packet": 3418.154196733764,
+        "csv": 0.11709211383676571
+      }
+    }
+  },
+  {
+    "tag": "wednesday-slowloris",
+    "ordinal": 177219,
+    "label": "DoS Hulk",
+    "different": {
+      "duration_s": {
+        "packet": 0.001472,
+        "csv": 86.251988
+      },
+      "packets": {
+        "packet": 9.0,
+        "csv": 15
+      },
+      "payload_bytes": {
+        "packet": 11965.0,
+        "csv": 11922.0
+      },
+      "payload_mean": {
+        "packet": 1329.4444444444443,
+        "csv": 794.8
+      },
+      "mean_gap_s": {
+        "packet": 0.000184,
+        "csv": 6.160856285714286
+      },
+      "minority_packet_fraction": {
+        "packet": 0.3333333333333333,
+        "csv": 0.4
+      },
+      "payload_bytes_per_s": {
+        "packet": 8128396.739130435,
+        "csv": 138.22290101881478
+      },
+      "packets_per_s": {
+        "packet": 6114.130434782609,
+        "csv": 0.17390903500102514
+      }
+    }
+  },
+  {
+    "tag": "wednesday-slowloris",
+    "ordinal": 177189,
+    "label": "DoS Hulk",
+    "different": {
+      "duration_s": {
+        "packet": 0.002223,
+        "csv": 85.404265
+      },
+      "packets": {
+        "packet": 9.0,
+        "csv": 15
+      },
+      "payload_bytes": {
+        "packet": 11957.0,
+        "csv": 11903.0
+      },
+      "payload_max": {
+        "packet": 5803.0,
+        "csv": 5792.0
+      },
+      "payload_mean": {
+        "packet": 1328.5555555555557,
+        "csv": 793.5333333333333
+      },
+      "mean_gap_s": {
+        "packet": 0.000277875,
+        "csv": 6.100304642857142
+      },
+      "minority_packet_fraction": {
+        "packet": 0.3333333333333333,
+        "csv": 0.4
+      },
+      "payload_bytes_per_s": {
+        "packet": 5378767.43139901,
+        "csv": 139.372430639149
+      },
+      "packets_per_s": {
+        "packet": 4048.5829959514167,
+        "csv": 0.17563525662330798
+      }
+    }
+  },
+  {
+    "tag": "wednesday-slowloris",
+    "ordinal": 177223,
+    "label": "DoS Hulk",
+    "different": {
+      "duration_s": {
+        "packet": 0.001133,
+        "csv": 86.253116
+      },
+      "packets": {
+        "packet": 7.0,
+        "csv": 14
+      },
+      "payload_bytes": {
+        "packet": 11915.0,
+        "csv": 11955.0
+      },
+      "payload_max": {
+        "packet": 11595.0,
+        "csv": 5792.0
+      },
+      "payload_mean": {
+        "packet": 1702.142857142857,
+        "csv": 853.9285714285714
+      },
+      "mean_gap_s": {
+        "packet": 0.0001888333333333333,
+        "csv": 6.634855076923078
+      },
+      "payload_bytes_per_s": {
+        "packet": 10516328.331862314,
+        "csv": 138.60368824240504
+      },
+      "packets_per_s": {
+        "packet": 6178.28773168579,
+        "csv": 0.1623129766117667
+      }
+    }
+  },
+  {
+    "tag": "wednesday-slowloris",
+    "ordinal": 177193,
+    "label": "DoS Hulk",
+    "different": {
+      "duration_s": {
+        "packet": 0.003484,
+        "csv": 85.402054
+      },
+      "packets": {
+        "packet": 9.0,
+        "csv": 15
+      },
+      "payload_bytes": {
+        "packet": 11965.0,
+        "csv": 11960.0
+      },
+      "payload_max": {
+        "packet": 5792.0,
+        "csv": 4344.0
+      },
+      "payload_mean": {
+        "packet": 1329.4444444444443,
+        "csv": 797.3333333333334
+      },
+      "mean_gap_s": {
+        "packet": 0.0004355,
+        "csv": 6.100146714285715
+      },
+      "minority_packet_fraction": {
+        "packet": 0.3333333333333333,
+        "csv": 0.4666666666666667
+      },
+      "payload_bytes_per_s": {
+        "packet": 3434270.952927669,
+        "csv": 140.04347014885613
+      },
+      "packets_per_s": {
+        "packet": 2583.2376578645235,
+        "csv": 0.17563980369839816
+      }
+    }
+  },
+  {
+    "tag": "wednesday-slowloris",
+    "ordinal": 177191,
+    "label": "DoS Hulk",
+    "different": {
+      "duration_s": {
+        "packet": 0.001227,
+        "csv": 85.403773
+      },
+      "packets": {
+        "packet": 9.0,
+        "csv": 13
+      },
+      "payload_bytes": {
+        "packet": 11915.0,
+        "csv": 11943.0
+      },
+      "payload_max": {
+        "packet": 5792.0,
+        "csv": 4344.0
+      },
+      "payload_mean": {
+        "packet": 1323.888888888889,
+        "csv": 918.6923076923077
+      },
+      "mean_gap_s": {
+        "packet": 0.000153375,
+        "csv": 7.116981083333333
+      },
+      "minority_packet_fraction": {
+        "packet": 0.3333333333333333,
+        "csv": 0.46153846153846156
+      },
+      "payload_bytes_per_s": {
+        "packet": 9710676.446617767,
+        "csv": 139.84159692804204
+      },
+      "packets_per_s": {
+        "packet": 7334.963325183374,
+        "csv": 0.15221809931043678
+      }
+    }
+  },
+  {
+    "tag": "wednesday-slowloris",
+    "ordinal": 177222,
+    "label": "DoS Hulk",
+    "different": {
+      "duration_s": {
+        "packet": 0.001871,
+        "csv": 86.248415
+      },
+      "packets": {
+        "packet": 9.0,
+        "csv": 16
+      },
+      "payload_bytes": {
+        "packet": 11957.0,
+        "csv": 11961.0
+      },
+      "payload_max": {
+        "packet": 5792.0,
+        "csv": 4355.0
+      },
+      "payload_mean": {
+        "packet": 1328.5555555555557,
+        "csv": 747.5625
+      },
+      "mean_gap_s": {
+        "packet": 0.000233875,
+        "csv": 5.749894333333333
+      },
+      "minority_packet_fraction": {
+        "packet": 0.3333333333333333,
+        "csv": 0.4375
+      },
+      "payload_bytes_per_s": {
+        "packet": 6390700.160342063,
+        "csv": 138.68080938067095
+      },
+      "packets_per_s": {
+        "packet": 4810.261892036344,
+        "csv": 0.18551065547117593
+      }
+    }
+  },
+  {
+    "tag": "wednesday-slowloris",
+    "ordinal": 177192,
+    "label": "DoS Hulk",
+    "different": {
+      "duration_s": {
+        "packet": 0.001678,
+        "csv": 85.396745
+      },
+      "packets": {
+        "packet": 9.0,
+        "csv": 13
+      },
+      "payload_bytes": {
+        "packet": 11970.0,
+        "csv": 11924.0
+      },
+      "payload_max": {
+        "packet": 4355.0,
+        "csv": 7240.0
+      },
+      "payload_mean": {
+        "packet": 1330.0,
+        "csv": 917.2307692307693
+      },
+      "mean_gap_s": {
+        "packet": 0.00020975,
+        "csv": 7.116395416666666
+      },
+      "minority_packet_fraction": {
+        "packet": 0.3333333333333333,
+        "csv": 0.38461538461538464
+      },
+      "payload_bytes_per_s": {
+        "packet": 7133492.252681764,
+        "csv": 139.63061472659174
+      },
+      "packets_per_s": {
+        "packet": 5363.528009535161,
+        "csv": 0.15223062658887057
+      }
+    }
+  },
+  {
+    "tag": "wednesday-slowloris",
+    "ordinal": 177196,
+    "label": "DoS Hulk",
+    "different": {
+      "duration_s": {
+        "packet": 0.001627,
+        "csv": 85.399848
+      },
+      "packets": {
+        "packet": 9.0,
+        "csv": 13
+      },
+      "payload_bytes": {
+        "packet": 11898.0,
+        "csv": 11947.0
+      },
+      "payload_max": {
+        "packet": 8688.0,
+        "csv": 4344.0
+      },
+      "payload_mean": {
+        "packet": 1322.0,
+        "csv": 919.0
+      },
+      "mean_gap_s": {
+        "packet": 0.000203375,
+        "csv": 7.1166540000000005
+      },
+      "minority_packet_fraction": {
+        "packet": 0.3333333333333333,
+        "csv": 0.46153846153846156
+      },
+      "payload_bytes_per_s": {
+        "packet": 7312845.728334358,
+        "csv": 139.89486257633618
+      },
+      "packets_per_s": {
+        "packet": 5531.653349723418,
+        "csv": 0.15222509529525158
+      }
+    }
+  },
+  {
+    "tag": "wednesday-slowloris",
+    "ordinal": 177195,
+    "label": "DoS Hulk",
+    "different": {
+      "duration_s": {
+        "packet": 0.003195,
+        "csv": 85.395522
+      },
+      "packets": {
+        "packet": 7.0,
+        "csv": 14
+      },
+      "payload_bytes": {
+        "packet": 11947.0,
+        "csv": 11956.0
+      },
+      "payload_max": {
+        "packet": 11595.0,
+        "csv": 4344.0
+      },
+      "payload_mean": {
+        "packet": 1706.7142857142858,
+        "csv": 854.0
+      },
+      "mean_gap_s": {
+        "packet": 0.0005325,
+        "csv": 6.568886307692308
+      },
+      "payload_bytes_per_s": {
+        "packet": 3739280.1251956183,
+        "csv": 140.00734136855561
+      },
+      "packets_per_s": {
+        "packet": 2190.923317683881,
+        "csv": 0.1639430226798075
+      }
+    }
+  }
+]

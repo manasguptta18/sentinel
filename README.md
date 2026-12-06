@@ -1,3 +1,7 @@
+## Latest CIC cohort preparation checkpoint
+
+The [three-phase preparation audit](docs/research/cicids-live/cohort/REPORT.md) admits 326 packet-backed observations across three recording days: 276 normal and 50 malicious. The frozen training-readiness gate fails: Wednesday has no verified malicious observations and 162 unresolved packet/CSV mismatches. No new model was trained or tested. Training and native-model optimization remain blocked; the UNSW model and dashboard are preserved.
+
 ## CICIDS2017 TCP segment compatibility
 
 `sentinel-cic` provides a bounded offline replay implementation of the verified nine-feature TCP segment profile. The recorded pilot matched all 125 segment identities and 1,125 feature values. The cohort assessment and replay procedure are documented with the measured results. [Engine documentation](docs/research/cicids-live/ENGINE.md)

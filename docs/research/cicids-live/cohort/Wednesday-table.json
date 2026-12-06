@@ -1,0 +1,12 @@
+{
+  "member": {
+    "name": "TrafficLabelling /Wednesday-workingHours.pcap_ISCX.csv",
+    "method": 8,
+    "crc32": 428905871,
+    "compressed_size": 68978549,
+    "uncompressed_size": 285642925,
+    "offset": 76
+  },
+  "sha256": "ed538e85b84181e8897dedb3d37d365982f44b27eccd67c477581a8b65f3d170",
+  "bytes": 285642925
+}

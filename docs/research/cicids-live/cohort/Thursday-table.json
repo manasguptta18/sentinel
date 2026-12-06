@@ -1,0 +1,12 @@
+{
+  "member": {
+    "name": "TrafficLabelling /Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+    "method": 8,
+    "crc32": 211376417,
+    "compressed_size": 17316012,
+    "uncompressed_size": 92030223,
+    "offset": 115053964
+  },
+  "sha256": "e3deaff483d18b53b100a441dff9b8919416df8876b4edcc0f0d1e4bf48397d0",
+  "bytes": 92030223
+}
