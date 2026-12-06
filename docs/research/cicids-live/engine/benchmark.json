@@ -1,0 +1,19 @@
+{
+  "scope": "Linux fresh child per cached offline replay including startup, input, decode, aggregation, and CSV formatting to /dev/null",
+  "machine": "x86_64",
+  "kernel": "6.18.64",
+  "capture_sha256": "45eff9f7e9dec1f90e60d378bbea2c75dcc1f21f3e3c29b14f6a202d7bfbf2f9",
+  "executable_sha256": "531cf8b16934d1f8c0f2b813d2d4e623b46fae7d76392e3169ae4a1f1f5d0a8e",
+  "replays": 200,
+  "warmups": 5,
+  "packets_per_replay": 3856,
+  "total_packets": 771200,
+  "total_wall_seconds": 0.9291069020000009,
+  "total_user_cpu_seconds": 0.615189,
+  "total_system_cpu_seconds": 0.25765699999999997,
+  "cpu_percent_of_one_core": 93.94462554536045,
+  "packets_per_wall_second": 830044.4204428042,
+  "median_replay_ms": 4.311496500008616,
+  "median_peak_rss_kib": 12288.0,
+  "max_peak_rss_kib": 12288
+}

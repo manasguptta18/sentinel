@@ -1,3 +1,7 @@
+## CICIDS2017 TCP segment compatibility
+
+`sentinel-cic` provides a bounded offline replay implementation of the verified nine-feature TCP segment profile. The recorded pilot matched all 125 segment identities and 1,125 feature values. The cohort assessment and replay procedure are documented with the measured results. [Engine documentation](docs/research/cicids-live/ENGINE.md)
+
 # SENTINEL — real packet/CSV compatibility evidence
 
 Latest [Hugging Face CICIDS2017 pilot](docs/research/cicids-live/HF_PACKET_VERIFICATION.md): **125 matched TCP legacy flow segments**,115 BENIGN/10 FTP-Patator-labelled,with1,125/1,125 exact comparisons for a proposed clean nine-feature representation. The unchanged C++ decoder agrees on3,856 source packets. Dataset ranges total90.00MiB;no whole recording or53GB download.

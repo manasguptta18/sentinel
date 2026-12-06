@@ -1,0 +1,36 @@
+{
+  "remote_base": "eec33a6e4d80d77cc57136e7c0ae7c1d2789d41f",
+  "local_base": "26df9c31a83979262b7f731add9aff5322a52627",
+  "base_tree": "e751ea15161c3fa9263fe4232aab959616b86b01",
+  "configurations": {
+    "release": {
+      "build": "Release",
+      "libpcap": false,
+      "ctest_passed": 16,
+      "replay": "125 segment identities and 1125 binary64 values match"
+    },
+    "on": {
+      "build": "Release",
+      "libpcap": true,
+      "ctest_passed": 16,
+      "replay": "125 segment identities and 1125 binary64 values match"
+    },
+    "san": {
+      "build": "ASan/UBSan",
+      "libpcap": false,
+      "ctest_passed": 16,
+      "replay": "125 segment identities and 1125 binary64 values match"
+    },
+    "san-on": {
+      "build": "ASan/UBSan",
+      "libpcap": true,
+      "ctest_passed": 16,
+      "replay": "125 segment identities and 1125 binary64 values match"
+    }
+  },
+  "preserved_native_inference_tests_passed": 1,
+  "preserved_dashboard_api_tests_passed": 21,
+  "bundle_sha256": "a08f711101478561838e23024fb6fc59e98112df49cdd3326c6ae0bf3d5ce778",
+  "paired_samples_archive_sha256": "1cebd093dc284bb142acba81bff0c29c66f36d387f8f0087dd47009de4253424",
+  "existing_pilot_reused": true
+}

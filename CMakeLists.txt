@@ -10,6 +10,7 @@ option(SENTINEL_ENABLE_SANITIZERS "Enable AddressSanitizer and UndefinedBehavior
 add_library(sentinel_core
     src/capture/packet.cpp
     src/capture/decoder.cpp
+    src/cic/engine.cpp
     src/offline/engine.cpp
     src/offline/features.cpp
     src/offline/reader.cpp)
@@ -26,6 +27,8 @@ if(SENTINEL_ENABLE_PCAP)
     target_compile_definitions(sentinel_core PRIVATE SENTINEL_HAS_PCAP=1)
 endif()
 
+add_executable(sentinel-cic src/cic/main.cpp)
+target_link_libraries(sentinel-cic PRIVATE sentinel_core)
 add_executable(sentinel src/main.cpp)
 target_link_libraries(sentinel PRIVATE sentinel_core)
 target_compile_definitions(sentinel PRIVATE SENTINEL_VERSION="${PROJECT_VERSION}")
@@ -55,6 +58,9 @@ endif()
 
 include(CTest)
 if(BUILD_TESTING)
+    add_executable(cic_tests tests/cic_engine.cpp)
+    target_link_libraries(cic_tests PRIVATE sentinel_core)
+    add_test(NAME cic.engine COMMAND cic_tests)
     foreach(case IN ITEMS default version help invalid extra)
         add_test(NAME cli.${case}
             COMMAND "${CMAKE_COMMAND}"
@@ -71,6 +77,7 @@ if(BUILD_TESTING)
     target_link_libraries(core_tests PRIVATE sentinel_core)
     add_test(NAME offline.core COMMAND core_tests)
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    add_test(NAME cic.cli COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/cic_cli.py" "$<TARGET_FILE:sentinel-cic>")
     add_test(NAME dataset.v2_pilot COMMAND "${Python3_EXECUTABLE}"
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/dataset/test_v2_pilot.py"
         "$<TARGET_FILE:sentinel>" "${SENTINEL_ENABLE_PCAP}")

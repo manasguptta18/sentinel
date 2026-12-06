@@ -29,9 +29,16 @@ struct DecodeResult {
     bool capture_truncated{false};
 };
 
+// Optional checked transport metadata for consumers that need payload or handshake data.
+struct TransportDetails {
+    std::uint32_t payload_bytes{};
+    std::uint32_t tcp_sequence{};
+    std::uint32_t tcp_acknowledgement{};
+};
+
 // Ethernet link type is 1. wire_bytes is the original frame size, excluding FCS.
 DecodeResult decode(std::span<const std::uint8_t> bytes, std::uint32_t wire_bytes,
                     int link_type, std::int64_t timestamp_ns, std::uint64_t sequence,
-                    bool retain_tcp_flags = false);
+                    bool retain_tcp_flags = false, TransportDetails* details = nullptr);
 
 }  // namespace sentinel::capture

@@ -12,7 +12,9 @@ DecodeResult reject(Rejection reason) { return {std::nullopt, reason}; }
 }
 
 DecodeResult decode(std::span<const std::uint8_t> data, std::uint32_t wire_bytes,
-                    int link_type, std::int64_t timestamp_ns, std::uint64_t sequence, bool retain_tcp_flags) {
+                    int link_type, std::int64_t timestamp_ns, std::uint64_t sequence, bool retain_tcp_flags,
+                    TransportDetails* details) {
+    if (details) *details = {};
     if (timestamp_ns < 0 || timestamp_ns > std::numeric_limits<std::int64_t>::max() - 1'000'000'000)
         return reject(Rejection::invalid_timestamp);
     if (link_type != 1) return reject(Rejection::unsupported_link);
@@ -113,6 +115,17 @@ DecodeResult decode(std::span<const std::uint8_t> data, std::uint32_t wire_bytes
     if (retain_tcp_flags && packet.protocol == Protocol::TCP) packet.tcp_flags = data[transport + 13];
     packet.source.port = be16(data, transport);
     packet.destination.port = be16(data, transport + 2);
+    if (details) {
+        details->payload_bytes = static_cast<std::uint32_t>(end - transport - header);
+        if (packet.protocol == Protocol::TCP) {
+            const auto read32 = [&](std::size_t offset) {
+                return (static_cast<std::uint32_t>(be16(data, offset)) << 16U) |
+                       be16(data, offset + 2);
+            };
+            details->tcp_sequence = read32(transport + 4);
+            details->tcp_acknowledgement = read32(transport + 8);
+        }
+    }
     return {packet, Rejection::none, data.size() < wire_bytes};
 }
 }  // namespace sentinel::capture
