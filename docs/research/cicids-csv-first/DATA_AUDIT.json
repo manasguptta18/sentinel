@@ -1,0 +1,240 @@
+{
+  "schema": "sentinel.cic.csv-first.v1",
+  "feature_names": [
+    "duration_s",
+    "packets",
+    "payload_bytes",
+    "payload_max",
+    "payload_mean",
+    "mean_gap_s",
+    "minority_packet_fraction",
+    "payload_bytes_per_s",
+    "packets_per_s"
+  ],
+  "families": [
+    "BENIGN",
+    "FTP-Patator",
+    "SSH-Patator",
+    "DoS slowloris",
+    "DoS Slowhttptest",
+    "DoS Hulk",
+    "DoS GoldenEye",
+    "Heartbleed",
+    "Web Attack \u2013 Brute Force",
+    "Web Attack \u2013 XSS",
+    "Web Attack \u2013 Sql Injection",
+    "Infiltration",
+    "Bot",
+    "DDoS",
+    "PortScan"
+  ],
+  "members": [
+    {
+      "member": "TrafficLabelling /Wednesday-workingHours.pcap_ISCX.csv",
+      "partition": "train",
+      "counters": {
+        "rows": 692703,
+        "unsupported_protocol": 203253,
+        "invalid_base": 21,
+        "native_numeric_exclusion": 132417
+      },
+      "admitted": {
+        "BENIGN": 178793,
+        "DoS slowloris": 4154,
+        "DoS Slowhttptest": 2327,
+        "DoS Hulk": 164013,
+        "DoS GoldenEye": 7714,
+        "Heartbleed": 11
+      }
+    },
+    {
+      "member": "TrafficLabelling /Tuesday-WorkingHours.pcap_ISCX.csv",
+      "partition": "train",
+      "counters": {
+        "rows": 445909,
+        "unsupported_protocol": 200128,
+        "native_numeric_exclusion": 56563,
+        "invalid_base": 17
+      },
+      "admitted": {
+        "BENIGN": 176873,
+        "FTP-Patator": 6443,
+        "SSH-Patator": 5885
+      }
+    },
+    {
+      "member": "TrafficLabelling /Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+      "partition": "validation",
+      "counters": {
+        "rows": 458968,
+        "unsupported_protocol": 81911,
+        "native_numeric_exclusion": 20533,
+        "invalid_base": 11,
+        "empty": 288602
+      },
+      "admitted": {
+        "BENIGN": 65748,
+        "Web Attack \u2013 Brute Force": 1507,
+        "Web Attack \u2013 XSS": 635,
+        "Web Attack \u2013 Sql Injection": 21
+      }
+    },
+    {
+      "member": "TrafficLabelling /Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+      "partition": "validation",
+      "counters": {
+        "rows": 288602,
+        "unsupported_protocol": 102433,
+        "invalid_base": 4,
+        "native_numeric_exclusion": 61947
+      },
+      "admitted": {
+        "BENIGN": 124185,
+        "Infiltration": 33
+      }
+    },
+    {
+      "member": "TrafficLabelling /Friday-WorkingHours-Morning.pcap_ISCX.csv",
+      "partition": "test",
+      "counters": {
+        "rows": 191033,
+        "unsupported_protocol": 95834,
+        "native_numeric_exclusion": 22645,
+        "invalid_base": 9
+      },
+      "admitted": {
+        "BENIGN": 70589,
+        "Bot": 1956
+      }
+    },
+    {
+      "member": "TrafficLabelling /Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+      "partition": "test",
+      "counters": {
+        "rows": 225745,
+        "unsupported_protocol": 32925,
+        "native_numeric_exclusion": 55383,
+        "invalid_base": 2
+      },
+      "admitted": {
+        "BENIGN": 55938,
+        "DDoS": 81497
+      }
+    },
+    {
+      "member": "TrafficLabelling /Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+      "partition": "test",
+      "counters": {
+        "rows": 286467,
+        "unsupported_protocol": 60210,
+        "native_numeric_exclusion": 17050,
+        "invalid_base": 36
+      },
+      "admitted": {
+        "BENIGN": 50431,
+        "PortScan": 158740
+      }
+    }
+  ],
+  "source_receipts": [
+    {
+      "name": "TrafficLabelling /Wednesday-workingHours.pcap_ISCX.csv",
+      "bytes": 285642925,
+      "crc32": 428905871,
+      "sha256": "ed538e85b84181e8897dedb3d37d365982f44b27eccd67c477581a8b65f3d170"
+    },
+    {
+      "name": "TrafficLabelling /Tuesday-WorkingHours.pcap_ISCX.csv",
+      "bytes": 174696560,
+      "crc32": 3668704229,
+      "sha256": "ae9c88e10c41a8eb1ff454ae98bc513454925097d0b0b57180f94e79de445815"
+    },
+    {
+      "name": "TrafficLabelling /Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+      "bytes": 92030223,
+      "crc32": 211376417,
+      "sha256": "e3deaff483d18b53b100a441dff9b8919416df8876b4edcc0f0d1e4bf48397d0"
+    },
+    {
+      "name": "TrafficLabelling /Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+      "bytes": 108723183,
+      "crc32": 2152440150,
+      "sha256": "d74238e054023c8bd4d8056650463cadb25c100fb0e26ebd4272c07b5c022c4b"
+    },
+    {
+      "name": "TrafficLabelling /Friday-WorkingHours-Morning.pcap_ISCX.csv",
+      "bytes": 75386737,
+      "crc32": 1118272079,
+      "sha256": "c061cd98f39d8054aeaed6244a5129a20b3985983d0d022b860ae8aa07fe8d21"
+    },
+    {
+      "name": "TrafficLabelling /Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+      "bytes": 96101069,
+      "crc32": 109966346,
+      "sha256": "1f779b4f0d78f9225554c4de53b5a2c07912b60dcd136ee4c5c1d0d2496b7cc4"
+    },
+    {
+      "name": "TrafficLabelling /Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+      "bytes": 101874777,
+      "crc32": 1540943679,
+      "sha256": "7e2ddaa80a5849ba629463296b6128436c161b4a32e8034bb5beae06b0c45e08"
+    }
+  ],
+  "partitions": {
+    "train": {
+      "rows": 546213,
+      "benign": 355666,
+      "malicious": 190547,
+      "families": {
+        "BENIGN": 355666,
+        "DoS slowloris": 4154,
+        "DoS Slowhttptest": 2327,
+        "DoS Hulk": 164013,
+        "DoS GoldenEye": 7714,
+        "Heartbleed": 11,
+        "FTP-Patator": 6443,
+        "SSH-Patator": 5885
+      },
+      "unique_vectors": 445593,
+      "duplicate_extra": 100620,
+      "conflicting_vector_groups": 362,
+      "sha256": "d367a85cfa87c1cb73f37fd1c8b6a56f233917e70236a7b19727373eabecb0e9"
+    },
+    "validation": {
+      "rows": 192129,
+      "benign": 189933,
+      "malicious": 2196,
+      "families": {
+        "BENIGN": 189933,
+        "Web Attack \u2013 Brute Force": 1507,
+        "Web Attack \u2013 XSS": 635,
+        "Web Attack \u2013 Sql Injection": 21,
+        "Infiltration": 33
+      },
+      "unique_vectors": 120574,
+      "duplicate_extra": 71555,
+      "conflicting_vector_groups": 70,
+      "sha256": "ad6bbad4229a9ab8db1a1dcd47a339832c02a13ef3afbdd09f9e23bf9ed0d5f6"
+    },
+    "test": {
+      "rows": 419151,
+      "benign": 176958,
+      "malicious": 242193,
+      "families": {
+        "BENIGN": 176958,
+        "Bot": 1956,
+        "DDoS": 81497,
+        "PortScan": 158740
+      },
+      "unique_vectors": 227357,
+      "duplicate_extra": 191794,
+      "conflicting_vector_groups": 285,
+      "sha256": "d80a1b810769d8f8ffb69afdd4dd414446eb0c168df326bd60797f32725337ad"
+    }
+  },
+  "cross_partition_equal_patterns": {
+    "train-validation": 4214,
+    "train-test": 4166,
+    "validation-test": 3344
+  }
+}

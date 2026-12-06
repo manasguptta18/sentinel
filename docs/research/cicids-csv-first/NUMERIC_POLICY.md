@@ -1,0 +1,5 @@
+# Native boundary policy, fixed before final-test access
+
+The selected Logistic Regression coefficients and threshold0.7 are unchanged. Initial parity checked196225 actual training/validation rows plus24 synthetic threshold probes. All real predictions matched and maximum probability error was9.44e-16, but four constructed boundary probes crossed the nominal threshold differently because of libm/BLAS rounding. See PARITY_INITIAL.json; do not hide these failures or claim universal bitwise equivalence.
+
+The native deployment adapter therefore emits unknown (-1 in the standalone CSV tool) when abs(probability-threshold)<=1e-12. This is a numerical abstention rule, not a learned/re-tuned threshold or alteration to model coefficients. Compare probability tolerance1e-12 and predictions under the same explicit abstention policy. Raw scikit-learn threshold metrics remain reported as such in the one-time dataset test; separately count boundary abstentions. Synthetic probes establish numeric behavior, not detection quality. This policy is frozen before final-test performance access and applies identically to native recorded and live shadow paths.

@@ -1,0 +1,14 @@
+{
+  "baseline": {
+    "name": "logistic",
+    "threshold": 0.7,
+    "header_bytes": 1104,
+    "header_sha256": "fc7ffb51ec520c4ded09fbf916cd647f81dbec65f26a6455382cc8fcfd70256d"
+  },
+  "selected": {
+    "name": "logistic",
+    "threshold": 0.7,
+    "header_bytes": 1104,
+    "header_sha256": "fc7ffb51ec520c4ded09fbf916cd647f81dbec65f26a6455382cc8fcfd70256d"
+  }
+}

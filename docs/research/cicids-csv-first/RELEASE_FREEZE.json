@@ -1,0 +1,24 @@
+{
+  "test_performance_accessed": false,
+  "models": {
+    "dummy": "4cd70fc0bfc3a9b576f17182df8ef7d3ecb970be5e992338b6dac86bd99ec282",
+    "tree_d6": "954965677a3af00a5028190829b55e973e97f73cf79721d9ef2968b2afc5a7aa",
+    "tree_d10": "dd0df3d8ec72b8e1df9d708c8f4dfbe06d20be4be62bd86a71bedc73c1ba693d",
+    "tree_d14": "14799cf2e191c8c8161f8060d7d76d350e696fccba4e1099902183f2fb05a2f8",
+    "forest32": "5a1aa5bf57d727f1e0b322a7977566e0ac8bd36434a899ebb5ebafb0f740071b",
+    "logistic": "bc47efeb0f18b5fd2cd705fc8263b9818018be93a34bcfcc0faaef3a3b50513e",
+    "tree_prune_0.0001": "68ad0baebb49929db8ac0e95c85fdc1faa5df41ccaafc5d9a09709520c05903c",
+    "tree_prune_0.0003": "4ae88145e5934207aa48b384c8b28e56a719982367acb0623a22a13090ceb83f",
+    "forest_prefix8": "599c4d6d4a78c5784d67e466631d575129363999afb7b91a77f50a1cfe3952a8",
+    "forest_prefix16": "0a0e7b90d60c8707439016f2c782c0cbddf5646f684a44c738842ab61d8ced2d",
+    "tree_top4": "046653e0e4dd649b29de3fdd14593b4ee2d85d98b2446464caa5c2f4a79d4603"
+  },
+  "files": {
+    "docs/research/cicids-csv-first/PROTOCOL.md": "2bb789b63204ebfb05024a99fdd5c26e58438e2fe0293ac79263eda5e779dc34",
+    "docs/research/cicids-csv-first/NUMERIC_POLICY.md": "107a0ee3ab77ccc1bb068b63926dca898f6b38879a9cac611aa3be390c48ac3f",
+    "csv_first/generated_baseline.hpp": "fc7ffb51ec520c4ded09fbf916cd647f81dbec65f26a6455382cc8fcfd70256d",
+    "csv_first/generated_selected.hpp": "fc7ffb51ec520c4ded09fbf916cd647f81dbec65f26a6455382cc8fcfd70256d",
+    "csv_first/model.hpp": "7e5c2a6b9a4421d64bee2d8d63d11a3b5a63abc40e36f59eaa0bf4b2cbc1dcc1"
+  },
+  "frozen_sha256": "0355495853332a30113dc3f24925da33d4842c6adcc374c2c0ec10a7f131d94e"
+}

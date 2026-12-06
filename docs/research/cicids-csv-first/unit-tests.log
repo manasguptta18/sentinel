@@ -1,0 +1,18 @@
+test_frozen_experiment_refuses_refit (csv_first.test_pipeline.DataTests.test_frozen_experiment_refuses_refit) ... ok
+test_integer_measurements (csv_first.test_pipeline.DataTests.test_integer_measurements) ... ok
+test_metrics_and_fpr (csv_first.test_pipeline.DataTests.test_metrics_and_fpr) ... ok
+test_sampling_reproducible_and_grouped (csv_first.test_pipeline.DataTests.test_sampling_reproducible_and_grouped) ... ok
+test_threshold_selection_keeps_fpr_constraint (csv_first.test_pipeline.DataTests.test_threshold_selection_keeps_fpr_constraint) ... ok
+test_native_shared_features_and_invalid_stats (csv_first.test_pipeline.NativeTests.test_native_shared_features_and_invalid_stats) ... ok
+test_native_validation_and_numeric_unknown (csv_first.test_pipeline.NativeTests.test_native_validation_and_numeric_unknown) ... ok
+test_recorded_shadow_and_loss (csv_first.test_pipeline.NativeTests.test_recorded_shadow_and_loss) ... ok
+test_shadow_invalid_file_and_arguments (csv_first.test_pipeline.NativeTests.test_shadow_invalid_file_and_arguments) ... ok
+test_drop_before_completion_is_unknown (csv_first.test_live.PassiveAdapterTests.test_drop_before_completion_is_unknown) ... ok
+test_full_passive_path_scores_actual_model (csv_first.test_live.PassiveAdapterTests.test_full_passive_path_scores_actual_model) ... ok
+test_incomplete_handshake_never_normal (csv_first.test_live.PassiveAdapterTests.test_incomplete_handshake_never_normal) ... ok
+test_statistics_failure_and_unsupported_link (csv_first.test_live.PassiveAdapterTests.test_statistics_failure_and_unsupported_link) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.064s
+
+OK

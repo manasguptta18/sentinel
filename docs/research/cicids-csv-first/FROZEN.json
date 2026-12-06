@@ -1,0 +1,753 @@
+{
+  "protocol_sha256": "2bb789b63204ebfb05024a99fdd5c26e58438e2fe0293ac79263eda5e779dc34",
+  "baseline": "logistic",
+  "selected": "logistic",
+  "validation_results": {
+    "dummy": {
+      "threshold": 0.7,
+      "metrics": {
+        "accuracy": 0.9885701794107085,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "macro_f1": 0.49712612089137365,
+        "fpr": 0.0,
+        "pr_auc": 0.011429820589291569,
+        "confusion_matrix": [
+          [
+            189933,
+            0
+          ],
+          [
+            2196,
+            0
+          ]
+        ],
+        "normal_support": 189933,
+        "malicious_support": 2196,
+        "families": {
+          "BENIGN": {
+            "support": 189933,
+            "predicted_malicious_rate": 0.0
+          },
+          "Web Attack \u2013 Brute Force": {
+            "support": 1507,
+            "predicted_malicious_rate": 0.0
+          },
+          "Web Attack \u2013 XSS": {
+            "support": 635,
+            "predicted_malicious_rate": 0.0
+          },
+          "Web Attack \u2013 Sql Injection": {
+            "support": 21,
+            "predicted_malicious_rate": 0.0
+          },
+          "Infiltration": {
+            "support": 33,
+            "predicted_malicious_rate": 0.0
+          }
+        },
+        "targets_met": false
+      },
+      "fit_and_validation_cpu_s": 0.5960654989999998,
+      "model_bytes": 638,
+      "features": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "tree_d6": {
+      "threshold": 0.05,
+      "metrics": {
+        "accuracy": 0.6164243815353226,
+        "precision": 0.0034308414590104733,
+        "recall": 0.11247723132969034,
+        "f1": 0.006658579323358943,
+        "macro_f1": 0.3844908413213154,
+        "fpr": 0.37774899569848314,
+        "pr_auc": 0.01039624552742375,
+        "confusion_matrix": [
+          [
+            118186,
+            71747
+          ],
+          [
+            1949,
+            247
+          ]
+        ],
+        "normal_support": 189933,
+        "malicious_support": 2196,
+        "families": {
+          "BENIGN": {
+            "support": 189933,
+            "predicted_malicious_rate": 0.37774899569848314
+          },
+          "Web Attack \u2013 Brute Force": {
+            "support": 1507,
+            "predicted_malicious_rate": 0.1426675514266755
+          },
+          "Web Attack \u2013 XSS": {
+            "support": 635,
+            "predicted_malicious_rate": 0.03464566929133858
+          },
+          "Web Attack \u2013 Sql Injection": {
+            "support": 21,
+            "predicted_malicious_rate": 0.42857142857142855
+          },
+          "Infiltration": {
+            "support": 33,
+            "predicted_malicious_rate": 0.030303030303030304
+          }
+        },
+        "targets_met": false
+      },
+      "fit_and_validation_cpu_s": 1.8006623989999997,
+      "model_bytes": 8496,
+      "features": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "tree_d10": {
+      "threshold": 0.9,
+      "metrics": {
+        "accuracy": 0.9826887143533771,
+        "precision": 0.0008833922261484099,
+        "recall": 0.0004553734061930783,
+        "f1": 0.0006009615384615385,
+        "macro_f1": 0.4959348492883813,
+        "fpr": 0.005954731405285021,
+        "pr_auc": 0.011335615913927222,
+        "confusion_matrix": [
+          [
+            188802,
+            1131
+          ],
+          [
+            2195,
+            1
+          ]
+        ],
+        "normal_support": 189933,
+        "malicious_support": 2196,
+        "families": {
+          "BENIGN": {
+            "support": 189933,
+            "predicted_malicious_rate": 0.005954731405285021
+          },
+          "Web Attack \u2013 Brute Force": {
+            "support": 1507,
+            "predicted_malicious_rate": 0.0006635700066357001
+          },
+          "Web Attack \u2013 XSS": {
+            "support": 635,
+            "predicted_malicious_rate": 0.0
+          },
+          "Web Attack \u2013 Sql Injection": {
+            "support": 21,
+            "predicted_malicious_rate": 0.0
+          },
+          "Infiltration": {
+            "support": 33,
+            "predicted_malicious_rate": 0.0
+          }
+        },
+        "targets_met": false
+      },
+      "fit_and_validation_cpu_s": 2.3319362559999997,
+      "model_bytes": 29776,
+      "features": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "tree_d14": {
+      "threshold": 0.05,
+      "metrics": {
+        "accuracy": 0.7549302812173071,
+        "precision": 0.0035171544229875905,
+        "recall": 0.07240437158469945,
+        "f1": 0.006708436174925637,
+        "macro_f1": 0.4334650966553927,
+        "fpr": 0.2371783734264188,
+        "pr_auc": 0.012730678721029462,
+        "confusion_matrix": [
+          [
+            144885,
+            45048
+          ],
+          [
+            2037,
+            159
+          ]
+        ],
+        "normal_support": 189933,
+        "malicious_support": 2196,
+        "families": {
+          "BENIGN": {
+            "support": 189933,
+            "predicted_malicious_rate": 0.2371783734264188
+          },
+          "Web Attack \u2013 Brute Force": {
+            "support": 1507,
+            "predicted_malicious_rate": 0.09223623092236231
+          },
+          "Web Attack \u2013 XSS": {
+            "support": 635,
+            "predicted_malicious_rate": 0.012598425196850394
+          },
+          "Web Attack \u2013 Sql Injection": {
+            "support": 21,
+            "predicted_malicious_rate": 0.38095238095238093
+          },
+          "Infiltration": {
+            "support": 33,
+            "predicted_malicious_rate": 0.12121212121212122
+          }
+        },
+        "targets_met": false
+      },
+      "fit_and_validation_cpu_s": 2.7400604950000007,
+      "model_bytes": 73936,
+      "features": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "forest32": {
+      "threshold": 0.5,
+      "metrics": {
+        "accuracy": 0.985874074189737,
+        "precision": 0.0019230769230769232,
+        "recall": 0.0004553734061930783,
+        "f1": 0.0007363770250368188,
+        "macro_f1": 0.4968115682714965,
+        "fpr": 0.002732542528154665,
+        "pr_auc": 0.011162040948750717,
+        "confusion_matrix": [
+          [
+            189414,
+            519
+          ],
+          [
+            2195,
+            1
+          ]
+        ],
+        "normal_support": 189933,
+        "malicious_support": 2196,
+        "families": {
+          "BENIGN": {
+            "support": 189933,
+            "predicted_malicious_rate": 0.002732542528154665
+          },
+          "Web Attack \u2013 Brute Force": {
+            "support": 1507,
+            "predicted_malicious_rate": 0.0
+          },
+          "Web Attack \u2013 XSS": {
+            "support": 635,
+            "predicted_malicious_rate": 0.0
+          },
+          "Web Attack \u2013 Sql Injection": {
+            "support": 21,
+            "predicted_malicious_rate": 0.0
+          },
+          "Infiltration": {
+            "support": 33,
+            "predicted_malicious_rate": 0.030303030303030304
+          }
+        },
+        "targets_met": false
+      },
+      "fit_and_validation_cpu_s": 13.752992421999998,
+      "model_bytes": 1880096,
+      "features": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "logistic": {
+      "threshold": 0.7,
+      "metrics": {
+        "accuracy": 0.9775723602371323,
+        "precision": 0.000944733112895607,
+        "recall": 0.0009107468123861566,
+        "f1": 0.0009274287039183863,
+        "macro_f1": 0.49479315677125674,
+        "fpr": 0.011135505678318143,
+        "pr_auc": 0.006491584214129806,
+        "confusion_matrix": [
+          [
+            187818,
+            2115
+          ],
+          [
+            2194,
+            2
+          ]
+        ],
+        "normal_support": 189933,
+        "malicious_support": 2196,
+        "families": {
+          "BENIGN": {
+            "support": 189933,
+            "predicted_malicious_rate": 0.011135505678318143
+          },
+          "Web Attack \u2013 Brute Force": {
+            "support": 1507,
+            "predicted_malicious_rate": 0.0
+          },
+          "Web Attack \u2013 XSS": {
+            "support": 635,
+            "predicted_malicious_rate": 0.0
+          },
+          "Web Attack \u2013 Sql Injection": {
+            "support": 21,
+            "predicted_malicious_rate": 0.0
+          },
+          "Infiltration": {
+            "support": 33,
+            "predicted_malicious_rate": 0.06060606060606061
+          }
+        },
+        "targets_met": false
+      },
+      "fit_and_validation_cpu_s": 1.175517101999997,
+      "model_bytes": 1912,
+      "features": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "tree_prune_0.0001": {
+      "threshold": 0.05,
+      "metrics": {
+        "accuracy": 0.7494079498670164,
+        "precision": 0.0030068356840010383,
+        "recall": 0.06329690346083788,
+        "f1": 0.005740954898397489,
+        "macro_f1": 0.43118923016631494,
+        "fpr": 0.24265925352624346,
+        "pr_auc": 0.01010819615345439,
+        "confusion_matrix": [
+          [
+            143844,
+            46089
+          ],
+          [
+            2057,
+            139
+          ]
+        ],
+        "normal_support": 189933,
+        "malicious_support": 2196,
+        "families": {
+          "BENIGN": {
+            "support": 189933,
+            "predicted_malicious_rate": 0.24265925352624346
+          },
+          "Web Attack \u2013 Brute Force": {
+            "support": 1507,
+            "predicted_malicious_rate": 0.08427339084273391
+          },
+          "Web Attack \u2013 XSS": {
+            "support": 635,
+            "predicted_malicious_rate": 0.006299212598425197
+          },
+          "Web Attack \u2013 Sql Injection": {
+            "support": 21,
+            "predicted_malicious_rate": 0.38095238095238093
+          },
+          "Infiltration": {
+            "support": 33,
+            "predicted_malicious_rate": 0.0
+          }
+        },
+        "targets_met": false
+      },
+      "fit_and_validation_cpu_s": 2.6424069500000016,
+      "model_bytes": 13296,
+      "features": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "tree_prune_0.0003": {
+      "threshold": 0.05,
+      "metrics": {
+        "accuracy": 0.7285990142039983,
+        "precision": 0.0031434028330415407,
+        "recall": 0.07194899817850638,
+        "f1": 0.006023637056805185,
+        "macro_f1": 0.4244338885830744,
+        "fpr": 0.26380881679329027,
+        "pr_auc": 0.01004774577675899,
+        "confusion_matrix": [
+          [
+            139827,
+            50106
+          ],
+          [
+            2038,
+            158
+          ]
+        ],
+        "normal_support": 189933,
+        "malicious_support": 2196,
+        "families": {
+          "BENIGN": {
+            "support": 189933,
+            "predicted_malicious_rate": 0.26380881679329027
+          },
+          "Web Attack \u2013 Brute Force": {
+            "support": 1507,
+            "predicted_malicious_rate": 0.0948905109489051
+          },
+          "Web Attack \u2013 XSS": {
+            "support": 635,
+            "predicted_malicious_rate": 0.009448818897637795
+          },
+          "Web Attack \u2013 Sql Injection": {
+            "support": 21,
+            "predicted_malicious_rate": 0.38095238095238093
+          },
+          "Infiltration": {
+            "support": 33,
+            "predicted_malicious_rate": 0.030303030303030304
+          }
+        },
+        "targets_met": false
+      },
+      "fit_and_validation_cpu_s": 2.504562202999999,
+      "model_bytes": 9296,
+      "features": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "forest_prefix8": {
+      "threshold": 0.3,
+      "metrics": {
+        "accuracy": 0.9661217203025051,
+        "precision": 0.009551967250397999,
+        "recall": 0.01912568306010929,
+        "f1": 0.01274078568178371,
+        "macro_f1": 0.4977529673447511,
+        "fpr": 0.022929138169775657,
+        "pr_auc": 0.017312316289774126,
+        "confusion_matrix": [
+          [
+            185578,
+            4355
+          ],
+          [
+            2154,
+            42
+          ]
+        ],
+        "normal_support": 189933,
+        "malicious_support": 2196,
+        "families": {
+          "BENIGN": {
+            "support": 189933,
+            "predicted_malicious_rate": 0.022929138169775657
+          },
+          "Web Attack \u2013 Brute Force": {
+            "support": 1507,
+            "predicted_malicious_rate": 0.023224950232249502
+          },
+          "Web Attack \u2013 XSS": {
+            "support": 635,
+            "predicted_malicious_rate": 0.0031496062992125984
+          },
+          "Web Attack \u2013 Sql Injection": {
+            "support": 21,
+            "predicted_malicious_rate": 0.19047619047619047
+          },
+          "Infiltration": {
+            "support": 33,
+            "predicted_malicious_rate": 0.030303030303030304
+          }
+        },
+        "targets_met": false
+      },
+      "fit_and_validation_cpu_s": 0.6732304740000004,
+      "model_bytes": 456416,
+      "features": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "forest_prefix16": {
+      "threshold": 0.3,
+      "metrics": {
+        "accuracy": 0.9725080544842267,
+        "precision": 0.012634238787113077,
+        "recall": 0.018214936247723135,
+        "f1": 0.014919806042521447,
+        "macro_f1": 0.5004896526095383,
+        "fpr": 0.01645843534298937,
+        "pr_auc": 0.012405386488265049,
+        "confusion_matrix": [
+          [
+            186807,
+            3126
+          ],
+          [
+            2156,
+            40
+          ]
+        ],
+        "normal_support": 189933,
+        "malicious_support": 2196,
+        "families": {
+          "BENIGN": {
+            "support": 189933,
+            "predicted_malicious_rate": 0.01645843534298937
+          },
+          "Web Attack \u2013 Brute Force": {
+            "support": 1507,
+            "predicted_malicious_rate": 0.021234240212342402
+          },
+          "Web Attack \u2013 XSS": {
+            "support": 635,
+            "predicted_malicious_rate": 0.0031496062992125984
+          },
+          "Web Attack \u2013 Sql Injection": {
+            "support": 21,
+            "predicted_malicious_rate": 0.23809523809523808
+          },
+          "Infiltration": {
+            "support": 33,
+            "predicted_malicious_rate": 0.030303030303030304
+          }
+        },
+        "targets_met": false
+      },
+      "fit_and_validation_cpu_s": 0.8396810370000054,
+      "model_bytes": 962496,
+      "features": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "tree_top4": {
+      "threshold": 0.1,
+      "metrics": {
+        "accuracy": 0.9465827647049638,
+        "precision": 0.017235188509874325,
+        "recall": 0.06557377049180328,
+        "f1": 0.027295990901336366,
+        "macro_f1": 0.4999166497707639,
+        "fpr": 0.04323103410149895,
+        "pr_auc": 0.042913212732398724,
+        "confusion_matrix": [
+          [
+            181722,
+            8211
+          ],
+          [
+            2052,
+            144
+          ]
+        ],
+        "normal_support": 189933,
+        "malicious_support": 2196,
+        "families": {
+          "BENIGN": {
+            "support": 189933,
+            "predicted_malicious_rate": 0.04323103410149895
+          },
+          "Web Attack \u2013 Brute Force": {
+            "support": 1507,
+            "predicted_malicious_rate": 0.08161911081619111
+          },
+          "Web Attack \u2013 XSS": {
+            "support": 635,
+            "predicted_malicious_rate": 0.014173228346456693
+          },
+          "Web Attack \u2013 Sql Injection": {
+            "support": 21,
+            "predicted_malicious_rate": 0.5238095238095238
+          },
+          "Infiltration": {
+            "support": 33,
+            "predicted_malicious_rate": 0.030303030303030304
+          }
+        },
+        "targets_met": false
+      },
+      "fit_and_validation_cpu_s": 1.4808591289999953,
+      "model_bytes": 71686,
+      "features": [
+        0,
+        1,
+        3,
+        5
+      ]
+    }
+  },
+  "training_sample_rows": 200000,
+  "sample_classes": {
+    "0": 100000,
+    "1": 100000
+  },
+  "sample_families": {
+    "BENIGN": 100000,
+    "DoS slowloris": 4154,
+    "DoS Slowhttptest": 2327,
+    "DoS Hulk": 73466,
+    "DoS GoldenEye": 7714,
+    "Heartbleed": 11,
+    "FTP-Patator": 6443,
+    "SSH-Patator": 5885
+  },
+  "sample_sha256": "6ba24bbf4dda76d960b9f5828a720289c3f64d8a399c87c8b9b2b94fc3113bcd",
+  "sklearn": "1.8.0",
+  "numpy": "2.3.5",
+  "importance": {
+    "duration_s": 0.09848843747725293,
+    "packets": 0.07151439668853224,
+    "payload_bytes": 0.019015363486535375,
+    "payload_max": 0.5904175669709141,
+    "payload_mean": 0.04763546199526038,
+    "mean_gap_s": 0.09207339234615831,
+    "minority_packet_fraction": 0.03043621178366954,
+    "payload_bytes_per_s": 0.04499240669909824,
+    "packets_per_s": 0.005426762552578801
+  },
+  "validation_perturbations": {
+    "duration_s": {
+      "permuted_f1": 0.0,
+      "permutation_f1_drop": 0.0,
+      "median_replacement_f1": 0.0
+    },
+    "packets": {
+      "permuted_f1": 0.004413619167717529,
+      "permutation_f1_drop": -0.004413619167717529,
+      "median_replacement_f1": 0.006297795771479982
+    },
+    "payload_bytes": {
+      "permuted_f1": 0.04143646408839779,
+      "permutation_f1_drop": -0.04143646408839779,
+      "median_replacement_f1": 0.031750972762645914
+    },
+    "payload_max": {
+      "permuted_f1": 0.0,
+      "permutation_f1_drop": 0.0,
+      "median_replacement_f1": 0.0
+    },
+    "payload_mean": {
+      "permuted_f1": 0.0024164317358034634,
+      "permutation_f1_drop": -0.0024164317358034634,
+      "median_replacement_f1": 0.0
+    },
+    "mean_gap_s": {
+      "permuted_f1": 0.0,
+      "permutation_f1_drop": 0.0,
+      "median_replacement_f1": 0.0
+    },
+    "minority_packet_fraction": {
+      "permuted_f1": 0.0,
+      "permutation_f1_drop": 0.0,
+      "median_replacement_f1": 0.0
+    },
+    "payload_bytes_per_s": {
+      "permuted_f1": 0.0,
+      "permutation_f1_drop": 0.0,
+      "median_replacement_f1": 0.0
+    },
+    "packets_per_s": {
+      "permuted_f1": 0.004219409282700422,
+      "permutation_f1_drop": -0.004219409282700422,
+      "median_replacement_f1": 0.0
+    }
+  },
+  "perturbation_rows": 10000,
+  "artifacts": {
+    "dummy": "4cd70fc0bfc3a9b576f17182df8ef7d3ecb970be5e992338b6dac86bd99ec282",
+    "tree_d6": "954965677a3af00a5028190829b55e973e97f73cf79721d9ef2968b2afc5a7aa",
+    "tree_d10": "dd0df3d8ec72b8e1df9d708c8f4dfbe06d20be4be62bd86a71bedc73c1ba693d",
+    "tree_d14": "14799cf2e191c8c8161f8060d7d76d350e696fccba4e1099902183f2fb05a2f8",
+    "forest32": "5a1aa5bf57d727f1e0b322a7977566e0ac8bd36434a899ebb5ebafb0f740071b",
+    "logistic": "bc47efeb0f18b5fd2cd705fc8263b9818018be93a34bcfcc0faaef3a3b50513e",
+    "tree_prune_0.0001": "68ad0baebb49929db8ac0e95c85fdc1faa5df41ccaafc5d9a09709520c05903c",
+    "tree_prune_0.0003": "4ae88145e5934207aa48b384c8b28e56a719982367acb0623a22a13090ceb83f",
+    "forest_prefix8": "599c4d6d4a78c5784d67e466631d575129363999afb7b91a77f50a1cfe3952a8",
+    "forest_prefix16": "0a0e7b90d60c8707439016f2c782c0cbddf5646f684a44c738842ab61d8ced2d",
+    "tree_top4": "046653e0e4dd649b29de3fdd14593b4ee2d85d98b2446464caa5c2f4a79d4603"
+  },
+  "test_performance_accessed": false
+}
