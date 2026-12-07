@@ -1,0 +1,27 @@
+{
+  "protocol_commit": "f879c5961c65d13b0c7128cb14cbfff998e6d0be",
+  "baseline_commit": "375c943daac74aefb9eae78fc6ae67e63d6c1496",
+  "optimization_commit": "4fb9b8359183f4786df47631814c785cee489d50",
+  "v1_frozen_files": "5/5 unchanged",
+  "v1_final_test_status": "consumed, not accessed for v2",
+  "v2_frozen_header_sha256": "b5a1826b76fe81801f463acb33f5e307e71e07e70816276eece8d6ffcd319d3d",
+  "ctest": {
+    "release_pcap_on": "17/17",
+    "release_pcap_off": "17/17",
+    "asan_ubsan_pcap_on": "17/17",
+    "asan_ubsan_pcap_off": "17/17"
+  },
+  "v2_native_unit": "5/5",
+  "v2_dashboard_api": "5/5",
+  "preserved_unsw_dashboard": "21/21",
+  "browser": {
+    "desktop_1280x800": "passed",
+    "mobile_375x812": "passed"
+  },
+  "recorded_shadow_segments": 125,
+  "offline_vs_link_time_live_adapter_exact_scores": 125,
+  "native_parity_real_development_rows": 180497,
+  "native_parity_synthetic_float32_branch_probes": 104,
+  "benchmark_method": "corrected distinct-input single-row loop; initial result preserved as superseded",
+  "real_nic_capture": "not performed in cloud"
+}

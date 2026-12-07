@@ -1,9 +1,14 @@
 #include "cic/replay.hpp"
+#ifdef SENTINEL_CSV_V2
+#include "csv_first/v2_model.hpp"
+#else
 #include "csv_first/model.hpp"
+#endif
 #include <algorithm>
 #include <charconv>
 #include <chrono>
 #include <csignal>
+#include <ctime>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
@@ -63,6 +68,7 @@ void live(const Options&o,sentinel::cic::Engine&engine){
 #endif
 }
 int main(int argc,char**argv){
+ auto process_start=std::chrono::steady_clock::now();auto cpu_start=std::clock();
  std::unique_ptr<sentinel::cic::Engine> engine;std::uint64_t numeric_unknown=0;bool finished=false;
  try{
   auto o=parse(argc,argv);std::signal(SIGINT,stop);std::signal(SIGTERM,stop);std::cout<<std::setprecision(17);
@@ -81,6 +87,14 @@ int main(int argc,char**argv){
    throw std::runtime_error("live capture requires SENTINEL_ENABLE_PCAP=ON");
 #endif
   }
-  engine->finish();finished=true;summary(*engine,numeric_unknown);if(!std::cout.flush())throw std::runtime_error("output failed");return engine->counters().coverage_lost?2:0;
+  engine->finish();finished=true;
+#ifdef SENTINEL_CSV_V2
+  std::uint64_t peak_kib=0;std::ifstream status("/proc/self/status");std::string line;
+  while(std::getline(status,line))if(line.rfind("VmHWM:",0)==0){auto value=std::string_view(line).substr(6);auto first=value.find_first_not_of(" \t");if(first!=std::string_view::npos){value.remove_prefix(first);std::from_chars(value.data(),value.data()+value.size(),peak_kib);}break;}
+  auto wall=std::chrono::duration<double>(std::chrono::steady_clock::now()-process_start).count();
+  auto cpu=double(std::clock()-cpu_start)/CLOCKS_PER_SEC;
+  std::cerr<<"{\"type\":\"shadow_resource\",\"wall_s\":"<<wall<<",\"cpu_s\":"<<cpu<<",\"cpu_one_core_percent\":"<<(wall>0?100*cpu/wall:0)<<",\"peak_rss_kib\":"<<peak_kib<<"}\n";
+#endif
+  summary(*engine,numeric_unknown);if(!std::cout.flush())throw std::runtime_error("output failed");return engine->counters().coverage_lost?2:0;
  }catch(const std::exception&e){if(engine&&!finished){try{engine->report_loss(0);engine->finish();summary(*engine,numeric_unknown);}catch(...){}}std::cerr<<"unknown capture_error: "<<e.what()<<'\n';return 2;}
 }

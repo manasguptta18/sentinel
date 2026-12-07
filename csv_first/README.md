@@ -1,3 +1,26 @@
+# Known-family v2 local demonstration
+
+[Final v2 report](../docs/research/cicids-csv-first/v2/FINAL_REPORT_V2.md). The new 105-node tree uses **the same nine TCP-flow features** as `sentinel-cic`; no directional extension is needed at runtime. This is an experimental shadow classifier for three supported CICIDS2017 families, not a validated live IDS. The old CSV-first v1 experiment remains documented below.
+
+Run from the repository root on Omarchy/Arch after installing a C++20 compiler, CMake, pkg-config, libpcap and Python 3 (the dashboard server uses only Python standard library modules):
+
+```bash
+cmake -S . -B build-v2-local -DCMAKE_BUILD_TYPE=Release -DSENTINEL_ENABLE_PCAP=ON
+cmake --build build-v2-local -j2
+ctest --test-dir build-v2-local --output-on-failure
+python3 -m dashboard.cic_v2_server --binary build-v2-local/sentinel-cic-v2-predict
+# Open http://127.0.0.1:8766 on this laptop.
+# Optional, with your own authorized classic-PCAP file:
+# build-v2-local/sentinel-cic-v2-shadow --offline /path/to/authorized.pcap > /tmp/sentinel-v2.jsonl 2> /tmp/sentinel-v2-summary.jsonl
+# python3 -m dashboard.cic_v2_server --binary build-v2-local/sentinel-cic-v2-predict --shadow-summary /tmp/sentinel-v2-summary.jsonl
+# Optional passive capture on an interface you are authorized to monitor:
+# sudo build-v2-local/sentinel-cic-v2-shadow --authorized-interface YOUR_INTERFACE --seconds 30 --packets 100000 --flow-capacity 4096 > /tmp/sentinel-v2-live.jsonl 2> /tmp/sentinel-v2-live-summary.jsonl
+```
+
+The sensor is nonpromiscuous, passive and never blocks traffic. The output is provisional until the final summary. Unsupported, incomplete or loss-affected segments are unknown. A PCAPng file requires an explicit provenance-preserving conversion to classic PCAP for the offline reader. `SENTINEL_ENABLE_PCAP=OFF` supports offline replay and native inference when libpcap headers are unavailable, but cannot capture live traffic. Native inference itself has no Python or ML-library dependency. Research data scripts need the pinned Python requirements and external cached CSVs; they refuse overwriting the frozen experiment. No Friday test rerun is permitted.
+
+---
+
 # CSV-first experimental shadow prototype
 
 This separate experiment classifies CICIDS2017 annotations using nine values derived by the existing C++ finalizer. **Validation targets failed. This is an experimental scoring pipeline, not a validated live detector.** The UNSW model/dashboard remain separate. See ../docs/research/cicids-csv-first/PROTOCOL.md and CHECKPOINT.md.

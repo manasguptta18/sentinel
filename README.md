@@ -1,3 +1,7 @@
+# SENTINEL — known-family v2 development prototype
+
+The [versioned final roadmap](docs/research/cicids-csv-first/FINAL_ROADMAP_V2.md) and [measured v2 report](docs/research/cicids-csv-first/v2/FINAL_REPORT_V2.md) describe a new, narrow CICIDS2017 study on `research/cicids-csv-first`. A 500-tree nine-feature forest met the frozen **development** target on three supported attack families. A 105-node native tree reduced serialized model bytes by 99.94% with 1.16/1.53-point aggregate recall losses on validation/development holdout. It runs through a bounded passive shadow path and a [separate dashboard](dashboard/README.md). **There is no fresh independent test or measured live detection accuracy.** The consumed Friday cohort was not reused. The earlier cross-family failure, UNSW model and original dashboard remain preserved below.
+
 # SENTINEL: CICIDS2017 CSV-first research branch
 
 The [complete final report](docs/research/cicids-csv-first/REPORT.md) and [all-model comparison](docs/research/cicids-csv-first/MODEL_COMPARISON.md) cover the separate CSV-first prototype. The nine-feature C++ scorer and passive shadow capture path work in recorded and synthetic tests, but **detection quality failed**: the frozen compact LR scored 9.54% malicious recall and 10.33% false-positive rate on the consumed Friday test partition. No candidate met both 90% recall and 5% FPR targets. This is not a validated live detector. [Local build and smoke commands](csv_first/README.md) are available; the preserved UNSW model/dashboard remain below.

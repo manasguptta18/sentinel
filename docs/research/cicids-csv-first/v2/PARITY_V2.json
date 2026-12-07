@@ -1,0 +1,9 @@
+{
+  "real_development_rows": 180497,
+  "synthetic_float32_branch_probes": 104,
+  "max_absolute_probability_error": 0.0,
+  "guarded_label_mismatches": 0,
+  "boundary_unknown": 0,
+  "model_sha256": "684c0c310421804c8fe41130f731a8b8698422aaa4102002a833c8ff4032747d",
+  "friday_accessed": false
+}

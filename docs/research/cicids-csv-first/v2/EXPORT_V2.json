@@ -1,0 +1,19 @@
+{
+  "source_sha256": "684c0c310421804c8fe41130f731a8b8698422aaa4102002a833c8ff4032747d",
+  "header_sha256": "b5a1826b76fe81801f463acb33f5e307e71e07e70816276eece8d6ffcd319d3d",
+  "header_bytes": 4494,
+  "tree_nodes": 105,
+  "threshold": 0.7,
+  "features": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "friday_accessed": false
+}

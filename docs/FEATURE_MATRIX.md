@@ -132,3 +132,7 @@ The9-feature C++ schema and native inference engines are unchanged. Source-admis
 ## 6 December 2026 — separate CSV-first research profile
 
 Nine derived C++ features were shared between CSV preparation and the sentinel-cic TCP segment path. Legacy flags/buggy means were excluded. A frozen native LR and passive IPv4/TCP shadow scorer are implemented; unsupported, incomplete or loss-affected observations are unknown. CSV training rows are not equivalent to all live segments, and the frozen classifier fails cross-day quality targets. No expansion of the historical 28-feature or UNSW catalogues. See [final report](research/cicids-csv-first/REPORT.md).
+
+## 7 December 2026 — selected known-family v2 runtime profile
+
+The fixed Phase 1 comparison measured the existing nine C++-derived TCP segment features against six additional first-observed-direction counts and payload totals/maxima (15 total). The extension did not meet the roadmap's macro-family improvement rule. The selected 105-node tree uses **all and only the existing nine**, so no new capture feature was implemented. Its runtime supports checked IPv4 TCP complete handshake/first-FIN segments in passive shadow mode; UDP, IPv6, incomplete/loss-affected traffic and unsupported captures remain unknown. CSV/deployed observation membership equivalence and independent live accuracy remain unverified. See [v2 report](research/cicids-csv-first/v2/FINAL_REPORT_V2.md).

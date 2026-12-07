@@ -1,3 +1,9 @@
+# Separate CIC v2 dashboard mode
+
+The preserved UNSW dashboard remains the default application described below. The new `python3 -m dashboard.cic_v2_server --binary build-v2-local/sentinel-cic-v2-predict` starts a **separate** loopback page at `http://127.0.0.1:8766`. It accepts nine versioned TCP-flow measurements, checks their arithmetic, calls the actual frozen native tree, and displays measured development/benchmark evidence and an optional operator-supplied shadow capture summary. Normal, Hulk and a deliberately missed SSH example come only from permitted development validation data. The model is experimental, covers three known families and has no fresh independent or live accuracy measurement. See [local command block](../csv_first/README.md) and [v2 report](../docs/research/cicids-csv-first/v2/FINAL_REPORT_V2.md). The page server uses Python's standard library; model inference uses C++ only.
+
+---
+
 # SENTINEL offline prediction dashboard
 
 A local college demonstration of the frozen 179-node UNSW-NB15 Decision Tree at malicious probability **>= 0.6**. It classifies one supplied feature record. It does not capture packets, monitor a network or provide live protection.

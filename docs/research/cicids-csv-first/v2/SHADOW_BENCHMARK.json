@@ -1,0 +1,59 @@
+{
+  "workload": "cached 3856-packet recorded TCP pilot, 125 completed segments",
+  "runs": [
+    {
+      "type": "shadow_resource",
+      "wall_s": 0.0249263,
+      "cpu_s": 0.024926,
+      "cpu_one_core_percent": 99.9988,
+      "peak_rss_kib": 2440
+    },
+    {
+      "type": "shadow_resource",
+      "wall_s": 0.00506057,
+      "cpu_s": 0.005058,
+      "cpu_one_core_percent": 99.9493,
+      "peak_rss_kib": 2440
+    },
+    {
+      "type": "shadow_resource",
+      "wall_s": 0.00512325,
+      "cpu_s": 0.005116,
+      "cpu_one_core_percent": 99.8585,
+      "peak_rss_kib": 2440
+    }
+  ],
+  "median": {
+    "wall_s": 0.00512325,
+    "cpu_s": 0.005116,
+    "cpu_one_core_percent": 99.9493,
+    "peak_rss_kib": 2440
+  },
+  "offline_vs_link_time_live_adapter_exact_scores": 125,
+  "capture_summary": {
+    "type": "shadow_summary",
+    "records": 3856,
+    "rows": 125,
+    "emitted_packets": 3856,
+    "peak_flows": 24,
+    "coverage_lost": false,
+    "reported_lost": 0,
+    "loss_events": 0,
+    "numeric_unknown": 0,
+    "upstream_loss": "unknown",
+    "unknown": {
+      "unsupported": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "out_of_order": 0,
+      "missing_start": 0,
+      "timeout": 0,
+      "capacity": 0,
+      "incomplete": 0,
+      "ambiguous": 0,
+      "coverage": 0,
+      "invalid_stats": 0
+    }
+  },
+  "scope": "cloud replay and synthetic libpcap adapter; no real NIC or laptop measurement"
+}

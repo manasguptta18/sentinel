@@ -1,0 +1,10 @@
+test_inconsistent_values_and_cross_origin_rejected (dashboard.test_cic_v2.CICTests.test_inconsistent_values_and_cross_origin_rejected) ... ok
+test_local_validator_rejects_missing_fields (dashboard.test_cic_v2.CICTests.test_local_validator_rejects_missing_fields) ... ok
+test_native_predictions_match_permitted_development_examples (dashboard.test_cic_v2.CICTests.test_native_predictions_match_permitted_development_examples) ... ok
+test_operator_supplied_capture_summary_is_displayable (dashboard.test_cic_v2.CICTests.test_operator_supplied_capture_summary_is_displayable) ... ok
+test_schema_and_measured_status (dashboard.test_cic_v2.CICTests.test_schema_and_measured_status) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.557s
+
+OK

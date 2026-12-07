@@ -38,7 +38,7 @@ def split(key):
     return 0 if bucket < 7000 else 1 if bucket < 8500 else 2
 
 
-def prepare(out, native):
+def prepare(out, native, sources=SOURCE):
     if out.exists() and any(out.iterdir()):
         raise RuntimeError("v2 output already exists; preserve it")
     out.mkdir(parents=True, exist_ok=True)
@@ -46,7 +46,7 @@ def prepare(out, native):
     by_member = {}
     vectors, groups, labels, families = [], [], [], []
     group_labels = collections.defaultdict(set)
-    for day, filename, expected in SOURCE:
+    for day, filename, expected in sources:
         path = Path(filename)
         if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
             raise ValueError(f"missing or changed cached source: {day}")
@@ -164,5 +164,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--native", type=Path, required=True)
+    parser.add_argument("--tuesday", type=Path, default=Path(SOURCE[0][1]))
+    parser.add_argument("--wednesday", type=Path, default=Path(SOURCE[1][1]))
+    parser.add_argument("--thursday", type=Path, default=Path(SOURCE[2][1]))
     args = parser.parse_args()
-    prepare(args.out, args.native.resolve())
+    sources = tuple((name, str(path), expected) for (name, _, expected), path in
+                    zip(SOURCE, (args.tuesday, args.wednesday, args.thursday)))
+    prepare(args.out, args.native.resolve(), sources)

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "normal",
+    "ground_truth": "BENIGN",
+    "development_source": "grouped Thursday or earlier development validation; not Friday",
+    "features": {
+      "duration_s": 0.00064,
+      "packets": 11.0,
+      "payload_bytes": 798.0,
+      "payload_max": 220.0,
+      "payload_mean": 72.54545454545455,
+      "mean_gap_s": 6.400000000000001e-05,
+      "minority_packet_fraction": 0.36363636363636365,
+      "payload_bytes_per_s": 1246875.0,
+      "packets_per_s": 17187.5
+    },
+    "expected_score": 0.0,
+    "example_only": true
+  },
+  {
+    "id": "hulk",
+    "ground_truth": "DoS Hulk",
+    "development_source": "grouped Thursday or earlier development validation; not Friday",
+    "features": {
+      "duration_s": 0.004357,
+      "packets": 9.0,
+      "payload_bytes": 11921.0,
+      "payload_max": 5792.0,
+      "payload_mean": 1324.5555555555557,
+      "mean_gap_s": 0.000544625,
+      "minority_packet_fraction": 0.3333333333333333,
+      "payload_bytes_per_s": 2736056.9198990134,
+      "packets_per_s": 2065.6414964425067
+    },
+    "expected_score": 0.9999113003370588,
+    "example_only": true
+  },
+  {
+    "id": "missed_ssh",
+    "ground_truth": "SSH-Patator",
+    "development_source": "grouped Thursday or earlier development validation; not Friday",
+    "features": {
+      "duration_s": 6.9e-05,
+      "packets": 2.0,
+      "payload_bytes": 0.0,
+      "payload_max": 0.0,
+      "payload_mean": 0.0,
+      "mean_gap_s": 6.9e-05,
+      "minority_packet_fraction": 0.5,
+      "payload_bytes_per_s": 0.0,
+      "packets_per_s": 28985.507246376812
+    },
+    "expected_score": 0.5373563218390804,
+    "example_only": true
+  }
+]
