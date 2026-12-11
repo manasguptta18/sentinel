@@ -52,3 +52,8 @@ Feature definitions retain the prepared dataset's accounting. Original TCP timin
 The Research evidence page displays already published aggregate quality and resource results with pinned sources. The 3.01 MiB native RSS measurement does not include this Python web server or browser. The dashboard's whole-process RAM and laptop latency have not been benchmarked. Historical cloud results must not be presented as newly measured laptop results. The model score is not a calibrated security-risk estimate.
 
 See [acceptance report](../docs/dashboard/REPORT.md), [native engine contract](../inference/README.md) and [original benchmark reproduction](../docs/ml-research/NATIVE_INFERENCE_RESULTS.md). No training, threshold changes, live experimentation or new held-out evaluation occurs here.
+# Final live dashboard
+
+The primary dashboard is now the passive v2 live monitor. Follow [installation, launch, security and benchmark instructions](../docs/FINAL_SYSTEM.md). Run `./sentinel YOUR_INTERFACE` after one-time installation. Start/Stop controls the configured native C++ sensor; suspicious completed connections appear visibly and can sound a browser alert. Mute does not suppress visible alerts. SQLite retains bounded alert/session history. The optional manual nine-feature form and preserved UNSW dashboard remain available. **Independent live detection accuracy is unverified.**
+
+---

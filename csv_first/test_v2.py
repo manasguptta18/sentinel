@@ -58,6 +58,9 @@ class NativeShadowContract(unittest.TestCase):
             self.assertEqual(rows[0]["model"], "sentinel.cic.known-family.v2.tree_pruned")
             prediction = [row for row in rows if row["type"] == "shadow_prediction"]
             self.assertEqual(len(prediction), 1)
+            self.assertTrue([row for row in rows if row["type"] == "shadow_progress"])
+            self.assertEqual(prediction[0]["endpoint_a"], "10.0.0.1")
+            self.assertEqual(prediction[0]["port_a"], 1000)
             sample = Path(folder) / "features.csv"
             sample.write_text(",".join(NAMES) + "\n" + ",".join(format(v, ".17g") for v in prediction[0]["features"]) + "\n")
             direct = subprocess.run([str(predictor), str(sample)], text=True, capture_output=True, timeout=10, check=True)

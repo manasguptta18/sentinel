@@ -188,3 +188,8 @@ if(BUILD_TESTING AND SENTINEL_ENABLE_CSV_TESTS)
     add_test(NAME csv-first.pipeline COMMAND "${Python3_EXECUTABLE}" -m unittest csv_first.test_pipeline csv_first.test_live csv_first.test_v2 -v)
     set_tests_properties(csv-first.pipeline PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}" ENVIRONMENT "SENTINEL_CSV_BUILD=$<TARGET_FILE_DIR:sentinel-csv-predict>;OPENBLAS_NUM_THREADS=1;OMP_NUM_THREADS=1")
 endif()
+if(BUILD_TESTING)
+    add_test(NAME dashboard.final COMMAND "${Python3_EXECUTABLE}" -m unittest dashboard.test_live_monitor dashboard.test_cic_v2 -v)
+    set_tests_properties(dashboard.final PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+        ENVIRONMENT "SENTINEL_CSV_BUILD=$<TARGET_FILE_DIR:sentinel-cic-v2-predict>" TIMEOUT 30)
+endif()

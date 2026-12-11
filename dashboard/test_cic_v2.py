@@ -1,17 +1,21 @@
 """Native-model dashboard regression; only development examples are used."""
 import json
+import os
 import threading
 import unittest
 import urllib.error
 import urllib.request
+from pathlib import Path
 
 from .cic_v2_server import EXAMPLES, Native, ROOT, Server, validate
+
+BUILD = Path(os.environ.get('SENTINEL_CSV_BUILD', ROOT / 'build-csv'))
 
 
 class CICTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        binary = ROOT / "build-csv/sentinel-cic-v2-predict"
+        binary = BUILD / "sentinel-cic-v2-predict"
         if not binary.exists():
             raise unittest.SkipTest("build the optional v2 predictor first")
         cls.server = Server(("127.0.0.1", 0), Native(binary), None)

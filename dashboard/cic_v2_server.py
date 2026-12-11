@@ -5,11 +5,16 @@ import hashlib
 import io
 import json
 import math
+import os
+import signal
 import subprocess
 import tempfile
 import time
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+
+from .live_monitor import LiveMonitor
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = Path(__file__).resolve().parent
@@ -98,10 +103,11 @@ class Native:
                 "threshold": 0.7, "model": "sentinel.cic.known-family.v2.tree_pruned"}
 
 
-class Server(HTTPServer):
+class Server(ThreadingHTTPServer):
     request_queue_size = 8
-    def __init__(self, address, model, summary):
-        self.model, self.summary = model, summary
+    daemon_threads = True
+    def __init__(self, address, model, summary, live=None):
+        self.model, self.summary, self.live = model, summary, live
         self.optimization = json.loads((EVIDENCE / "OPTIMIZATION.json").read_text())
         self.benchmark = json.loads((EVIDENCE / "BENCHMARK_V2.json").read_text())
         super().__init__(address, Handler)
@@ -136,6 +142,19 @@ class Handler(BaseHTTPRequestHandler):
                             "examples": EXAMPLES, "optimization": self.server.optimization,
                             "benchmark": self.server.benchmark, "shadow_summary": self.server.summary})
             return
+        if self.path == "/api/live":
+            self.send(200, self.server.live.snapshot() if self.server.live else
+                      {"phase": "unavailable", "error": "Configure an authorized interface at launch"})
+            return
+        if urlsplit(self.path).path == "/api/history":
+            query = parse_qs(urlsplit(self.path).query, strict_parsing=True)
+            cursor = query.get("after", ["0"])
+            if set(query) - {"after"} or len(cursor) != 1 or len(cursor[0]) > 18 or not cursor[0].isdecimal():
+                self.send(400, {"error": "Invalid history cursor"})
+                return
+            self.send(200, self.server.live.history(int(cursor[0])) if self.server.live else
+                      {"alerts": [], "sessions": []})
+            return
         assets = {"/": ("cic-v2.html", "text/html; charset=utf-8"),
                   "/app.js": ("cic-v2.js", "application/javascript; charset=utf-8"),
                   "/styles.css": ("styles.css", "text/css; charset=utf-8"),
@@ -148,6 +167,18 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.origin_ok():
             self.send(403, {"error": "Cross-origin request blocked"})
+            return
+        if self.path in ("/api/start", "/api/stop"):
+            if not self.server.live:
+                self.send(503, {"error": "Launch with --interface to enable monitoring"})
+                return
+            if self.headers.get("Content-Length") not in (None, "0") or self.headers.get("Transfer-Encoding"):
+                self.send(400, {"error": "Start and Stop do not accept a request body"})
+                return
+            try:
+                self.send(200, self.server.live.start() if self.path == "/api/start" else self.server.live.stop())
+            except (OSError, RuntimeError, ValueError) as error:
+                self.send(409, {"error": str(error)[:200]})
             return
         if self.path != "/api/predict" or self.headers.get("Content-Type", "").split(";")[0] != "application/json":
             self.send(404, {"error": "Expected JSON prediction request"})
@@ -176,6 +207,9 @@ def main():
     parser.add_argument("--port", type=int, default=8766)
     parser.add_argument("--binary", type=Path, default=ROOT / "build-csv/sentinel-cic-v2-predict")
     parser.add_argument("--shadow-summary", type=Path, help="Optional local JSON shadow summary from a recorded or authorized passive run")
+    parser.add_argument("--interface", help="One authorized Ethernet interface; captured by the native sensor only")
+    parser.add_argument("--sensor", type=Path, default=ROOT / "build-csv/sentinel-cic-v2-shadow")
+    parser.add_argument("--state-dir", type=Path, default=Path.home() / ".local/state/sentinel")
     args = parser.parse_args()
     if not 1024 <= args.port <= 65535:
         parser.error("port must be 1024..65535")
@@ -186,12 +220,21 @@ def main():
         if len(matches) != 1:
             parser.error("shadow summary must contain exactly one shadow_summary record")
         summary = matches[0]
-    with Server(("127.0.0.1", args.port), Native(args.binary), summary) as server:
+    if args.interface and os.geteuid() == 0:
+        parser.error("Run the dashboard as your regular user; grant capture capability only to the native sensor")
+    live = LiveMonitor(args.sensor, args.interface, args.state_dir) if args.interface else None
+    def terminate(*_):
+        raise KeyboardInterrupt
+    signal.signal(signal.SIGTERM, terminate)
+    with Server(("127.0.0.1", args.port), Native(args.binary), summary, live) as server:
         print(f"SENTINEL experimental CIC dashboard: http://127.0.0.1:{args.port}", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:
             pass
+        finally:
+            if live:
+                live.stop()
 
 
 if __name__ == "__main__":

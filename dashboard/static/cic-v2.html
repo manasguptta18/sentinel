@@ -8,17 +8,24 @@
 <body>
   <aside class="rail">
     <a class="brand" href="#top"><span class="mark">S</span><span>SENTINEL<small>NETWORK INTELLIGENCE</small></span></a>
-    <nav aria-label="Sections"><a href="#classifier">Classifier</a><a href="#evidence">Model evidence</a><a href="#coverage">Capture coverage</a></nav>
+    <nav aria-label="Sections"><a href="#monitor">Live monitor</a><a href="#classifier">Manual classifier</a><a href="#evidence">Model evidence</a><a href="#coverage">Capture coverage</a></nav>
     <div class="rail-foot"><span class="dot"></span> Native C++ inference<br><small>105-node tree · threshold 0.7</small></div>
   </aside>
   <main id="top">
     <header class="topline"><span>College demonstration / CICIDS2017 research</span><strong>EXPERIMENTAL SHADOW MODE</strong></header>
-    <div class="hero"><p class="eyebrow">RESOURCE-EFFICIENT INTRUSION CLASSIFICATION</p><h1>A network flow, clearly explained.</h1><p>Classify a prepared nine-feature TCP flow with the frozen native tree. Inspect the measured resource costs and the limits of the evidence alongside each result.</p></div>
-    <div class="notice"><strong>Offline feature-entry prototype.</strong> This page does not capture packets or protect a network. The separate passive sensor runs only when its operator starts it on an authorized interface. Development accuracy is not live accuracy, and the Friday test was not reused.</div>
+    <div class="hero"><p class="eyebrow">RESOURCE-EFFICIENT INTRUSION MONITORING</p><h1>Passive monitoring, clearly explained.</h1><p>Start the native sensor on one authorized interface. Review suspicious completed TCP connections, capture coverage, and measured sensor resources. Manual classification remains available below.</p></div>
+    <div class="notice"><strong>Experimental shadow mode.</strong> SENTINEL never blocks traffic. Alerts during capture are provisional until the final coverage summary. Development accuracy is not live detection accuracy; independent live accuracy remains unverified.</div>
+    <section id="monitor" aria-label="Live monitoring" class="monitor-section">
+      <p class="eyebrow">NATIVE SENSOR</p><h2>Live monitoring</h2>
+      <div class="card"><div class="monitor-head"><div><strong id="live-phase" aria-live="polite">Checking sensor…</strong><p id="live-interface" class="hint"></p></div><div class="buttons"><button id="start-monitor" class="primary" type="button">Start monitoring</button><button id="stop-monitor" type="button" disabled>Stop</button><button id="mute-alerts" type="button" aria-pressed="false">Mute sound</button></div></div><p id="live-error" role="alert" class="error" hidden></p><p class="hint">Sound starts only after you press Start. The dashboard must stay open. Only the configured Ethernet interface is monitored.</p></div>
+      <div class="live-stats" id="live-stats" aria-live="polite"></div>
+      <div class="card"><div class="monitor-head"><h3>Suspicious connections</h3><span id="alert-count" class="chip">0 alerts</span></div><p class="hint">Model score is not a confirmed attack. Endpoints are shown only when the native flow provides them.</p><div id="live-alerts" role="log" aria-live="polite"><p>No alerts in the latest sessions.</p></div></div>
+      <div class="card"><h3>Recent sessions</h3><div id="live-sessions"></div></div>
+    </section>
     <section id="classifier" class="columns" aria-label="Flow classifier">
       <div>
         <div class="card"><p class="eyebrow">PERMITTED DEVELOPMENT RECORDS</p><h2>Load an example</h2><p>These examples come from the grouped development validation partition. One deliberately shows a missed SSH attack.</p><div id="examples" class="buttons"></div><p id="example-note" class="hint"></p></div>
-        <form id="feature-form" class="card"><div class="card-head"><div><p class="eyebrow">FEATURE INPUT</p><h2>Nine measured values</h2></div><span class="chip">TCP flow v2</span></div><p>Enter values from the same complete flow. Derived fields must agree with its duration, packets and payload totals.</p><div id="fields" class="fields"></div><button type="submit" class="primary" id="run">Run native classification →</button></form>
+        <form id="feature-form" class="card"><div class="card-head"><div><p class="eyebrow">OPTIONAL MANUAL TOOL</p><h2>Nine measured values</h2></div><span class="chip">TCP flow v2</span></div><p>Enter values from the same complete flow. Derived fields must agree with its duration, packets and payload totals.</p><div id="fields" class="fields"></div><button type="submit" class="primary" id="run">Run native classification →</button></form>
       </div>
       <div class="side">
         <div class="card result"><p class="eyebrow">MODEL OUTPUT</p><h2>Classification</h2><p id="empty">Load an example or enter a complete flow.</p><div id="result" hidden aria-live="polite"><strong id="classification" class="badge"></strong><div class="score"><span>Malicious model score</span><strong id="probability"></strong></div><progress id="meter" value="0" max="1"></progress><p class="hint">Frozen threshold: 70%. The score is not a calibrated security risk.</p><dl><div><dt>Native process + IPC</dt><dd id="process-time"></dd></div><div><dt>Benchmark batch inference</dt><dd id="batch-time"></dd></div></dl></div><p id="error" role="alert" class="error" hidden></p></div>

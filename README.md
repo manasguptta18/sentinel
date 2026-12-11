@@ -1,3 +1,32 @@
+# SENTINEL — finished college demonstration
+
+SENTINEL is a **passive, experimental network intrusion monitoring prototype** for a Linux laptop. Its native C++ sensor captures one authorized Ethernet interface, assembles bounded IPv4 TCP connections, calculates nine flow measurements, and runs the frozen 105-node model. The loopback dashboard starts and stops the sensor, shows live counters and process CPU/RAM, raises visible and optional audible suspicious-connection alerts, and stores bounded SQLite alert/session history. Manual nine-feature classification remains an optional tool on the same page. It never blocks packets.
+
+**Independent live detection accuracy is unverified.** The three-family CICIDS2017 results are group-separated development results from shared lab campaigns, and the CSV flow membership differs from live completed connections. See the [completion report](docs/COMPLETION_REPORT.md), [final system guide](docs/FINAL_SYSTEM.md), and [frozen research report](docs/research/cicids-csv-first/v2/FINAL_REPORT_V2.md).
+
+## Omarchy / Arch setup (once)
+
+```bash
+sudo pacman -S --needed base-devel cmake pkgconf libpcap libcap python
+cmake -S . -B build-local -DCMAKE_BUILD_TYPE=Release -DSENTINEL_ENABLE_PCAP=ON
+cmake --build build-local -j2 --target sentinel-cic-v2-shadow sentinel-cic-v2-predict
+sudo install -D -o root -g root -m 0755 build-local/sentinel-cic-v2-shadow /usr/local/libexec/sentinel/sentinel-cic-v2-shadow
+sudo setcap cap_net_raw=ep /usr/local/libexec/sentinel/sentinel-cic-v2-shadow
+getcap /usr/local/libexec/sentinel/sentinel-cic-v2-shadow
+```
+
+The root-owned sensor has only `CAP_NET_RAW`; the Python dashboard runs as your regular user and never receives capture privilege. If you rebuild the sensor, repeat the `install` and `setcap` commands. Select only an interface you are authorized to monitor. List Linux interface names with `ip -br link`.
+
+## Launch (one command)
+
+```bash
+./sentinel YOUR_INTERFACE
+```
+
+Open **http://127.0.0.1:8766**, then press **Start monitoring**. Press **Stop** before closing; Ctrl+C also stops the owned sensor. Capture automatically ends after five minutes or 100,000 packets. There is no attack generation, injection, or blocking behavior. The [laptop benchmark procedure](docs/FINAL_SYSTEM.md#laptop-benchmark) records actual results; no laptop result is claimed from cloud tests.
+
+---
+
 # SENTINEL — known-family v2 development prototype
 
 The [versioned final roadmap](docs/research/cicids-csv-first/FINAL_ROADMAP_V2.md) and [measured v2 report](docs/research/cicids-csv-first/v2/FINAL_REPORT_V2.md) describe a new, narrow CICIDS2017 study on `research/cicids-csv-first`. A 500-tree nine-feature forest met the frozen **development** target on three supported attack families. A 105-node native tree reduced serialized model bytes by 99.94% with 1.16/1.53-point aggregate recall losses on validation/development holdout. It runs through a bounded passive shadow path and a [separate dashboard](dashboard/README.md). **There is no fresh independent test or measured live detection accuracy.** The consumed Friday cohort was not reused. The earlier cross-family failure, UNSW model and original dashboard remain preserved below.

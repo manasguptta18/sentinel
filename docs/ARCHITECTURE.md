@@ -86,3 +86,6 @@ The protocol fixes complete independent components, input digests, feature white
 ## Revised selective feature engine (implemented)
 
 One features::Plan registry resolves ordered supported IDs/names before capture. Both adapters pass the same flag-retention requirement to the strict decoder and the same plan to the existing event-time Engine. Optional bounded statistic vectors use stable flow slots and allocate only required groups; the original bounded map/reorder queue, coverage and checked totals remain. One value finalizer supplies legacy default10 and selective v2 outputs. No separate training formulas, new worker topology, model loader or kernel component is added. [Implementation/contracts](revised/SELECTIVE_FEATURE_IMPLEMENTATION.md), [actual validation/cost](revised/SELECTIVE_FEATURE_RESULTS.md).
+# Final college demonstration architecture
+
+The current passive v2 system diagram, process boundaries and coverage contract are in [FINAL_SYSTEM.md](FINAL_SYSTEM.md). Its unprivileged loopback dashboard launches the root-owned capability-limited native sensor on one configured Ethernet interface and consumes bounded JSON events. It uses the frozen nine-feature tree and stores limited SQLite alert/session history. The historical architecture and compatibility notes below describe earlier project stages; they do not establish independent live accuracy.
