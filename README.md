@@ -9,7 +9,7 @@ SENTINEL is a **passive, experimental network intrusion monitoring prototype** f
 ```bash
 sudo pacman -S --needed base-devel cmake pkgconf libpcap libcap python
 cmake -S . -B build-local -DCMAKE_BUILD_TYPE=Release -DSENTINEL_ENABLE_PCAP=ON
-cmake --build build-local -j2 --target sentinel-cic-v2-shadow sentinel-cic-v2-predict
+cmake --build build-local -j2
 sudo install -D -o root -g root -m 0755 build-local/sentinel-cic-v2-shadow /usr/local/libexec/sentinel/sentinel-cic-v2-shadow
 sudo setcap cap_net_raw=ep /usr/local/libexec/sentinel/sentinel-cic-v2-shadow
 getcap /usr/local/libexec/sentinel/sentinel-cic-v2-shadow
