@@ -1,0 +1,16 @@
+{
+  "schema": "sentinel.realtime.ml-decision.v1",
+  "frozen_numeric_guard_passed": true,
+  "final_live_integration_ready": false,
+  "decision": "NO-GO",
+  "post_run_reasons": [
+    "43 of 44 held-out malicious windows share one seven-value single-SYN vector",
+    "The dominant malicious vector also has 50 benign training observations",
+    "No accepted malicious IPv6, UDP or ICMP windows exist",
+    "Only 23 and 21 malicious windows support validation and test"
+  ],
+  "deployed_model": false,
+  "native_tree_exported": false,
+  "live_fallback": "existing separately identified rules",
+  "evidence": ["WINDOW_QUALITY.json", "RF_BASELINE.json", "VECTOR_AUDIT.json"]
+}

@@ -1,5 +1,11 @@
 # SENTINEL college demonstration: completion report
 
+## One-second ML feasibility, 13 December 2026
+
+Five cached IoT-23 packet/log pairs were checked against source hashes and the existing packet-level Zeek audit. The current live C++ window engine emitted 111,503 candidate windows; 31,980 received complete, consistent labels. One frozen 100-tree Random Forest was trained and measured on separate capture sessions. Its numerical scores were high, but 43/44 held-out malicious windows share one seven-value SYN vector and no malicious IPv6, UDP or ICMP windows were available. [The detailed measured report](realtime-ml/REPORT.md) records the NO-GO decision. The forest was **not deployed** or compressed; the existing working live rules, redesigned dashboard, alerts and Manual Check ML model remain unchanged. An offline-only packet-identity sidecar and reproducible quality/shortcut checks were added without changing live output.
+
+---
+
 ## Dashboard redesign, 13 December 2026
 
 The dashboard on `feature/real-time-ids` now has exactly two routes: Live Detection (`/`) and Manual Check (`/manual`). Navigation leaves the active sensor session and browser audio controller running. The live page uses actual backend window counters for normal/suspicious totals and protocol packet distribution, plus the sensor's captured-record counter for its packet-rate graph. It includes compact searchable/filterable activity, alerts, session history, CPU/RAM and an expandable rule-method disclosure. The manual page holds the unchanged native ML form, examples, results and development evidence. No sensor, detection rule, model or threshold changed.

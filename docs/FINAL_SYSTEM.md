@@ -15,6 +15,8 @@ flowchart LR
 
 Live monitoring uses transparent rules, **not** the frozen ML model. The model requires completed IPv4 TCP flow measurements incompatible with one-second TCP/UDP/ICMP windows. Rule results carry `method=rule` and `confidence=null`. A normal result means only that no threshold fired. SENTINEL is a passive experimental shadow monitor, not a validated intrusion classifier or packet blocker. The previous models, dashboards and research remain preserved.
 
+The later [one-second IoT-23 ML feasibility check](realtime-ml/REPORT.md) used this same C++ window engine for packet-derived training features. Its held-out scores were dominated by one repeated SYN-packet vector, so no new ML model was deployed. The rule-based live method and separate manual model remain unchanged.
+
 The C++ sensor groups packets by directed source, destination and protocol. Each one-second window counts packets, IP bytes, TCP SYN/RST flags and up to 256 unique destination ports per key. It holds at most 4,096 keys. Rules flag 12 SYN packets aimed at 12 distinct ports, 100 SYN packets/s to a destination, 200 UDP or ICMP packets/s, or 500 other packets/s. These thresholds are heuristics with no calibrated confidence or measured detection accuracy. Slow and distributed attacks may be missed; legitimate bursts may trigger alerts. Capture is nonpromiscuous with a 256-byte snaplen and no retained payload. IPv4 fragments, IPv6 fragment headers, ARP and other unsupported traffic are counted as excluded. Malformed/truncated headers, late packets, loss and capacity overflow mark coverage degraded; they are never silently normal.
 
 ## Installation and operation

@@ -61,6 +61,7 @@ struct Stats {
 class WindowEngine {
 public:
     explicit WindowEngine(std::ostream& out):out_(out){}
+    void set_observations(std::ostream* observations) {observations_=observations;}
     void ingest(std::span<const std::uint8_t> frame,std::uint32_t wire,std::int64_t ts) {
         ++records;
         auto d=cap::decode(frame,wire,1,ts,records,true,nullptr,true);
@@ -96,6 +97,17 @@ public:
         if (p.protocol==cap::Protocol::TCP || p.protocol==cap::Protocol::UDP) {
             if (s.ports.size()<max_ports || s.ports.count(p.destination.port)) s.ports.insert(p.destination.port);
             else {s.incomplete=true;degraded=true;++port_capacity_drops;}
+        }
+        if(observations_) {
+            *observations_<<"{\"sequence\":"<<(records-1)<<",\"timestamp_ns\":"<<ts
+                          <<",\"window_start_ns\":"<<start<<",\"ip_version\":"<<unsigned(p.ip_version)
+                          <<",\"protocol_number\":"<<unsigned(p.protocol)
+                          <<",\"observation_domain\":"<<p.observation_domain
+                          <<",\"source\":\""<<address(p.source,p.ip_version)
+                          <<"\",\"destination\":\""<<address(p.destination,p.ip_version)
+                          <<"\",\"source_port\":"<<p.source.port
+                          <<",\"destination_port\":"<<p.destination.port<<"}\n";
+            if(!*observations_)throw std::runtime_error("packet observation output failed");
         }
     }
     void advance(std::int64_t ts) {
@@ -152,7 +164,7 @@ private:
         if(!out_)throw std::runtime_error("event output failed");
         windows_.clear();
     }
-    std::ostream& out_;std::int64_t window_{-1};std::map<Key,Stats> windows_;
+    std::ostream& out_;std::ostream* observations_{nullptr};std::int64_t window_{-1};std::map<Key,Stats> windows_;
 };
 
 std::uint32_t u32(const std::uint8_t* p,bool little) {
@@ -255,17 +267,21 @@ std::uint64_t bounded(const char* arg,std::uint64_t limit) {
 int main(int argc,char**argv) {
     auto begin=std::chrono::steady_clock::now();auto cpu=std::clock();WindowEngine engine(std::cout);
     try {
-        std::string file,interface;bool automatic=false,packet_option=false;unsigned seconds=300;std::uint64_t packets=100000;
+        std::string file,interface,observations_path;bool automatic=false,packet_option=false;unsigned seconds=300;std::uint64_t packets=100000;
         for(int i=1;i<argc;++i) {
             std::string_view option(argv[i]);
             if(option=="--auto-interface")automatic=true;
             else {if(++i>=argc)throw std::runtime_error("missing option value");
                 if(option=="--offline")file=argv[i];else if(option=="--authorized-interface")interface=argv[i];
+                else if(option=="--packet-observations")observations_path=argv[i];
                 else if(option=="--seconds")seconds=unsigned(bounded(argv[i],300));
                 else if(option=="--packets"){packets=bounded(argv[i],10000000);packet_option=true;}
                 else throw std::runtime_error("unknown option");}
         }
         if(unsigned(!file.empty())+unsigned(!interface.empty())+unsigned(automatic)!=1)throw std::runtime_error("choose offline, auto interface, or authorized interface");
+        if(!observations_path.empty()&&file.empty())throw std::runtime_error("packet observations require offline mode");
+        std::ofstream observations;
+        if(!observations_path.empty()){observations.open(observations_path,std::ios::out|std::ios::trunc);if(!observations)throw std::runtime_error("cannot open packet observations");engine.set_observations(&observations);}
         if(automatic)interface=active_interface();
         if(!interface.empty()&&(interface=="any"||interface.size()>15||interface.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.:-")!=std::string::npos))throw std::runtime_error("invalid interface");
         std::signal(SIGINT,signal_stop);std::signal(SIGTERM,signal_stop);
@@ -279,6 +295,7 @@ int main(int argc,char**argv) {
 #endif
         }
         engine.finish();
+        if(observations.is_open()){observations.flush();if(!observations)throw std::runtime_error("packet observation output failed");}
         auto wall=std::chrono::duration<double>(std::chrono::steady_clock::now()-begin).count();
         auto elapsed=double(std::clock()-cpu)/CLOCKS_PER_SEC;
         std::uint64_t peak_kib=0;std::ifstream status("/proc/self/status");std::string line;

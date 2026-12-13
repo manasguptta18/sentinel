@@ -1,0 +1,55 @@
+{
+  "dominant_heldout_malicious_count": 43,
+  "dominant_heldout_malicious_fraction": 0.9772727272727273,
+  "dominant_heldout_malicious_vector": {
+    "ip_bytes": 60,
+    "ip_version": 4,
+    "packets": 1,
+    "protocol_number": 6,
+    "rst": 0,
+    "syn": 1,
+    "unique_destination_ports": 1
+  },
+  "dominant_vector_training_benign": 50,
+  "dominant_vector_training_malicious": 4959,
+  "heldout_malicious_unique_vectors": 2,
+  "heldout_malicious_windows": 44,
+  "ip_protocol_class_support": {
+    "IPv4/protocol-17/class-0": 15153,
+    "IPv4/protocol-6/class-0": 7014,
+    "IPv4/protocol-6/class-1": 9654,
+    "IPv6/protocol-17/class-0": 159
+  },
+  "repeated_rows_beyond_first": 31598,
+  "rows": 31980,
+  "schema": "sentinel.realtime.vector-audit.v1",
+  "sessions": {
+    "CTU-Honeypot-Capture-4-1": {
+      "malicious": 0,
+      "malicious_unique_vectors": 0,
+      "normal": 7807
+    },
+    "CTU-Honeypot-Capture-7-1_Somfy-01": {
+      "malicious": 0,
+      "malicious_unique_vectors": 0,
+      "normal": 1870
+    },
+    "CTU-IoT-Malware-Capture-20-1": {
+      "malicious": 23,
+      "malicious_unique_vectors": 1,
+      "normal": 5588
+    },
+    "CTU-IoT-Malware-Capture-21-1": {
+      "malicious": 21,
+      "malicious_unique_vectors": 2,
+      "normal": 4474
+    },
+    "CTU-IoT-Malware-Capture-34-1": {
+      "malicious": 9610,
+      "malicious_unique_vectors": 189,
+      "normal": 2587
+    }
+  },
+  "unique_vectors": 382,
+  "vectors_with_both_labels": 3
+}

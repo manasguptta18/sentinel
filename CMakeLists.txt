@@ -169,6 +169,8 @@ target_link_libraries(sentinel-realtime PRIVATE sentinel_core)
 if(BUILD_TESTING)
     add_test(NAME realtime.offline COMMAND "${Python3_EXECUTABLE}"
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/realtime_cli.py" "$<TARGET_FILE:sentinel-realtime>")
+    add_test(NAME realtime.labels COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/realtime_ml_labels.py" "$<TARGET_FILE:sentinel-realtime>")
 endif()
 if(SENTINEL_ENABLE_PCAP)
     target_link_libraries(sentinel-realtime PRIVATE PkgConfig::PCAP)

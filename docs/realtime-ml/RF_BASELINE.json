@@ -1,0 +1,99 @@
+{
+  "conflicting_feature_vectors": 3,
+  "dataset_sha256": "a31efb3e6f28f3d902990872a2193daa229beb3eaa1c8e8e2cda1f0bc227c2d6",
+  "deployment_guard_passed": true,
+  "feature_names": [
+    "ip_version",
+    "protocol_number",
+    "packets",
+    "ip_bytes",
+    "syn",
+    "rst",
+    "unique_destination_ports"
+  ],
+  "feature_vectors_shared_across_splits": 22,
+  "parameters": {
+    "class_weight": "balanced_subsample",
+    "max_depth": 8,
+    "min_samples_leaf": 5,
+    "n_estimators": 100,
+    "n_jobs": 1,
+    "random_state": 2026,
+    "threshold": 0.5
+  },
+  "peak_process_rss_kib": 141744,
+  "schema": "sentinel.realtime.rf-feasibility.v1",
+  "serialized_model_bytes": 426305,
+  "split_sessions": {
+    "test": [
+      "CTU-IoT-Malware-Capture-21-1"
+    ],
+    "train": [
+      "CTU-Honeypot-Capture-4-1",
+      "CTU-Honeypot-Capture-7-1_Somfy-01",
+      "CTU-IoT-Malware-Capture-34-1"
+    ],
+    "validation": [
+      "CTU-IoT-Malware-Capture-20-1"
+    ]
+  },
+  "test": {
+    "accuracy": 0.9993325917686318,
+    "confusion": {
+      "fn": 0,
+      "fp": 3,
+      "tn": 4471,
+      "tp": 21
+    },
+    "f1": 0.9333333333333333,
+    "false_positive_rate": 0.0006705409029950827,
+    "inference_seconds": 0.012366653999379196,
+    "inference_us_per_row": 2.7512022245559944,
+    "precision": 0.875,
+    "recall": 1.0,
+    "support": {
+      "malicious": 21,
+      "normal": 4474
+    }
+  },
+  "train": {
+    "accuracy": 0.9857822071866142,
+    "confusion": {
+      "fn": 5,
+      "fp": 306,
+      "tn": 11958,
+      "tp": 9605
+    },
+    "f1": 0.9840684391168485,
+    "false_positive_rate": 0.024951076320939333,
+    "inference_seconds": 0.06838987999981327,
+    "inference_us_per_row": 3.1265374417030847,
+    "precision": 0.9691252144082333,
+    "recall": 0.9994797086368367,
+    "support": {
+      "malicious": 9610,
+      "normal": 12264
+    }
+  },
+  "training_seconds": 0.8476606770000217,
+  "unique_feature_vectors": 382,
+  "validation": {
+    "accuracy": 0.9998217786490822,
+    "confusion": {
+      "fn": 0,
+      "fp": 1,
+      "tn": 5587,
+      "tp": 23
+    },
+    "f1": 0.9787234042553191,
+    "false_positive_rate": 0.00017895490336435218,
+    "inference_seconds": 0.014595687999644724,
+    "inference_us_per_row": 2.601263232871988,
+    "precision": 0.9583333333333334,
+    "recall": 1.0,
+    "support": {
+      "malicious": 23,
+      "normal": 5588
+    }
+  }
+}

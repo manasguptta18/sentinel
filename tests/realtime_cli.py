@@ -124,6 +124,22 @@ class RealtimeTests(unittest.TestCase):
         self.assertEqual(summary["unknown"]["capacity"], 1)
         self.assertEqual(summary["peak_flows"], 4096)
 
+    def test_offline_packet_observations_preserve_window_values(self):
+        records = [(1700000000, frame(4, 6, "10.0.0.1", "10.0.0.2", flags=2)),
+                   (1700000000, frame(4, 6, "10.0.0.1", "10.0.0.2", flags=16)),
+                   (1700000000, frame(6, 58, "2001:db8::1", "2001:db8::2"))]
+        ordinary, events, _ = self.run_sensor(records)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "identities.jsonl"
+            exported, exported_events, _ = self.run_sensor(records, "--packet-observations", str(path))
+            identities = [json.loads(line) for line in path.read_text().splitlines()]
+        self.assertEqual(ordinary.returncode, 0)
+        self.assertEqual(exported.returncode, 0)
+        self.assertEqual(events, exported_events)
+        self.assertEqual([row["sequence"] for row in identities], [0, 1, 2])
+        self.assertEqual([row["protocol_number"] for row in identities], [6, 6, 58])
+        self.assertTrue(all(row["window_start_ns"] == 1700000000000000000 for row in identities))
+
 
 if __name__ == "__main__":
     unittest.main()

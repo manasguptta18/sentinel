@@ -1,0 +1,120 @@
+{
+  "dataset_sha256": "a31efb3e6f28f3d902990872a2193daa229beb3eaa1c8e8e2cda1f0bc227c2d6",
+  "feature_names": [
+    "ip_version",
+    "protocol_number",
+    "packets",
+    "ip_bytes",
+    "syn",
+    "rst",
+    "unique_destination_ports"
+  ],
+  "schema": "sentinel.realtime.window-label-audit.v1",
+  "sessions": {
+    "CTU-Honeypot-Capture-4-1": {
+      "capture_sha256": "3fb775c0391b6ad313a3f7845e634a277b07c3f6377346c2486ba63e1c22e90c",
+      "decoded": 16921,
+      "labels_sha256": "aebe40ea0e03b120265a5c7bc140dd9b0d3fe2fce65559e84776b7dd5360e71e",
+      "packet_audit_sha256": "0e5f94f243d6853baf386e964be1af82c72cfb3860f275c31b8ce57cbddc7a49",
+      "packet_status": {
+        "coverage_incomplete": 6,
+        "matched": 16679,
+        "source_incomplete": 94,
+        "unmatched": 142
+      },
+      "records": 21664,
+      "window_status": {
+        "accepted_0": 7807,
+        "coverage_incomplete": 1,
+        "source_incomplete": 15,
+        "unmatched": 138
+      },
+      "windows": 7954
+    },
+    "CTU-Honeypot-Capture-7-1_Somfy-01": {
+      "capture_sha256": "0ec756ff0e26fc6c7d985178a35206bd7bc5b8a33cc5c7a23d6bb0b103db2a2a",
+      "decoded": 7058,
+      "labels_sha256": "fb37fb38393c48b064d3afd373b075ffe31063d4924a2df1c5d13fc490b830cc",
+      "packet_audit_sha256": "1a95317b5d9a96fa42ebac15b41c3d0e6b72ed627c5d20e041e16b42cd0e2a13",
+      "packet_status": {
+        "coverage_incomplete": 9,
+        "matched": 6518,
+        "missing_audit": 531
+      },
+      "records": 8276,
+      "window_status": {
+        "accepted_0": 1870,
+        "coverage_incomplete": 3,
+        "missing_audit": 268
+      },
+      "windows": 2141
+    },
+    "CTU-IoT-Malware-Capture-20-1": {
+      "capture_sha256": "4d0a00c33a4bf11228158baddd47c38f702731ea8d75ef1201061fc8bbd878b9",
+      "decoded": 41207,
+      "labels_sha256": "ef48ad72f65efd13d517223e61e4d877ba53a082ddb8159324b18d3f310d0711",
+      "packet_audit_sha256": "0a8449e2ce7a907fa11ef7c34117a50fd32766b9e9dceaf2aaa3d4b04474810f",
+      "packet_status": {
+        "coverage_incomplete": 4,
+        "matched": 6021,
+        "source_incomplete": 35181,
+        "unmatched": 1
+      },
+      "records": 50156,
+      "window_status": {
+        "accepted_0": 5588,
+        "accepted_1": 23,
+        "coverage_incomplete": 3,
+        "source_incomplete": 34404,
+        "unmatched": 1
+      },
+      "windows": 40018
+    },
+    "CTU-IoT-Malware-Capture-21-1": {
+      "capture_sha256": "40b6928cedcda03fe5ded8a9994ec007a6d784028f37cbc00bbe3a26a7893023",
+      "decoded": 41131,
+      "labels_sha256": "b63db259aead078f50fc150aa97ace4d1f69576e1245334962759d978ce437eb",
+      "packet_audit_sha256": "c18b2c0fd9fcacff2389e03ae99906576275cf2612fbee2d789da901dcd94f12",
+      "packet_status": {
+        "coverage_incomplete": 3,
+        "matched": 5907,
+        "missing_audit": 68,
+        "source_incomplete": 35152,
+        "unmatched": 1
+      },
+      "records": 50277,
+      "window_status": {
+        "accepted_0": 4474,
+        "accepted_1": 21,
+        "coverage_incomplete": 3,
+        "missing_audit": 62,
+        "source_incomplete": 34332,
+        "unmatched": 1
+      },
+      "windows": 38892
+    },
+    "CTU-IoT-Malware-Capture-34-1": {
+      "capture_sha256": "92ec7e2f6658ee4b007d0b816986c46cc0338bc5e2bec6ceaaca566c695e4699",
+      "decoded": 170980,
+      "labels_sha256": "d69e49b2aae8c1bd33286936531658202dec47d989f0439bad3f8be180467a6e",
+      "packet_audit_sha256": "515ff69ed3dd0271be4f5d2d0f858cdeb0842387142a453ec6bfdc427470ac78",
+      "packet_status": {
+        "coverage_incomplete": 106916,
+        "matched": 62278,
+        "source_incomplete": 1771,
+        "unmatched": 15
+      },
+      "records": 233865,
+      "window_status": {
+        "accepted_0": 2587,
+        "accepted_1": 9610,
+        "coverage_incomplete": 10222,
+        "mixed_labels": 28,
+        "source_incomplete": 50,
+        "unmatched": 14
+      },
+      "windows": 22498
+    }
+  },
+  "source_audit_sha256": "3bc53dc5bf0268282ae47f50f3fa288be1b6cb18c2ce90c65563a2a45122c214"
+}
