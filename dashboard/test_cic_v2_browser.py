@@ -14,7 +14,7 @@ try:
             page = browser.new_page(viewport={'width': width, 'height': height})
             errors = []
             page.on('pageerror', lambda error: errors.append(str(error)))
-            page.goto(url, wait_until='networkidle')
+            page.goto(url + '/manual', wait_until='networkidle')
             page.get_by_role('button', name='Missed SSH case').click()
             page.get_by_role('button', name='Run native classification').click()
             page.locator('#classification').wait_for(state='visible')

@@ -124,6 +124,8 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(state["interface"], "eth0")
         self.assertEqual([event["classification"] for event in state["recent"]], ["normal", "suspicious"])
         self.assertEqual(state["method"], "rule")
+        self.assertEqual(state["class_counts"], {"normal": 1, "suspicious": 1, "unknown": 0})
+        self.assertEqual(state["protocol_packets"], {"TCP": 1, "UDP": 200, "ICMP": 0})
         self.assertEqual(monitor.history()["alerts"][0]["rule_id"], "udp_flood")
         self.assertEqual(monitor.stop()["phase"], "complete")
         self.assertEqual(monitor.history()["alerts"][0]["status"], "complete")

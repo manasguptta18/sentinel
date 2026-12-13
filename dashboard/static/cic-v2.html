@@ -2,40 +2,53 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>SENTINEL | Live network monitor</title>
+  <meta name="theme-color" content="#080f20">
+  <title>SENTINEL | Live Detection</title>
   <link rel="stylesheet" href="/cic-v2.css"><script defer src="/app.js"></script>
 </head>
 <body>
-  <aside class="rail">
-    <a class="brand" href="#top"><span class="mark">S</span><span>SENTINEL<small>NETWORK INTELLIGENCE</small></span></a>
-    <nav aria-label="Sections"><a href="#monitor">Live monitor</a><a href="#classifier">Manual classifier</a><a href="#evidence">Model evidence</a><a href="#coverage">Capture coverage</a></nav>
-    <div class="rail-foot"><span class="dot"></span> Native C++ packet monitoring<br><small>Transparent live rules · optional manual ML</small></div>
+  <aside class="rail" id="sidebar">
+    <div class="rail-top"><a class="brand" href="/"><span class="mark">S</span><span class="brand-copy">SENTINEL<small>NETWORK SECURITY</small></span></a><button id="collapse-sidebar" class="icon-button" type="button" aria-label="Collapse sidebar" aria-expanded="true">☰</button></div>
+    <nav aria-label="Main navigation">
+      <a href="/" data-page="live"><span class="nav-icon" aria-hidden="true">◉</span><span class="nav-label">Live Detection</span></a>
+      <a href="/manual" data-page="manual"><span class="nav-icon" aria-hidden="true">▦</span><span class="nav-label">Manual Check</span></a>
+    </nav>
+    <div class="rail-foot"><span class="rail-foot-title">SENSOR</span><span class="rail-foot-line"><span class="dot"></span><span id="sidebar-state">Standby</span></span><small>Passive monitoring · local only</small></div>
   </aside>
-  <main id="top">
-    <header class="topline"><span>College demonstration / CICIDS2017 research</span><strong>EXPERIMENTAL SHADOW MODE</strong></header>
-    <div class="hero"><p class="eyebrow">RESOURCE-EFFICIENT INTRUSION MONITORING</p><h1>Passive monitoring, clearly explained.</h1><p>Start the native sensor on your authorized active interface. Review one-second network activity, suspicious rule matches, capture coverage, and measured sensor resources. Manual ML classification remains available below.</p></div>
-    <div class="notice"><strong>Experimental passive mode.</strong> The live monitor uses transparent packet-rate rules for TCP, UDP and ICMP, not the completed-flow ML model. Rule alerts have no calibrated confidence. SENTINEL never blocks traffic. Independent live detection accuracy remains unverified.</div>
-    <section id="monitor" aria-label="Live monitoring" class="monitor-section">
-      <p class="eyebrow">NATIVE SENSOR</p><h2>Live monitoring</h2>
-      <div class="card"><div class="monitor-head"><div><strong id="live-phase" aria-live="polite">Checking sensor…</strong><p id="live-interface" class="hint"></p></div><div class="buttons"><button id="start-monitor" class="primary" type="button">Start monitoring</button><button id="stop-monitor" type="button" disabled>Stop</button><button id="mute-alerts" type="button" aria-pressed="false">Mute sound</button></div></div><p id="live-error" role="alert" class="error" hidden></p><p class="hint">Sound starts only after you press Start. The dashboard must stay open. Only the configured Ethernet interface is monitored.</p></div>
-      <div class="live-stats" id="live-stats" aria-live="polite"></div>
-      <div class="card"><h3>Recent network activity</h3><p class="hint">One row per observed source, destination and protocol in each one-second window. Normal means no rule threshold fired; unknown means incomplete coverage.</p><div id="live-activity" role="log"><p>No packet windows yet.</p></div></div>
-      <div class="card"><div class="monitor-head"><h3>Suspicious activity</h3><span id="alert-count" class="chip">0 alerts</span></div><p class="hint">Rule matches are not confirmed attacks. Alerts remain provisional until capture finishes without a reported loss.</p><div id="live-alerts" role="log" aria-live="polite"><p>No alerts in the latest sessions.</p></div></div>
-      <div class="card"><h3>Recent sessions</h3><div id="live-sessions"></div></div>
-    </section>
-    <section id="classifier" class="columns" aria-label="Flow classifier">
-      <div>
-        <div class="card"><p class="eyebrow">PERMITTED DEVELOPMENT RECORDS</p><h2>Load an example</h2><p>These examples come from the grouped development validation partition. One deliberately shows a missed SSH attack.</p><div id="examples" class="buttons"></div><p id="example-note" class="hint"></p></div>
-        <form id="feature-form" class="card"><div class="card-head"><div><p class="eyebrow">OPTIONAL MANUAL TOOL</p><h2>Nine measured values</h2></div><span class="chip">TCP flow v2</span></div><p>Enter values from the same complete flow. Derived fields must agree with its duration, packets and payload totals.</p><div id="fields" class="fields"></div><button type="submit" class="primary" id="run">Run native classification →</button></form>
-      </div>
-      <div class="side">
-        <div class="card result"><p class="eyebrow">MODEL OUTPUT</p><h2>Classification</h2><p id="empty">Load an example or enter a complete flow.</p><div id="result" hidden aria-live="polite"><strong id="classification" class="badge"></strong><div class="score"><span>Malicious model score</span><strong id="probability"></strong></div><progress id="meter" value="0" max="1"></progress><p class="hint">Frozen threshold: 70%. The score is not a calibrated security risk.</p><dl><div><dt>Native process + IPC</dt><dd id="process-time"></dd></div><div><dt>Benchmark batch inference</dt><dd id="batch-time"></dd></div></dl></div><p id="error" role="alert" class="error" hidden></p></div>
-        <div class="card"><p class="eyebrow">MANUAL ML SCOPE</p><h2>Known families only</h2><p>The separate manual model's development cohort supports FTP-Patator, SSH-Patator and DoS Hulk. Live rule monitoring includes TCP, UDP and ICMP over IPv4 and IPv6; it does not inherit this model's measured accuracy.</p></div>
-      </div>
-    </section>
-    <section id="evidence"><p class="eyebrow">MEASURED ON THE CLOUD DEVELOPMENT HOST</p><h2>Quality and resource evidence</h2><div class="metrics" id="metrics"></div><div class="card"><h3>What the comparison means</h3><p>The 500-tree nine-feature forest and the 105-node pruned tree used group-separated sessions from the same lab attack episodes. The compact tree passed the aggregate development goal, while SSH detection worsened. There is no fresh independent test or measured live detection accuracy for this model.</p><p id="bench-note" class="hint"></p></div></section>
-    <section id="coverage"><p class="eyebrow">PASSIVE SENSOR DIAGNOSTICS</p><h2>Capture coverage</h2><div class="card"><p id="coverage-text">Start monitoring to see live counters and the final coverage status above. An optional recorded shadow summary can be supplied at launch.</p><dl id="coverage-details"></dl><p class="hint">Unsupported and fragmented traffic is counted as excluded; malformed packets and packet loss invalidate affected session claims. Upstream loss may remain unknown.</p></div></section>
-    <footer>Previous UNSW model and dashboard remain preserved. This separate page is a research demonstration.</footer>
-  </main>
+  <div class="shell">
+    <header class="topbar"><div class="topbar-left"><button id="mobile-menu" class="icon-button" type="button" aria-label="Open menu" aria-expanded="false">☰</button><div><p class="kicker">SECURITY OPERATIONS</p><strong id="topbar-title">Live Detection</strong></div></div><div id="topbar-status" class="top-status"><span class="dot"></span><span>Standby</span></div></header>
+    <main>
+      <section id="page-live" class="page" aria-label="Live Detection">
+        <div class="page-heading"><div><p class="kicker">OVERVIEW</p><h1>Live Detection</h1><p>Watch network activity as it happens.</p></div><span class="scope-pill">Passive monitoring</span></div>
+        <div class="control-panel panel">
+          <div class="monitor-label"><span id="monitor-pulse" class="monitor-pulse"></span><div><strong id="live-phase" aria-live="polite">Checking sensor…</strong><p id="live-interface">Waiting for interface</p></div></div>
+          <div class="control-actions"><button id="start-monitor" class="primary" type="button">Start monitoring</button><button id="stop-monitor" type="button" disabled>Stop</button></div>
+          <p id="live-error" role="alert" class="error" hidden></p>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-card"><span>Captured packets</span><strong id="stat-packets" data-count="0">0</strong><small>Sensor records</small></div>
+          <div class="stat-card normal-stat"><span>Normal activity</span><strong id="stat-normal" data-count="0">0</strong><small>Windows with no rule match</small></div>
+          <div class="stat-card suspicious-stat"><span>Suspicious activity</span><strong id="stat-suspicious" data-count="0">0</strong><small>Windows matching a rule</small></div>
+          <div class="stat-card"><span>Sensor resources</span><div class="resource-pair"><strong id="stat-cpu">—</strong><strong id="stat-ram">—</strong></div><small>CPU of one core · RAM</small></div>
+        </div>
+        <div class="charts">
+          <section class="panel chart-panel"><div class="panel-head"><div><p class="kicker">TRAFFIC</p><h2>Network activity</h2></div><span class="panel-note">Packets per second · current session</span></div><div class="graph-wrap"><svg id="traffic-chart" viewBox="0 0 600 180" preserveAspectRatio="none" role="img" aria-label="Packet rate over time"><path id="traffic-area"></path><polyline id="traffic-line"></polyline></svg><div class="graph-empty" id="traffic-empty">Start monitoring to see packet activity</div></div><div class="chart-axis"><span>Earlier</span><span>Now</span></div></section>
+          <section class="panel protocol-panel"><div class="panel-head"><div><p class="kicker">PROTOCOLS</p><h2>Traffic mix</h2></div><span class="panel-note">Decoded packets</span></div><div class="protocol-body"><div class="donut" id="protocol-donut"><div><strong id="protocol-total">0</strong><small>packets</small></div></div><div class="legend"><div><i class="legend-tcp"></i>TCP <strong id="protocol-tcp">0</strong></div><div><i class="legend-udp"></i>UDP <strong id="protocol-udp">0</strong></div><div><i class="legend-icmp"></i>ICMP <strong id="protocol-icmp">0</strong></div></div></div></section>
+        </div>
+        <section class="panel activity-panel"><div class="panel-head activity-head"><div><p class="kicker">PACKET WINDOWS</p><h2>Recent activity</h2></div><div class="table-tools"><label class="sr-only" for="activity-search">Search activity</label><input id="activity-search" type="search" placeholder="Search IP or protocol"><label class="sr-only" for="activity-filter">Filter status</label><select id="activity-filter"><option value="all">All statuses</option><option value="normal">Normal</option><option value="suspicious">Suspicious</option><option value="unknown">Unknown</option></select></div></div><div class="table-scroll" id="activity-scroll"><table><thead><tr><th>Time</th><th>Source IP</th><th>Destination IP</th><th>Protocol</th><th>Packets</th><th>Status</th></tr></thead><tbody id="live-activity"><tr><td colspan="6" class="empty-cell">No packet windows yet.</td></tr></tbody></table></div></section>
+        <div class="lower-grid">
+          <section class="panel alerts-panel"><div class="panel-head"><div><p class="kicker">PRIORITY EVENTS</p><h2>Suspicious activity</h2></div><span id="alert-count" class="alert-count">0 alerts</span></div><div id="live-alerts" class="scroll-list" aria-live="polite"><p class="empty-state">No alerts in the latest sessions.</p></div></section>
+          <section class="panel audio-panel"><div class="panel-head"><div><p class="kicker">NOTIFICATIONS</p><h2>Alert sound</h2></div><span id="audio-status" class="audio-status" role="status">Not enabled</span></div><p>Sound plays for new suspicious activity while this page is open.</p><div class="audio-actions"><button id="test-sound" type="button">Test Sound</button><button id="mute-alerts" type="button" aria-pressed="false">Mute sound</button></div><label class="volume-label" for="alert-volume">Volume <span id="volume-value">70%</span></label><input id="alert-volume" type="range" min="0" max="100" value="70"><p id="audio-error" class="audio-error" role="alert" hidden></p></section>
+        </div>
+        <section class="panel sessions-panel"><div class="panel-head"><div><p class="kicker">HISTORY</p><h2>Recent sessions</h2></div><span id="capture-health" class="health-label">No capture yet</span></div><div id="live-sessions" class="sessions-list"><p class="empty-state">No recorded sessions.</p></div></section>
+        <details class="method-panel"><summary>Detection method and coverage details</summary><p>Live results use transparent packet-rate and scan rules, not the separate trained ML model. “Normal” means no rule threshold fired. Rule confidence is unavailable. The sensor never blocks traffic. Independent live detection accuracy remains unverified. Unsupported traffic is counted as excluded; capture loss and incomplete observations invalidate a session's alerts.</p><div id="coverage-details"></div></details>
+      </section>
+      <section id="page-manual" class="page" aria-label="Manual Check" hidden>
+        <div class="page-heading"><div><p class="kicker">NATIVE ML MODEL</p><h1>Manual Check</h1><p>Classify a completed TCP flow using the frozen nine-feature model.</p></div><span class="scope-pill">Separate from live rules</span></div>
+        <div class="manual-grid"><div class="manual-main"><section class="panel"><div class="panel-head"><div><p class="kicker">QUICK START</p><h2>Example flows</h2></div></div><p class="hint">Examples come from grouped development validation data, including a missed SSH case.</p><div id="examples" class="buttons"></div><p id="example-note" class="hint"></p></section><form id="feature-form" class="panel"><div class="panel-head"><div><p class="kicker">FLOW INPUTS</p><h2>Network measurements</h2></div><span class="scope-pill">9 features</span></div><p class="hint">Enter values from one complete flow. Derived measurements must agree with the base counts, bytes and duration.</p><div id="fields" class="fields"></div><button type="submit" class="primary" id="run">Run native classification →</button></form></div><div class="manual-side"><section class="panel result"><p class="kicker">PREDICTION</p><h2>Classification</h2><p id="empty" class="hint">Select an example or enter a completed flow.</p><div id="result" hidden aria-live="polite"><strong id="classification" class="badge"></strong><div class="score"><span>Malicious model score</span><strong id="probability"></strong></div><progress id="meter" value="0" max="1"></progress><p class="hint">Frozen threshold: 70%. The score is not a calibrated security risk.</p><dl><div><dt>Native process + IPC</dt><dd id="process-time"></dd></div><div><dt>Benchmark batch inference</dt><dd id="batch-time"></dd></div></dl></div><p id="error" role="alert" class="error" hidden></p></section><section class="panel"><p class="kicker">MODEL SCOPE</p><h2>Known attack families</h2><p class="hint">Development evidence covers FTP-Patator, SSH-Patator and DoS Hulk. This manual model's quality numbers do not measure live rule detection.</p></section></div></div>
+        <section id="evidence" class="panel evidence-panel"><div class="panel-head"><div><p class="kicker">DEVELOPMENT RESULTS</p><h2>Model performance</h2></div></div><div class="metrics" id="metrics"></div><p id="bench-note" class="hint"></p><p class="hint">These figures come from grouped development sessions on the cloud host. Independent live accuracy is unverified.</p></section>
+      </section>
+    </main>
+  </div>
 </body>
 </html>

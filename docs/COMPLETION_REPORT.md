@@ -1,5 +1,13 @@
 # SENTINEL college demonstration: completion report
 
+## Dashboard redesign, 13 December 2026
+
+The dashboard on `feature/real-time-ids` now has exactly two routes: Live Detection (`/`) and Manual Check (`/manual`). Navigation leaves the active sensor session and browser audio controller running. The live page uses actual backend window counters for normal/suspicious totals and protocol packet distribution, plus the sensor's captured-record counter for its packet-rate graph. It includes compact searchable/filterable activity, alerts, session history, CPU/RAM and an expandable rule-method disclosure. The manual page holds the unchanged native ML form, examples, results and development evidence. No sensor, detection rule, model or threshold changed.
+
+The warning sound now has three stronger pulses, Test Sound, volume and mute controls, visible audio state/error handling, and per-alert-ID deduplication. A new alert can sound even when the session completes before the next dashboard poll. Headless Chromium tests exercise desktop and mobile navigation, manual native predictions, live API data, charts, filters, first and completion-time alerts, deduplication, mute, blocked/unavailable audio and responsive width. These tests simulate browser audio calls; actual speaker audibility remains a laptop check. See [dashboard instructions](../dashboard/README.md).
+
+---
+
 ## Real-time extension, 13 December 2026
 
 Branch `feature/real-time-ids` adds a passive C++ IPv4/IPv6 TCP/UDP/ICMP one-second window sensor, automatic active-interface selection, transparent scan/flood-rate rules, normal and suspicious activity in the dashboard, and rule alert history. It preserves the older completed-flow ML sensor and optional manual classifier. The cached 500-tree Random Forest cannot be used for these periodic windows because its nine training measurements describe completed IPv4 TCP flows; there is no compatible, independently labelled periodic-window corpus for a trustworthy new RF. Under the requested fallback policy, live outputs are explicitly **rules with no calibrated confidence**, not ML predictions. No new model was trained or compressed. [System details and recorded-packet evidence](FINAL_SYSTEM.md).

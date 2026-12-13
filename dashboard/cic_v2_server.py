@@ -156,6 +156,7 @@ class Handler(BaseHTTPRequestHandler):
                       {"alerts": [], "sessions": []})
             return
         assets = {"/": ("cic-v2.html", "text/html; charset=utf-8"),
+                  "/manual": ("cic-v2.html", "text/html; charset=utf-8"),
                   "/app.js": ("cic-v2.js", "application/javascript; charset=utf-8"),
                   "/styles.css": ("styles.css", "text/css; charset=utf-8"),
                   "/cic-v2.css": ("cic-v2.css", "text/css; charset=utf-8")}

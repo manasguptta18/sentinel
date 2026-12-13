@@ -1,6 +1,6 @@
 # SENTINEL — passive real-time monitoring prototype
 
-SENTINEL is a **passive, experimental network intrusion monitoring prototype** for a Linux laptop. Its native C++ sensor selects the active Ethernet interface, captures IPv4 and IPv6 TCP/UDP/ICMP packets, and emits one-second source/destination/protocol summaries. Transparent rate and connection-attempt rules identify suspicious windows. The loopback dashboard starts and stops capture, shows normal and suspicious activity, packet counters, CPU/RAM, visible and optional audible alerts, and bounded SQLite history. The older nine-feature ML classifier remains an optional manual tool. SENTINEL never blocks packets.
+SENTINEL is a **passive, experimental network intrusion monitoring prototype** for a Linux laptop. Its native C++ sensor selects the active Ethernet interface, captures IPv4 and IPv6 TCP/UDP/ICMP packets, and emits one-second source/destination/protocol summaries. Transparent rate and connection-attempt rules identify suspicious windows. The loopback dashboard has two pages: **Live Detection** for packet activity, Start/Stop, charts, alerts and resource statistics; **Manual Check** for the preserved nine-feature native ML classifier and its development evidence. SENTINEL never blocks packets.
 
 **Live monitoring uses rules, not the frozen ML model; rule confidence is unavailable. Independent live detection accuracy is unverified.** The frozen CICIDS2017 model expects completed IPv4 TCP flows and cannot be safely applied to one-second TCP/UDP/ICMP windows. Its development results remain preserved but do not measure this monitor. See the [system guide](docs/FINAL_SYSTEM.md) and [frozen research report](docs/research/cicids-csv-first/v2/FINAL_REPORT_V2.md).
 
@@ -23,7 +23,7 @@ The root-owned sensor has only `CAP_NET_RAW`; the Python dashboard runs as your 
 ./sentinel
 ```
 
-Open **http://127.0.0.1:8766**, then press **Start monitoring**. Press **Stop** before closing; Ctrl+C also stops the owned sensor. Capture automatically ends after five minutes or 100,000 packets. There is no attack generation, injection, or blocking behavior. The [laptop benchmark procedure](docs/FINAL_SYSTEM.md#laptop-benchmark) records actual results; no laptop capture result is claimed from cloud tests.
+Open **http://127.0.0.1:8766**, then press **Start monitoring**. The sidebar switches between Live Detection and Manual Check without stopping capture. Use **Test Sound** to check your browser output and adjust volume or mute. Press **Stop** before closing; Ctrl+C also stops the owned sensor. Capture automatically ends after five minutes or 100,000 packets. There is no attack generation, injection, or blocking behavior. The [laptop benchmark procedure](docs/FINAL_SYSTEM.md#laptop-tests-still-required) records actual results; no laptop capture result is claimed from cloud tests.
 
 ---
 

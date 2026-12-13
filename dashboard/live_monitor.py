@@ -27,6 +27,8 @@ class LiveMonitor:
         self.realtime = interface == "auto"
         self.actual_interface = None
         self.recent = deque(maxlen=100)
+        self.class_counts = {"normal": 0, "suspicious": 0, "unknown": 0}
+        self.protocol_packets = {"TCP": 0, "UDP": 0, "ICMP": 0}
         self.command_prefix = list(command_prefix or [])
         self.state_dir = Path(state_dir).expanduser().resolve()
         self.state_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -85,6 +87,8 @@ class LiveMonitor:
             self.summary, self.resource, self.alert_count = None, None, 0
             self.actual_interface = None
             self.recent.clear()
+            self.class_counts = {"normal": 0, "suspicious": 0, "unknown": 0}
+            self.protocol_packets = {"TCP": 0, "UDP": 0, "ICMP": 0}
             self.started, self.last_cpu = time.time(), None
             self.session_id = uuid.uuid4().hex
             command = [*self.command_prefix, str(self.sensor),
@@ -147,6 +151,14 @@ class LiveMonitor:
                         self.actual_interface = event.get("interface")
                     elif kind == "traffic_prediction":
                         self.recent.append(event)
+                        classification = event.get("classification")
+                        if classification in self.class_counts:
+                            self.class_counts[classification] += 1
+                        protocol = event.get("protocol")
+                        bucket = "ICMP" if protocol in ("ICMP", "ICMPv6") else protocol
+                        packets = event.get("packets")
+                        if bucket in self.protocol_packets and type(packets) is int and packets >= 0:
+                            self.protocol_packets[bucket] += packets
                         if event.get("classification") == "suspicious":
                             with self._database() as db:
                                 db.execute("INSERT INTO rule_alerts (session_id, created, source, destination, "
@@ -273,6 +285,8 @@ class LiveMonitor:
             return {"phase": self.phase, "session_id": self.session_id,
                     "interface": self.actual_interface or self.interface,
                     "method": "rule" if self.realtime else "ml", "recent": list(self.recent),
+                    "class_counts": dict(self.class_counts),
+                    "protocol_packets": dict(self.protocol_packets),
                     "progress": dict(self.progress), "alert_count": self.alert_count,
                     "cpu_one_core_percent": self.cpu_percent if self.process else None,
                     "rss_kib": self.rss_kib if self.process else None,

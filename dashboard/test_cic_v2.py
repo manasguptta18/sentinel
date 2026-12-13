@@ -54,7 +54,7 @@ class CICTests(unittest.TestCase):
         self.assertEqual(len(meta["fields"]), 9)
         self.assertEqual(meta["benchmark"]["workload"]["total_scores"], 65536)
         self.assertIsNone(meta["shadow_summary"])
-        for route in ("/", "/app.js", "/cic-v2.css"):
+        for route in ("/", "/manual", "/app.js", "/cic-v2.css"):
             self.assertEqual(self.request(route)[0], 200)
 
     def test_operator_supplied_capture_summary_is_displayable(self):
