@@ -1,5 +1,15 @@
 # SENTINEL college demonstration: completion report
 
+## Real-time extension, 13 December 2026
+
+Branch `feature/real-time-ids` adds a passive C++ IPv4/IPv6 TCP/UDP/ICMP one-second window sensor, automatic active-interface selection, transparent scan/flood-rate rules, normal and suspicious activity in the dashboard, and rule alert history. It preserves the older completed-flow ML sensor and optional manual classifier. The cached 500-tree Random Forest cannot be used for these periodic windows because its nine training measurements describe completed IPv4 TCP flows; there is no compatible, independently labelled periodic-window corpus for a trustworthy new RF. Under the requested fallback policy, live outputs are explicitly **rules with no calibrated confidence**, not ML predictions. No new model was trained or compressed. [System details and recorded-packet evidence](FINAL_SYSTEM.md).
+
+The real CTU-IoT-Malware-Capture-34-1 PCAP prefix replay processed 233,865 complete packet records into 22,498 windows: 22,412 normal and 86 suspicious. The first alert's source, destination and time correspond to malicious activity in the author-provided Zeek log. The PCAP ends with an incomplete record, so the replay is marked incomplete and exits 2. The output is not an independent accuracy evaluation. Cloud offline extraction used 0.225 CPU seconds, 0.379 wall seconds, and 2,332 KiB peak RSS; laptop live measurements remain outstanding.
+
+Release CTest with libpcap enabled passed **19/19** after fixing an out-of-order controller statistics race. The new offline rule suite also passed with libpcap disabled and with ASan/UBSan enabled. The headless browser fixture passed desktop 1280×800 and mobile 375×812 layouts, including normal/suspicious activity, Start/Stop, sound generation and mute. Physical laptop capture, file capabilities and speaker output still require local checks. Earlier results below are historical and refer to the separate completed-flow model.
+
+---
+
 11 December 2026. Branch `research/cicids-csv-first`. The frozen v2 nine-feature model, threshold 0.7, earlier UNSW model/dashboard, historical research, and consumed-test status were preserved. No model fitting, feature changes, datasets, attack traffic, or hardware capture occurred in this completion work.
 
 ## Delivered

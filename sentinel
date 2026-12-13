@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
-if [[ $# -ne 1 ]]; then
-  echo "Usage: ./sentinel AUTHORIZED_ETHERNET_INTERFACE" >&2
+if [[ $# -ne 0 ]]; then
+  echo "Usage: ./sentinel" >&2
   exit 2
 fi
 cd "$(dirname "$0")"
-sensor=/usr/local/libexec/sentinel/sentinel-cic-v2-shadow
+sensor=/usr/local/libexec/sentinel/sentinel-realtime
 if [[ ! -x "$sensor" ]]; then
   echo "Install the root-owned, capability-limited native sensor first; see README.md." >&2
   exit 2
@@ -15,4 +15,4 @@ if [[ ! -x build-local/sentinel-cic-v2-predict ]]; then
   cmake --build build-local -j2 --target sentinel-cic-v2-predict
 fi
 exec python3 -m dashboard.cic_v2_server --binary build-local/sentinel-cic-v2-predict \
-  --sensor "$sensor" --interface "$1"
+  --sensor "$sensor" --interface auto

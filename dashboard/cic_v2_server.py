@@ -207,8 +207,9 @@ def main():
     parser.add_argument("--port", type=int, default=8766)
     parser.add_argument("--binary", type=Path, default=ROOT / "build-csv/sentinel-cic-v2-predict")
     parser.add_argument("--shadow-summary", type=Path, help="Optional local JSON shadow summary from a recorded or authorized passive run")
-    parser.add_argument("--interface", help="One authorized Ethernet interface; captured by the native sensor only")
-    parser.add_argument("--sensor", type=Path, default=ROOT / "build-csv/sentinel-cic-v2-shadow")
+    parser.add_argument("--interface", default="auto", help="Automatic active interface by default; explicit authorized interface optional")
+    parser.add_argument("--sensor", type=Path, default=Path("/usr/local/libexec/sentinel/sentinel-realtime"))
+    parser.add_argument("--manual-only", action="store_true", help="Run the optional offline classifier without capture")
     parser.add_argument("--state-dir", type=Path, default=Path.home() / ".local/state/sentinel")
     args = parser.parse_args()
     if not 1024 <= args.port <= 65535:
@@ -220,9 +221,9 @@ def main():
         if len(matches) != 1:
             parser.error("shadow summary must contain exactly one shadow_summary record")
         summary = matches[0]
-    if args.interface and os.geteuid() == 0:
+    if not args.manual_only and os.geteuid() == 0:
         parser.error("Run the dashboard as your regular user; grant capture capability only to the native sensor")
-    live = LiveMonitor(args.sensor, args.interface, args.state_dir) if args.interface else None
+    live = None if args.manual_only else LiveMonitor(args.sensor, args.interface, args.state_dir)
     def terminate(*_):
         raise KeyboardInterrupt
     signal.signal(signal.SIGTERM, terminate)

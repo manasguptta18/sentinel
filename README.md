@@ -1,8 +1,8 @@
-# SENTINEL — finished college demonstration
+# SENTINEL — passive real-time monitoring prototype
 
-SENTINEL is a **passive, experimental network intrusion monitoring prototype** for a Linux laptop. Its native C++ sensor captures one authorized Ethernet interface, assembles bounded IPv4 TCP connections, calculates nine flow measurements, and runs the frozen 105-node model. The loopback dashboard starts and stops the sensor, shows live counters and process CPU/RAM, raises visible and optional audible suspicious-connection alerts, and stores bounded SQLite alert/session history. Manual nine-feature classification remains an optional tool on the same page. It never blocks packets.
+SENTINEL is a **passive, experimental network intrusion monitoring prototype** for a Linux laptop. Its native C++ sensor selects the active Ethernet interface, captures IPv4 and IPv6 TCP/UDP/ICMP packets, and emits one-second source/destination/protocol summaries. Transparent rate and connection-attempt rules identify suspicious windows. The loopback dashboard starts and stops capture, shows normal and suspicious activity, packet counters, CPU/RAM, visible and optional audible alerts, and bounded SQLite history. The older nine-feature ML classifier remains an optional manual tool. SENTINEL never blocks packets.
 
-**Independent live detection accuracy is unverified.** The three-family CICIDS2017 results are group-separated development results from shared lab campaigns, and the CSV flow membership differs from live completed connections. See the [completion report](docs/COMPLETION_REPORT.md), [final system guide](docs/FINAL_SYSTEM.md), and [frozen research report](docs/research/cicids-csv-first/v2/FINAL_REPORT_V2.md).
+**Live monitoring uses rules, not the frozen ML model; rule confidence is unavailable. Independent live detection accuracy is unverified.** The frozen CICIDS2017 model expects completed IPv4 TCP flows and cannot be safely applied to one-second TCP/UDP/ICMP windows. Its development results remain preserved but do not measure this monitor. See the [system guide](docs/FINAL_SYSTEM.md) and [frozen research report](docs/research/cicids-csv-first/v2/FINAL_REPORT_V2.md).
 
 ## Omarchy / Arch setup (once)
 
@@ -10,20 +10,20 @@ SENTINEL is a **passive, experimental network intrusion monitoring prototype** f
 sudo pacman -S --needed base-devel cmake pkgconf libpcap libcap python
 cmake -S . -B build-local -DCMAKE_BUILD_TYPE=Release -DSENTINEL_ENABLE_PCAP=ON
 cmake --build build-local -j2
-sudo install -D -o root -g root -m 0755 build-local/sentinel-cic-v2-shadow /usr/local/libexec/sentinel/sentinel-cic-v2-shadow
-sudo setcap cap_net_raw=ep /usr/local/libexec/sentinel/sentinel-cic-v2-shadow
-getcap /usr/local/libexec/sentinel/sentinel-cic-v2-shadow
+sudo install -D -o root -g root -m 0755 build-local/sentinel-realtime /usr/local/libexec/sentinel/sentinel-realtime
+sudo setcap cap_net_raw=ep /usr/local/libexec/sentinel/sentinel-realtime
+getcap /usr/local/libexec/sentinel/sentinel-realtime
 ```
 
-The root-owned sensor has only `CAP_NET_RAW`; the Python dashboard runs as your regular user and never receives capture privilege. If you rebuild the sensor, repeat the `install` and `setcap` commands. Select only an interface you are authorized to monitor. List Linux interface names with `ip -br link`.
+The root-owned sensor has only `CAP_NET_RAW`; the Python dashboard runs as your regular user and never receives capture privilege. If you rebuild the sensor, repeat `install` and `setcap`. The sensor chooses the active nonloopback broadcast Ethernet interface from the default route when possible. Monitor only an interface you are authorized to capture. If automatic selection is wrong, launch the server explicitly with `python3 -m dashboard.cic_v2_server --binary build-local/sentinel-cic-v2-predict --interface YOUR_INTERFACE`.
 
 ## Launch (one command)
 
 ```bash
-./sentinel YOUR_INTERFACE
+./sentinel
 ```
 
-Open **http://127.0.0.1:8766**, then press **Start monitoring**. Press **Stop** before closing; Ctrl+C also stops the owned sensor. Capture automatically ends after five minutes or 100,000 packets. There is no attack generation, injection, or blocking behavior. The [laptop benchmark procedure](docs/FINAL_SYSTEM.md#laptop-benchmark) records actual results; no laptop result is claimed from cloud tests.
+Open **http://127.0.0.1:8766**, then press **Start monitoring**. Press **Stop** before closing; Ctrl+C also stops the owned sensor. Capture automatically ends after five minutes or 100,000 packets. There is no attack generation, injection, or blocking behavior. The [laptop benchmark procedure](docs/FINAL_SYSTEM.md#laptop-benchmark) records actual results; no laptop capture result is claimed from cloud tests.
 
 ---
 

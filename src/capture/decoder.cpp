@@ -13,7 +13,7 @@ DecodeResult reject(Rejection reason) { return {std::nullopt, reason}; }
 
 DecodeResult decode(std::span<const std::uint8_t> data, std::uint32_t wire_bytes,
                     int link_type, std::int64_t timestamp_ns, std::uint64_t sequence, bool retain_tcp_flags,
-                    TransportDetails* details) {
+                    TransportDetails* details, bool allow_icmp) {
     if (details) *details = {};
     if (timestamp_ns < 0 || timestamp_ns > std::numeric_limits<std::int64_t>::max() - 1'000'000'000)
         return reject(Rejection::invalid_timestamp);
@@ -49,7 +49,7 @@ DecodeResult decode(std::span<const std::uint8_t> data, std::uint32_t wire_bytes
             total > wire_bytes - ip || (be16(data, ip + 6) & 0x8000U) != 0)
             return reject(Rejection::malformed_length);
         if (data.size() < ip + header) return reject(Rejection::truncated_header);
-        if (data[ip + 9] != 6 && data[ip + 9] != 17)
+        if (data[ip + 9] != 6 && data[ip + 9] != 17 && !(allow_icmp && data[ip + 9] == 1))
             return reject(Rejection::unsupported_transport);
         if ((be16(data, ip + 6) & 0x3fffU) != 0) return reject(Rejection::fragmented);
         packet.ip_version = IpVersion::IPv4;
@@ -108,15 +108,27 @@ DecodeResult decode(std::span<const std::uint8_t> data, std::uint32_t wire_bytes
         if (data.size() < transport + header) return reject(Rejection::truncated_header);
         const auto length = be16(data, transport + 4);
         if (length < 8 || length != end - transport) return reject(Rejection::malformed_length);
+    } else if (allow_icmp && ((packet.ip_version == IpVersion::IPv4 && protocol == 1) ||
+                              (packet.ip_version == IpVersion::IPv6 && protocol == 58))) {
+        packet.protocol = protocol == 1 ? Protocol::ICMP : Protocol::ICMPv6;
+        header = 4;
+        if (end - transport < header) return reject(Rejection::malformed_length);
+        if (data.size() < transport + header) return reject(Rejection::truncated_header);
     } else {
         return reject(Rejection::unsupported_transport);
     }
     if (data.size() < transport + header) return reject(Rejection::truncated_header);
     if (retain_tcp_flags && packet.protocol == Protocol::TCP) packet.tcp_flags = data[transport + 13];
-    packet.source.port = be16(data, transport);
-    packet.destination.port = be16(data, transport + 2);
+    if (packet.protocol == Protocol::TCP || packet.protocol == Protocol::UDP) {
+        packet.source.port = be16(data, transport);
+        packet.destination.port = be16(data, transport + 2);
+    }
     if (details) {
         details->payload_bytes = static_cast<std::uint32_t>(end - transport - header);
+        if (packet.protocol == Protocol::ICMP || packet.protocol == Protocol::ICMPv6) {
+            details->icmp_type = data[transport];
+            details->icmp_code = data[transport + 1];
+        }
         if (packet.protocol == Protocol::TCP) {
             const auto read32 = [&](std::size_t offset) {
                 return (static_cast<std::uint32_t>(be16(data, offset)) << 16U) |

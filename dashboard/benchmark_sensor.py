@@ -9,8 +9,8 @@ from .live_monitor import LiveMonitor
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--interface", required=True)
-    parser.add_argument("--sensor", type=Path, default=Path("/usr/local/libexec/sentinel/sentinel-cic-v2-shadow"))
+    parser.add_argument("--interface", default="auto")
+    parser.add_argument("--sensor", type=Path, default=Path("/usr/local/libexec/sentinel/sentinel-realtime"))
     parser.add_argument("--seconds", type=int, default=30)
     parser.add_argument("--packets", type=int, default=100000)
     parser.add_argument("--out", type=Path, required=True)
@@ -33,8 +33,8 @@ def main():
     except KeyboardInterrupt:
         monitor.stop()
         raise SystemExit("Interrupted; incomplete benchmark was not saved")
-    result = {"scope": "caller-specified interface and sensor; no traffic generation; verify hardware provenance separately",
-              "interface": args.interface, "configured_seconds": args.seconds,
+    result = {"scope": "passive rule sensor on the resolved local interface; no traffic generation; verify hardware provenance separately",
+              "interface": state["interface"], "configured_seconds": args.seconds,
               "configured_packet_limit": args.packets,
               "state": state["phase"], "summary": state["summary"], "resource": state["resource"],
               "error": state["error"], "samples": samples}

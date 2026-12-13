@@ -24,18 +24,27 @@ function stat(label,value){const card=make('div',undefined,'metric');card.append
 function renderLive(s){
   $('live-phase').textContent=s.phase==='unavailable'?'Interface not configured':`Sensor: ${s.phase}`;
   $('live-phase').className=s.phase;
-  $('live-interface').textContent=s.interface?`Authorized interface: ${s.interface} · session ${s.session_id||'not started'}`:'Launch with --interface to enable Start.';
+  $('live-interface').textContent=s.interface?`Capture interface: ${s.interface} · ${s.method==='rule'?'transparent rules':'frozen ML'} · session ${s.session_id||'not started'}`:'Sensor unavailable';
   $('start-monitor').disabled=['running','starting','stopping','unavailable'].includes(s.phase);
   $('stop-monitor').disabled=!['running','starting'].includes(s.phase);
   $('live-error').hidden=!s.error;$('live-error').textContent=s.error||'';
   const p=s.progress||{};$('live-stats').replaceChildren();
-  stat('Captured records',p.records??'—');stat('Completed flows',p.rows??'—');stat('Reported drops',p.reported_drops??'—');
+  stat('Captured records',p.records??'—');stat(s.method==='rule'?'Packet windows':'Completed flows',p.rows??'—');stat('Reported drops',p.reported_drops??'—');
   const cpu=s.cpu_one_core_percent??s.resource?.cpu_one_core_percent;
   const ram=s.rss_kib??s.resource?.peak_rss_kib;
   stat('Sensor CPU',cpu==null?'—':cpu.toFixed(1)+'% of one core'+(s.rss_kib==null?' average':''));
   stat('Sensor RAM',ram==null?'—':(ram/1024).toFixed(2)+' MiB'+(s.rss_kib==null?' peak':''));
   stat('Coverage',p.coverage_lost?'Lost / invalid':'No reported loss');
   $('alert-count').textContent=`${s.alert_count??0} alerts this session`;
+  $('live-activity').replaceChildren();
+  if(!(s.recent||[]).length)$('live-activity').append(make('p','No packet windows yet.'));
+  for(const event of (s.recent||[]).slice(-30).reverse()){
+    const row=make('div',undefined,'event-row '+event.classification);
+    row.append(make('strong',`${event.classification.toUpperCase()} · ${event.protocol} · ${event.source} → ${event.destination}`),
+               make('span',`${event.packets} packets · ${event.ip_bytes} IP bytes · ${event.rule_id||'no rule match'} · confidence ${event.confidence==null?'not available':pct(event.confidence)}`),
+               make('small',new Date(event.window_start_ns/1e6).toLocaleString()));
+    $('live-activity').append(row);
+  }
 }
 function renderHistory(h,phase){
   const alerts=h.alerts||[],sessions=h.sessions||[];
@@ -46,9 +55,9 @@ function renderHistory(h,phase){
   if(!alerts.length)$('live-alerts').append(make('p','No alerts in the latest sessions.'));
   for(const a of alerts.slice(-20).reverse()){
     const row=make('div',undefined,'event-row '+a.status);
-    const left=a.endpoint_a?`${a.endpoint_a}:${a.port_a??'?'}`:'Endpoint unavailable';
-    const right=a.endpoint_b?`${a.endpoint_b}:${a.port_b??'?'}`:'Endpoint unavailable';
-    row.append(make('strong',`${left} → ${right}`),make('span',`Model score ${(100*a.probability).toFixed(1)}% · ${a.status}`),
+    const left=a.source|| (a.endpoint_a?`${a.endpoint_a}:${a.port_a??'?'}`:'Endpoint unavailable');
+    const right=a.destination|| (a.endpoint_b?`${a.endpoint_b}:${a.port_b??'?'}`:'Endpoint unavailable');
+    row.append(make('strong',`${left} → ${right}`),make('span',a.rule_id?`${a.protocol} · ${a.rule_id} · ${a.packets} packets · confidence unavailable · ${a.status}`:`Model score ${(100*a.probability).toFixed(1)}% · ${a.status}`),
                make('small',`${new Date(a.created*1000).toLocaleString()} · session ${a.session_id.slice(0,8)}`));
     $('live-alerts').append(row);
   }
@@ -57,7 +66,7 @@ function renderHistory(h,phase){
   for(const s of sessions.slice(0,10)){
     const row=make('div',undefined,'event-row');
     row.append(make('span',`${new Date(s.started*1000).toLocaleString()} · ${s.interface} · ${s.state}`),
-               make('small',`${s.records} packets · ${s.rows} completed flows · ${s.reported_drops} reported drops${s.error?' · '+s.error:''}`));
+               make('small',`${s.records} packets · ${s.rows} result rows · ${s.reported_drops} reported drops${s.error?' · '+s.error:''}`));
     $('live-sessions').append(row);
   }
 }

@@ -1,4 +1,4 @@
-"""Bounded, local controller for the frozen native CIC shadow sensor."""
+"""Bounded local controller for native rule and preserved CIC shadow sensors."""
 import json
 import os
 import signal
@@ -7,6 +7,7 @@ import subprocess
 import threading
 import time
 import uuid
+from collections import deque
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -19,10 +20,13 @@ class LiveMonitor:
             raise ValueError("Choose one authorized Ethernet interface")
         self.sensor = Path(sensor).resolve()
         if not self.sensor.is_file():
-            raise FileNotFoundError("Build sentinel-cic-v2-shadow first")
+            raise FileNotFoundError("Install or build the configured native sensor first")
         if not 1 <= seconds <= 300 or not 1 <= packets <= 10000000 or not 1 <= flow_capacity <= 65536:
             raise ValueError("Sensor limits are outside the native bounds")
         self.interface, self.seconds, self.packets, self.flow_capacity = interface, seconds, packets, flow_capacity
+        self.realtime = interface == "auto"
+        self.actual_interface = None
+        self.recent = deque(maxlen=100)
         self.command_prefix = list(command_prefix or [])
         self.state_dir = Path(state_dir).expanduser().resolve()
         self.state_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -65,6 +69,10 @@ class LiveMonitor:
                        "created REAL NOT NULL, endpoint_a TEXT, port_a INTEGER, endpoint_b TEXT, "
                        "port_b INTEGER, probability REAL NOT NULL, first_us INTEGER, last_us INTEGER, "
                        "status TEXT NOT NULL)")
+            db.execute("CREATE TABLE IF NOT EXISTS rule_alerts (id INTEGER PRIMARY KEY, session_id TEXT NOT NULL, "
+                       "created REAL NOT NULL, source TEXT NOT NULL, destination TEXT NOT NULL, "
+                       "protocol TEXT NOT NULL, window_start_ns INTEGER NOT NULL, packets INTEGER NOT NULL, "
+                       "rule_id TEXT NOT NULL, status TEXT NOT NULL)")
         os.chmod(self.db, 0o600)
 
     def start(self):
@@ -75,11 +83,15 @@ class LiveMonitor:
             self.progress = {"records": 0, "rows": 0, "received": 0, "reported_drops": 0,
                              "coverage_lost": False}
             self.summary, self.resource, self.alert_count = None, None, 0
+            self.actual_interface = None
+            self.recent.clear()
             self.started, self.last_cpu = time.time(), None
             self.session_id = uuid.uuid4().hex
-            command = [*self.command_prefix, str(self.sensor), "--authorized-interface", self.interface,
-                       "--seconds", str(self.seconds), "--packets", str(self.packets),
-                       "--flow-capacity", str(self.flow_capacity)]
+            command = [*self.command_prefix, str(self.sensor),
+                       *(["--auto-interface"] if self.realtime else ["--authorized-interface", self.interface]),
+                       "--seconds", str(self.seconds), "--packets", str(self.packets)]
+            if not self.realtime:
+                command += ["--flow-capacity", str(self.flow_capacity)]
             try:
                 self.process = subprocess.Popen(command, stdin=subprocess.DEVNULL,
                                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -91,6 +103,7 @@ class LiveMonitor:
                     db.execute("DELETE FROM sessions WHERE id NOT IN "
                                "(SELECT id FROM sessions ORDER BY started DESC LIMIT 100)")
                     db.execute("DELETE FROM alerts WHERE session_id NOT IN (SELECT id FROM sessions)")
+                    db.execute("DELETE FROM rule_alerts WHERE session_id NOT IN (SELECT id FROM sessions)")
             except Exception:
                 if self.process is not None:
                     os.killpg(self.process.pid, signal.SIGKILL)
@@ -130,16 +143,35 @@ class LiveMonitor:
                     if self.session_id != session_id:
                         return
                     kind = event.get("type")
-                    if kind == "shadow_progress" and self.summary is None:
-                        self.progress.update({key: event[key] for key in self.progress if key in event})
+                    if kind == "sensor_scope":
+                        self.actual_interface = event.get("interface")
+                    elif kind == "traffic_prediction":
+                        self.recent.append(event)
+                        if event.get("classification") == "suspicious":
+                            with self._database() as db:
+                                db.execute("INSERT INTO rule_alerts (session_id, created, source, destination, "
+                                           "protocol, window_start_ns, packets, rule_id, status) "
+                                           "VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'provisional')",
+                                           (session_id, time.time(), event["source"], event["destination"],
+                                            event["protocol"], event["window_start_ns"], event["packets"],
+                                            event["rule_id"]))
+                                db.execute("DELETE FROM rule_alerts WHERE id NOT IN "
+                                           "(SELECT id FROM rule_alerts ORDER BY id DESC LIMIT 5000)")
+                            self.alert_count += 1
+                    elif kind == "shadow_progress" and self.summary is None:
+                        for key in self.progress:
+                            if key in event:
+                                self.progress[key] = (self.progress[key] or event[key]) if key == "coverage_lost" else max(self.progress[key], event[key])
                     elif kind == "shadow_summary":
                         self.summary = event
-                        self.progress.update({key: event[key] for key in self.progress if key in event})
+                        for key in self.progress:
+                            if key in event:
+                                self.progress[key] = (self.progress[key] or event[key]) if key == "coverage_lost" else max(self.progress[key], event[key])
                     elif kind == "shadow_resource":
                         self.resource = event
                     elif kind == "pcap_stats":
-                        self.progress["received"] = event.get("received", self.progress["received"])
-                        self.progress["reported_drops"] = event.get("reported_drops", self.progress["reported_drops"])
+                        self.progress["received"] = max(self.progress["received"], event.get("received", 0))
+                        self.progress["reported_drops"] = max(self.progress["reported_drops"], event.get("reported_drops", 0))
                     elif kind == "shadow_prediction" and event.get("classification") == "malicious":
                         with self._database() as db:
                             db.execute("INSERT INTO alerts (session_id, created, endpoint_a, port_a, "
@@ -169,7 +201,7 @@ class LiveMonitor:
         with self.lock:
             if self.session_id != session_id:
                 return
-            valid = code == 0 and self.summary is not None and not self.summary.get("coverage_lost") and not self.error
+            valid = code == 0 and self.summary is not None and not self.summary.get("coverage_lost") and self.summary.get("input_complete", True) and not self.error
             self.phase = "complete" if valid else "error"
             if not valid and not self.error:
                 self.error = ("Sensor stopped without a complete coverage summary" if self.summary is None
@@ -177,6 +209,8 @@ class LiveMonitor:
             try:
                 with self._database() as db:
                     db.execute("UPDATE alerts SET status=? WHERE session_id=?",
+                               ("complete" if valid else "invalidated", session_id))
+                    db.execute("UPDATE rule_alerts SET status=? WHERE session_id=?",
                                ("complete" if valid else "invalidated", session_id))
                     db.execute("UPDATE sessions SET ended=?, state=?, error=?, records=?, rows=?, "
                                "reported_drops=?, coverage_lost=? WHERE id=?",
@@ -236,7 +270,9 @@ class LiveMonitor:
     def snapshot(self):
         with self.lock:
             self._resource()
-            return {"phase": self.phase, "session_id": self.session_id, "interface": self.interface,
+            return {"phase": self.phase, "session_id": self.session_id,
+                    "interface": self.actual_interface or self.interface,
+                    "method": "rule" if self.realtime else "ml", "recent": list(self.recent),
                     "progress": dict(self.progress), "alert_count": self.alert_count,
                     "cpu_one_core_percent": self.cpu_percent if self.process else None,
                     "rss_kib": self.rss_kib if self.process else None,
@@ -245,8 +281,9 @@ class LiveMonitor:
     def history(self, after=0):
         with self.lock, self._database() as db:
             db.row_factory = sqlite3.Row
+            table = "rule_alerts" if self.realtime else "alerts"
             alerts = [dict(row) for row in db.execute(
-                "SELECT * FROM alerts WHERE id>? ORDER BY id DESC LIMIT 100", (after,))]
+                f"SELECT * FROM {table} WHERE id>? ORDER BY id DESC LIMIT 100", (after,))]
             sessions = [dict(row) for row in db.execute(
                 "SELECT * FROM sessions ORDER BY started DESC LIMIT 20")]
             return {"alerts": list(reversed(alerts)), "sessions": sessions}

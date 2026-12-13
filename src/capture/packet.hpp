@@ -12,7 +12,7 @@ namespace sentinel::capture {
 inline constexpr std::string_view packet_schema = "sentinel.packet.v1";
 inline constexpr std::string_view extended_packet_schema = "sentinel.packet.v2";
 enum class IpVersion : std::uint8_t { IPv4 = 4, IPv6 = 6 };
-enum class Protocol : std::uint8_t { TCP = 6, UDP = 17 };
+enum class Protocol : std::uint8_t { ICMP = 1, TCP = 6, UDP = 17, ICMPv6 = 58 };
 enum class Direction : std::uint8_t { Unknown, Ingress, Egress };
 
 struct Endpoint {

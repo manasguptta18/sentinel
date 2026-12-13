@@ -2,24 +2,25 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>SENTINEL | Experimental TCP classifier</title>
+  <title>SENTINEL | Live network monitor</title>
   <link rel="stylesheet" href="/cic-v2.css"><script defer src="/app.js"></script>
 </head>
 <body>
   <aside class="rail">
     <a class="brand" href="#top"><span class="mark">S</span><span>SENTINEL<small>NETWORK INTELLIGENCE</small></span></a>
     <nav aria-label="Sections"><a href="#monitor">Live monitor</a><a href="#classifier">Manual classifier</a><a href="#evidence">Model evidence</a><a href="#coverage">Capture coverage</a></nav>
-    <div class="rail-foot"><span class="dot"></span> Native C++ inference<br><small>105-node tree · threshold 0.7</small></div>
+    <div class="rail-foot"><span class="dot"></span> Native C++ packet monitoring<br><small>Transparent live rules · optional manual ML</small></div>
   </aside>
   <main id="top">
     <header class="topline"><span>College demonstration / CICIDS2017 research</span><strong>EXPERIMENTAL SHADOW MODE</strong></header>
-    <div class="hero"><p class="eyebrow">RESOURCE-EFFICIENT INTRUSION MONITORING</p><h1>Passive monitoring, clearly explained.</h1><p>Start the native sensor on one authorized interface. Review suspicious completed TCP connections, capture coverage, and measured sensor resources. Manual classification remains available below.</p></div>
-    <div class="notice"><strong>Experimental shadow mode.</strong> SENTINEL never blocks traffic. Alerts during capture are provisional until the final coverage summary. Development accuracy is not live detection accuracy; independent live accuracy remains unverified.</div>
+    <div class="hero"><p class="eyebrow">RESOURCE-EFFICIENT INTRUSION MONITORING</p><h1>Passive monitoring, clearly explained.</h1><p>Start the native sensor on your authorized active interface. Review one-second network activity, suspicious rule matches, capture coverage, and measured sensor resources. Manual ML classification remains available below.</p></div>
+    <div class="notice"><strong>Experimental passive mode.</strong> The live monitor uses transparent packet-rate rules for TCP, UDP and ICMP, not the completed-flow ML model. Rule alerts have no calibrated confidence. SENTINEL never blocks traffic. Independent live detection accuracy remains unverified.</div>
     <section id="monitor" aria-label="Live monitoring" class="monitor-section">
       <p class="eyebrow">NATIVE SENSOR</p><h2>Live monitoring</h2>
       <div class="card"><div class="monitor-head"><div><strong id="live-phase" aria-live="polite">Checking sensor…</strong><p id="live-interface" class="hint"></p></div><div class="buttons"><button id="start-monitor" class="primary" type="button">Start monitoring</button><button id="stop-monitor" type="button" disabled>Stop</button><button id="mute-alerts" type="button" aria-pressed="false">Mute sound</button></div></div><p id="live-error" role="alert" class="error" hidden></p><p class="hint">Sound starts only after you press Start. The dashboard must stay open. Only the configured Ethernet interface is monitored.</p></div>
       <div class="live-stats" id="live-stats" aria-live="polite"></div>
-      <div class="card"><div class="monitor-head"><h3>Suspicious connections</h3><span id="alert-count" class="chip">0 alerts</span></div><p class="hint">Model score is not a confirmed attack. Endpoints are shown only when the native flow provides them.</p><div id="live-alerts" role="log" aria-live="polite"><p>No alerts in the latest sessions.</p></div></div>
+      <div class="card"><h3>Recent network activity</h3><p class="hint">One row per observed source, destination and protocol in each one-second window. Normal means no rule threshold fired; unknown means incomplete coverage.</p><div id="live-activity" role="log"><p>No packet windows yet.</p></div></div>
+      <div class="card"><div class="monitor-head"><h3>Suspicious activity</h3><span id="alert-count" class="chip">0 alerts</span></div><p class="hint">Rule matches are not confirmed attacks. Alerts remain provisional until capture finishes without a reported loss.</p><div id="live-alerts" role="log" aria-live="polite"><p>No alerts in the latest sessions.</p></div></div>
       <div class="card"><h3>Recent sessions</h3><div id="live-sessions"></div></div>
     </section>
     <section id="classifier" class="columns" aria-label="Flow classifier">
@@ -29,11 +30,11 @@
       </div>
       <div class="side">
         <div class="card result"><p class="eyebrow">MODEL OUTPUT</p><h2>Classification</h2><p id="empty">Load an example or enter a complete flow.</p><div id="result" hidden aria-live="polite"><strong id="classification" class="badge"></strong><div class="score"><span>Malicious model score</span><strong id="probability"></strong></div><progress id="meter" value="0" max="1"></progress><p class="hint">Frozen threshold: 70%. The score is not a calibrated security risk.</p><dl><div><dt>Native process + IPC</dt><dd id="process-time"></dd></div><div><dt>Benchmark batch inference</dt><dd id="batch-time"></dd></div></dl></div><p id="error" role="alert" class="error" hidden></p></div>
-        <div class="card"><p class="eyebrow">SCOPE</p><h2>Known families only</h2><p>The development cohort supports FTP-Patator, SSH-Patator and DoS Hulk. Other attacks, UDP, IPv6 and incomplete TCP flows have no validated model coverage.</p></div>
+        <div class="card"><p class="eyebrow">MANUAL ML SCOPE</p><h2>Known families only</h2><p>The separate manual model's development cohort supports FTP-Patator, SSH-Patator and DoS Hulk. Live rule monitoring includes TCP, UDP and ICMP over IPv4 and IPv6; it does not inherit this model's measured accuracy.</p></div>
       </div>
     </section>
     <section id="evidence"><p class="eyebrow">MEASURED ON THE CLOUD DEVELOPMENT HOST</p><h2>Quality and resource evidence</h2><div class="metrics" id="metrics"></div><div class="card"><h3>What the comparison means</h3><p>The 500-tree nine-feature forest and the 105-node pruned tree used group-separated sessions from the same lab attack episodes. The compact tree passed the aggregate development goal, while SSH detection worsened. There is no fresh independent test or measured live detection accuracy for this model.</p><p id="bench-note" class="hint"></p></div></section>
-    <section id="coverage"><p class="eyebrow">PASSIVE SENSOR DIAGNOSTICS</p><h2>Capture coverage</h2><div class="card"><p id="coverage-text">No capture summary was supplied to this dashboard. Start the separate shadow sensor on an authorized interface, then pass its summary file when launching this page.</p><dl id="coverage-details"></dl><p class="hint">Unsupported, incomplete, loss-affected and boundary observations are unknown, never normal. Upstream loss may remain unknown.</p></div></section>
+    <section id="coverage"><p class="eyebrow">PASSIVE SENSOR DIAGNOSTICS</p><h2>Capture coverage</h2><div class="card"><p id="coverage-text">Start monitoring to see live counters and the final coverage status above. An optional recorded shadow summary can be supplied at launch.</p><dl id="coverage-details"></dl><p class="hint">Unsupported and fragmented traffic is counted as excluded; malformed packets and packet loss invalidate affected session claims. Upstream loss may remain unknown.</p></div></section>
     <footer>Previous UNSW model and dashboard remain preserved. This separate page is a research demonstration.</footer>
   </main>
 </body>

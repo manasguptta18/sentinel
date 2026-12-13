@@ -38,6 +38,26 @@ signal.signal(signal.SIGINT, stop)
 while True: time.sleep(.05)
 '''
 
+FAKE_RULE = '''import json, signal, sys, time
+def emit(stream, item):
+    print(json.dumps(item), file=stream, flush=True)
+emit(sys.stdout, {"type":"sensor_scope", "method":"rule", "interface":"eth0"})
+emit(sys.stdout, {"type":"shadow_progress", "records":212,"rows":2,"received":212,"reported_drops":0,"coverage_lost":False})
+emit(sys.stdout, {"type":"traffic_prediction", "method":"rule", "classification":"normal", "confidence":None,
+                  "rule_id":"", "window_start_ns":1700000000000000000,"source":"192.0.2.1",
+                  "destination":"192.0.2.2","protocol":"TCP","packets":1,"ip_bytes":40})
+emit(sys.stdout, {"type":"traffic_prediction", "method":"rule", "classification":"suspicious", "confidence":None,
+                  "rule_id":"udp_flood", "window_start_ns":1700000001000000000,"source":"2001:db8::1",
+                  "destination":"2001:db8::2","protocol":"UDP","packets":200,"ip_bytes":9600})
+def stop(*_):
+    emit(sys.stderr, {"type":"shadow_resource","cpu_one_core_percent":1.0,"peak_rss_kib":2048})
+    emit(sys.stderr, {"type":"shadow_summary","records":212,"rows":2,"reported_lost":0,
+                      "coverage_lost":False,"input_complete":True})
+    sys.exit(0)
+signal.signal(signal.SIGINT, stop)
+while True: time.sleep(.05)
+'''
+
 
 def safe_pcap():
     def frame(flags, reverse=False, seq=10, ack=0):
@@ -89,6 +109,24 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(monitor.history()["alerts"][0]["status"], "complete")
         self.assertEqual(monitor.history()["sessions"][0]["records"], 5)
         self.assertEqual(monitor.history(after=999999)["alerts"], [])
+
+    def test_rule_activity_alert_and_automatic_interface(self):
+        self.fake.write_text(FAKE_RULE)
+        monitor = LiveMonitor(self.fake, "auto", self.root / "rule",
+                              command_prefix=[sys.executable, "-u"], seconds=10)
+        monitor.start()
+        self.addCleanup(monitor.stop)
+        for _ in range(100):
+            if monitor.history()["alerts"] and len(monitor.snapshot()["recent"]) == 2:
+                break
+            time.sleep(.02)
+        state = monitor.snapshot()
+        self.assertEqual(state["interface"], "eth0")
+        self.assertEqual([event["classification"] for event in state["recent"]], ["normal", "suspicious"])
+        self.assertEqual(state["method"], "rule")
+        self.assertEqual(monitor.history()["alerts"][0]["rule_id"], "udp_flood")
+        self.assertEqual(monitor.stop()["phase"], "complete")
+        self.assertEqual(monitor.history()["alerts"][0]["status"], "complete")
 
     def test_failed_coverage_invalidates_alert(self):
         self.fake.write_text(FAKE.replace("failed = '--fail' in sys.argv", "failed = True"))

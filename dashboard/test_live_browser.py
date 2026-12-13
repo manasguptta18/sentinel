@@ -8,12 +8,12 @@ from playwright.sync_api import sync_playwright
 
 from dashboard.cic_v2_server import Native, ROOT, Server
 from dashboard.live_monitor import LiveMonitor
-from dashboard.test_live_monitor import FAKE
+from dashboard.test_live_monitor import FAKE_RULE
 
 with tempfile.TemporaryDirectory() as folder:
     fixture = Path(folder) / "sensor.py"
-    fixture.write_text(FAKE)
-    monitor = LiveMonitor(fixture, "fixture0", Path(folder) / "state",
+    fixture.write_text(FAKE_RULE)
+    monitor = LiveMonitor(fixture, "auto", Path(folder) / "state",
                           command_prefix=[sys.executable, "-u"], seconds=10)
     server = Server(("127.0.0.1", 0), Native(ROOT / "build-csv/sentinel-cic-v2-predict"), None, monitor)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -40,7 +40,9 @@ with tempfile.TemporaryDirectory() as folder:
                         break
                     page.wait_for_timeout(100)
                 assert page.evaluate("window.__soundStarts") >= 1
-                assert "192.0.2.1" in page.locator("#live-alerts").inner_text()
+                assert "2001:db8::1" in page.locator("#live-alerts").inner_text()
+                assert "NORMAL" in page.locator("#live-activity").inner_text()
+                assert "SUSPICIOUS" in page.locator("#live-activity").inner_text()
                 page.get_by_role("button", name="Mute sound").click()
                 assert page.get_by_role("button", name="Unmute sound").get_attribute("aria-pressed") == "true"
                 page.get_by_role("button", name="Stop", exact=True).click()
